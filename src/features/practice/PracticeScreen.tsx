@@ -23,6 +23,7 @@ import {
   MicButton,
   PillButton,
   Screen,
+  SegmentedControl,
   StepTitle,
   Text,
   Waveform,
@@ -33,6 +34,8 @@ import { Prompter, type PrompterSpeed } from './Prompter';
 import { FeelingSheet } from './FeelingSheet';
 import { allDone, repIndex, showContinue, showRate } from './sessionMachine';
 import { usePracticeSession } from './usePracticeSession';
+
+const SPEEDS: PrompterSpeed[] = ['slow', 'normal', 'fast'];
 
 /** Session de pratique : ① écouter ② répéter ③ ressenti (F-40 → F-49). */
 export function PracticeScreen() {
@@ -142,24 +145,13 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
           <Text variant="caption12" color="neutral500">
             {t('practice.scroll')}
           </Text>
-          <View style={[styles.seg, { backgroundColor: `${palette.text}14` }]}>
-            {(['slow', 'normal', 'fast'] as const).map((k) => {
-              const on = prompterSpeed === k;
-              return (
-                <Pressable
-                  key={k}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected: on }}
-                  accessibilityLabel={t(`practice.speeds.${k}`)}
-                  onPress={() => setPrompterSpeed(k)}
-                  style={[styles.segOpt, on ? { backgroundColor: palette.neutral[700] } : null]}
-                >
-                  <Text variant="caption12" weight="medium" color={on ? 'text' : 'neutral400'}>
-                    {t(`practice.speeds.${k}`)}
-                  </Text>
-                </Pressable>
-              );
-            })}
+          <View style={{ flex: 1, maxWidth: 220 }}>
+            <SegmentedControl
+              height={30}
+              options={SPEEDS.map((k) => ({ label: t(`practice.speeds.${k}`) }))}
+              selected={SPEEDS.indexOf(prompterSpeed)}
+              onChange={(i) => setPrompterSpeed(SPEEDS[i]!)}
+            />
           </View>
         </View>
         <Prompter
@@ -371,14 +363,6 @@ const styles = StyleSheet.create({
     minHeight: 32,
   },
   speedRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  seg: { flexDirection: 'row', gap: 2, padding: 2, borderRadius: 8 },
-  segOpt: {
-    height: 26,
-    paddingHorizontal: 10,
-    borderRadius: 6,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   playRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   dots: { marginLeft: 'auto', flexDirection: 'row', gap: 4 },
   dot: { width: 7, height: 7, borderRadius: 999, borderWidth: 1 },

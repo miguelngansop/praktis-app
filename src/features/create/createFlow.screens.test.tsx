@@ -51,13 +51,14 @@ describe('Flux de création', () => {
     expect(screen.getByText("L'IA prépare ton modèle…")).toBeTruthy();
     await waitFor(() => expect(screen.getByText('Modèle · modifiable')).toBeTruthy());
     expect(useCreateFlow.getState().versions).toHaveLength(1);
-    expect(screen.getByText('Version 1')).toBeTruthy();
+    expect(screen.queryByTestId('versions')).toBeNull(); // une seule version : pas de sélecteur
 
     fireEvent.press(screen.getByText('IA'));
     fireEvent.press(screen.getByText('Plus court'));
     fireEvent.press(screen.getByText('Envoyer'));
     await waitFor(() => expect(useCreateFlow.getState().versions).toHaveLength(2));
-    await waitFor(() => expect(screen.getByText('Version 2 · modifiée')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText('V2 · modifiée')).toBeTruthy());
+    expect(screen.getByRole('tab', { name: 'V2 · modifiée', selected: true })).toBeTruthy();
 
     fireEvent.press(screen.getByText('Enregistrer ce modèle'));
     expect(router.push).toHaveBeenCalledWith('/create/schedule');

@@ -19,6 +19,7 @@ import {
   ListCard,
   PillButton,
   Screen,
+  SegmentedControl,
   Skeleton,
   StepTitle,
   Text,
@@ -137,15 +138,6 @@ export function ModelScreen() {
             pb.stop();
             router.back();
           }}
-          right={
-            current ? (
-              <View style={[styles.versionPill, { backgroundColor: `${palette.accent}2e` }]}>
-                <Text variant="caption13" weight="medium" color="accent200">
-                  {t('create.versionLabel', { n: flow.currentVersion + 1 })}
-                </Text>
-              </View>
-            ) : null
-          }
         />
       }
       testID="create-model"
@@ -170,22 +162,15 @@ export function ModelScreen() {
       ) : null}
 
       {flow.versions.length > 1 && !busy ? (
-        <View style={[styles.versions, { borderColor: palette.hairline }]}>
-          {flow.versions.map((_, i) => (
-            <PillButton
-              key={i}
-              label={versionLabel(i)}
-              variant="secondary"
-              height={36}
-              selected={flow.currentVersion === i}
-              style={{ flex: 1 }}
-              onPress={() => {
-                pb.stop();
-                flow.selectVersion(i);
-              }}
-            />
-          ))}
-        </View>
+        <SegmentedControl
+          testID="versions"
+          options={flow.versions.map((_, i) => ({ label: versionLabel(i) }))}
+          selected={flow.currentVersion}
+          onChange={(i) => {
+            pb.stop();
+            flow.selectVersion(i);
+          }}
+        />
       ) : null}
 
       {current && !busy ? (
@@ -270,8 +255,6 @@ export function ModelScreen() {
 }
 
 const styles = StyleSheet.create({
-  versionPill: { paddingVertical: 5, paddingHorizontal: 11, borderRadius: 999 },
-  versions: { flexDirection: 'row', gap: 6, padding: 5, borderRadius: 999, borderWidth: 1 },
   panelHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   actions: { marginLeft: 'auto', flexDirection: 'row', gap: 6 },
   input: {

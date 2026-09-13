@@ -9092,224 +9092,227 @@ exports[`thème dark Session de pratique 1`] = `
             </Text>
             <View
               style={
-                [
-                  {
-                    "borderRadius": 8,
-                    "flexDirection": "row",
-                    "gap": 2,
-                    "padding": 2,
-                  },
-                  {
-                    "backgroundColor": "#e9e9ed14",
-                  },
-                ]
+                {
+                  "flex": 1,
+                  "maxWidth": 220,
+                }
               }
             >
               <View
-                accessibilityLabel="Lent"
-                accessibilityRole="button"
-                accessibilityState={
-                  {
-                    "busy": undefined,
-                    "checked": undefined,
-                    "disabled": undefined,
-                    "expanded": undefined,
-                    "selected": true,
-                  }
-                }
-                accessibilityValue={
-                  {
-                    "max": undefined,
-                    "min": undefined,
-                    "now": undefined,
-                    "text": undefined,
-                  }
-                }
-                accessible={true}
-                collapsable={false}
-                focusable={true}
-                onBlur={[Function]}
-                onClick={[Function]}
-                onFocus={[Function]}
-                onResponderGrant={[Function]}
-                onResponderMove={[Function]}
-                onResponderRelease={[Function]}
-                onResponderTerminate={[Function]}
-                onResponderTerminationRequest={[Function]}
-                onStartShouldSetResponder={[Function]}
+                accessibilityRole="tablist"
+                onLayout={[Function]}
                 style={
                   [
                     {
-                      "alignItems": "center",
-                      "borderRadius": 6,
-                      "height": 26,
-                      "justifyContent": "center",
-                      "paddingHorizontal": 10,
+                      "borderRadius": 10,
+                      "flexDirection": "row",
+                      "padding": 2,
                     },
                     {
-                      "backgroundColor": "#595d6c",
+                      "backgroundColor": "#e9e9ed14",
+                      "height": 30,
                     },
                   ]
                 }
               >
-                <Text
+                <View
+                  accessibilityLabel="Lent"
+                  accessibilityRole="tab"
+                  accessibilityState={
+                    {
+                      "busy": undefined,
+                      "checked": undefined,
+                      "disabled": undefined,
+                      "expanded": undefined,
+                      "selected": true,
+                    }
+                  }
+                  accessibilityValue={
+                    {
+                      "max": undefined,
+                      "min": undefined,
+                      "now": undefined,
+                      "text": undefined,
+                    }
+                  }
+                  accessible={true}
+                  collapsable={false}
+                  focusable={true}
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onResponderGrant={[Function]}
+                  onResponderMove={[Function]}
+                  onResponderRelease={[Function]}
+                  onResponderTerminate={[Function]}
+                  onResponderTerminationRequest={[Function]}
+                  onStartShouldSetResponder={[Function]}
                   style={
-                    [
-                      {
-                        "fontSize": 12,
-                        "fontWeight": "400",
-                        "letterSpacing": 0,
-                        "lineHeight": 16,
-                      },
-                      {
-                        "color": "#e9e9ed",
-                        "fontFamily": "Inter-Medium",
-                        "fontWeight": "500",
-                      },
-                      null,
-                      null,
-                      undefined,
-                    ]
-                  }
-                >
-                  Lent
-                </Text>
-              </View>
-              <View
-                accessibilityLabel="Normal"
-                accessibilityRole="button"
-                accessibilityState={
-                  {
-                    "busy": undefined,
-                    "checked": undefined,
-                    "disabled": undefined,
-                    "expanded": undefined,
-                    "selected": false,
-                  }
-                }
-                accessibilityValue={
-                  {
-                    "max": undefined,
-                    "min": undefined,
-                    "now": undefined,
-                    "text": undefined,
-                  }
-                }
-                accessible={true}
-                collapsable={false}
-                focusable={true}
-                onBlur={[Function]}
-                onClick={[Function]}
-                onFocus={[Function]}
-                onResponderGrant={[Function]}
-                onResponderMove={[Function]}
-                onResponderRelease={[Function]}
-                onResponderTerminate={[Function]}
-                onResponderTerminationRequest={[Function]}
-                onStartShouldSetResponder={[Function]}
-                style={
-                  [
                     {
                       "alignItems": "center",
-                      "borderRadius": 6,
-                      "height": 26,
+                      "flex": 1,
                       "justifyContent": "center",
-                      "paddingHorizontal": 10,
-                    },
-                    null,
-                  ]
-                }
-              >
-                <Text
-                  style={
-                    [
-                      {
-                        "fontSize": 12,
-                        "fontWeight": "400",
-                        "letterSpacing": 0,
-                        "lineHeight": 16,
-                      },
-                      {
-                        "color": "#b2b6ca",
-                        "fontFamily": "Inter-Medium",
-                        "fontWeight": "500",
-                      },
-                      null,
-                      null,
-                      undefined,
-                    ]
+                      "paddingHorizontal": 6,
+                    }
                   }
                 >
-                  Normal
-                </Text>
-              </View>
-              <View
-                accessibilityLabel="Rapide"
-                accessibilityRole="button"
-                accessibilityState={
-                  {
-                    "busy": undefined,
-                    "checked": undefined,
-                    "disabled": undefined,
-                    "expanded": undefined,
-                    "selected": false,
+                  <Text
+                    adjustsFontSizeToFit={true}
+                    numberOfLines={1}
+                    style={
+                      [
+                        {
+                          "fontSize": 13,
+                          "fontWeight": "400",
+                          "letterSpacing": 0,
+                          "lineHeight": 18,
+                        },
+                        {
+                          "color": "#e9e9ed",
+                          "fontFamily": "Inter-Medium",
+                          "fontWeight": "500",
+                        },
+                        null,
+                        null,
+                        undefined,
+                      ]
+                    }
+                  >
+                    Lent
+                  </Text>
+                </View>
+                <View
+                  accessibilityLabel="Normal"
+                  accessibilityRole="tab"
+                  accessibilityState={
+                    {
+                      "busy": undefined,
+                      "checked": undefined,
+                      "disabled": undefined,
+                      "expanded": undefined,
+                      "selected": false,
+                    }
                   }
-                }
-                accessibilityValue={
-                  {
-                    "max": undefined,
-                    "min": undefined,
-                    "now": undefined,
-                    "text": undefined,
+                  accessibilityValue={
+                    {
+                      "max": undefined,
+                      "min": undefined,
+                      "now": undefined,
+                      "text": undefined,
+                    }
                   }
-                }
-                accessible={true}
-                collapsable={false}
-                focusable={true}
-                onBlur={[Function]}
-                onClick={[Function]}
-                onFocus={[Function]}
-                onResponderGrant={[Function]}
-                onResponderMove={[Function]}
-                onResponderRelease={[Function]}
-                onResponderTerminate={[Function]}
-                onResponderTerminationRequest={[Function]}
-                onStartShouldSetResponder={[Function]}
-                style={
-                  [
+                  accessible={true}
+                  collapsable={false}
+                  focusable={true}
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onResponderGrant={[Function]}
+                  onResponderMove={[Function]}
+                  onResponderRelease={[Function]}
+                  onResponderTerminate={[Function]}
+                  onResponderTerminationRequest={[Function]}
+                  onStartShouldSetResponder={[Function]}
+                  style={
                     {
                       "alignItems": "center",
-                      "borderRadius": 6,
-                      "height": 26,
+                      "flex": 1,
                       "justifyContent": "center",
-                      "paddingHorizontal": 10,
-                    },
-                    null,
-                  ]
-                }
-              >
-                <Text
-                  style={
-                    [
-                      {
-                        "fontSize": 12,
-                        "fontWeight": "400",
-                        "letterSpacing": 0,
-                        "lineHeight": 16,
-                      },
-                      {
-                        "color": "#b2b6ca",
-                        "fontFamily": "Inter-Medium",
-                        "fontWeight": "500",
-                      },
-                      null,
-                      null,
-                      undefined,
-                    ]
+                      "paddingHorizontal": 6,
+                    }
                   }
                 >
-                  Rapide
-                </Text>
+                  <Text
+                    adjustsFontSizeToFit={true}
+                    numberOfLines={1}
+                    style={
+                      [
+                        {
+                          "fontSize": 13,
+                          "fontWeight": "400",
+                          "letterSpacing": 0,
+                          "lineHeight": 18,
+                        },
+                        {
+                          "color": "#b2b6ca",
+                          "fontFamily": "Inter-Medium",
+                          "fontWeight": "500",
+                        },
+                        null,
+                        null,
+                        undefined,
+                      ]
+                    }
+                  >
+                    Normal
+                  </Text>
+                </View>
+                <View
+                  accessibilityLabel="Rapide"
+                  accessibilityRole="tab"
+                  accessibilityState={
+                    {
+                      "busy": undefined,
+                      "checked": undefined,
+                      "disabled": undefined,
+                      "expanded": undefined,
+                      "selected": false,
+                    }
+                  }
+                  accessibilityValue={
+                    {
+                      "max": undefined,
+                      "min": undefined,
+                      "now": undefined,
+                      "text": undefined,
+                    }
+                  }
+                  accessible={true}
+                  collapsable={false}
+                  focusable={true}
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onResponderGrant={[Function]}
+                  onResponderMove={[Function]}
+                  onResponderRelease={[Function]}
+                  onResponderTerminate={[Function]}
+                  onResponderTerminationRequest={[Function]}
+                  onStartShouldSetResponder={[Function]}
+                  style={
+                    {
+                      "alignItems": "center",
+                      "flex": 1,
+                      "justifyContent": "center",
+                      "paddingHorizontal": 6,
+                    }
+                  }
+                >
+                  <Text
+                    adjustsFontSizeToFit={true}
+                    numberOfLines={1}
+                    style={
+                      [
+                        {
+                          "fontSize": 13,
+                          "fontWeight": "400",
+                          "letterSpacing": 0,
+                          "lineHeight": 18,
+                        },
+                        {
+                          "color": "#b2b6ca",
+                          "fontFamily": "Inter-Medium",
+                          "fontWeight": "500",
+                        },
+                        null,
+                        null,
+                        undefined,
+                      ]
+                    }
+                  >
+                    Rapide
+                  </Text>
+                </View>
               </View>
             </View>
           </View>
@@ -19927,224 +19930,227 @@ exports[`thème light Session de pratique 1`] = `
             </Text>
             <View
               style={
-                [
-                  {
-                    "borderRadius": 8,
-                    "flexDirection": "row",
-                    "gap": 2,
-                    "padding": 2,
-                  },
-                  {
-                    "backgroundColor": "#16182614",
-                  },
-                ]
+                {
+                  "flex": 1,
+                  "maxWidth": 220,
+                }
               }
             >
               <View
-                accessibilityLabel="Lent"
-                accessibilityRole="button"
-                accessibilityState={
-                  {
-                    "busy": undefined,
-                    "checked": undefined,
-                    "disabled": undefined,
-                    "expanded": undefined,
-                    "selected": true,
-                  }
-                }
-                accessibilityValue={
-                  {
-                    "max": undefined,
-                    "min": undefined,
-                    "now": undefined,
-                    "text": undefined,
-                  }
-                }
-                accessible={true}
-                collapsable={false}
-                focusable={true}
-                onBlur={[Function]}
-                onClick={[Function]}
-                onFocus={[Function]}
-                onResponderGrant={[Function]}
-                onResponderMove={[Function]}
-                onResponderRelease={[Function]}
-                onResponderTerminate={[Function]}
-                onResponderTerminationRequest={[Function]}
-                onStartShouldSetResponder={[Function]}
+                accessibilityRole="tablist"
+                onLayout={[Function]}
                 style={
                   [
                     {
-                      "alignItems": "center",
-                      "borderRadius": 6,
-                      "height": 26,
-                      "justifyContent": "center",
-                      "paddingHorizontal": 10,
+                      "borderRadius": 10,
+                      "flexDirection": "row",
+                      "padding": 2,
                     },
                     {
-                      "backgroundColor": "#b2b6ca",
+                      "backgroundColor": "#16182614",
+                      "height": 30,
                     },
                   ]
                 }
               >
-                <Text
+                <View
+                  accessibilityLabel="Lent"
+                  accessibilityRole="tab"
+                  accessibilityState={
+                    {
+                      "busy": undefined,
+                      "checked": undefined,
+                      "disabled": undefined,
+                      "expanded": undefined,
+                      "selected": true,
+                    }
+                  }
+                  accessibilityValue={
+                    {
+                      "max": undefined,
+                      "min": undefined,
+                      "now": undefined,
+                      "text": undefined,
+                    }
+                  }
+                  accessible={true}
+                  collapsable={false}
+                  focusable={true}
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onResponderGrant={[Function]}
+                  onResponderMove={[Function]}
+                  onResponderRelease={[Function]}
+                  onResponderTerminate={[Function]}
+                  onResponderTerminationRequest={[Function]}
+                  onStartShouldSetResponder={[Function]}
                   style={
-                    [
-                      {
-                        "fontSize": 12,
-                        "fontWeight": "400",
-                        "letterSpacing": 0,
-                        "lineHeight": 16,
-                      },
-                      {
-                        "color": "#161826",
-                        "fontFamily": "Inter-Medium",
-                        "fontWeight": "500",
-                      },
-                      null,
-                      null,
-                      undefined,
-                    ]
-                  }
-                >
-                  Lent
-                </Text>
-              </View>
-              <View
-                accessibilityLabel="Normal"
-                accessibilityRole="button"
-                accessibilityState={
-                  {
-                    "busy": undefined,
-                    "checked": undefined,
-                    "disabled": undefined,
-                    "expanded": undefined,
-                    "selected": false,
-                  }
-                }
-                accessibilityValue={
-                  {
-                    "max": undefined,
-                    "min": undefined,
-                    "now": undefined,
-                    "text": undefined,
-                  }
-                }
-                accessible={true}
-                collapsable={false}
-                focusable={true}
-                onBlur={[Function]}
-                onClick={[Function]}
-                onFocus={[Function]}
-                onResponderGrant={[Function]}
-                onResponderMove={[Function]}
-                onResponderRelease={[Function]}
-                onResponderTerminate={[Function]}
-                onResponderTerminationRequest={[Function]}
-                onStartShouldSetResponder={[Function]}
-                style={
-                  [
                     {
                       "alignItems": "center",
-                      "borderRadius": 6,
-                      "height": 26,
+                      "flex": 1,
                       "justifyContent": "center",
-                      "paddingHorizontal": 10,
-                    },
-                    null,
-                  ]
-                }
-              >
-                <Text
-                  style={
-                    [
-                      {
-                        "fontSize": 12,
-                        "fontWeight": "400",
-                        "letterSpacing": 0,
-                        "lineHeight": 16,
-                      },
-                      {
-                        "color": "#595d6c",
-                        "fontFamily": "Inter-Medium",
-                        "fontWeight": "500",
-                      },
-                      null,
-                      null,
-                      undefined,
-                    ]
+                      "paddingHorizontal": 6,
+                    }
                   }
                 >
-                  Normal
-                </Text>
-              </View>
-              <View
-                accessibilityLabel="Rapide"
-                accessibilityRole="button"
-                accessibilityState={
-                  {
-                    "busy": undefined,
-                    "checked": undefined,
-                    "disabled": undefined,
-                    "expanded": undefined,
-                    "selected": false,
+                  <Text
+                    adjustsFontSizeToFit={true}
+                    numberOfLines={1}
+                    style={
+                      [
+                        {
+                          "fontSize": 13,
+                          "fontWeight": "400",
+                          "letterSpacing": 0,
+                          "lineHeight": 18,
+                        },
+                        {
+                          "color": "#161826",
+                          "fontFamily": "Inter-Medium",
+                          "fontWeight": "500",
+                        },
+                        null,
+                        null,
+                        undefined,
+                      ]
+                    }
+                  >
+                    Lent
+                  </Text>
+                </View>
+                <View
+                  accessibilityLabel="Normal"
+                  accessibilityRole="tab"
+                  accessibilityState={
+                    {
+                      "busy": undefined,
+                      "checked": undefined,
+                      "disabled": undefined,
+                      "expanded": undefined,
+                      "selected": false,
+                    }
                   }
-                }
-                accessibilityValue={
-                  {
-                    "max": undefined,
-                    "min": undefined,
-                    "now": undefined,
-                    "text": undefined,
+                  accessibilityValue={
+                    {
+                      "max": undefined,
+                      "min": undefined,
+                      "now": undefined,
+                      "text": undefined,
+                    }
                   }
-                }
-                accessible={true}
-                collapsable={false}
-                focusable={true}
-                onBlur={[Function]}
-                onClick={[Function]}
-                onFocus={[Function]}
-                onResponderGrant={[Function]}
-                onResponderMove={[Function]}
-                onResponderRelease={[Function]}
-                onResponderTerminate={[Function]}
-                onResponderTerminationRequest={[Function]}
-                onStartShouldSetResponder={[Function]}
-                style={
-                  [
+                  accessible={true}
+                  collapsable={false}
+                  focusable={true}
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onResponderGrant={[Function]}
+                  onResponderMove={[Function]}
+                  onResponderRelease={[Function]}
+                  onResponderTerminate={[Function]}
+                  onResponderTerminationRequest={[Function]}
+                  onStartShouldSetResponder={[Function]}
+                  style={
                     {
                       "alignItems": "center",
-                      "borderRadius": 6,
-                      "height": 26,
+                      "flex": 1,
                       "justifyContent": "center",
-                      "paddingHorizontal": 10,
-                    },
-                    null,
-                  ]
-                }
-              >
-                <Text
-                  style={
-                    [
-                      {
-                        "fontSize": 12,
-                        "fontWeight": "400",
-                        "letterSpacing": 0,
-                        "lineHeight": 16,
-                      },
-                      {
-                        "color": "#595d6c",
-                        "fontFamily": "Inter-Medium",
-                        "fontWeight": "500",
-                      },
-                      null,
-                      null,
-                      undefined,
-                    ]
+                      "paddingHorizontal": 6,
+                    }
                   }
                 >
-                  Rapide
-                </Text>
+                  <Text
+                    adjustsFontSizeToFit={true}
+                    numberOfLines={1}
+                    style={
+                      [
+                        {
+                          "fontSize": 13,
+                          "fontWeight": "400",
+                          "letterSpacing": 0,
+                          "lineHeight": 18,
+                        },
+                        {
+                          "color": "#595d6c",
+                          "fontFamily": "Inter-Medium",
+                          "fontWeight": "500",
+                        },
+                        null,
+                        null,
+                        undefined,
+                      ]
+                    }
+                  >
+                    Normal
+                  </Text>
+                </View>
+                <View
+                  accessibilityLabel="Rapide"
+                  accessibilityRole="tab"
+                  accessibilityState={
+                    {
+                      "busy": undefined,
+                      "checked": undefined,
+                      "disabled": undefined,
+                      "expanded": undefined,
+                      "selected": false,
+                    }
+                  }
+                  accessibilityValue={
+                    {
+                      "max": undefined,
+                      "min": undefined,
+                      "now": undefined,
+                      "text": undefined,
+                    }
+                  }
+                  accessible={true}
+                  collapsable={false}
+                  focusable={true}
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onResponderGrant={[Function]}
+                  onResponderMove={[Function]}
+                  onResponderRelease={[Function]}
+                  onResponderTerminate={[Function]}
+                  onResponderTerminationRequest={[Function]}
+                  onStartShouldSetResponder={[Function]}
+                  style={
+                    {
+                      "alignItems": "center",
+                      "flex": 1,
+                      "justifyContent": "center",
+                      "paddingHorizontal": 6,
+                    }
+                  }
+                >
+                  <Text
+                    adjustsFontSizeToFit={true}
+                    numberOfLines={1}
+                    style={
+                      [
+                        {
+                          "fontSize": 13,
+                          "fontWeight": "400",
+                          "letterSpacing": 0,
+                          "lineHeight": 18,
+                        },
+                        {
+                          "color": "#595d6c",
+                          "fontFamily": "Inter-Medium",
+                          "fontWeight": "500",
+                        },
+                        null,
+                        null,
+                        undefined,
+                      ]
+                    }
+                  >
+                    Rapide
+                  </Text>
+                </View>
               </View>
             </View>
           </View>
