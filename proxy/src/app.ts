@@ -2,13 +2,13 @@ import { Hono } from 'hono';
 import { logger } from 'hono/logger';
 import type { z } from 'zod';
 
-import { UpstreamError, type ClaudeService } from './claude.js';
+import { UpstreamError, type TextAiService } from './textAi.js';
 import type { RateLimiter } from './rateLimit.js';
 import { generateModelInput, modifyModelInput, polishContextInput, ttsInput } from './schemas.js';
 import type { TtsService } from './tts.js';
 
 export interface Deps {
-  claude: ClaudeService;
+  textAi: TextAiService;
   tts: TtsService;
   limiter: RateLimiter;
   log?: (line: string) => void;
@@ -17,7 +17,7 @@ export interface Deps {
 const DEVICE_ID_RE = /^[A-Za-z0-9-]{8,64}$/;
 
 /** Application Hono : 3 routes IA + /health. Journalise latence/erreurs, jamais le contenu. */
-export function createApp({ claude, tts, limiter, log }: Deps) {
+export function createApp({ textAi, tts, limiter, log }: Deps) {
   const app = new Hono();
   if (log) app.use(logger(log));
 
@@ -62,9 +62,9 @@ export function createApp({ claude, tts, limiter, log }: Deps) {
     });
   }
 
-  route('/polish-context', polishContextInput, (i) => claude.polishContext(i));
-  route('/generate-model', generateModelInput, (i) => claude.generateModel(i));
-  route('/modify-model', modifyModelInput, (i) => claude.modifyModel(i));
+  route('/polish-context', polishContextInput, (i) => textAi.polishContext(i));
+  route('/generate-model', generateModelInput, (i) => textAi.generateModel(i));
+  route('/modify-model', modifyModelInput, (i) => textAi.modifyModel(i));
 
   // Synthèse vocale : même garde-fous (device id, validation, quota), réponse binaire MP3.
   app.post('/tts', async (c) => {

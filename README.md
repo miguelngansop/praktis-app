@@ -170,10 +170,10 @@ Scripts utiles :
 
 ### Proxy IA
 
-La clé Claude ne quitte jamais le serveur. Voir [proxy/README.md](proxy/README.md).
+La clé OpenAI ne quitte jamais le serveur. Voir [proxy/README.md](proxy/README.md).
 
 ```bash
-cd proxy && cp .env.example .env   # ANTHROPIC_API_KEY + OPENAI_API_KEY
+cd proxy && cp .env.example .env   # OPENAI_API_KEY
 npm install && npm run dev         # http://localhost:8787
 ```
 
@@ -185,8 +185,7 @@ Puis, dans `.env` de l'app : `EXPO_PUBLIC_AI_PROXY_URL=http://<ip-locale>:8787`.
 | --- | --- | --- |
 | `EXPO_PUBLIC_AI_PROXY_URL` | app | URL du proxy ; vide → IA simulée et lecture du modèle silencieuse (mode démo) |
 | `EXPO_PUBLIC_SENTRY_DSN` | app | Si renseignée, brancher un rapporteur via `setErrorReporter` dans `app/_layout.tsx` (`src/lib/log.ts`) |
-| `ANTHROPIC_API_KEY` | proxy | Clé Claude (texte) |
-| `OPENAI_API_KEY` | proxy | Clé OpenAI (voix) |
+| `OPENAI_API_KEY` | proxy | Clé OpenAI (texte et voix) |
 | `DAILY_QUOTA` | proxy | Générations par appareil et par jour (défaut 50) |
 
 ## 8. Structure du code
@@ -209,7 +208,7 @@ src/
   store/createFlow.ts       état du flux de création (zustand)
   ui/                       tokens Nocturne, ThemeProvider, composants
   test/                     helpers de test, mocks des modules natifs
-proxy/                      service Hono (Claude API) — déployable sur Railway
+proxy/                      service Hono (API OpenAI) — déployable sur Railway
 docs/                       PRD.md · PLAN.md · PRIVACY.md · CHANGES.md
 design/                     maquette Claude Design (source de vérité UI)
 ```
@@ -224,7 +223,7 @@ Détail dans [docs/PRD.md](docs/PRD.md) §7–8 ; écarts d'implémentation dans
 | --- | --- |
 | App mobile | Expo SDK 57 / React Native + TypeScript strict, Expo Router — iOS d'abord, Android ensuite |
 | BD embarquée | SQLite (`expo-sqlite`) + Drizzle ORM, migrations versionnées ; audio sur disque, chemins en BD |
-| Génération / modification du modèle | Claude API (Haiku 4.5 · Sonnet 5) via un mini-proxy Hono (aucune clé dans l'app) |
+| Génération / modification du modèle | OpenAI (`gpt-5.4-mini` · `gpt-5.4`, sorties structurées) via un mini-proxy Hono (aucune clé dans l'app) |
 | Synthèse vocale | OpenAI `gpt-4o-mini-tts` via le proxy (`/tts`), audio mis en cache sur l'appareil ; pas de voix native |
 | Transcription (dictée) | Reconnaissance vocale native du téléphone |
 | Comptes | Aucun compte en v1, tout est local et privé ([docs/PRIVACY.md](docs/PRIVACY.md)) |

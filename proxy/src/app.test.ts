@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
 import { createApp } from './app.js';
-import { UpstreamError, type ClaudeService } from './claude.js';
+import { UpstreamError, type TextAiService } from './textAi.js';
 import { estimateSeconds } from './prompts/index.js';
 import { createRateLimiter } from './rateLimit.js';
 import { generateModelOutput } from './schemas.js';
 import { buildInstructions, type TtsService } from './tts.js';
 
-const fakeClaude: ClaudeService = {
+const fakeTextAi: TextAiService = {
   polishContext: async () => ({ context: 'Pitch de 30 s' }),
   generateModel: async () => ({
     title: 'Pitch — 30 s',
@@ -39,7 +39,7 @@ function post(
 }
 
 describe('proxy', () => {
-  const app = createApp({ claude: fakeClaude, tts: fakeTts, limiter: createRateLimiter(2) });
+  const app = createApp({ textAi: fakeTextAi, tts: fakeTts, limiter: createRateLimiter(2) });
 
   it('health', async () => {
     const r = await app.request('/health');
@@ -85,7 +85,7 @@ describe('proxy', () => {
   });
 
   it('mappe une erreur amont', async () => {
-    const fresh = createApp({ claude: fakeClaude, tts: fakeTts, limiter: createRateLimiter(10) });
+    const fresh = createApp({ textAi: fakeTextAi, tts: fakeTts, limiter: createRateLimiter(10) });
     const r = await post(fresh, '/modify-model', {
       text: 'a',
       instruction: 'b',
@@ -97,7 +97,7 @@ describe('proxy', () => {
 });
 
 describe('tts', () => {
-  const app = createApp({ claude: fakeClaude, tts: fakeTts, limiter: createRateLimiter(10) });
+  const app = createApp({ textAi: fakeTextAi, tts: fakeTts, limiter: createRateLimiter(10) });
 
   it('renvoie un MP3 binaire', async () => {
     const r = await post(app, '/tts', {

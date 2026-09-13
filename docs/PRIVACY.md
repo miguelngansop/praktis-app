@@ -12,7 +12,7 @@ Praktis est une application de pratique orale. Elle a été conçue pour que tes
 
 ## Ce qui est envoyé à un serveur
 
-Pour générer, reformuler ou modifier un modèle, le **texte** de ton contexte ou du modèle est envoyé à un service relais opéré par l'éditeur, qui le transmet à l'API Claude (Anthropic) et te renvoie la réponse. Ce relais :
+Pour générer, reformuler ou modifier un modèle, le **texte** de ton contexte ou du modèle est envoyé à un service relais opéré par l'éditeur, qui le transmet à l'API OpenAI et te renvoie la réponse. Ce relais :
 
 - ne stocke pas le contenu de tes demandes ;
 - journalise uniquement la route appelée, la latence et le code d'erreur ;

@@ -1,6 +1,6 @@
 import OpenAI from 'openai';
 
-import { UpstreamError } from './claude.js';
+import { UpstreamError } from './textAi.js';
 import type { TtsInput } from './schemas.js';
 
 /** Modèle TTS : gpt-4o-mini-tts accepte des `instructions` (ton, accent, rythme). */

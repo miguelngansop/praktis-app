@@ -34,7 +34,7 @@ export const ttsInput = z.object({
   tone: z.string().max(200).optional(),
 });
 
-/** Sorties structurées demandées à Claude. */
+/** Sorties structurées demandées au modèle texte. */
 export const polishContextOutput = z.object({
   context: z.string().describe('Le contexte reformulé, 1 à 2 phrases.'),
 });
