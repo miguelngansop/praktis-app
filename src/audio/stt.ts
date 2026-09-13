@@ -1,5 +1,23 @@
-import { ExpoSpeechRecognitionModule, useSpeechRecognitionEvent } from 'expo-speech-recognition';
 import { useCallback, useRef, useState } from 'react';
+
+type SpeechRecognition = typeof import('expo-speech-recognition');
+
+/**
+ * Module natif chargé de façon optionnelle : absent d'Expo Go, il n'existe que dans un
+ * development build. Sans lui, `available` est faux et l'écran propose la saisie clavier.
+ */
+const native: SpeechRecognition | null = (() => {
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    return require('expo-speech-recognition') as SpeechRecognition;
+  } catch {
+    return null;
+  }
+})();
+
+const useSpeechRecognitionEvent: SpeechRecognition['useSpeechRecognitionEvent'] = native
+  ? native.useSpeechRecognitionEvent
+  : () => {};
 
 export interface Stt {
   isListening: boolean;
@@ -54,12 +72,13 @@ export function useStt(language: string): Stt {
 
   const start = useCallback(async () => {
     setError(null);
-    const perm = await ExpoSpeechRecognitionModule.requestPermissionsAsync();
+    if (!native) return false;
+    const perm = await native.ExpoSpeechRecognitionModule.requestPermissionsAsync();
     if (!perm.granted) {
       setPermissionDenied(true);
       return false;
     }
-    ExpoSpeechRecognitionModule.start({
+    native.ExpoSpeechRecognitionModule.start({
       lang: language,
       interimResults: true,
       continuous: true,
@@ -68,7 +87,7 @@ export function useStt(language: string): Stt {
     return true;
   }, [language]);
 
-  const stop = useCallback(() => ExpoSpeechRecognitionModule.stop(), []);
+  const stop = useCallback(() => native?.ExpoSpeechRecognitionModule.stop(), []);
 
   const reset = useCallback(() => {
     finalRef.current = '';
@@ -82,7 +101,7 @@ export function useStt(language: string): Stt {
     transcript: mergeTranscript(finalText, partial),
     permissionDenied,
     error,
-    available: ExpoSpeechRecognitionModule.isRecognitionAvailable(),
+    available: native?.ExpoSpeechRecognitionModule.isRecognitionAvailable() ?? false,
     start,
     stop,
     reset,
