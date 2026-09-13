@@ -1,6 +1,6 @@
 import { CaretRight } from 'phosphor-react-native';
 import React from 'react';
-import { Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { useTheme } from '../ThemeProvider';
 import { radius } from '../tokens';
@@ -11,7 +11,7 @@ interface CardProps {
   /** Fond : surface (défaut) ou bg (cartes imbriquées dans une sheet). */
   tone?: 'surface' | 'bg';
   padded?: boolean;
-  style?: ViewStyle;
+  style?: StyleProp<ViewStyle>;
   testID?: string;
 }
 
