@@ -1,0 +1,7 @@
+node_modules
+dist
+design
+.expo
+proxy/node_modules
+proxy/dist
+src/db/migrations

@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "Praktis",
+    "slug": "praktis",
+    "version": "0.1.0",
+    "scheme": "praktis",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "bundleIdentifier": "com.softlydesign.praktis",
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Praktis enregistre ta voix pour que tu puisses répéter le modèle et te réécouter. Les enregistrements restent sur ton téléphone.",
+        "NSSpeechRecognitionUsageDescription": "Praktis transcrit ce que tu dis pour décrire le contexte de ton entraînement.",
+        "UIBackgroundModes": ["audio"]
+      }
+    },
+    "android": {
+      "package": "com.softlydesign.praktis",
+      "adaptiveIcon": {
+        "backgroundColor": "#161826",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": ["RECORD_AUDIO", "POST_NOTIFICATIONS"],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-audio",
+      ["expo-speech-recognition", {
+        "microphonePermission": "Praktis enregistre ta voix pour que tu puisses répéter le modèle et te réécouter.",
+        "speechRecognitionPermission": "Praktis transcrit ce que tu dis pour décrire le contexte de ton entraînement."
+      }],
+      ["expo-notifications", { "color": "#9184d9" }],
+      ["expo-splash-screen", {
+        "image": "./assets/splash-icon.png",
+        "imageWidth": 160,
+        "resizeMode": "contain",
+        "backgroundColor": "#161826"
+      }]
+    ],
+    "experiments": { "typedRoutes": true }
+  }
+}
