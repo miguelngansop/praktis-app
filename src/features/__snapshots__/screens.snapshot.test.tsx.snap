@@ -1615,6 +1615,7 @@ exports[`thème dark Contexte 1`] = `
             }
           >
             <Text
+              numberOfLines={1}
               style={
                 [
                   {
@@ -1630,7 +1631,9 @@ exports[`thème dark Contexte 1`] = `
                   },
                   null,
                   null,
-                  undefined,
+                  {
+                    "flexShrink": 1,
+                  },
                 ]
               }
             >
@@ -4794,7 +4797,7 @@ exports[`thème dark Planning 1`] = `
         [
           {
             "gap": 24,
-            "paddingBottom": 60,
+            "paddingBottom": 46,
             "paddingHorizontal": 20,
           },
           undefined,
@@ -5537,12 +5540,13 @@ exports[`thème dark Planning 1`] = `
             }
           >
             <View
-              accessibilityLabel="08:00"
+              accessibilityLabel="Rappel 1, 08:00"
+              accessibilityRole="button"
               accessibilityState={
                 {
                   "busy": undefined,
                   "checked": undefined,
-                  "disabled": true,
+                  "disabled": false,
                   "expanded": undefined,
                   "selected": undefined,
                 }
@@ -5580,7 +5584,7 @@ exports[`thème dark Planning 1`] = `
                   {
                     "borderTopColor": "rgba(233,233,237,0.16)",
                     "borderTopWidth": 0,
-                    "minHeight": 58,
+                    "minHeight": 52,
                   },
                   null,
                 ]
@@ -5617,7 +5621,7 @@ exports[`thème dark Planning 1`] = `
                     ]
                   }
                 >
-                  08:00
+                  Rappel 1
                 </Text>
                 <Text
                   style={
@@ -5639,90 +5643,116 @@ exports[`thème dark Planning 1`] = `
                     ]
                   }
                 >
-                  00 · 5 répétitions
+                  Matin
                 </Text>
               </View>
-              <View
-                accessibilityLabel="Heures 08:00"
-                accessibilityRole="switch"
-                accessibilityState={
-                  {
-                    "busy": undefined,
-                    "checked": true,
-                    "disabled": false,
-                    "expanded": undefined,
-                    "selected": undefined,
-                  }
-                }
-                accessibilityValue={
-                  {
-                    "max": undefined,
-                    "min": undefined,
-                    "now": undefined,
-                    "text": undefined,
-                  }
-                }
-                accessible={true}
-                collapsable={false}
-                focusable={true}
-                hitSlop={8}
-                onBlur={[Function]}
-                onClick={[Function]}
-                onFocus={[Function]}
-                onResponderGrant={[Function]}
-                onResponderMove={[Function]}
-                onResponderRelease={[Function]}
-                onResponderTerminate={[Function]}
-                onResponderTerminationRequest={[Function]}
-                onStartShouldSetResponder={[Function]}
+              <Text
                 style={
                   [
                     {
-                      "alignItems": "center",
-                      "borderRadius": 999,
-                      "flexDirection": "row",
-                      "height": 31,
-                      "padding": 2,
-                      "width": 51,
+                      "fontSize": 17,
+                      "fontWeight": "400",
+                      "letterSpacing": 0,
+                      "lineHeight": 22,
                     },
                     {
-                      "backgroundColor": "#9184d9",
-                      "justifyContent": "flex-end",
+                      "color": "#9397ab",
+                      "fontFamily": "Inter",
+                      "fontWeight": "400",
                     },
+                    {
+                      "fontVariant": [
+                        "tabular-nums",
+                      ],
+                    },
+                    null,
+                    undefined,
                   ]
                 }
               >
-                <View
-                  style={
+                08:00
+              </Text>
+              <RNSVGSvgView
+                align="xMidYMid"
+                bbHeight={16}
+                bbWidth={16}
+                className="caret-right-undefined__svg-icon-phosphor"
+                color="#75798c"
+                fill="currentColor"
+                focusable={false}
+                height={16}
+                meetOrSlice={0}
+                minX={0}
+                minY={0}
+                style={
+                  [
+                    {
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
+                    },
                     [
-                      {
-                        "borderRadius": 999,
-                        "elevation": 2,
-                        "height": 27,
-                        "shadowColor": "#000",
-                        "shadowOffset": {
-                          "height": 2,
-                          "width": 0,
-                        },
-                        "shadowOpacity": 0.3,
-                        "shadowRadius": 4,
-                        "width": 27,
-                      },
-                      {
-                        "backgroundColor": "#f3f5fe",
-                      },
+                      undefined,
+                      undefined,
+                      {},
+                    ],
+                    {
+                      "flex": 0,
+                      "height": 16,
+                      "width": 16,
+                    },
+                  ]
+                }
+                testID="phosphor-react-native-caret-right-undefined"
+                vbHeight={256}
+                vbWidth={256}
+                width={16}
+              >
+                <RNSVGGroup
+                  fill={
+                    {
+                      "type": 2,
+                    }
+                  }
+                  propList={
+                    [
+                      "fill",
                     ]
                   }
-                />
-              </View>
+                >
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "payload": 4285888908,
+                        "type": 0,
+                      }
+                    }
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                  >
+                    <RNSVGPath
+                      d="m181.66 133.66-80 80a8 8 0 0 1-11.32-11.32L164.69 128 90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                    />
+                  </RNSVGGroup>
+                </RNSVGGroup>
+              </RNSVGSvgView>
             </View>
             <View
-              accessibilityLabel="12:30"
+              accessibilityLabel="Rappel 2, 18:30"
+              accessibilityRole="button"
               accessibilityState={
                 {
                   "busy": undefined,
                   "checked": undefined,
-                  "disabled": true,
+                  "disabled": false,
                   "expanded": undefined,
                   "selected": undefined,
                 }
@@ -5760,187 +5790,7 @@ exports[`thème dark Planning 1`] = `
                   {
                     "borderTopColor": "rgba(233,233,237,0.16)",
                     "borderTopWidth": 0.5,
-                    "minHeight": 58,
-                  },
-                  null,
-                ]
-              }
-            >
-              <View
-                style={
-                  {
-                    "flex": 1,
-                    "gap": 3,
-                    "minWidth": 0,
-                  }
-                }
-              >
-                <Text
-                  style={
-                    [
-                      {
-                        "fontSize": 17,
-                        "fontWeight": "400",
-                        "letterSpacing": 0,
-                        "lineHeight": 22,
-                      },
-                      {
-                        "color": "#9397ab",
-                        "fontFamily": "Inter",
-                        "fontWeight": "400",
-                      },
-                      null,
-                      null,
-                      {
-                        "lineHeight": 21,
-                      },
-                    ]
-                  }
-                >
-                  12:30
-                </Text>
-                <Text
-                  style={
-                    [
-                      {
-                        "fontSize": 13,
-                        "fontWeight": "400",
-                        "letterSpacing": 0,
-                        "lineHeight": 18,
-                      },
-                      {
-                        "color": "#9397ab",
-                        "fontFamily": "Inter",
-                        "fontWeight": "400",
-                      },
-                      null,
-                      null,
-                      undefined,
-                    ]
-                  }
-                >
-                  30 · 5 répétitions
-                </Text>
-              </View>
-              <View
-                accessibilityLabel="Heures 12:30"
-                accessibilityRole="switch"
-                accessibilityState={
-                  {
-                    "busy": undefined,
-                    "checked": false,
-                    "disabled": false,
-                    "expanded": undefined,
-                    "selected": undefined,
-                  }
-                }
-                accessibilityValue={
-                  {
-                    "max": undefined,
-                    "min": undefined,
-                    "now": undefined,
-                    "text": undefined,
-                  }
-                }
-                accessible={true}
-                collapsable={false}
-                focusable={true}
-                hitSlop={8}
-                onBlur={[Function]}
-                onClick={[Function]}
-                onFocus={[Function]}
-                onResponderGrant={[Function]}
-                onResponderMove={[Function]}
-                onResponderRelease={[Function]}
-                onResponderTerminate={[Function]}
-                onResponderTerminationRequest={[Function]}
-                onStartShouldSetResponder={[Function]}
-                style={
-                  [
-                    {
-                      "alignItems": "center",
-                      "borderRadius": 999,
-                      "flexDirection": "row",
-                      "height": 31,
-                      "padding": 2,
-                      "width": 51,
-                    },
-                    {
-                      "backgroundColor": "rgba(233,233,237,0.16)",
-                      "justifyContent": "flex-start",
-                    },
-                  ]
-                }
-              >
-                <View
-                  style={
-                    [
-                      {
-                        "borderRadius": 999,
-                        "elevation": 2,
-                        "height": 27,
-                        "shadowColor": "#000",
-                        "shadowOffset": {
-                          "height": 2,
-                          "width": 0,
-                        },
-                        "shadowOpacity": 0.3,
-                        "shadowRadius": 4,
-                        "width": 27,
-                      },
-                      {
-                        "backgroundColor": "#f3f5fe",
-                      },
-                    ]
-                  }
-                />
-              </View>
-            </View>
-            <View
-              accessibilityLabel="18:30"
-              accessibilityState={
-                {
-                  "busy": undefined,
-                  "checked": undefined,
-                  "disabled": true,
-                  "expanded": undefined,
-                  "selected": undefined,
-                }
-              }
-              accessibilityValue={
-                {
-                  "max": undefined,
-                  "min": undefined,
-                  "now": undefined,
-                  "text": undefined,
-                }
-              }
-              accessible={true}
-              collapsable={false}
-              focusable={true}
-              onBlur={[Function]}
-              onClick={[Function]}
-              onFocus={[Function]}
-              onResponderGrant={[Function]}
-              onResponderMove={[Function]}
-              onResponderRelease={[Function]}
-              onResponderTerminate={[Function]}
-              onResponderTerminationRequest={[Function]}
-              onStartShouldSetResponder={[Function]}
-              style={
-                [
-                  {
-                    "alignItems": "center",
-                    "flexDirection": "row",
-                    "gap": 12,
-                    "paddingLeft": 16,
-                    "paddingRight": 14,
-                    "paddingVertical": 12,
-                  },
-                  {
-                    "borderTopColor": "rgba(233,233,237,0.16)",
-                    "borderTopWidth": 0.5,
-                    "minHeight": 58,
+                    "minHeight": 52,
                   },
                   null,
                 ]
@@ -5977,7 +5827,7 @@ exports[`thème dark Planning 1`] = `
                     ]
                   }
                 >
-                  18:30
+                  Rappel 2
                 </Text>
                 <Text
                   style={
@@ -5999,262 +5849,107 @@ exports[`thème dark Planning 1`] = `
                     ]
                   }
                 >
-                  30 · 5 répétitions
+                  Fin de journée
                 </Text>
               </View>
-              <View
-                accessibilityLabel="Heures 18:30"
-                accessibilityRole="switch"
-                accessibilityState={
-                  {
-                    "busy": undefined,
-                    "checked": true,
-                    "disabled": false,
-                    "expanded": undefined,
-                    "selected": undefined,
-                  }
-                }
-                accessibilityValue={
-                  {
-                    "max": undefined,
-                    "min": undefined,
-                    "now": undefined,
-                    "text": undefined,
-                  }
-                }
-                accessible={true}
-                collapsable={false}
-                focusable={true}
-                hitSlop={8}
-                onBlur={[Function]}
-                onClick={[Function]}
-                onFocus={[Function]}
-                onResponderGrant={[Function]}
-                onResponderMove={[Function]}
-                onResponderRelease={[Function]}
-                onResponderTerminate={[Function]}
-                onResponderTerminationRequest={[Function]}
-                onStartShouldSetResponder={[Function]}
+              <Text
                 style={
                   [
                     {
-                      "alignItems": "center",
-                      "borderRadius": 999,
-                      "flexDirection": "row",
-                      "height": 31,
-                      "padding": 2,
-                      "width": 51,
+                      "fontSize": 17,
+                      "fontWeight": "400",
+                      "letterSpacing": 0,
+                      "lineHeight": 22,
                     },
                     {
-                      "backgroundColor": "#9184d9",
-                      "justifyContent": "flex-end",
+                      "color": "#9397ab",
+                      "fontFamily": "Inter",
+                      "fontWeight": "400",
                     },
+                    {
+                      "fontVariant": [
+                        "tabular-nums",
+                      ],
+                    },
+                    null,
+                    undefined,
                   ]
                 }
               >
-                <View
-                  style={
-                    [
-                      {
-                        "borderRadius": 999,
-                        "elevation": 2,
-                        "height": 27,
-                        "shadowColor": "#000",
-                        "shadowOffset": {
-                          "height": 2,
-                          "width": 0,
-                        },
-                        "shadowOpacity": 0.3,
-                        "shadowRadius": 4,
-                        "width": 27,
-                      },
-                      {
-                        "backgroundColor": "#f3f5fe",
-                      },
-                    ]
-                  }
-                />
-              </View>
-            </View>
-            <View
-              accessibilityLabel="21:00"
-              accessibilityState={
-                {
-                  "busy": undefined,
-                  "checked": undefined,
-                  "disabled": true,
-                  "expanded": undefined,
-                  "selected": undefined,
-                }
-              }
-              accessibilityValue={
-                {
-                  "max": undefined,
-                  "min": undefined,
-                  "now": undefined,
-                  "text": undefined,
-                }
-              }
-              accessible={true}
-              collapsable={false}
-              focusable={true}
-              onBlur={[Function]}
-              onClick={[Function]}
-              onFocus={[Function]}
-              onResponderGrant={[Function]}
-              onResponderMove={[Function]}
-              onResponderRelease={[Function]}
-              onResponderTerminate={[Function]}
-              onResponderTerminationRequest={[Function]}
-              onStartShouldSetResponder={[Function]}
-              style={
-                [
-                  {
-                    "alignItems": "center",
-                    "flexDirection": "row",
-                    "gap": 12,
-                    "paddingLeft": 16,
-                    "paddingRight": 14,
-                    "paddingVertical": 12,
-                  },
-                  {
-                    "borderTopColor": "rgba(233,233,237,0.16)",
-                    "borderTopWidth": 0.5,
-                    "minHeight": 58,
-                  },
-                  null,
-                ]
-              }
-            >
-              <View
+                18:30
+              </Text>
+              <RNSVGSvgView
+                align="xMidYMid"
+                bbHeight={16}
+                bbWidth={16}
+                className="caret-right-undefined__svg-icon-phosphor"
+                color="#75798c"
+                fill="currentColor"
+                focusable={false}
+                height={16}
+                meetOrSlice={0}
+                minX={0}
+                minY={0}
                 style={
-                  {
-                    "flex": 1,
-                    "gap": 3,
-                    "minWidth": 0,
-                  }
-                }
-              >
-                <Text
-                  style={
+                  [
+                    {
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
+                    },
                     [
-                      {
-                        "fontSize": 17,
-                        "fontWeight": "400",
-                        "letterSpacing": 0,
-                        "lineHeight": 22,
-                      },
-                      {
-                        "color": "#9397ab",
-                        "fontFamily": "Inter",
-                        "fontWeight": "400",
-                      },
-                      null,
-                      null,
-                      {
-                        "lineHeight": 21,
-                      },
-                    ]
-                  }
-                >
-                  21:00
-                </Text>
-                <Text
-                  style={
-                    [
-                      {
-                        "fontSize": 13,
-                        "fontWeight": "400",
-                        "letterSpacing": 0,
-                        "lineHeight": 18,
-                      },
-                      {
-                        "color": "#9397ab",
-                        "fontFamily": "Inter",
-                        "fontWeight": "400",
-                      },
-                      null,
-                      null,
                       undefined,
-                    ]
-                  }
-                >
-                  00 · 5 répétitions
-                </Text>
-              </View>
-              <View
-                accessibilityLabel="Heures 21:00"
-                accessibilityRole="switch"
-                accessibilityState={
-                  {
-                    "busy": undefined,
-                    "checked": false,
-                    "disabled": false,
-                    "expanded": undefined,
-                    "selected": undefined,
-                  }
-                }
-                accessibilityValue={
-                  {
-                    "max": undefined,
-                    "min": undefined,
-                    "now": undefined,
-                    "text": undefined,
-                  }
-                }
-                accessible={true}
-                collapsable={false}
-                focusable={true}
-                hitSlop={8}
-                onBlur={[Function]}
-                onClick={[Function]}
-                onFocus={[Function]}
-                onResponderGrant={[Function]}
-                onResponderMove={[Function]}
-                onResponderRelease={[Function]}
-                onResponderTerminate={[Function]}
-                onResponderTerminationRequest={[Function]}
-                onStartShouldSetResponder={[Function]}
-                style={
-                  [
+                      undefined,
+                      {},
+                    ],
                     {
-                      "alignItems": "center",
-                      "borderRadius": 999,
-                      "flexDirection": "row",
-                      "height": 31,
-                      "padding": 2,
-                      "width": 51,
-                    },
-                    {
-                      "backgroundColor": "rgba(233,233,237,0.16)",
-                      "justifyContent": "flex-start",
+                      "flex": 0,
+                      "height": 16,
+                      "width": 16,
                     },
                   ]
                 }
+                testID="phosphor-react-native-caret-right-undefined"
+                vbHeight={256}
+                vbWidth={256}
+                width={16}
               >
-                <View
-                  style={
+                <RNSVGGroup
+                  fill={
+                    {
+                      "type": 2,
+                    }
+                  }
+                  propList={
                     [
-                      {
-                        "borderRadius": 999,
-                        "elevation": 2,
-                        "height": 27,
-                        "shadowColor": "#000",
-                        "shadowOffset": {
-                          "height": 2,
-                          "width": 0,
-                        },
-                        "shadowOpacity": 0.3,
-                        "shadowRadius": 4,
-                        "width": 27,
-                      },
-                      {
-                        "backgroundColor": "#f3f5fe",
-                      },
+                      "fill",
                     ]
                   }
-                />
-              </View>
+                >
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "payload": 4285888908,
+                        "type": 0,
+                      }
+                    }
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                  >
+                    <RNSVGPath
+                      d="m181.66 133.66-80 80a8 8 0 0 1-11.32-11.32L164.69 128 90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                    />
+                  </RNSVGGroup>
+                </RNSVGGroup>
+              </RNSVGSvgView>
             </View>
           </View>
           <Text
@@ -6426,145 +6121,178 @@ exports[`thème dark Planning 1`] = `
         <View
           style={
             {
-              "gap": 10,
-              "marginTop": "auto",
-              "paddingTop": 20,
+              "gap": 4,
+              "paddingHorizontal": 4,
             }
           }
         >
-          <View
-            style={
-              {
-                "gap": 4,
-                "paddingHorizontal": 4,
-              }
-            }
-          >
-            <Text
-              style={
-                [
-                  {
-                    "fontSize": 13,
-                    "fontWeight": "400",
-                    "letterSpacing": 0,
-                    "lineHeight": 18,
-                  },
-                  {
-                    "color": "#cfd3e5",
-                    "fontFamily": "Inter",
-                    "fontWeight": "400",
-                  },
-                  null,
-                  null,
-                  undefined,
-                ]
-              }
-            >
-              Ce qui va se passer
-            </Text>
-            <Text
-              style={
-                [
-                  {
-                    "fontSize": 13,
-                    "fontWeight": "400",
-                    "letterSpacing": 0,
-                    "lineHeight": 18,
-                  },
-                  {
-                    "color": "#9397ab",
-                    "fontFamily": "Inter",
-                    "fontWeight": "400",
-                  },
-                  null,
-                  null,
-                  undefined,
-                ]
-              }
-            >
-              Le modèle est gardé dans tes entraînements. À chaque rappel, tu l’écoutes, tu le répètes 5 répétitions, tu notes ton ressenti.
-            </Text>
-          </View>
-          <View
-            accessibilityLabel="Enregistrer et planifier"
-            accessibilityRole="button"
-            accessibilityState={
-              {
-                "busy": undefined,
-                "checked": undefined,
-                "disabled": false,
-                "expanded": undefined,
-                "selected": false,
-              }
-            }
-            accessibilityValue={
-              {
-                "max": undefined,
-                "min": undefined,
-                "now": undefined,
-                "text": undefined,
-              }
-            }
-            accessible={true}
-            collapsable={false}
-            focusable={true}
-            onBlur={[Function]}
-            onClick={[Function]}
-            onFocus={[Function]}
-            onResponderGrant={[Function]}
-            onResponderMove={[Function]}
-            onResponderRelease={[Function]}
-            onResponderTerminate={[Function]}
-            onResponderTerminationRequest={[Function]}
-            onStartShouldSetResponder={[Function]}
+          <Text
             style={
               [
                 {
-                  "alignItems": "center",
-                  "borderRadius": 999,
-                  "borderWidth": 1,
-                  "flexDirection": "row",
-                  "gap": 8,
-                  "justifyContent": "center",
+                  "fontSize": 13,
+                  "fontWeight": "400",
+                  "letterSpacing": 0,
+                  "lineHeight": 18,
                 },
                 {
-                  "alignSelf": "stretch",
-                  "backgroundColor": "rgba(145,132,217,0.24)",
-                  "borderColor": "transparent",
-                  "height": 50,
-                  "opacity": 1,
-                  "paddingHorizontal": 18,
+                  "color": "#cfd3e5",
+                  "fontFamily": "Inter",
+                  "fontWeight": "400",
                 },
+                null,
+                null,
                 undefined,
               ]
             }
           >
-            <Text
-              style={
-                [
-                  {
-                    "fontSize": 15,
-                    "fontWeight": "400",
-                    "letterSpacing": 0,
-                    "lineHeight": 21,
-                  },
-                  {
-                    "color": "#f5f4ff",
-                    "fontFamily": "Inter-Medium",
-                    "fontWeight": "500",
-                  },
-                  null,
-                  null,
-                  undefined,
-                ]
-              }
-            >
-              Enregistrer et planifier
-            </Text>
-          </View>
+            Ce qui va se passer
+          </Text>
+          <Text
+            style={
+              [
+                {
+                  "fontSize": 13,
+                  "fontWeight": "400",
+                  "letterSpacing": 0,
+                  "lineHeight": 18,
+                },
+                {
+                  "color": "#9397ab",
+                  "fontFamily": "Inter",
+                  "fontWeight": "400",
+                },
+                null,
+                null,
+                undefined,
+              ]
+            }
+          >
+            Le modèle est gardé dans tes entraînements. À chaque rappel, tu l’écoutes, tu le répètes 5 répétitions, tu notes ton ressenti.
+          </Text>
         </View>
       </View>
     </RCTScrollView>
+    <View
+      onLayout={[Function]}
+      style={
+        [
+          {
+            "backgroundColor": "transparent",
+          },
+          [
+            {
+              "borderTopWidth": 0.5,
+              "bottom": 0,
+              "gap": 6,
+              "left": 0,
+              "paddingHorizontal": 20,
+              "paddingTop": 12,
+              "position": "absolute",
+              "right": 0,
+            },
+            {
+              "backgroundColor": "#161826dd",
+              "borderTopColor": "rgba(233,233,237,0.16)",
+              "paddingBottom": 42,
+            },
+          ],
+        ]
+      }
+    >
+      <ViewManagerAdapter_ExpoBlur
+        blurMethod="none"
+        blurReductionFactor={4}
+        intensity={40}
+        style={
+          {
+            "bottom": 0,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          }
+        }
+        tint="dark"
+      />
+      <View
+        accessibilityLabel="Enregistrer et planifier"
+        accessibilityRole="button"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": false,
+            "expanded": undefined,
+            "selected": false,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          [
+            {
+              "alignItems": "center",
+              "borderRadius": 999,
+              "borderWidth": 1,
+              "flexDirection": "row",
+              "gap": 8,
+              "justifyContent": "center",
+            },
+            {
+              "alignSelf": "stretch",
+              "backgroundColor": "rgba(145,132,217,0.24)",
+              "borderColor": "transparent",
+              "height": 50,
+              "opacity": 1,
+              "paddingHorizontal": 18,
+            },
+            undefined,
+          ]
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "fontSize": 15,
+                "fontWeight": "400",
+                "letterSpacing": 0,
+                "lineHeight": 21,
+              },
+              {
+                "color": "#f5f4ff",
+                "fontFamily": "Inter-Medium",
+                "fontWeight": "500",
+              },
+              null,
+              null,
+              undefined,
+            ]
+          }
+        >
+          Enregistrer et planifier
+        </Text>
+      </View>
+    </View>
   </View>
 </RNCSafeAreaProvider>
 `;
@@ -12453,6 +12181,7 @@ exports[`thème light Contexte 1`] = `
             }
           >
             <Text
+              numberOfLines={1}
               style={
                 [
                   {
@@ -12468,7 +12197,9 @@ exports[`thème light Contexte 1`] = `
                   },
                   null,
                   null,
-                  undefined,
+                  {
+                    "flexShrink": 1,
+                  },
                 ]
               }
             >
@@ -15632,7 +15363,7 @@ exports[`thème light Planning 1`] = `
         [
           {
             "gap": 24,
-            "paddingBottom": 60,
+            "paddingBottom": 46,
             "paddingHorizontal": 20,
           },
           undefined,
@@ -16375,12 +16106,13 @@ exports[`thème light Planning 1`] = `
             }
           >
             <View
-              accessibilityLabel="08:00"
+              accessibilityLabel="Rappel 1, 08:00"
+              accessibilityRole="button"
               accessibilityState={
                 {
                   "busy": undefined,
                   "checked": undefined,
-                  "disabled": true,
+                  "disabled": false,
                   "expanded": undefined,
                   "selected": undefined,
                 }
@@ -16418,7 +16150,7 @@ exports[`thème light Planning 1`] = `
                   {
                     "borderTopColor": "rgba(22,24,38,0.12)",
                     "borderTopWidth": 0,
-                    "minHeight": 58,
+                    "minHeight": 52,
                   },
                   null,
                 ]
@@ -16455,7 +16187,7 @@ exports[`thème light Planning 1`] = `
                     ]
                   }
                 >
-                  08:00
+                  Rappel 1
                 </Text>
                 <Text
                   style={
@@ -16477,90 +16209,116 @@ exports[`thème light Planning 1`] = `
                     ]
                   }
                 >
-                  00 · 5 répétitions
+                  Matin
                 </Text>
               </View>
-              <View
-                accessibilityLabel="Heures 08:00"
-                accessibilityRole="switch"
-                accessibilityState={
-                  {
-                    "busy": undefined,
-                    "checked": true,
-                    "disabled": false,
-                    "expanded": undefined,
-                    "selected": undefined,
-                  }
-                }
-                accessibilityValue={
-                  {
-                    "max": undefined,
-                    "min": undefined,
-                    "now": undefined,
-                    "text": undefined,
-                  }
-                }
-                accessible={true}
-                collapsable={false}
-                focusable={true}
-                hitSlop={8}
-                onBlur={[Function]}
-                onClick={[Function]}
-                onFocus={[Function]}
-                onResponderGrant={[Function]}
-                onResponderMove={[Function]}
-                onResponderRelease={[Function]}
-                onResponderTerminate={[Function]}
-                onResponderTerminationRequest={[Function]}
-                onStartShouldSetResponder={[Function]}
+              <Text
                 style={
                   [
                     {
-                      "alignItems": "center",
-                      "borderRadius": 999,
-                      "flexDirection": "row",
-                      "height": 31,
-                      "padding": 2,
-                      "width": 51,
+                      "fontSize": 17,
+                      "fontWeight": "400",
+                      "letterSpacing": 0,
+                      "lineHeight": 22,
                     },
                     {
-                      "backgroundColor": "#9184d9",
-                      "justifyContent": "flex-end",
+                      "color": "#6b6f82",
+                      "fontFamily": "Inter",
+                      "fontWeight": "400",
                     },
+                    {
+                      "fontVariant": [
+                        "tabular-nums",
+                      ],
+                    },
+                    null,
+                    undefined,
                   ]
                 }
               >
-                <View
-                  style={
+                08:00
+              </Text>
+              <RNSVGSvgView
+                align="xMidYMid"
+                bbHeight={16}
+                bbWidth={16}
+                className="caret-right-undefined__svg-icon-phosphor"
+                color="#8a8ea1"
+                fill="currentColor"
+                focusable={false}
+                height={16}
+                meetOrSlice={0}
+                minX={0}
+                minY={0}
+                style={
+                  [
+                    {
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
+                    },
                     [
-                      {
-                        "borderRadius": 999,
-                        "elevation": 2,
-                        "height": 27,
-                        "shadowColor": "#000",
-                        "shadowOffset": {
-                          "height": 2,
-                          "width": 0,
-                        },
-                        "shadowOpacity": 0.3,
-                        "shadowRadius": 4,
-                        "width": 27,
-                      },
-                      {
-                        "backgroundColor": "#292b31",
-                      },
+                      undefined,
+                      undefined,
+                      {},
+                    ],
+                    {
+                      "flex": 0,
+                      "height": 16,
+                      "width": 16,
+                    },
+                  ]
+                }
+                testID="phosphor-react-native-caret-right-undefined"
+                vbHeight={256}
+                vbWidth={256}
+                width={16}
+              >
+                <RNSVGGroup
+                  fill={
+                    {
+                      "type": 2,
+                    }
+                  }
+                  propList={
+                    [
+                      "fill",
                     ]
                   }
-                />
-              </View>
+                >
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "payload": 4287270561,
+                        "type": 0,
+                      }
+                    }
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                  >
+                    <RNSVGPath
+                      d="m181.66 133.66-80 80a8 8 0 0 1-11.32-11.32L164.69 128 90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                    />
+                  </RNSVGGroup>
+                </RNSVGGroup>
+              </RNSVGSvgView>
             </View>
             <View
-              accessibilityLabel="12:30"
+              accessibilityLabel="Rappel 2, 18:30"
+              accessibilityRole="button"
               accessibilityState={
                 {
                   "busy": undefined,
                   "checked": undefined,
-                  "disabled": true,
+                  "disabled": false,
                   "expanded": undefined,
                   "selected": undefined,
                 }
@@ -16598,187 +16356,7 @@ exports[`thème light Planning 1`] = `
                   {
                     "borderTopColor": "rgba(22,24,38,0.12)",
                     "borderTopWidth": 0.5,
-                    "minHeight": 58,
-                  },
-                  null,
-                ]
-              }
-            >
-              <View
-                style={
-                  {
-                    "flex": 1,
-                    "gap": 3,
-                    "minWidth": 0,
-                  }
-                }
-              >
-                <Text
-                  style={
-                    [
-                      {
-                        "fontSize": 17,
-                        "fontWeight": "400",
-                        "letterSpacing": 0,
-                        "lineHeight": 22,
-                      },
-                      {
-                        "color": "#6b6f82",
-                        "fontFamily": "Inter",
-                        "fontWeight": "400",
-                      },
-                      null,
-                      null,
-                      {
-                        "lineHeight": 21,
-                      },
-                    ]
-                  }
-                >
-                  12:30
-                </Text>
-                <Text
-                  style={
-                    [
-                      {
-                        "fontSize": 13,
-                        "fontWeight": "400",
-                        "letterSpacing": 0,
-                        "lineHeight": 18,
-                      },
-                      {
-                        "color": "#6b6f82",
-                        "fontFamily": "Inter",
-                        "fontWeight": "400",
-                      },
-                      null,
-                      null,
-                      undefined,
-                    ]
-                  }
-                >
-                  30 · 5 répétitions
-                </Text>
-              </View>
-              <View
-                accessibilityLabel="Heures 12:30"
-                accessibilityRole="switch"
-                accessibilityState={
-                  {
-                    "busy": undefined,
-                    "checked": false,
-                    "disabled": false,
-                    "expanded": undefined,
-                    "selected": undefined,
-                  }
-                }
-                accessibilityValue={
-                  {
-                    "max": undefined,
-                    "min": undefined,
-                    "now": undefined,
-                    "text": undefined,
-                  }
-                }
-                accessible={true}
-                collapsable={false}
-                focusable={true}
-                hitSlop={8}
-                onBlur={[Function]}
-                onClick={[Function]}
-                onFocus={[Function]}
-                onResponderGrant={[Function]}
-                onResponderMove={[Function]}
-                onResponderRelease={[Function]}
-                onResponderTerminate={[Function]}
-                onResponderTerminationRequest={[Function]}
-                onStartShouldSetResponder={[Function]}
-                style={
-                  [
-                    {
-                      "alignItems": "center",
-                      "borderRadius": 999,
-                      "flexDirection": "row",
-                      "height": 31,
-                      "padding": 2,
-                      "width": 51,
-                    },
-                    {
-                      "backgroundColor": "rgba(22,24,38,0.16)",
-                      "justifyContent": "flex-start",
-                    },
-                  ]
-                }
-              >
-                <View
-                  style={
-                    [
-                      {
-                        "borderRadius": 999,
-                        "elevation": 2,
-                        "height": 27,
-                        "shadowColor": "#000",
-                        "shadowOffset": {
-                          "height": 2,
-                          "width": 0,
-                        },
-                        "shadowOpacity": 0.3,
-                        "shadowRadius": 4,
-                        "width": 27,
-                      },
-                      {
-                        "backgroundColor": "#292b31",
-                      },
-                    ]
-                  }
-                />
-              </View>
-            </View>
-            <View
-              accessibilityLabel="18:30"
-              accessibilityState={
-                {
-                  "busy": undefined,
-                  "checked": undefined,
-                  "disabled": true,
-                  "expanded": undefined,
-                  "selected": undefined,
-                }
-              }
-              accessibilityValue={
-                {
-                  "max": undefined,
-                  "min": undefined,
-                  "now": undefined,
-                  "text": undefined,
-                }
-              }
-              accessible={true}
-              collapsable={false}
-              focusable={true}
-              onBlur={[Function]}
-              onClick={[Function]}
-              onFocus={[Function]}
-              onResponderGrant={[Function]}
-              onResponderMove={[Function]}
-              onResponderRelease={[Function]}
-              onResponderTerminate={[Function]}
-              onResponderTerminationRequest={[Function]}
-              onStartShouldSetResponder={[Function]}
-              style={
-                [
-                  {
-                    "alignItems": "center",
-                    "flexDirection": "row",
-                    "gap": 12,
-                    "paddingLeft": 16,
-                    "paddingRight": 14,
-                    "paddingVertical": 12,
-                  },
-                  {
-                    "borderTopColor": "rgba(22,24,38,0.12)",
-                    "borderTopWidth": 0.5,
-                    "minHeight": 58,
+                    "minHeight": 52,
                   },
                   null,
                 ]
@@ -16815,7 +16393,7 @@ exports[`thème light Planning 1`] = `
                     ]
                   }
                 >
-                  18:30
+                  Rappel 2
                 </Text>
                 <Text
                   style={
@@ -16837,262 +16415,107 @@ exports[`thème light Planning 1`] = `
                     ]
                   }
                 >
-                  30 · 5 répétitions
+                  Fin de journée
                 </Text>
               </View>
-              <View
-                accessibilityLabel="Heures 18:30"
-                accessibilityRole="switch"
-                accessibilityState={
-                  {
-                    "busy": undefined,
-                    "checked": true,
-                    "disabled": false,
-                    "expanded": undefined,
-                    "selected": undefined,
-                  }
-                }
-                accessibilityValue={
-                  {
-                    "max": undefined,
-                    "min": undefined,
-                    "now": undefined,
-                    "text": undefined,
-                  }
-                }
-                accessible={true}
-                collapsable={false}
-                focusable={true}
-                hitSlop={8}
-                onBlur={[Function]}
-                onClick={[Function]}
-                onFocus={[Function]}
-                onResponderGrant={[Function]}
-                onResponderMove={[Function]}
-                onResponderRelease={[Function]}
-                onResponderTerminate={[Function]}
-                onResponderTerminationRequest={[Function]}
-                onStartShouldSetResponder={[Function]}
+              <Text
                 style={
                   [
                     {
-                      "alignItems": "center",
-                      "borderRadius": 999,
-                      "flexDirection": "row",
-                      "height": 31,
-                      "padding": 2,
-                      "width": 51,
+                      "fontSize": 17,
+                      "fontWeight": "400",
+                      "letterSpacing": 0,
+                      "lineHeight": 22,
                     },
                     {
-                      "backgroundColor": "#9184d9",
-                      "justifyContent": "flex-end",
+                      "color": "#6b6f82",
+                      "fontFamily": "Inter",
+                      "fontWeight": "400",
                     },
+                    {
+                      "fontVariant": [
+                        "tabular-nums",
+                      ],
+                    },
+                    null,
+                    undefined,
                   ]
                 }
               >
-                <View
-                  style={
-                    [
-                      {
-                        "borderRadius": 999,
-                        "elevation": 2,
-                        "height": 27,
-                        "shadowColor": "#000",
-                        "shadowOffset": {
-                          "height": 2,
-                          "width": 0,
-                        },
-                        "shadowOpacity": 0.3,
-                        "shadowRadius": 4,
-                        "width": 27,
-                      },
-                      {
-                        "backgroundColor": "#292b31",
-                      },
-                    ]
-                  }
-                />
-              </View>
-            </View>
-            <View
-              accessibilityLabel="21:00"
-              accessibilityState={
-                {
-                  "busy": undefined,
-                  "checked": undefined,
-                  "disabled": true,
-                  "expanded": undefined,
-                  "selected": undefined,
-                }
-              }
-              accessibilityValue={
-                {
-                  "max": undefined,
-                  "min": undefined,
-                  "now": undefined,
-                  "text": undefined,
-                }
-              }
-              accessible={true}
-              collapsable={false}
-              focusable={true}
-              onBlur={[Function]}
-              onClick={[Function]}
-              onFocus={[Function]}
-              onResponderGrant={[Function]}
-              onResponderMove={[Function]}
-              onResponderRelease={[Function]}
-              onResponderTerminate={[Function]}
-              onResponderTerminationRequest={[Function]}
-              onStartShouldSetResponder={[Function]}
-              style={
-                [
-                  {
-                    "alignItems": "center",
-                    "flexDirection": "row",
-                    "gap": 12,
-                    "paddingLeft": 16,
-                    "paddingRight": 14,
-                    "paddingVertical": 12,
-                  },
-                  {
-                    "borderTopColor": "rgba(22,24,38,0.12)",
-                    "borderTopWidth": 0.5,
-                    "minHeight": 58,
-                  },
-                  null,
-                ]
-              }
-            >
-              <View
+                18:30
+              </Text>
+              <RNSVGSvgView
+                align="xMidYMid"
+                bbHeight={16}
+                bbWidth={16}
+                className="caret-right-undefined__svg-icon-phosphor"
+                color="#8a8ea1"
+                fill="currentColor"
+                focusable={false}
+                height={16}
+                meetOrSlice={0}
+                minX={0}
+                minY={0}
                 style={
-                  {
-                    "flex": 1,
-                    "gap": 3,
-                    "minWidth": 0,
-                  }
-                }
-              >
-                <Text
-                  style={
+                  [
+                    {
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
+                    },
                     [
-                      {
-                        "fontSize": 17,
-                        "fontWeight": "400",
-                        "letterSpacing": 0,
-                        "lineHeight": 22,
-                      },
-                      {
-                        "color": "#6b6f82",
-                        "fontFamily": "Inter",
-                        "fontWeight": "400",
-                      },
-                      null,
-                      null,
-                      {
-                        "lineHeight": 21,
-                      },
-                    ]
-                  }
-                >
-                  21:00
-                </Text>
-                <Text
-                  style={
-                    [
-                      {
-                        "fontSize": 13,
-                        "fontWeight": "400",
-                        "letterSpacing": 0,
-                        "lineHeight": 18,
-                      },
-                      {
-                        "color": "#6b6f82",
-                        "fontFamily": "Inter",
-                        "fontWeight": "400",
-                      },
-                      null,
-                      null,
                       undefined,
-                    ]
-                  }
-                >
-                  00 · 5 répétitions
-                </Text>
-              </View>
-              <View
-                accessibilityLabel="Heures 21:00"
-                accessibilityRole="switch"
-                accessibilityState={
-                  {
-                    "busy": undefined,
-                    "checked": false,
-                    "disabled": false,
-                    "expanded": undefined,
-                    "selected": undefined,
-                  }
-                }
-                accessibilityValue={
-                  {
-                    "max": undefined,
-                    "min": undefined,
-                    "now": undefined,
-                    "text": undefined,
-                  }
-                }
-                accessible={true}
-                collapsable={false}
-                focusable={true}
-                hitSlop={8}
-                onBlur={[Function]}
-                onClick={[Function]}
-                onFocus={[Function]}
-                onResponderGrant={[Function]}
-                onResponderMove={[Function]}
-                onResponderRelease={[Function]}
-                onResponderTerminate={[Function]}
-                onResponderTerminationRequest={[Function]}
-                onStartShouldSetResponder={[Function]}
-                style={
-                  [
+                      undefined,
+                      {},
+                    ],
                     {
-                      "alignItems": "center",
-                      "borderRadius": 999,
-                      "flexDirection": "row",
-                      "height": 31,
-                      "padding": 2,
-                      "width": 51,
-                    },
-                    {
-                      "backgroundColor": "rgba(22,24,38,0.16)",
-                      "justifyContent": "flex-start",
+                      "flex": 0,
+                      "height": 16,
+                      "width": 16,
                     },
                   ]
                 }
+                testID="phosphor-react-native-caret-right-undefined"
+                vbHeight={256}
+                vbWidth={256}
+                width={16}
               >
-                <View
-                  style={
+                <RNSVGGroup
+                  fill={
+                    {
+                      "type": 2,
+                    }
+                  }
+                  propList={
                     [
-                      {
-                        "borderRadius": 999,
-                        "elevation": 2,
-                        "height": 27,
-                        "shadowColor": "#000",
-                        "shadowOffset": {
-                          "height": 2,
-                          "width": 0,
-                        },
-                        "shadowOpacity": 0.3,
-                        "shadowRadius": 4,
-                        "width": 27,
-                      },
-                      {
-                        "backgroundColor": "#292b31",
-                      },
+                      "fill",
                     ]
                   }
-                />
-              </View>
+                >
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "payload": 4287270561,
+                        "type": 0,
+                      }
+                    }
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                  >
+                    <RNSVGPath
+                      d="m181.66 133.66-80 80a8 8 0 0 1-11.32-11.32L164.69 128 90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                    />
+                  </RNSVGGroup>
+                </RNSVGGroup>
+              </RNSVGSvgView>
             </View>
           </View>
           <Text
@@ -17264,145 +16687,178 @@ exports[`thème light Planning 1`] = `
         <View
           style={
             {
-              "gap": 10,
-              "marginTop": "auto",
-              "paddingTop": 20,
+              "gap": 4,
+              "paddingHorizontal": 4,
             }
           }
         >
-          <View
-            style={
-              {
-                "gap": 4,
-                "paddingHorizontal": 4,
-              }
-            }
-          >
-            <Text
-              style={
-                [
-                  {
-                    "fontSize": 13,
-                    "fontWeight": "400",
-                    "letterSpacing": 0,
-                    "lineHeight": 18,
-                  },
-                  {
-                    "color": "#4a4d5a",
-                    "fontFamily": "Inter",
-                    "fontWeight": "400",
-                  },
-                  null,
-                  null,
-                  undefined,
-                ]
-              }
-            >
-              Ce qui va se passer
-            </Text>
-            <Text
-              style={
-                [
-                  {
-                    "fontSize": 13,
-                    "fontWeight": "400",
-                    "letterSpacing": 0,
-                    "lineHeight": 18,
-                  },
-                  {
-                    "color": "#6b6f82",
-                    "fontFamily": "Inter",
-                    "fontWeight": "400",
-                  },
-                  null,
-                  null,
-                  undefined,
-                ]
-              }
-            >
-              Le modèle est gardé dans tes entraînements. À chaque rappel, tu l’écoutes, tu le répètes 5 répétitions, tu notes ton ressenti.
-            </Text>
-          </View>
-          <View
-            accessibilityLabel="Enregistrer et planifier"
-            accessibilityRole="button"
-            accessibilityState={
-              {
-                "busy": undefined,
-                "checked": undefined,
-                "disabled": false,
-                "expanded": undefined,
-                "selected": false,
-              }
-            }
-            accessibilityValue={
-              {
-                "max": undefined,
-                "min": undefined,
-                "now": undefined,
-                "text": undefined,
-              }
-            }
-            accessible={true}
-            collapsable={false}
-            focusable={true}
-            onBlur={[Function]}
-            onClick={[Function]}
-            onFocus={[Function]}
-            onResponderGrant={[Function]}
-            onResponderMove={[Function]}
-            onResponderRelease={[Function]}
-            onResponderTerminate={[Function]}
-            onResponderTerminationRequest={[Function]}
-            onStartShouldSetResponder={[Function]}
+          <Text
             style={
               [
                 {
-                  "alignItems": "center",
-                  "borderRadius": 999,
-                  "borderWidth": 1,
-                  "flexDirection": "row",
-                  "gap": 8,
-                  "justifyContent": "center",
+                  "fontSize": 13,
+                  "fontWeight": "400",
+                  "letterSpacing": 0,
+                  "lineHeight": 18,
                 },
                 {
-                  "alignSelf": "stretch",
-                  "backgroundColor": "rgba(145,132,217,0.24)",
-                  "borderColor": "transparent",
-                  "height": 50,
-                  "opacity": 1,
-                  "paddingHorizontal": 18,
+                  "color": "#4a4d5a",
+                  "fontFamily": "Inter",
+                  "fontWeight": "400",
                 },
+                null,
+                null,
                 undefined,
               ]
             }
           >
-            <Text
-              style={
-                [
-                  {
-                    "fontSize": 15,
-                    "fontWeight": "400",
-                    "letterSpacing": 0,
-                    "lineHeight": 21,
-                  },
-                  {
-                    "color": "#2b2741",
-                    "fontFamily": "Inter-Medium",
-                    "fontWeight": "500",
-                  },
-                  null,
-                  null,
-                  undefined,
-                ]
-              }
-            >
-              Enregistrer et planifier
-            </Text>
-          </View>
+            Ce qui va se passer
+          </Text>
+          <Text
+            style={
+              [
+                {
+                  "fontSize": 13,
+                  "fontWeight": "400",
+                  "letterSpacing": 0,
+                  "lineHeight": 18,
+                },
+                {
+                  "color": "#6b6f82",
+                  "fontFamily": "Inter",
+                  "fontWeight": "400",
+                },
+                null,
+                null,
+                undefined,
+              ]
+            }
+          >
+            Le modèle est gardé dans tes entraînements. À chaque rappel, tu l’écoutes, tu le répètes 5 répétitions, tu notes ton ressenti.
+          </Text>
         </View>
       </View>
     </RCTScrollView>
+    <View
+      onLayout={[Function]}
+      style={
+        [
+          {
+            "backgroundColor": "transparent",
+          },
+          [
+            {
+              "borderTopWidth": 0.5,
+              "bottom": 0,
+              "gap": 6,
+              "left": 0,
+              "paddingHorizontal": 20,
+              "paddingTop": 12,
+              "position": "absolute",
+              "right": 0,
+            },
+            {
+              "backgroundColor": "#eef0f8dd",
+              "borderTopColor": "rgba(22,24,38,0.12)",
+              "paddingBottom": 42,
+            },
+          ],
+        ]
+      }
+    >
+      <ViewManagerAdapter_ExpoBlur
+        blurMethod="none"
+        blurReductionFactor={4}
+        intensity={40}
+        style={
+          {
+            "bottom": 0,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          }
+        }
+        tint="light"
+      />
+      <View
+        accessibilityLabel="Enregistrer et planifier"
+        accessibilityRole="button"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": false,
+            "expanded": undefined,
+            "selected": false,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          [
+            {
+              "alignItems": "center",
+              "borderRadius": 999,
+              "borderWidth": 1,
+              "flexDirection": "row",
+              "gap": 8,
+              "justifyContent": "center",
+            },
+            {
+              "alignSelf": "stretch",
+              "backgroundColor": "rgba(145,132,217,0.24)",
+              "borderColor": "transparent",
+              "height": 50,
+              "opacity": 1,
+              "paddingHorizontal": 18,
+            },
+            undefined,
+          ]
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "fontSize": 15,
+                "fontWeight": "400",
+                "letterSpacing": 0,
+                "lineHeight": 21,
+              },
+              {
+                "color": "#2b2741",
+                "fontFamily": "Inter-Medium",
+                "fontWeight": "500",
+              },
+              null,
+              null,
+              undefined,
+            ]
+          }
+        >
+          Enregistrer et planifier
+        </Text>
+      </View>
+    </View>
   </View>
 </RNCSafeAreaProvider>
 `;

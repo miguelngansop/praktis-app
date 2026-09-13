@@ -25,6 +25,8 @@ interface Props {
   gap?: number;
   /** Éléments flottants (FAB…) posés par-dessus le contenu, hors du défilement. */
   overlay?: React.ReactNode;
+  /** Pied collant (action principale) : toujours visible, le contenu défile dessous. */
+  footer?: React.ReactNode;
   style?: ViewStyle;
   contentStyle?: ViewStyle;
   testID?: string;
@@ -45,6 +47,7 @@ export function Screen({
   withTabBar = false,
   gap = 22,
   overlay,
+  footer,
   style,
   contentStyle,
   testID,
@@ -52,7 +55,9 @@ export function Screen({
   const { palette, name } = useTheme();
   const insets = useSafeAreaInsets();
   const [scrolled, setScrolled] = useState(false);
-  const bottomPad = (withTabBar ? layout.tabBarHeight + 40 : 26) + insets.bottom;
+  const [footerHeight, setFooterHeight] = useState(0);
+  const bottomPad =
+    (withTabBar ? layout.tabBarHeight + 40 : footer ? footerHeight + 12 : 26) + insets.bottom;
 
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const next = e.nativeEvent.contentOffset.y > BLUR_AFTER;
@@ -100,10 +105,29 @@ export function Screen({
     </View>
   );
 
+  const footerNode = footer ? (
+    <BlurView
+      intensity={40}
+      tint={name}
+      onLayout={(e) => setFooterHeight(e.nativeEvent.layout.height)}
+      style={[
+        styles.footer,
+        {
+          paddingBottom: Math.max(insets.bottom, 12) + 8,
+          borderTopColor: palette.divider,
+          backgroundColor: `${palette.bg}dd`,
+        },
+      ]}
+    >
+      {footer}
+    </BlurView>
+  ) : null;
+
   return (
     <View testID={testID} style={[styles.flex, { backgroundColor: palette.bg }, style]}>
       {body}
       {overlay}
+      {footerNode}
     </View>
   );
 }
@@ -112,4 +136,14 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   stickyWrap: { marginHorizontal: -layout.screenPadding, zIndex: 5 },
   header: { paddingHorizontal: layout.screenPadding, paddingBottom: 12, gap: 12 },
+  footer: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    paddingHorizontal: layout.screenPadding,
+    paddingTop: 12,
+    gap: 6,
+    borderTopWidth: StyleSheet.hairlineWidth,
+  },
 });

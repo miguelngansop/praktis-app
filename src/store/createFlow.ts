@@ -12,7 +12,37 @@ export interface DraftVersion {
 
 export type Reps = 3 | 5 | 8;
 export type PerDay = 1 | 2 | 3;
-export const HOUR_PRESETS = ['08:00', '12:30', '18:30', '21:00'] as const;
+/** Heures proposées par défaut quand on ajoute un rappel, dans cet ordre. */
+export const HOUR_PRESETS = ['08:00', '18:30', '12:30', '21:00'] as const;
+
+/** Toutes les demi-heures sélectionnables, de 06:00 à 22:30. */
+export const HOUR_OPTIONS: string[] = Array.from({ length: 34 }, (_, i) => {
+  const h = 6 + Math.floor(i / 2);
+  return `${String(h).padStart(2, '0')}:${i % 2 ? '30' : '00'}`;
+});
+
+export type Slot = 'morning' | 'noon' | 'afternoon' | 'evening' | 'night';
+
+/** Moment de la journée d'une heure « HH:MM » (libellé du sélecteur). */
+export function slotOf(hour: string): Slot {
+  const [h = 0, m = 0] = hour.split(':').map(Number);
+  const mins = h * 60 + m;
+  if (mins < 11 * 60 + 30) return 'morning';
+  if (mins < 14 * 60) return 'noon';
+  if (mins < 17 * 60 + 30) return 'afternoon';
+  if (mins < 20 * 60) return 'evening';
+  return 'night';
+}
+
+/** Complète `hours` jusqu'à `perDay` entrées avec les presets non utilisés, triées. */
+function fillHours(hours: string[], perDay: number): string[] {
+  const next = hours.slice(0, perDay);
+  for (const h of HOUR_PRESETS) {
+    if (next.length >= perDay) break;
+    if (!next.includes(h)) next.push(h);
+  }
+  return next.sort();
+}
 
 interface CreateFlowState {
   /** Étape 1 */
@@ -25,6 +55,7 @@ interface CreateFlowState {
   /** Étape 3 */
   reps: Reps;
   perDay: PerDay;
+  /** Une heure « HH:MM » par rappel : toujours `perDay` entrées, triées. */
   hours: string[];
   keep: boolean;
   /** Id de l'entraînement créé (ouvre la sheet « Entraînement créé »). */
@@ -38,7 +69,7 @@ interface CreateFlowState {
   selectVersion: (index: number) => void;
   setReps: (r: Reps) => void;
   setPerDay: (n: PerDay) => void;
-  toggleHour: (h: string) => void;
+  setHour: (index: number, h: string) => void;
   setKeep: (k: boolean) => void;
   setCreatedId: (id: string | null) => void;
   reset: () => void;
@@ -95,18 +126,15 @@ export const useCreateFlow = create<CreateFlowState>((set) => ({
     })),
   selectVersion: (currentVersion) => set({ currentVersion }),
   setReps: (reps) => set({ reps }),
-  setPerDay: (perDay) =>
+  setPerDay: (perDay) => set((s) => ({ perDay, hours: fillHours(s.hours, perDay) })),
+  setHour: (index, h) =>
     set((s) => {
-      // Garde au plus `perDay` heures, en priorité celles déjà choisies.
-      const hours = s.hours.length > perDay ? s.hours.slice(0, perDay) : s.hours;
-      return { perDay, hours };
-    }),
-  toggleHour: (h) =>
-    set((s) => {
-      if (s.hours.includes(h)) return { hours: s.hours.filter((x) => x !== h) };
-      const next = [...s.hours, h].sort();
-      // Au-delà de `perDay`, on remplace la plus ancienne sélection.
-      return { hours: next.length > s.perDay ? next.filter((x) => x !== s.hours[0]) : next };
+      // Une même heure ne peut pas porter deux rappels : on échange avec l'autre rappel.
+      const hours = [...s.hours];
+      const dup = hours.indexOf(h);
+      if (dup >= 0 && dup !== index) hours[dup] = hours[index]!;
+      hours[index] = h;
+      return { hours: hours.sort() };
     }),
   setKeep: (keep) => set({ keep }),
   setCreatedId: (createdId) => set({ createdId }),

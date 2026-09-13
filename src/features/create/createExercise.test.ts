@@ -19,7 +19,7 @@ describe('buildExerciseInput', () => {
     s.addModified({ text: 'v2', estimatedSeconds: 10, changeSummary: 'x' }, 'Plus court');
     s.selectVersion(0);
     s.setReps(8);
-    s.toggleHour('21:00');
+    s.setHour(0, '21:00');
     const input = buildExerciseInput(useCreateFlow.getState(), {
       targetLanguage: 'en',
       accent: 'en-US',

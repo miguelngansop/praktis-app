@@ -122,6 +122,15 @@ export function ContextScreen() {
           : t('create.panelContext');
 
   const canGenerate = !stt.isListening && !polishing && hasText;
+
+  // Depuis la saisie manuelle : valide le brouillon et passe au modèle en un geste.
+  const generateFromDraft = () => {
+    const text = draft.trim();
+    if (!text) return;
+    flow.setContext(text);
+    setEditing(false);
+    router.push('/create/model');
+  };
   const micHint = stt.isListening
     ? t('create.micStop')
     : hasText
@@ -143,7 +152,12 @@ export function ContextScreen() {
 
         <ListCard padded style={styles.panel}>
           <View style={styles.panelHead}>
-            <Text variant="caption13" color="neutral500">
+            <Text
+              variant="caption13"
+              color="neutral500"
+              numberOfLines={1}
+              style={{ flexShrink: 1 }}
+            >
               {panelLabel}
             </Text>
             {!stt.isListening && (hasText || editing) ? (
@@ -215,27 +229,41 @@ export function ContextScreen() {
           )}
         </ListCard>
 
-        <View style={styles.wave}>
-          <Waveform active={stt.isListening} />
-        </View>
+        {/* En saisie manuelle, ni onde ni micro : le panneau prend la place, Générer suit. */}
+        {editing ? (
+          <PillButton
+            label={t('create.generate')}
+            onPress={generateFromDraft}
+            dimmed={!draft.trim()}
+            disabled={!draft.trim()}
+            icon={<Sparkle size={16} color={palette.accentRamp[100]} />}
+            style={{ marginTop: 16 }}
+          />
+        ) : (
+          <>
+            <View style={styles.wave}>
+              <Waveform active={stt.isListening} />
+            </View>
 
-        <View style={styles.micArea}>
-          <Text variant="caption13" color="neutral500" tabular>
-            {durationLabel(stt.isListening ? elapsed : 0)}
-          </Text>
-          <MicButton recording={stt.isListening} onPress={toggleMic} />
-          <Text variant="caption12" color="neutral600">
-            {micHint}
-          </Text>
-          {canGenerate ? (
-            <PillButton
-              label={t('create.generate')}
-              onPress={() => router.push('/create/model')}
-              icon={<Sparkle size={16} color={palette.accentRamp[100]} />}
-              style={{ marginTop: 4 }}
-            />
-          ) : null}
-        </View>
+            <View style={styles.micArea}>
+              <Text variant="caption13" color="neutral500" tabular>
+                {durationLabel(stt.isListening ? elapsed : 0)}
+              </Text>
+              <MicButton recording={stt.isListening} onPress={toggleMic} />
+              <Text variant="caption12" color="neutral600">
+                {micHint}
+              </Text>
+              {canGenerate ? (
+                <PillButton
+                  label={t('create.generate')}
+                  onPress={() => router.push('/create/model')}
+                  icon={<Sparkle size={16} color={palette.accentRamp[100]} />}
+                  style={{ marginTop: 4 }}
+                />
+              ) : null}
+            </View>
+          </>
+        )}
       </KeyboardAvoidingView>
     </Screen>
   );

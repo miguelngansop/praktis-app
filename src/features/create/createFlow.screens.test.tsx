@@ -36,12 +36,13 @@ describe('Flux de création', () => {
     renderWithProviders(<ContextScreen />);
     fireEvent.press(screen.getByText('Écrire le contexte'));
     fireEvent.changeText(
-      screen.getByLabelText('Modification manuelle'),
+      screen.getByLabelText('Saisie manuelle'),
       'Un pitch de trente secondes pour un investisseur',
     );
-    fireEvent.press(screen.getByText('Terminer'));
-    expect(useCreateFlow.getState().contextText).toMatch(/pitch/);
+    // En saisie manuelle : pas de micro, « Générer » valide le brouillon directement.
+    expect(screen.queryByLabelText('Commencer à enregistrer')).toBeNull();
     fireEvent.press(screen.getByText('Générer le modèle'));
+    expect(useCreateFlow.getState().contextText).toMatch(/pitch/);
     expect(router.push).toHaveBeenCalledWith('/create/model');
   });
 
@@ -81,8 +82,9 @@ describe('Flux de création', () => {
     fireEvent.press(screen.getByText('8 répétitions'));
     expect(useCreateFlow.getState().reps).toBe(8);
 
-    fireEvent.press(screen.getByLabelText('Heures 08:00'));
-    expect(screen.getByText('8 répétitions à 18:30')).toBeTruthy();
+    fireEvent.press(screen.getByText('Rappel 1'));
+    fireEvent.press(screen.getByText('07:00'));
+    expect(screen.getByText('8 répétitions à 07:00, 18:30')).toBeTruthy();
 
     await act(async () => {
       fireEvent.press(screen.getByText('Enregistrer et planifier'));
@@ -92,6 +94,7 @@ describe('Flux de création', () => {
     expect(created).toHaveLength(1);
     expect(created[0]?.repsPerSession).toBe(8);
     expect(repos.reminders.listByExercise(created[0]!.id).map((r) => r.timeOfDay)).toEqual([
+      '07:00',
       '18:30',
     ]);
 
@@ -106,7 +109,8 @@ describe('Flux de création', () => {
   it('Accueil : liste l’entraînement créé avec son prochain rappel', () => {
     renderWithProviders(<HomeScreen />);
     expect(screen.getByText('1 entraînement actif')).toBeTruthy();
-    expect(screen.getByText('Prochain rappel · 18:30')).toBeTruthy();
+    // Le prochain rappel (07:00 ou 18:30) dépend de l'heure réelle du test.
+    expect(screen.getByText(/Prochain rappel · (07:00|18:30)/)).toBeTruthy();
     expect(screen.getAllByText('Pitch investisseurs — 30 s')).toHaveLength(2);
   });
 });

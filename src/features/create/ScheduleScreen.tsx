@@ -6,7 +6,7 @@ import { StyleSheet, View } from 'react-native';
 import { plural } from '@/db';
 import { t } from '@/i18n';
 import { requestPermission } from '@/notifications';
-import { HOUR_PRESETS, useCreateFlow, type PerDay, type Reps } from '@/store/createFlow';
+import { HOUR_OPTIONS, slotOf, useCreateFlow, type PerDay, type Reps } from '@/store/createFlow';
 import {
   BackRow,
   BottomSheet,
@@ -34,16 +34,15 @@ export function ScheduleScreen() {
   const { flash } = useToast();
   const flow = useCreateFlow();
   const [picker, setPicker] = useState<'reps' | 'perDay' | null>(null);
+  /** Index du rappel dont on choisit l'heure. */
+  const [hourPicker, setHourPicker] = useState<number | null>(null);
   const [saving, setSaving] = useState(false);
 
   const repsLabel = plural(flow.reps, t('common.rep'));
-  const canCreate = flow.hours.length > 0 && !saving;
+  const canCreate = !saving;
 
   const create = async () => {
-    if (!canCreate) {
-      flash(t('create.scheduleEmpty'));
-      return;
-    }
+    if (!canCreate) return;
     setSaving(true);
     try {
       const granted = await requestPermission();
@@ -70,6 +69,7 @@ export function ScheduleScreen() {
     <Screen
       header={<BackRow label={t('create.modelCrumb')} onPress={() => router.back()} />}
       gap={24}
+      footer={<PillButton label={t('create.savePlan')} dimmed={!canCreate} onPress={create} />}
       testID="create-schedule"
     >
       <StepTitle title={t('create.scheduleTitle')} intro={t('create.scheduleIntro')} />
@@ -94,32 +94,19 @@ export function ScheduleScreen() {
       <View style={{ gap: 10 }}>
         <SectionLabel>{t('create.hours')}</SectionLabel>
         <ListCard>
-          {HOUR_PRESETS.map((h, i) => {
-            const on = flow.hours.includes(h);
-            return (
-              <ListRow
-                key={h}
-                first={i === 0}
-                minHeight={58}
-                title={h}
-                titleColor={on ? palette.text : palette.neutral[500]}
-                subtitle={t('create.hourSub', { slot: t(`create.slots.${h}`), reps: repsLabel })}
-                chevron={false}
-                right={
-                  <Toggle
-                    value={on}
-                    onChange={() => flow.toggleHour(h)}
-                    accessibilityLabel={`${t('create.hours')} ${h}`}
-                  />
-                }
-              />
-            );
-          })}
+          {flow.hours.map((h, i) => (
+            <ListRow
+              key={i}
+              first={i === 0}
+              title={t('create.reminderN', { n: i + 1 })}
+              subtitle={t(`create.slots.${slotOf(h)}`)}
+              value={h}
+              onPress={() => setHourPicker(i)}
+            />
+          ))}
         </ListCard>
         <Text variant="caption12" color="neutral600">
-          {flow.hours.length
-            ? t('create.scheduleSummary', { reps: repsLabel, hours: flow.hours.join(', ') })
-            : t('create.scheduleEmpty')}
+          {t('create.scheduleSummary', { reps: repsLabel, hours: flow.hours.join(', ') })}
         </Text>
       </View>
 
@@ -137,16 +124,13 @@ export function ScheduleScreen() {
         />
       </View>
 
-      <View style={styles.footer}>
-        <View style={{ gap: 4, paddingHorizontal: 4 }}>
-          <Text variant="caption13" color="neutral300">
-            {t('create.whatHappens')}
-          </Text>
-          <Text variant="caption13" color="neutral500">
-            {t('create.whatHappensBody', { reps: repsLabel })}
-          </Text>
-        </View>
-        <PillButton label={t('create.savePlan')} dimmed={!canCreate} onPress={create} />
+      <View style={styles.explain}>
+        <Text variant="caption13" color="neutral300">
+          {t('create.whatHappens')}
+        </Text>
+        <Text variant="caption13" color="neutral500">
+          {t('create.whatHappensBody', { reps: repsLabel })}
+        </Text>
       </View>
 
       <BottomSheet
@@ -177,6 +161,42 @@ export function ScheduleScreen() {
                   else flow.setPerDay(n as PerDay);
                   setPicker(null);
                 }}
+              />
+            );
+          })}
+        </ListCard>
+      </BottomSheet>
+
+      <BottomSheet
+        visible={hourPicker !== null}
+        onClose={() => setHourPicker(null)}
+        title={t('create.reminderN', { n: (hourPicker ?? 0) + 1 })}
+        maxHeight={0.7}
+      >
+        <ListCard tone="bg">
+          {HOUR_OPTIONS.map((h, i) => {
+            const on = hourPicker !== null && flow.hours[hourPicker] === h;
+            const taken = !on && flow.hours.includes(h);
+            return (
+              <ListRow
+                key={h}
+                first={i === 0}
+                minHeight={48}
+                title={h}
+                titleColor={on ? palette.text : taken ? palette.neutral[600] : palette.neutral[300]}
+                subtitle={taken ? t('create.hourTaken') : undefined}
+                chevron={false}
+                right={
+                  on ? <Check size={18} weight="bold" color={palette.accentRamp[300]} /> : null
+                }
+                onPress={
+                  taken
+                    ? undefined
+                    : () => {
+                        if (hourPicker !== null) flow.setHour(hourPicker, h);
+                        setHourPicker(null);
+                      }
+                }
               />
             );
           })}
@@ -243,7 +263,7 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     paddingTop: 18,
   },
-  footer: { marginTop: 'auto', gap: 10, paddingTop: 20 },
+  explain: { gap: 4, paddingHorizontal: 4 },
   checkCircle: {
     width: 56,
     height: 56,
