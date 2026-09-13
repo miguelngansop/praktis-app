@@ -22,7 +22,7 @@
     "android": {
       "package": "com.softlydesign.praktis",
       "adaptiveIcon": {
-        "backgroundColor": "#161826",
+        "backgroundColor": "#2a1a66",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -50,7 +50,7 @@
       [
         "expo-notifications",
         {
-          "color": "#9184d9"
+          "color": "#7c5cf0"
         }
       ],
       [
@@ -59,7 +59,7 @@
           "image": "./assets/splash-icon.png",
           "imageWidth": 160,
           "resizeMode": "contain",
-          "backgroundColor": "#161826"
+          "backgroundColor": "#2a1a66"
         }
       ],
       "expo-font"

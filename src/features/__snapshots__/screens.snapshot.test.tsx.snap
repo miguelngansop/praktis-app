@@ -19,7 +19,7 @@ exports[`thème dark Accueil 1`] = `
           "flex": 1,
         },
         {
-          "backgroundColor": "#161826",
+          "backgroundColor": "#151030",
         },
         undefined,
       ]
@@ -74,7 +74,7 @@ exports[`thème dark Accueil 1`] = `
                     "paddingHorizontal": 20,
                   },
                   {
-                    "backgroundColor": "#161826",
+                    "backgroundColor": "#151030",
                     "paddingTop": 65,
                   },
                 ],
@@ -125,7 +125,7 @@ exports[`thème dark Accueil 1`] = `
                         "lineHeight": 36,
                       },
                       {
-                        "color": "#e9e9ed",
+                        "color": "#ece9fa",
                         "fontFamily": "Inter-Medium",
                         "fontWeight": "500",
                       },
@@ -211,7 +211,7 @@ exports[`thème dark Accueil 1`] = `
                       },
                       {
                         "backgroundColor": "transparent",
-                        "borderColor": "rgba(233,233,237,0.09)",
+                        "borderColor": "rgba(236,233,250,0.09)",
                         "height": 44,
                         "opacity": 1,
                         "width": 44,
@@ -337,7 +337,7 @@ exports[`thème dark Accueil 1`] = `
                       },
                       {
                         "backgroundColor": "transparent",
-                        "borderColor": "rgba(233,233,237,0.09)",
+                        "borderColor": "rgba(236,233,250,0.09)",
                         "height": 44,
                         "opacity": 1,
                         "width": 44,
@@ -431,7 +431,7 @@ exports[`thème dark Accueil 1`] = `
                           "width": 6,
                         },
                         {
-                          "backgroundColor": "#9184d9",
+                          "backgroundColor": "#8b6cf6",
                         },
                       ]
                     }
@@ -453,7 +453,7 @@ exports[`thème dark Accueil 1`] = `
                 "padding": 18,
               },
               {
-                "backgroundColor": "#9184d929",
+                "backgroundColor": "#8b6cf629",
               },
             ]
           }
@@ -476,7 +476,7 @@ exports[`thème dark Accueil 1`] = `
                     "lineHeight": 18,
                   },
                   {
-                    "color": "#d2cefd",
+                    "color": "#d2c2ff",
                     "fontFamily": "Inter-Medium",
                     "fontWeight": "500",
                   },
@@ -498,7 +498,7 @@ exports[`thème dark Accueil 1`] = `
                     "lineHeight": 21,
                   },
                   {
-                    "color": "#e9e9ed",
+                    "color": "#ece9fa",
                     "fontFamily": "Inter",
                     "fontWeight": "400",
                   },
@@ -576,7 +576,7 @@ exports[`thème dark Accueil 1`] = `
                 },
                 {
                   "backgroundColor": "transparent",
-                  "borderColor": "#9184d9",
+                  "borderColor": "#8b6cf6",
                   "height": 46,
                   "opacity": 1,
                   "width": 46,
@@ -591,7 +591,7 @@ exports[`thème dark Accueil 1`] = `
               bbHeight={17}
               bbWidth={17}
               className="play-fill__svg-icon-phosphor"
-              color="#d2cefd"
+              color="#d2c2ff"
               fill="currentColor"
               focusable={false}
               height={17}
@@ -636,7 +636,7 @@ exports[`thème dark Accueil 1`] = `
                 <RNSVGGroup
                   fill={
                     {
-                      "payload": 4292005629,
+                      "payload": 4292002559,
                       "type": 0,
                     }
                   }
@@ -700,7 +700,7 @@ exports[`thème dark Accueil 1`] = `
                   "overflow": "hidden",
                 },
                 {
-                  "backgroundColor": "#232532",
+                  "backgroundColor": "#211a45",
                 },
                 null,
                 undefined,
@@ -750,7 +750,7 @@ exports[`thème dark Accueil 1`] = `
                     "paddingVertical": 12,
                   },
                   {
-                    "borderTopColor": "rgba(233,233,237,0.16)",
+                    "borderTopColor": "rgba(236,233,250,0.16)",
                     "borderTopWidth": 0,
                     "minHeight": 64,
                   },
@@ -778,7 +778,7 @@ exports[`thème dark Accueil 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#e9e9ed",
+                        "color": "#ece9fa",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -858,14 +858,14 @@ exports[`thème dark Accueil 1`] = `
                     },
                     {
                       "backgroundColor": "transparent",
-                      "borderColor": "rgba(233,233,237,0.09)",
+                      "borderColor": "rgba(236,233,250,0.09)",
                       "height": 34,
                       "opacity": 1,
                       "width": 34,
                     },
                     null,
                     {
-                      "borderColor": "#5d5294",
+                      "borderColor": "#5f44c4",
                     },
                   ]
                 }
@@ -875,7 +875,7 @@ exports[`thème dark Accueil 1`] = `
                   bbHeight={12}
                   bbWidth={12}
                   className="play-fill__svg-icon-phosphor"
-                  color="#d2cefd"
+                  color="#d2c2ff"
                   fill="currentColor"
                   focusable={false}
                   height={12}
@@ -920,7 +920,7 @@ exports[`thème dark Accueil 1`] = `
                     <RNSVGGroup
                       fill={
                         {
-                          "payload": 4292005629,
+                          "payload": 4292002559,
                           "type": 0,
                         }
                       }
@@ -1017,7 +1017,7 @@ exports[`thème dark Accueil 1`] = `
                 <View
                   style={
                     {
-                      "backgroundColor": "#9184d9",
+                      "backgroundColor": "#8b6cf6",
                       "borderRadius": 2,
                       "flex": undefined,
                       "height": 16.8,
@@ -1159,7 +1159,7 @@ exports[`thème dark Accueil 1`] = `
               "justifyContent": "center",
             },
             {
-              "backgroundColor": "#9184d9",
+              "backgroundColor": "#8b6cf6",
               "borderColor": "transparent",
               "height": 58,
               "opacity": 1,
@@ -1193,7 +1193,7 @@ exports[`thème dark Accueil 1`] = `
           bbHeight={24}
           bbWidth={24}
           className="plus-bold__svg-icon-phosphor"
-          color="#161826"
+          color="#151030"
           fill="currentColor"
           focusable={false}
           height={24}
@@ -1238,7 +1238,7 @@ exports[`thème dark Accueil 1`] = `
             <RNSVGGroup
               fill={
                 {
-                  "payload": 4279638054,
+                  "payload": 4279570480,
                   "type": 0,
                 }
               }
@@ -1285,7 +1285,7 @@ exports[`thème dark Archives 1`] = `
           "flex": 1,
         },
         {
-          "backgroundColor": "#161826",
+          "backgroundColor": "#151030",
         },
         undefined,
       ]
@@ -1340,7 +1340,7 @@ exports[`thème dark Archives 1`] = `
                     "paddingHorizontal": 20,
                   },
                   {
-                    "backgroundColor": "#161826",
+                    "backgroundColor": "#151030",
                     "paddingTop": 65,
                   },
                 ],
@@ -1391,7 +1391,7 @@ exports[`thème dark Archives 1`] = `
                         "lineHeight": 36,
                       },
                       {
-                        "color": "#e9e9ed",
+                        "color": "#ece9fa",
                         "fontFamily": "Inter-Medium",
                         "fontWeight": "500",
                       },
@@ -1478,7 +1478,7 @@ exports[`thème dark Contexte 1`] = `
           "flex": 1,
         },
         {
-          "backgroundColor": "#161826",
+          "backgroundColor": "#151030",
         },
         undefined,
       ]
@@ -1519,7 +1519,7 @@ exports[`thème dark Contexte 1`] = `
                   "paddingHorizontal": 20,
                 },
                 {
-                  "backgroundColor": "#161826",
+                  "backgroundColor": "#151030",
                   "paddingTop": 65,
                 },
               ],
@@ -1605,7 +1605,7 @@ exports[`thème dark Contexte 1`] = `
                 bbHeight={22}
                 bbWidth={22}
                 className="caret-left-undefined__svg-icon-phosphor"
-                color="#d2cefd"
+                color="#d2c2ff"
                 fill="currentColor"
                 focusable={false}
                 height={22}
@@ -1650,7 +1650,7 @@ exports[`thème dark Contexte 1`] = `
                   <RNSVGGroup
                     fill={
                       {
-                        "payload": 4292005629,
+                        "payload": 4292002559,
                         "type": 0,
                       }
                     }
@@ -1682,7 +1682,7 @@ exports[`thème dark Contexte 1`] = `
                       "lineHeight": 22,
                     },
                     {
-                      "color": "#d2cefd",
+                      "color": "#d2c2ff",
                       "fontFamily": "Inter",
                       "fontWeight": "400",
                     },
@@ -1730,7 +1730,7 @@ exports[`thème dark Contexte 1`] = `
                   "lineHeight": 31,
                 },
                 {
-                  "color": "#e9e9ed",
+                  "color": "#ece9fa",
                   "fontFamily": "Inter-Medium",
                   "fontWeight": "500",
                 },
@@ -1775,7 +1775,7 @@ exports[`thème dark Contexte 1`] = `
                 "overflow": "hidden",
               },
               {
-                "backgroundColor": "#232532",
+                "backgroundColor": "#211a45",
               },
               {
                 "padding": 16,
@@ -1901,7 +1901,7 @@ exports[`thème dark Contexte 1`] = `
                   {
                     "alignSelf": "flex-start",
                     "backgroundColor": "transparent",
-                    "borderColor": "rgba(233,233,237,0.09)",
+                    "borderColor": "rgba(236,233,250,0.09)",
                     "height": 40,
                     "opacity": 1,
                     "paddingHorizontal": 14,
@@ -2869,7 +2869,7 @@ exports[`thème dark Contexte 1`] = `
                 },
                 {
                   "backgroundColor": "transparent",
-                  "borderColor": "#9184d9",
+                  "borderColor": "#8b6cf6",
                   "height": 78,
                   "opacity": 1,
                   "width": 78,
@@ -2908,7 +2908,7 @@ exports[`thème dark Contexte 1`] = `
                     "top": -1,
                   },
                   {
-                    "borderColor": "#9184d9",
+                    "borderColor": "#8b6cf6",
                   },
                 ]
               }
@@ -2925,7 +2925,7 @@ exports[`thème dark Contexte 1`] = `
                     "top": -1,
                   },
                   {
-                    "borderColor": "#9184d9",
+                    "borderColor": "#8b6cf6",
                   },
                   {
                     "opacity": 0.55,
@@ -2943,7 +2943,7 @@ exports[`thème dark Contexte 1`] = `
               bbHeight={28}
               bbWidth={28}
               className="microphone-fill__svg-icon-phosphor"
-              color="#e7e5fe"
+              color="#e6ddff"
               fill="currentColor"
               focusable={false}
               height={28}
@@ -2988,7 +2988,7 @@ exports[`thème dark Contexte 1`] = `
                 <RNSVGGroup
                   fill={
                     {
-                      "payload": 4293387774,
+                      "payload": 4293320191,
                       "type": 0,
                     }
                   }
@@ -3059,7 +3059,7 @@ exports[`thème dark Détail 1`] = `
           "flex": 1,
         },
         {
-          "backgroundColor": "#161826",
+          "backgroundColor": "#151030",
         },
         undefined,
       ]
@@ -3116,7 +3116,7 @@ exports[`thème dark Détail 1`] = `
                     "paddingHorizontal": 20,
                   },
                   {
-                    "backgroundColor": "#161826",
+                    "backgroundColor": "#151030",
                     "paddingTop": 65,
                   },
                 ],
@@ -3202,7 +3202,7 @@ exports[`thème dark Détail 1`] = `
                   bbHeight={22}
                   bbWidth={22}
                   className="caret-left-undefined__svg-icon-phosphor"
-                  color="#d2cefd"
+                  color="#d2c2ff"
                   fill="currentColor"
                   focusable={false}
                   height={22}
@@ -3247,7 +3247,7 @@ exports[`thème dark Détail 1`] = `
                     <RNSVGGroup
                       fill={
                         {
-                          "payload": 4292005629,
+                          "payload": 4292002559,
                           "type": 0,
                         }
                       }
@@ -3279,7 +3279,7 @@ exports[`thème dark Détail 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#d2cefd",
+                        "color": "#d2c2ff",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -3310,7 +3310,7 @@ exports[`thème dark Détail 1`] = `
                       "lineHeight": 18,
                     },
                     {
-                      "color": "#d2cefd",
+                      "color": "#d2c2ff",
                       "fontFamily": "Inter-Medium",
                       "fontWeight": "500",
                     },
@@ -3333,7 +3333,7 @@ exports[`thème dark Détail 1`] = `
                       "lineHeight": 30,
                     },
                     {
-                      "color": "#e9e9ed",
+                      "color": "#ece9fa",
                       "fontFamily": "Inter-Medium",
                       "fontWeight": "500",
                     },
@@ -3356,7 +3356,7 @@ exports[`thème dark Détail 1`] = `
                 "overflow": "hidden",
               },
               {
-                "backgroundColor": "#232532",
+                "backgroundColor": "#211a45",
               },
               null,
               {
@@ -3388,7 +3388,7 @@ exports[`thème dark Détail 1`] = `
                     "lineHeight": 29,
                   },
                   {
-                    "color": "#e9e9ed",
+                    "color": "#ece9fa",
                     "fontFamily": "Inter",
                     "fontWeight": "400",
                   },
@@ -3455,7 +3455,7 @@ exports[`thème dark Détail 1`] = `
                     "lineHeight": 29,
                   },
                   {
-                    "color": "#e9e9ed",
+                    "color": "#ece9fa",
                     "fontFamily": "Inter",
                     "fontWeight": "400",
                   },
@@ -3522,7 +3522,7 @@ exports[`thème dark Détail 1`] = `
                     "lineHeight": 29,
                   },
                   {
-                    "color": "#d2cefd",
+                    "color": "#d2c2ff",
                     "fontFamily": "Inter",
                     "fontWeight": "400",
                   },
@@ -3591,7 +3591,7 @@ exports[`thème dark Détail 1`] = `
             <View
               style={
                 {
-                  "backgroundColor": "#9184d9",
+                  "backgroundColor": "#8b6cf6",
                   "borderRadius": 2,
                   "flex": 1,
                   "height": "80%",
@@ -3748,7 +3748,7 @@ exports[`thème dark Détail 1`] = `
                   },
                   {
                     "backgroundColor": "transparent",
-                    "borderColor": "rgba(233,233,237,0.09)",
+                    "borderColor": "rgba(236,233,250,0.09)",
                     "height": 42,
                     "opacity": 0.45,
                     "width": 42,
@@ -3902,7 +3902,7 @@ exports[`thème dark Détail 1`] = `
                 <View
                   style={
                     {
-                      "backgroundColor": "#b5abfc",
+                      "backgroundColor": "#b59cff",
                       "borderRadius": 999,
                       "height": 4,
                       "width": 4,
@@ -3912,7 +3912,7 @@ exports[`thème dark Détail 1`] = `
                 <View
                   style={
                     {
-                      "backgroundColor": "#b5abfc",
+                      "backgroundColor": "#b59cff",
                       "borderRadius": 999,
                       "height": 4,
                       "width": 4,
@@ -3922,7 +3922,7 @@ exports[`thème dark Détail 1`] = `
                 <View
                   style={
                     {
-                      "backgroundColor": "#b5abfc",
+                      "backgroundColor": "#b59cff",
                       "borderRadius": 999,
                       "height": 4,
                       "width": 4,
@@ -3932,7 +3932,7 @@ exports[`thème dark Détail 1`] = `
                 <View
                   style={
                     {
-                      "backgroundColor": "#b5abfc",
+                      "backgroundColor": "#b59cff",
                       "borderRadius": 999,
                       "height": 4,
                       "width": 4,
@@ -3990,8 +3990,8 @@ exports[`thème dark Détail 1`] = `
                 "paddingTop": 12,
               },
               {
-                "backgroundColor": "#161826",
-                "borderTopColor": "rgba(233,233,237,0.16)",
+                "backgroundColor": "#151030",
+                "borderTopColor": "rgba(236,233,250,0.16)",
                 "paddingBottom": 46,
               },
             ]
@@ -4041,7 +4041,7 @@ exports[`thème dark Détail 1`] = `
                 },
                 {
                   "alignSelf": "stretch",
-                  "backgroundColor": "rgba(145,132,217,0.24)",
+                  "backgroundColor": "rgba(139,108,246,0.24)",
                   "borderColor": "transparent",
                   "height": 48,
                   "opacity": 1,
@@ -4064,7 +4064,7 @@ exports[`thème dark Détail 1`] = `
                 bbHeight={15}
                 bbWidth={15}
                 className="play-fill__svg-icon-phosphor"
-                color="#f5f4ff"
+                color="#f4f0ff"
                 fill="currentColor"
                 focusable={false}
                 height={15}
@@ -4109,7 +4109,7 @@ exports[`thème dark Détail 1`] = `
                   <RNSVGGroup
                     fill={
                       {
-                        "payload": 4294309119,
+                        "payload": 4294242559,
                         "type": 0,
                       }
                     }
@@ -4142,7 +4142,7 @@ exports[`thème dark Détail 1`] = `
                     "lineHeight": 21,
                   },
                   {
-                    "color": "#f5f4ff",
+                    "color": "#f4f0ff",
                     "fontFamily": "Inter-Medium",
                     "fontWeight": "500",
                   },
@@ -4463,7 +4463,7 @@ exports[`thème dark Historique 1`] = `
           "flex": 1,
         },
         {
-          "backgroundColor": "#161826",
+          "backgroundColor": "#151030",
         },
         undefined,
       ]
@@ -4518,7 +4518,7 @@ exports[`thème dark Historique 1`] = `
                     "paddingHorizontal": 20,
                   },
                   {
-                    "backgroundColor": "#161826",
+                    "backgroundColor": "#151030",
                     "paddingTop": 65,
                   },
                 ],
@@ -4569,7 +4569,7 @@ exports[`thème dark Historique 1`] = `
                         "lineHeight": 36,
                       },
                       {
-                        "color": "#e9e9ed",
+                        "color": "#ece9fa",
                         "fontFamily": "Inter-Medium",
                         "fontWeight": "500",
                       },
@@ -4617,7 +4617,7 @@ exports[`thème dark Historique 1`] = `
                     "paddingHorizontal": 14,
                   },
                   {
-                    "backgroundColor": "#232532",
+                    "backgroundColor": "#211a45",
                   },
                 ]
               }
@@ -4710,7 +4710,7 @@ exports[`thème dark Historique 1`] = `
                       "padding": 0,
                     },
                     {
-                      "color": "#e9e9ed",
+                      "color": "#ece9fa",
                     },
                   ]
                 }
@@ -4727,7 +4727,7 @@ exports[`thème dark Historique 1`] = `
                 "overflow": "hidden",
               },
               {
-                "backgroundColor": "#232532",
+                "backgroundColor": "#211a45",
               },
               null,
               undefined,
@@ -4777,7 +4777,7 @@ exports[`thème dark Historique 1`] = `
                   "paddingVertical": 12,
                 },
                 {
-                  "borderTopColor": "rgba(233,233,237,0.16)",
+                  "borderTopColor": "rgba(236,233,250,0.16)",
                   "borderTopWidth": 0,
                   "minHeight": 64,
                 },
@@ -4804,7 +4804,7 @@ exports[`thème dark Historique 1`] = `
                       "lineHeight": 22,
                     },
                     {
-                      "color": "#e9e9ed",
+                      "color": "#ece9fa",
                       "fontFamily": "Inter",
                       "fontWeight": "400",
                     },
@@ -4861,7 +4861,7 @@ exports[`thème dark Historique 1`] = `
               <View
                 style={
                   {
-                    "backgroundColor": "#9184d9",
+                    "backgroundColor": "#8b6cf6",
                     "borderRadius": 2,
                     "flex": undefined,
                     "height": 18.4,
@@ -4969,7 +4969,7 @@ exports[`thème dark Planning 1`] = `
           "flex": 1,
         },
         {
-          "backgroundColor": "#161826",
+          "backgroundColor": "#151030",
         },
         undefined,
       ]
@@ -5024,7 +5024,7 @@ exports[`thème dark Planning 1`] = `
                     "paddingHorizontal": 20,
                   },
                   {
-                    "backgroundColor": "#161826",
+                    "backgroundColor": "#151030",
                     "paddingTop": 65,
                   },
                 ],
@@ -5110,7 +5110,7 @@ exports[`thème dark Planning 1`] = `
                   bbHeight={22}
                   bbWidth={22}
                   className="caret-left-undefined__svg-icon-phosphor"
-                  color="#d2cefd"
+                  color="#d2c2ff"
                   fill="currentColor"
                   focusable={false}
                   height={22}
@@ -5155,7 +5155,7 @@ exports[`thème dark Planning 1`] = `
                     <RNSVGGroup
                       fill={
                         {
-                          "payload": 4292005629,
+                          "payload": 4292002559,
                           "type": 0,
                         }
                       }
@@ -5187,7 +5187,7 @@ exports[`thème dark Planning 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#d2cefd",
+                        "color": "#d2c2ff",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -5222,7 +5222,7 @@ exports[`thème dark Planning 1`] = `
                   "lineHeight": 31,
                 },
                 {
-                  "color": "#e9e9ed",
+                  "color": "#ece9fa",
                   "fontFamily": "Inter-Medium",
                   "fontWeight": "500",
                 },
@@ -5299,7 +5299,7 @@ exports[`thème dark Planning 1`] = `
                   "overflow": "hidden",
                 },
                 {
-                  "backgroundColor": "#232532",
+                  "backgroundColor": "#211a45",
                 },
                 null,
                 undefined,
@@ -5349,7 +5349,7 @@ exports[`thème dark Planning 1`] = `
                     "paddingVertical": 12,
                   },
                   {
-                    "borderTopColor": "rgba(233,233,237,0.16)",
+                    "borderTopColor": "rgba(236,233,250,0.16)",
                     "borderTopWidth": 0,
                     "minHeight": 52,
                   },
@@ -5376,7 +5376,7 @@ exports[`thème dark Planning 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#e9e9ed",
+                        "color": "#ece9fa",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -5533,7 +5533,7 @@ exports[`thème dark Planning 1`] = `
                     "paddingVertical": 12,
                   },
                   {
-                    "borderTopColor": "rgba(233,233,237,0.16)",
+                    "borderTopColor": "rgba(236,233,250,0.16)",
                     "borderTopWidth": 0.5,
                     "minHeight": 52,
                   },
@@ -5560,7 +5560,7 @@ exports[`thème dark Planning 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#e9e9ed",
+                        "color": "#ece9fa",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -5716,7 +5716,7 @@ exports[`thème dark Planning 1`] = `
                   "overflow": "hidden",
                 },
                 {
-                  "backgroundColor": "#232532",
+                  "backgroundColor": "#211a45",
                 },
                 null,
                 undefined,
@@ -5766,7 +5766,7 @@ exports[`thème dark Planning 1`] = `
                     "paddingVertical": 12,
                   },
                   {
-                    "borderTopColor": "rgba(233,233,237,0.16)",
+                    "borderTopColor": "rgba(236,233,250,0.16)",
                     "borderTopWidth": 0,
                     "minHeight": 52,
                   },
@@ -5793,7 +5793,7 @@ exports[`thème dark Planning 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#e9e9ed",
+                        "color": "#ece9fa",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -5972,7 +5972,7 @@ exports[`thème dark Planning 1`] = `
                     "paddingVertical": 12,
                   },
                   {
-                    "borderTopColor": "rgba(233,233,237,0.16)",
+                    "borderTopColor": "rgba(236,233,250,0.16)",
                     "borderTopWidth": 0.5,
                     "minHeight": 52,
                   },
@@ -5999,7 +5999,7 @@ exports[`thème dark Planning 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#e9e9ed",
+                        "color": "#ece9fa",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -6193,7 +6193,7 @@ exports[`thème dark Planning 1`] = `
                     "lineHeight": 21,
                   },
                   {
-                    "color": "#e9e9ed",
+                    "color": "#ece9fa",
                     "fontFamily": "Inter",
                     "fontWeight": "400",
                   },
@@ -6272,7 +6272,7 @@ exports[`thème dark Planning 1`] = `
                   "width": 51,
                 },
                 {
-                  "backgroundColor": "#9184d9",
+                  "backgroundColor": "#8b6cf6",
                   "justifyContent": "flex-end",
                 },
               ]
@@ -6376,8 +6376,8 @@ exports[`thème dark Planning 1`] = `
               "right": 0,
             },
             {
-              "backgroundColor": "#161826dd",
-              "borderTopColor": "rgba(233,233,237,0.16)",
+              "backgroundColor": "#151030dd",
+              "borderTopColor": "rgba(236,233,250,0.16)",
               "paddingBottom": 42,
             },
           ],
@@ -6443,7 +6443,7 @@ exports[`thème dark Planning 1`] = `
             },
             {
               "alignSelf": "stretch",
-              "backgroundColor": "rgba(145,132,217,0.24)",
+              "backgroundColor": "rgba(139,108,246,0.24)",
               "borderColor": "transparent",
               "height": 50,
               "opacity": 1,
@@ -6463,7 +6463,7 @@ exports[`thème dark Planning 1`] = `
                 "lineHeight": 21,
               },
               {
-                "color": "#f5f4ff",
+                "color": "#f4f0ff",
                 "fontFamily": "Inter-Medium",
                 "fontWeight": "500",
               },
@@ -6500,7 +6500,7 @@ exports[`thème dark Réglages 1`] = `
           "flex": 1,
         },
         {
-          "backgroundColor": "#161826",
+          "backgroundColor": "#151030",
         },
         undefined,
       ]
@@ -6555,7 +6555,7 @@ exports[`thème dark Réglages 1`] = `
                     "paddingHorizontal": 20,
                   },
                   {
-                    "backgroundColor": "#161826",
+                    "backgroundColor": "#151030",
                     "paddingTop": 65,
                   },
                 ],
@@ -6606,7 +6606,7 @@ exports[`thème dark Réglages 1`] = `
                         "lineHeight": 36,
                       },
                       {
-                        "color": "#e9e9ed",
+                        "color": "#ece9fa",
                         "fontFamily": "Inter-Medium",
                         "fontWeight": "500",
                       },
@@ -6662,7 +6662,7 @@ exports[`thème dark Réglages 1`] = `
                   "overflow": "hidden",
                 },
                 {
-                  "backgroundColor": "#232532",
+                  "backgroundColor": "#211a45",
                 },
                 null,
                 undefined,
@@ -6712,7 +6712,7 @@ exports[`thème dark Réglages 1`] = `
                     "paddingVertical": 12,
                   },
                   {
-                    "borderTopColor": "rgba(233,233,237,0.16)",
+                    "borderTopColor": "rgba(236,233,250,0.16)",
                     "borderTopWidth": 0,
                     "minHeight": 52,
                   },
@@ -6739,7 +6739,7 @@ exports[`thème dark Réglages 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#e9e9ed",
+                        "color": "#ece9fa",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -6919,7 +6919,7 @@ exports[`thème dark Réglages 1`] = `
                   "overflow": "hidden",
                 },
                 {
-                  "backgroundColor": "#232532",
+                  "backgroundColor": "#211a45",
                 },
                 null,
                 undefined,
@@ -6969,7 +6969,7 @@ exports[`thème dark Réglages 1`] = `
                     "paddingVertical": 12,
                   },
                   {
-                    "borderTopColor": "rgba(233,233,237,0.16)",
+                    "borderTopColor": "rgba(236,233,250,0.16)",
                     "borderTopWidth": 0,
                     "minHeight": 52,
                   },
@@ -6996,7 +6996,7 @@ exports[`thème dark Réglages 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#e9e9ed",
+                        "color": "#ece9fa",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -7153,7 +7153,7 @@ exports[`thème dark Réglages 1`] = `
                     "paddingVertical": 12,
                   },
                   {
-                    "borderTopColor": "rgba(233,233,237,0.16)",
+                    "borderTopColor": "rgba(236,233,250,0.16)",
                     "borderTopWidth": 0.5,
                     "minHeight": 52,
                   },
@@ -7180,7 +7180,7 @@ exports[`thème dark Réglages 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#e9e9ed",
+                        "color": "#ece9fa",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -7303,7 +7303,7 @@ exports[`thème dark Réglages 1`] = `
                   "overflow": "hidden",
                 },
                 {
-                  "backgroundColor": "#232532",
+                  "backgroundColor": "#211a45",
                 },
                 null,
                 {
@@ -7358,7 +7358,7 @@ exports[`thème dark Réglages 1`] = `
                     "justifyContent": "center",
                   },
                   {
-                    "backgroundColor": "#9184d9",
+                    "backgroundColor": "#8b6cf6",
                     "borderColor": "transparent",
                     "height": 44,
                     "opacity": 1,
@@ -7375,7 +7375,7 @@ exports[`thème dark Réglages 1`] = `
                     "shadowRadius": 40,
                   },
                   {
-                    "backgroundColor": "rgba(145,132,217,0.24)",
+                    "backgroundColor": "rgba(139,108,246,0.24)",
                     "elevation": 0,
                     "shadowOpacity": 0,
                   },
@@ -7387,7 +7387,7 @@ exports[`thème dark Réglages 1`] = `
                 bbHeight={15}
                 bbWidth={15}
                 className="play-fill__svg-icon-phosphor"
-                color="#f5f4ff"
+                color="#f4f0ff"
                 fill="currentColor"
                 focusable={false}
                 height={15}
@@ -7432,7 +7432,7 @@ exports[`thème dark Réglages 1`] = `
                   <RNSVGGroup
                     fill={
                       {
-                        "payload": 4294309119,
+                        "payload": 4294242559,
                         "type": 0,
                       }
                     }
@@ -7473,7 +7473,7 @@ exports[`thème dark Réglages 1`] = `
                       "lineHeight": 21,
                     },
                     {
-                      "color": "#e9e9ed",
+                      "color": "#ece9fa",
                       "fontFamily": "Inter",
                       "fontWeight": "400",
                     },
@@ -7550,7 +7550,7 @@ exports[`thème dark Réglages 1`] = `
                   "overflow": "hidden",
                 },
                 {
-                  "backgroundColor": "#232532",
+                  "backgroundColor": "#211a45",
                 },
                 null,
                 undefined,
@@ -7599,7 +7599,7 @@ exports[`thème dark Réglages 1`] = `
                     "paddingVertical": 12,
                   },
                   {
-                    "borderTopColor": "rgba(233,233,237,0.16)",
+                    "borderTopColor": "rgba(236,233,250,0.16)",
                     "borderTopWidth": 0,
                     "minHeight": 52,
                   },
@@ -7626,7 +7626,7 @@ exports[`thème dark Réglages 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#e9e9ed",
+                        "color": "#ece9fa",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -7685,7 +7685,7 @@ exports[`thème dark Réglages 1`] = `
                       "width": 51,
                     },
                     {
-                      "backgroundColor": "#9184d9",
+                      "backgroundColor": "#8b6cf6",
                       "justifyContent": "flex-end",
                     },
                   ]
@@ -7781,7 +7781,7 @@ exports[`thème dark Réglages 1`] = `
                   "overflow": "hidden",
                 },
                 {
-                  "backgroundColor": "#232532",
+                  "backgroundColor": "#211a45",
                 },
                 null,
                 undefined,
@@ -7831,7 +7831,7 @@ exports[`thème dark Réglages 1`] = `
                     "paddingVertical": 12,
                   },
                   {
-                    "borderTopColor": "rgba(233,233,237,0.16)",
+                    "borderTopColor": "rgba(236,233,250,0.16)",
                     "borderTopWidth": 0,
                     "minHeight": 52,
                   },
@@ -7858,7 +7858,7 @@ exports[`thème dark Réglages 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#e9e9ed",
+                        "color": "#ece9fa",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -8014,7 +8014,7 @@ exports[`thème dark Réglages 1`] = `
                   "overflow": "hidden",
                 },
                 {
-                  "backgroundColor": "#232532",
+                  "backgroundColor": "#211a45",
                 },
                 null,
                 undefined,
@@ -8064,7 +8064,7 @@ exports[`thème dark Réglages 1`] = `
                     "paddingVertical": 12,
                   },
                   {
-                    "borderTopColor": "rgba(233,233,237,0.16)",
+                    "borderTopColor": "rgba(236,233,250,0.16)",
                     "borderTopWidth": 0,
                     "minHeight": 52,
                   },
@@ -8091,7 +8091,7 @@ exports[`thème dark Réglages 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#e9e9ed",
+                        "color": "#ece9fa",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -8221,7 +8221,7 @@ exports[`thème dark Réglages 1`] = `
                     "paddingVertical": 12,
                   },
                   {
-                    "borderTopColor": "rgba(233,233,237,0.16)",
+                    "borderTopColor": "rgba(236,233,250,0.16)",
                     "borderTopWidth": 0.5,
                     "minHeight": 52,
                   },
@@ -8248,7 +8248,7 @@ exports[`thème dark Réglages 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#e9e9ed",
+                        "color": "#ece9fa",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -8332,7 +8332,7 @@ exports[`thème dark Réglages 1`] = `
                     "paddingVertical": 12,
                   },
                   {
-                    "borderTopColor": "rgba(233,233,237,0.16)",
+                    "borderTopColor": "rgba(236,233,250,0.16)",
                     "borderTopWidth": 0.5,
                     "minHeight": 52,
                   },
@@ -8359,7 +8359,7 @@ exports[`thème dark Réglages 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#e9e9ed",
+                        "color": "#ece9fa",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -8424,7 +8424,7 @@ exports[`thème dark Session de pratique 1`] = `
           "flex": 1,
         },
         {
-          "backgroundColor": "#161826",
+          "backgroundColor": "#151030",
         },
         undefined,
       ]
@@ -8479,7 +8479,7 @@ exports[`thème dark Session de pratique 1`] = `
                     "paddingHorizontal": 20,
                   },
                   {
-                    "backgroundColor": "#161826",
+                    "backgroundColor": "#151030",
                     "paddingTop": 65,
                   },
                 ],
@@ -8565,7 +8565,7 @@ exports[`thème dark Session de pratique 1`] = `
                   bbHeight={22}
                   bbWidth={22}
                   className="caret-left-undefined__svg-icon-phosphor"
-                  color="#d2cefd"
+                  color="#d2c2ff"
                   fill="currentColor"
                   focusable={false}
                   height={22}
@@ -8610,7 +8610,7 @@ exports[`thème dark Session de pratique 1`] = `
                     <RNSVGGroup
                       fill={
                         {
-                          "payload": 4292005629,
+                          "payload": 4292002559,
                           "type": 0,
                         }
                       }
@@ -8642,7 +8642,7 @@ exports[`thème dark Session de pratique 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#d2cefd",
+                        "color": "#d2c2ff",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -8699,7 +8699,7 @@ exports[`thème dark Session de pratique 1`] = `
                   "lineHeight": 30,
                 },
                 {
-                  "color": "#e9e9ed",
+                  "color": "#ece9fa",
                   "fontFamily": "Inter-Medium",
                   "fontWeight": "500",
                 },
@@ -8744,7 +8744,7 @@ exports[`thème dark Session de pratique 1`] = `
                 "overflow": "hidden",
               },
               {
-                "backgroundColor": "#232532",
+                "backgroundColor": "#211a45",
               },
               {
                 "padding": 16,
@@ -8782,7 +8782,7 @@ exports[`thème dark Session de pratique 1`] = `
                     "width": 20,
                   },
                   {
-                    "borderColor": "#5d5294",
+                    "borderColor": "#5f44c4",
                   },
                 ]
               }
@@ -8797,7 +8797,7 @@ exports[`thème dark Session de pratique 1`] = `
                       "lineHeight": 14,
                     },
                     {
-                      "color": "#d2cefd",
+                      "color": "#d2c2ff",
                       "fontFamily": "Inter",
                       "fontWeight": "400",
                     },
@@ -9021,7 +9021,7 @@ exports[`thème dark Session de pratique 1`] = `
                       "padding": 2,
                     },
                     {
-                      "backgroundColor": "#e9e9ed14",
+                      "backgroundColor": "#ece9fa14",
                       "height": 30,
                     },
                   ]
@@ -9080,7 +9080,7 @@ exports[`thème dark Session de pratique 1`] = `
                           "lineHeight": 18,
                         },
                         {
-                          "color": "#e9e9ed",
+                          "color": "#ece9fa",
                           "fontFamily": "Inter-Medium",
                           "fontWeight": "500",
                         },
@@ -9410,7 +9410,7 @@ exports[`thème dark Session de pratique 1`] = `
                   },
                   {
                     "backgroundColor": "transparent",
-                    "borderColor": "#9184d9",
+                    "borderColor": "#8b6cf6",
                     "height": 42,
                     "opacity": 1,
                     "width": 42,
@@ -9425,7 +9425,7 @@ exports[`thème dark Session de pratique 1`] = `
                 bbHeight={16}
                 bbWidth={16}
                 className="play-fill__svg-icon-phosphor"
-                color="#e7e5fe"
+                color="#e6ddff"
                 fill="currentColor"
                 focusable={false}
                 height={16}
@@ -9470,7 +9470,7 @@ exports[`thème dark Session de pratique 1`] = `
                   <RNSVGGroup
                     fill={
                       {
-                        "payload": 4293387774,
+                        "payload": 4293320191,
                         "type": 0,
                       }
                     }
@@ -9513,7 +9513,7 @@ exports[`thème dark Session de pratique 1`] = `
               <View
                 style={
                   {
-                    "backgroundColor": "#9184d9",
+                    "backgroundColor": "#8b6cf6",
                     "height": "100%",
                     "width": "0%",
                   }
@@ -9556,7 +9556,7 @@ exports[`thème dark Session de pratique 1`] = `
                 "overflow": "hidden",
               },
               {
-                "backgroundColor": "#232532",
+                "backgroundColor": "#211a45",
               },
               {
                 "padding": 16,
@@ -9594,7 +9594,7 @@ exports[`thème dark Session de pratique 1`] = `
                     "width": 20,
                   },
                   {
-                    "borderColor": "#5d5294",
+                    "borderColor": "#5f44c4",
                   },
                 ]
               }
@@ -9609,7 +9609,7 @@ exports[`thème dark Session de pratique 1`] = `
                       "lineHeight": 14,
                     },
                     {
-                      "color": "#d2cefd",
+                      "color": "#d2c2ff",
                       "fontFamily": "Inter",
                       "fontWeight": "400",
                     },
@@ -9666,7 +9666,7 @@ exports[`thème dark Session de pratique 1`] = `
                     },
                     {
                       "backgroundColor": "transparent",
-                      "borderColor": "rgba(233,233,237,0.16)",
+                      "borderColor": "rgba(236,233,250,0.16)",
                     },
                   ]
                 }
@@ -9682,7 +9682,7 @@ exports[`thème dark Session de pratique 1`] = `
                     },
                     {
                       "backgroundColor": "transparent",
-                      "borderColor": "rgba(233,233,237,0.16)",
+                      "borderColor": "rgba(236,233,250,0.16)",
                     },
                   ]
                 }
@@ -9698,7 +9698,7 @@ exports[`thème dark Session de pratique 1`] = `
                     },
                     {
                       "backgroundColor": "transparent",
-                      "borderColor": "rgba(233,233,237,0.16)",
+                      "borderColor": "rgba(236,233,250,0.16)",
                     },
                   ]
                 }
@@ -9714,7 +9714,7 @@ exports[`thème dark Session de pratique 1`] = `
                     },
                     {
                       "backgroundColor": "transparent",
-                      "borderColor": "rgba(233,233,237,0.16)",
+                      "borderColor": "rgba(236,233,250,0.16)",
                     },
                   ]
                 }
@@ -9730,7 +9730,7 @@ exports[`thème dark Session de pratique 1`] = `
                     },
                     {
                       "backgroundColor": "transparent",
-                      "borderColor": "rgba(233,233,237,0.16)",
+                      "borderColor": "rgba(236,233,250,0.16)",
                     },
                   ]
                 }
@@ -9788,7 +9788,7 @@ exports[`thème dark Session de pratique 1`] = `
                   },
                   {
                     "backgroundColor": "transparent",
-                    "borderColor": "#9184d9",
+                    "borderColor": "#8b6cf6",
                     "height": 54,
                     "opacity": 1,
                     "width": 54,
@@ -9827,7 +9827,7 @@ exports[`thème dark Session de pratique 1`] = `
                       "top": -1,
                     },
                     {
-                      "borderColor": "#9184d9",
+                      "borderColor": "#8b6cf6",
                     },
                   ]
                 }
@@ -9844,7 +9844,7 @@ exports[`thème dark Session de pratique 1`] = `
                       "top": -1,
                     },
                     {
-                      "borderColor": "#9184d9",
+                      "borderColor": "#8b6cf6",
                     },
                     {
                       "opacity": 0.55,
@@ -9862,7 +9862,7 @@ exports[`thème dark Session de pratique 1`] = `
                 bbHeight={20}
                 bbWidth={20}
                 className="microphone-fill__svg-icon-phosphor"
-                color="#e7e5fe"
+                color="#e6ddff"
                 fill="currentColor"
                 focusable={false}
                 height={20}
@@ -9907,7 +9907,7 @@ exports[`thème dark Session de pratique 1`] = `
                   <RNSVGGroup
                     fill={
                       {
-                        "payload": 4293387774,
+                        "payload": 4293320191,
                         "type": 0,
                       }
                     }
@@ -10769,7 +10769,7 @@ exports[`thème light Accueil 1`] = `
           "flex": 1,
         },
         {
-          "backgroundColor": "#eef0f8",
+          "backgroundColor": "#f3f0ff",
         },
         undefined,
       ]
@@ -10824,7 +10824,7 @@ exports[`thème light Accueil 1`] = `
                     "paddingHorizontal": 20,
                   },
                   {
-                    "backgroundColor": "#eef0f8",
+                    "backgroundColor": "#f3f0ff",
                     "paddingTop": 65,
                   },
                 ],
@@ -10875,7 +10875,7 @@ exports[`thème light Accueil 1`] = `
                         "lineHeight": 36,
                       },
                       {
-                        "color": "#161826",
+                        "color": "#1e1547",
                         "fontFamily": "Inter-Medium",
                         "fontWeight": "500",
                       },
@@ -10961,7 +10961,7 @@ exports[`thème light Accueil 1`] = `
                       },
                       {
                         "backgroundColor": "transparent",
-                        "borderColor": "rgba(22,24,38,0.09)",
+                        "borderColor": "rgba(30,21,71,0.09)",
                         "height": 44,
                         "opacity": 1,
                         "width": 44,
@@ -11087,7 +11087,7 @@ exports[`thème light Accueil 1`] = `
                       },
                       {
                         "backgroundColor": "transparent",
-                        "borderColor": "rgba(22,24,38,0.09)",
+                        "borderColor": "rgba(30,21,71,0.09)",
                         "height": 44,
                         "opacity": 1,
                         "width": 44,
@@ -11181,7 +11181,7 @@ exports[`thème light Accueil 1`] = `
                           "width": 6,
                         },
                         {
-                          "backgroundColor": "#9184d9",
+                          "backgroundColor": "#8b6cf6",
                         },
                       ]
                     }
@@ -11203,7 +11203,7 @@ exports[`thème light Accueil 1`] = `
                 "padding": 18,
               },
               {
-                "backgroundColor": "#9184d929",
+                "backgroundColor": "#8b6cf629",
               },
             ]
           }
@@ -11226,7 +11226,7 @@ exports[`thème light Accueil 1`] = `
                     "lineHeight": 18,
                   },
                   {
-                    "color": "#5d5294",
+                    "color": "#5f44c4",
                     "fontFamily": "Inter-Medium",
                     "fontWeight": "500",
                   },
@@ -11248,7 +11248,7 @@ exports[`thème light Accueil 1`] = `
                     "lineHeight": 21,
                   },
                   {
-                    "color": "#161826",
+                    "color": "#1e1547",
                     "fontFamily": "Inter",
                     "fontWeight": "400",
                   },
@@ -11326,7 +11326,7 @@ exports[`thème light Accueil 1`] = `
                 },
                 {
                   "backgroundColor": "transparent",
-                  "borderColor": "#9184d9",
+                  "borderColor": "#8b6cf6",
                   "height": 46,
                   "opacity": 1,
                   "width": 46,
@@ -11341,7 +11341,7 @@ exports[`thème light Accueil 1`] = `
               bbHeight={17}
               bbWidth={17}
               className="play-fill__svg-icon-phosphor"
-              color="#5d5294"
+              color="#5f44c4"
               fill="currentColor"
               focusable={false}
               height={17}
@@ -11386,7 +11386,7 @@ exports[`thème light Accueil 1`] = `
                 <RNSVGGroup
                   fill={
                     {
-                      "payload": 4284306068,
+                      "payload": 4284433604,
                       "type": 0,
                     }
                   }
@@ -11450,7 +11450,7 @@ exports[`thème light Accueil 1`] = `
                   "overflow": "hidden",
                 },
                 {
-                  "backgroundColor": "#fafbff",
+                  "backgroundColor": "#ffffff",
                 },
                 null,
                 undefined,
@@ -11500,7 +11500,7 @@ exports[`thème light Accueil 1`] = `
                     "paddingVertical": 12,
                   },
                   {
-                    "borderTopColor": "rgba(22,24,38,0.12)",
+                    "borderTopColor": "rgba(30,21,71,0.12)",
                     "borderTopWidth": 0,
                     "minHeight": 64,
                   },
@@ -11528,7 +11528,7 @@ exports[`thème light Accueil 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#161826",
+                        "color": "#1e1547",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -11608,14 +11608,14 @@ exports[`thème light Accueil 1`] = `
                     },
                     {
                       "backgroundColor": "transparent",
-                      "borderColor": "rgba(22,24,38,0.09)",
+                      "borderColor": "rgba(30,21,71,0.09)",
                       "height": 34,
                       "opacity": 1,
                       "width": 34,
                     },
                     null,
                     {
-                      "borderColor": "#d2cefd",
+                      "borderColor": "#d2c2ff",
                     },
                   ]
                 }
@@ -11625,7 +11625,7 @@ exports[`thème light Accueil 1`] = `
                   bbHeight={12}
                   bbWidth={12}
                   className="play-fill__svg-icon-phosphor"
-                  color="#5d5294"
+                  color="#5f44c4"
                   fill="currentColor"
                   focusable={false}
                   height={12}
@@ -11670,7 +11670,7 @@ exports[`thème light Accueil 1`] = `
                     <RNSVGGroup
                       fill={
                         {
-                          "payload": 4284306068,
+                          "payload": 4284433604,
                           "type": 0,
                         }
                       }
@@ -11767,7 +11767,7 @@ exports[`thème light Accueil 1`] = `
                 <View
                   style={
                     {
-                      "backgroundColor": "#9184d9",
+                      "backgroundColor": "#8b6cf6",
                       "borderRadius": 2,
                       "flex": undefined,
                       "height": 16.8,
@@ -11909,7 +11909,7 @@ exports[`thème light Accueil 1`] = `
               "justifyContent": "center",
             },
             {
-              "backgroundColor": "#9184d9",
+              "backgroundColor": "#8b6cf6",
               "borderColor": "transparent",
               "height": 58,
               "opacity": 1,
@@ -11943,7 +11943,7 @@ exports[`thème light Accueil 1`] = `
           bbHeight={24}
           bbWidth={24}
           className="plus-bold__svg-icon-phosphor"
-          color="#eef0f8"
+          color="#f3f0ff"
           fill="currentColor"
           focusable={false}
           height={24}
@@ -11988,7 +11988,7 @@ exports[`thème light Accueil 1`] = `
             <RNSVGGroup
               fill={
                 {
-                  "payload": 4293849336,
+                  "payload": 4294177023,
                   "type": 0,
                 }
               }
@@ -12035,7 +12035,7 @@ exports[`thème light Archives 1`] = `
           "flex": 1,
         },
         {
-          "backgroundColor": "#eef0f8",
+          "backgroundColor": "#f3f0ff",
         },
         undefined,
       ]
@@ -12090,7 +12090,7 @@ exports[`thème light Archives 1`] = `
                     "paddingHorizontal": 20,
                   },
                   {
-                    "backgroundColor": "#eef0f8",
+                    "backgroundColor": "#f3f0ff",
                     "paddingTop": 65,
                   },
                 ],
@@ -12141,7 +12141,7 @@ exports[`thème light Archives 1`] = `
                         "lineHeight": 36,
                       },
                       {
-                        "color": "#161826",
+                        "color": "#1e1547",
                         "fontFamily": "Inter-Medium",
                         "fontWeight": "500",
                       },
@@ -12228,7 +12228,7 @@ exports[`thème light Contexte 1`] = `
           "flex": 1,
         },
         {
-          "backgroundColor": "#eef0f8",
+          "backgroundColor": "#f3f0ff",
         },
         undefined,
       ]
@@ -12269,7 +12269,7 @@ exports[`thème light Contexte 1`] = `
                   "paddingHorizontal": 20,
                 },
                 {
-                  "backgroundColor": "#eef0f8",
+                  "backgroundColor": "#f3f0ff",
                   "paddingTop": 65,
                 },
               ],
@@ -12355,7 +12355,7 @@ exports[`thème light Contexte 1`] = `
                 bbHeight={22}
                 bbWidth={22}
                 className="caret-left-undefined__svg-icon-phosphor"
-                color="#5d5294"
+                color="#5f44c4"
                 fill="currentColor"
                 focusable={false}
                 height={22}
@@ -12400,7 +12400,7 @@ exports[`thème light Contexte 1`] = `
                   <RNSVGGroup
                     fill={
                       {
-                        "payload": 4284306068,
+                        "payload": 4284433604,
                         "type": 0,
                       }
                     }
@@ -12432,7 +12432,7 @@ exports[`thème light Contexte 1`] = `
                       "lineHeight": 22,
                     },
                     {
-                      "color": "#5d5294",
+                      "color": "#5f44c4",
                       "fontFamily": "Inter",
                       "fontWeight": "400",
                     },
@@ -12480,7 +12480,7 @@ exports[`thème light Contexte 1`] = `
                   "lineHeight": 31,
                 },
                 {
-                  "color": "#161826",
+                  "color": "#1e1547",
                   "fontFamily": "Inter-Medium",
                   "fontWeight": "500",
                 },
@@ -12525,7 +12525,7 @@ exports[`thème light Contexte 1`] = `
                 "overflow": "hidden",
               },
               {
-                "backgroundColor": "#fafbff",
+                "backgroundColor": "#ffffff",
               },
               {
                 "padding": 16,
@@ -12651,7 +12651,7 @@ exports[`thème light Contexte 1`] = `
                   {
                     "alignSelf": "flex-start",
                     "backgroundColor": "transparent",
-                    "borderColor": "rgba(22,24,38,0.09)",
+                    "borderColor": "rgba(30,21,71,0.09)",
                     "height": 40,
                     "opacity": 1,
                     "paddingHorizontal": 14,
@@ -13619,7 +13619,7 @@ exports[`thème light Contexte 1`] = `
                 },
                 {
                   "backgroundColor": "transparent",
-                  "borderColor": "#9184d9",
+                  "borderColor": "#8b6cf6",
                   "height": 78,
                   "opacity": 1,
                   "width": 78,
@@ -13658,7 +13658,7 @@ exports[`thème light Contexte 1`] = `
                     "top": -1,
                   },
                   {
-                    "borderColor": "#9184d9",
+                    "borderColor": "#8b6cf6",
                   },
                 ]
               }
@@ -13675,7 +13675,7 @@ exports[`thème light Contexte 1`] = `
                     "top": -1,
                   },
                   {
-                    "borderColor": "#9184d9",
+                    "borderColor": "#8b6cf6",
                   },
                   {
                     "opacity": 0.55,
@@ -13693,7 +13693,7 @@ exports[`thème light Contexte 1`] = `
               bbHeight={28}
               bbWidth={28}
               className="microphone-fill__svg-icon-phosphor"
-              color="#3e3566"
+              color="#3d2a8a"
               fill="currentColor"
               focusable={false}
               height={28}
@@ -13738,7 +13738,7 @@ exports[`thème light Contexte 1`] = `
                 <RNSVGGroup
                   fill={
                     {
-                      "payload": 4282266982,
+                      "payload": 4282198666,
                       "type": 0,
                     }
                   }
@@ -13809,7 +13809,7 @@ exports[`thème light Détail 1`] = `
           "flex": 1,
         },
         {
-          "backgroundColor": "#eef0f8",
+          "backgroundColor": "#f3f0ff",
         },
         undefined,
       ]
@@ -13866,7 +13866,7 @@ exports[`thème light Détail 1`] = `
                     "paddingHorizontal": 20,
                   },
                   {
-                    "backgroundColor": "#eef0f8",
+                    "backgroundColor": "#f3f0ff",
                     "paddingTop": 65,
                   },
                 ],
@@ -13952,7 +13952,7 @@ exports[`thème light Détail 1`] = `
                   bbHeight={22}
                   bbWidth={22}
                   className="caret-left-undefined__svg-icon-phosphor"
-                  color="#5d5294"
+                  color="#5f44c4"
                   fill="currentColor"
                   focusable={false}
                   height={22}
@@ -13997,7 +13997,7 @@ exports[`thème light Détail 1`] = `
                     <RNSVGGroup
                       fill={
                         {
-                          "payload": 4284306068,
+                          "payload": 4284433604,
                           "type": 0,
                         }
                       }
@@ -14029,7 +14029,7 @@ exports[`thème light Détail 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#5d5294",
+                        "color": "#5f44c4",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -14060,7 +14060,7 @@ exports[`thème light Détail 1`] = `
                       "lineHeight": 18,
                     },
                     {
-                      "color": "#5d5294",
+                      "color": "#5f44c4",
                       "fontFamily": "Inter-Medium",
                       "fontWeight": "500",
                     },
@@ -14083,7 +14083,7 @@ exports[`thème light Détail 1`] = `
                       "lineHeight": 30,
                     },
                     {
-                      "color": "#161826",
+                      "color": "#1e1547",
                       "fontFamily": "Inter-Medium",
                       "fontWeight": "500",
                     },
@@ -14106,7 +14106,7 @@ exports[`thème light Détail 1`] = `
                 "overflow": "hidden",
               },
               {
-                "backgroundColor": "#fafbff",
+                "backgroundColor": "#ffffff",
               },
               null,
               {
@@ -14138,7 +14138,7 @@ exports[`thème light Détail 1`] = `
                     "lineHeight": 29,
                   },
                   {
-                    "color": "#161826",
+                    "color": "#1e1547",
                     "fontFamily": "Inter",
                     "fontWeight": "400",
                   },
@@ -14205,7 +14205,7 @@ exports[`thème light Détail 1`] = `
                     "lineHeight": 29,
                   },
                   {
-                    "color": "#161826",
+                    "color": "#1e1547",
                     "fontFamily": "Inter",
                     "fontWeight": "400",
                   },
@@ -14272,7 +14272,7 @@ exports[`thème light Détail 1`] = `
                     "lineHeight": 29,
                   },
                   {
-                    "color": "#5d5294",
+                    "color": "#5f44c4",
                     "fontFamily": "Inter",
                     "fontWeight": "400",
                   },
@@ -14341,7 +14341,7 @@ exports[`thème light Détail 1`] = `
             <View
               style={
                 {
-                  "backgroundColor": "#9184d9",
+                  "backgroundColor": "#8b6cf6",
                   "borderRadius": 2,
                   "flex": 1,
                   "height": "80%",
@@ -14498,7 +14498,7 @@ exports[`thème light Détail 1`] = `
                   },
                   {
                     "backgroundColor": "transparent",
-                    "borderColor": "rgba(22,24,38,0.09)",
+                    "borderColor": "rgba(30,21,71,0.09)",
                     "height": 42,
                     "opacity": 0.45,
                     "width": 42,
@@ -14652,7 +14652,7 @@ exports[`thème light Détail 1`] = `
                 <View
                   style={
                     {
-                      "backgroundColor": "#6f63b3",
+                      "backgroundColor": "#6f52d8",
                       "borderRadius": 999,
                       "height": 4,
                       "width": 4,
@@ -14662,7 +14662,7 @@ exports[`thème light Détail 1`] = `
                 <View
                   style={
                     {
-                      "backgroundColor": "#6f63b3",
+                      "backgroundColor": "#6f52d8",
                       "borderRadius": 999,
                       "height": 4,
                       "width": 4,
@@ -14672,7 +14672,7 @@ exports[`thème light Détail 1`] = `
                 <View
                   style={
                     {
-                      "backgroundColor": "#6f63b3",
+                      "backgroundColor": "#6f52d8",
                       "borderRadius": 999,
                       "height": 4,
                       "width": 4,
@@ -14682,7 +14682,7 @@ exports[`thème light Détail 1`] = `
                 <View
                   style={
                     {
-                      "backgroundColor": "#6f63b3",
+                      "backgroundColor": "#6f52d8",
                       "borderRadius": 999,
                       "height": 4,
                       "width": 4,
@@ -14740,8 +14740,8 @@ exports[`thème light Détail 1`] = `
                 "paddingTop": 12,
               },
               {
-                "backgroundColor": "#eef0f8",
-                "borderTopColor": "rgba(22,24,38,0.12)",
+                "backgroundColor": "#f3f0ff",
+                "borderTopColor": "rgba(30,21,71,0.12)",
                 "paddingBottom": 46,
               },
             ]
@@ -14791,7 +14791,7 @@ exports[`thème light Détail 1`] = `
                 },
                 {
                   "alignSelf": "stretch",
-                  "backgroundColor": "rgba(145,132,217,0.24)",
+                  "backgroundColor": "rgba(139,108,246,0.24)",
                   "borderColor": "transparent",
                   "height": 48,
                   "opacity": 1,
@@ -14814,7 +14814,7 @@ exports[`thème light Détail 1`] = `
                 bbHeight={15}
                 bbWidth={15}
                 className="play-fill__svg-icon-phosphor"
-                color="#2b2741"
+                color="#2a1a66"
                 fill="currentColor"
                 focusable={false}
                 height={15}
@@ -14859,7 +14859,7 @@ exports[`thème light Détail 1`] = `
                   <RNSVGGroup
                     fill={
                       {
-                        "payload": 4281018177,
+                        "payload": 4280949350,
                         "type": 0,
                       }
                     }
@@ -14892,7 +14892,7 @@ exports[`thème light Détail 1`] = `
                     "lineHeight": 21,
                   },
                   {
-                    "color": "#2b2741",
+                    "color": "#2a1a66",
                     "fontFamily": "Inter-Medium",
                     "fontWeight": "500",
                   },
@@ -15213,7 +15213,7 @@ exports[`thème light Historique 1`] = `
           "flex": 1,
         },
         {
-          "backgroundColor": "#eef0f8",
+          "backgroundColor": "#f3f0ff",
         },
         undefined,
       ]
@@ -15268,7 +15268,7 @@ exports[`thème light Historique 1`] = `
                     "paddingHorizontal": 20,
                   },
                   {
-                    "backgroundColor": "#eef0f8",
+                    "backgroundColor": "#f3f0ff",
                     "paddingTop": 65,
                   },
                 ],
@@ -15319,7 +15319,7 @@ exports[`thème light Historique 1`] = `
                         "lineHeight": 36,
                       },
                       {
-                        "color": "#161826",
+                        "color": "#1e1547",
                         "fontFamily": "Inter-Medium",
                         "fontWeight": "500",
                       },
@@ -15367,7 +15367,7 @@ exports[`thème light Historique 1`] = `
                     "paddingHorizontal": 14,
                   },
                   {
-                    "backgroundColor": "#fafbff",
+                    "backgroundColor": "#ffffff",
                   },
                 ]
               }
@@ -15460,7 +15460,7 @@ exports[`thème light Historique 1`] = `
                       "padding": 0,
                     },
                     {
-                      "color": "#161826",
+                      "color": "#1e1547",
                     },
                   ]
                 }
@@ -15477,7 +15477,7 @@ exports[`thème light Historique 1`] = `
                 "overflow": "hidden",
               },
               {
-                "backgroundColor": "#fafbff",
+                "backgroundColor": "#ffffff",
               },
               null,
               undefined,
@@ -15527,7 +15527,7 @@ exports[`thème light Historique 1`] = `
                   "paddingVertical": 12,
                 },
                 {
-                  "borderTopColor": "rgba(22,24,38,0.12)",
+                  "borderTopColor": "rgba(30,21,71,0.12)",
                   "borderTopWidth": 0,
                   "minHeight": 64,
                 },
@@ -15554,7 +15554,7 @@ exports[`thème light Historique 1`] = `
                       "lineHeight": 22,
                     },
                     {
-                      "color": "#161826",
+                      "color": "#1e1547",
                       "fontFamily": "Inter",
                       "fontWeight": "400",
                     },
@@ -15611,7 +15611,7 @@ exports[`thème light Historique 1`] = `
               <View
                 style={
                   {
-                    "backgroundColor": "#9184d9",
+                    "backgroundColor": "#8b6cf6",
                     "borderRadius": 2,
                     "flex": undefined,
                     "height": 18.4,
@@ -15719,7 +15719,7 @@ exports[`thème light Planning 1`] = `
           "flex": 1,
         },
         {
-          "backgroundColor": "#eef0f8",
+          "backgroundColor": "#f3f0ff",
         },
         undefined,
       ]
@@ -15774,7 +15774,7 @@ exports[`thème light Planning 1`] = `
                     "paddingHorizontal": 20,
                   },
                   {
-                    "backgroundColor": "#eef0f8",
+                    "backgroundColor": "#f3f0ff",
                     "paddingTop": 65,
                   },
                 ],
@@ -15860,7 +15860,7 @@ exports[`thème light Planning 1`] = `
                   bbHeight={22}
                   bbWidth={22}
                   className="caret-left-undefined__svg-icon-phosphor"
-                  color="#5d5294"
+                  color="#5f44c4"
                   fill="currentColor"
                   focusable={false}
                   height={22}
@@ -15905,7 +15905,7 @@ exports[`thème light Planning 1`] = `
                     <RNSVGGroup
                       fill={
                         {
-                          "payload": 4284306068,
+                          "payload": 4284433604,
                           "type": 0,
                         }
                       }
@@ -15937,7 +15937,7 @@ exports[`thème light Planning 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#5d5294",
+                        "color": "#5f44c4",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -15972,7 +15972,7 @@ exports[`thème light Planning 1`] = `
                   "lineHeight": 31,
                 },
                 {
-                  "color": "#161826",
+                  "color": "#1e1547",
                   "fontFamily": "Inter-Medium",
                   "fontWeight": "500",
                 },
@@ -16049,7 +16049,7 @@ exports[`thème light Planning 1`] = `
                   "overflow": "hidden",
                 },
                 {
-                  "backgroundColor": "#fafbff",
+                  "backgroundColor": "#ffffff",
                 },
                 null,
                 undefined,
@@ -16099,7 +16099,7 @@ exports[`thème light Planning 1`] = `
                     "paddingVertical": 12,
                   },
                   {
-                    "borderTopColor": "rgba(22,24,38,0.12)",
+                    "borderTopColor": "rgba(30,21,71,0.12)",
                     "borderTopWidth": 0,
                     "minHeight": 52,
                   },
@@ -16126,7 +16126,7 @@ exports[`thème light Planning 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#161826",
+                        "color": "#1e1547",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -16283,7 +16283,7 @@ exports[`thème light Planning 1`] = `
                     "paddingVertical": 12,
                   },
                   {
-                    "borderTopColor": "rgba(22,24,38,0.12)",
+                    "borderTopColor": "rgba(30,21,71,0.12)",
                     "borderTopWidth": 0.5,
                     "minHeight": 52,
                   },
@@ -16310,7 +16310,7 @@ exports[`thème light Planning 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#161826",
+                        "color": "#1e1547",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -16466,7 +16466,7 @@ exports[`thème light Planning 1`] = `
                   "overflow": "hidden",
                 },
                 {
-                  "backgroundColor": "#fafbff",
+                  "backgroundColor": "#ffffff",
                 },
                 null,
                 undefined,
@@ -16516,7 +16516,7 @@ exports[`thème light Planning 1`] = `
                     "paddingVertical": 12,
                   },
                   {
-                    "borderTopColor": "rgba(22,24,38,0.12)",
+                    "borderTopColor": "rgba(30,21,71,0.12)",
                     "borderTopWidth": 0,
                     "minHeight": 52,
                   },
@@ -16543,7 +16543,7 @@ exports[`thème light Planning 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#161826",
+                        "color": "#1e1547",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -16722,7 +16722,7 @@ exports[`thème light Planning 1`] = `
                     "paddingVertical": 12,
                   },
                   {
-                    "borderTopColor": "rgba(22,24,38,0.12)",
+                    "borderTopColor": "rgba(30,21,71,0.12)",
                     "borderTopWidth": 0.5,
                     "minHeight": 52,
                   },
@@ -16749,7 +16749,7 @@ exports[`thème light Planning 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#161826",
+                        "color": "#1e1547",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -16943,7 +16943,7 @@ exports[`thème light Planning 1`] = `
                     "lineHeight": 21,
                   },
                   {
-                    "color": "#161826",
+                    "color": "#1e1547",
                     "fontFamily": "Inter",
                     "fontWeight": "400",
                   },
@@ -17022,7 +17022,7 @@ exports[`thème light Planning 1`] = `
                   "width": 51,
                 },
                 {
-                  "backgroundColor": "#9184d9",
+                  "backgroundColor": "#8b6cf6",
                   "justifyContent": "flex-end",
                 },
               ]
@@ -17126,8 +17126,8 @@ exports[`thème light Planning 1`] = `
               "right": 0,
             },
             {
-              "backgroundColor": "#eef0f8dd",
-              "borderTopColor": "rgba(22,24,38,0.12)",
+              "backgroundColor": "#f3f0ffdd",
+              "borderTopColor": "rgba(30,21,71,0.12)",
               "paddingBottom": 42,
             },
           ],
@@ -17193,7 +17193,7 @@ exports[`thème light Planning 1`] = `
             },
             {
               "alignSelf": "stretch",
-              "backgroundColor": "rgba(145,132,217,0.24)",
+              "backgroundColor": "rgba(139,108,246,0.24)",
               "borderColor": "transparent",
               "height": 50,
               "opacity": 1,
@@ -17213,7 +17213,7 @@ exports[`thème light Planning 1`] = `
                 "lineHeight": 21,
               },
               {
-                "color": "#2b2741",
+                "color": "#2a1a66",
                 "fontFamily": "Inter-Medium",
                 "fontWeight": "500",
               },
@@ -17250,7 +17250,7 @@ exports[`thème light Réglages 1`] = `
           "flex": 1,
         },
         {
-          "backgroundColor": "#eef0f8",
+          "backgroundColor": "#f3f0ff",
         },
         undefined,
       ]
@@ -17305,7 +17305,7 @@ exports[`thème light Réglages 1`] = `
                     "paddingHorizontal": 20,
                   },
                   {
-                    "backgroundColor": "#eef0f8",
+                    "backgroundColor": "#f3f0ff",
                     "paddingTop": 65,
                   },
                 ],
@@ -17356,7 +17356,7 @@ exports[`thème light Réglages 1`] = `
                         "lineHeight": 36,
                       },
                       {
-                        "color": "#161826",
+                        "color": "#1e1547",
                         "fontFamily": "Inter-Medium",
                         "fontWeight": "500",
                       },
@@ -17412,7 +17412,7 @@ exports[`thème light Réglages 1`] = `
                   "overflow": "hidden",
                 },
                 {
-                  "backgroundColor": "#fafbff",
+                  "backgroundColor": "#ffffff",
                 },
                 null,
                 undefined,
@@ -17462,7 +17462,7 @@ exports[`thème light Réglages 1`] = `
                     "paddingVertical": 12,
                   },
                   {
-                    "borderTopColor": "rgba(22,24,38,0.12)",
+                    "borderTopColor": "rgba(30,21,71,0.12)",
                     "borderTopWidth": 0,
                     "minHeight": 52,
                   },
@@ -17489,7 +17489,7 @@ exports[`thème light Réglages 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#161826",
+                        "color": "#1e1547",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -17669,7 +17669,7 @@ exports[`thème light Réglages 1`] = `
                   "overflow": "hidden",
                 },
                 {
-                  "backgroundColor": "#fafbff",
+                  "backgroundColor": "#ffffff",
                 },
                 null,
                 undefined,
@@ -17719,7 +17719,7 @@ exports[`thème light Réglages 1`] = `
                     "paddingVertical": 12,
                   },
                   {
-                    "borderTopColor": "rgba(22,24,38,0.12)",
+                    "borderTopColor": "rgba(30,21,71,0.12)",
                     "borderTopWidth": 0,
                     "minHeight": 52,
                   },
@@ -17746,7 +17746,7 @@ exports[`thème light Réglages 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#161826",
+                        "color": "#1e1547",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -17903,7 +17903,7 @@ exports[`thème light Réglages 1`] = `
                     "paddingVertical": 12,
                   },
                   {
-                    "borderTopColor": "rgba(22,24,38,0.12)",
+                    "borderTopColor": "rgba(30,21,71,0.12)",
                     "borderTopWidth": 0.5,
                     "minHeight": 52,
                   },
@@ -17930,7 +17930,7 @@ exports[`thème light Réglages 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#161826",
+                        "color": "#1e1547",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -18053,7 +18053,7 @@ exports[`thème light Réglages 1`] = `
                   "overflow": "hidden",
                 },
                 {
-                  "backgroundColor": "#fafbff",
+                  "backgroundColor": "#ffffff",
                 },
                 null,
                 {
@@ -18108,7 +18108,7 @@ exports[`thème light Réglages 1`] = `
                     "justifyContent": "center",
                   },
                   {
-                    "backgroundColor": "#9184d9",
+                    "backgroundColor": "#8b6cf6",
                     "borderColor": "transparent",
                     "height": 44,
                     "opacity": 1,
@@ -18125,7 +18125,7 @@ exports[`thème light Réglages 1`] = `
                     "shadowRadius": 36,
                   },
                   {
-                    "backgroundColor": "rgba(145,132,217,0.24)",
+                    "backgroundColor": "rgba(139,108,246,0.24)",
                     "elevation": 0,
                     "shadowOpacity": 0,
                   },
@@ -18137,7 +18137,7 @@ exports[`thème light Réglages 1`] = `
                 bbHeight={15}
                 bbWidth={15}
                 className="play-fill__svg-icon-phosphor"
-                color="#2b2741"
+                color="#2a1a66"
                 fill="currentColor"
                 focusable={false}
                 height={15}
@@ -18182,7 +18182,7 @@ exports[`thème light Réglages 1`] = `
                   <RNSVGGroup
                     fill={
                       {
-                        "payload": 4281018177,
+                        "payload": 4280949350,
                         "type": 0,
                       }
                     }
@@ -18223,7 +18223,7 @@ exports[`thème light Réglages 1`] = `
                       "lineHeight": 21,
                     },
                     {
-                      "color": "#161826",
+                      "color": "#1e1547",
                       "fontFamily": "Inter",
                       "fontWeight": "400",
                     },
@@ -18300,7 +18300,7 @@ exports[`thème light Réglages 1`] = `
                   "overflow": "hidden",
                 },
                 {
-                  "backgroundColor": "#fafbff",
+                  "backgroundColor": "#ffffff",
                 },
                 null,
                 undefined,
@@ -18349,7 +18349,7 @@ exports[`thème light Réglages 1`] = `
                     "paddingVertical": 12,
                   },
                   {
-                    "borderTopColor": "rgba(22,24,38,0.12)",
+                    "borderTopColor": "rgba(30,21,71,0.12)",
                     "borderTopWidth": 0,
                     "minHeight": 52,
                   },
@@ -18376,7 +18376,7 @@ exports[`thème light Réglages 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#161826",
+                        "color": "#1e1547",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -18435,7 +18435,7 @@ exports[`thème light Réglages 1`] = `
                       "width": 51,
                     },
                     {
-                      "backgroundColor": "#9184d9",
+                      "backgroundColor": "#8b6cf6",
                       "justifyContent": "flex-end",
                     },
                   ]
@@ -18531,7 +18531,7 @@ exports[`thème light Réglages 1`] = `
                   "overflow": "hidden",
                 },
                 {
-                  "backgroundColor": "#fafbff",
+                  "backgroundColor": "#ffffff",
                 },
                 null,
                 undefined,
@@ -18581,7 +18581,7 @@ exports[`thème light Réglages 1`] = `
                     "paddingVertical": 12,
                   },
                   {
-                    "borderTopColor": "rgba(22,24,38,0.12)",
+                    "borderTopColor": "rgba(30,21,71,0.12)",
                     "borderTopWidth": 0,
                     "minHeight": 52,
                   },
@@ -18608,7 +18608,7 @@ exports[`thème light Réglages 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#161826",
+                        "color": "#1e1547",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -18764,7 +18764,7 @@ exports[`thème light Réglages 1`] = `
                   "overflow": "hidden",
                 },
                 {
-                  "backgroundColor": "#fafbff",
+                  "backgroundColor": "#ffffff",
                 },
                 null,
                 undefined,
@@ -18814,7 +18814,7 @@ exports[`thème light Réglages 1`] = `
                     "paddingVertical": 12,
                   },
                   {
-                    "borderTopColor": "rgba(22,24,38,0.12)",
+                    "borderTopColor": "rgba(30,21,71,0.12)",
                     "borderTopWidth": 0,
                     "minHeight": 52,
                   },
@@ -18841,7 +18841,7 @@ exports[`thème light Réglages 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#161826",
+                        "color": "#1e1547",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -18971,7 +18971,7 @@ exports[`thème light Réglages 1`] = `
                     "paddingVertical": 12,
                   },
                   {
-                    "borderTopColor": "rgba(22,24,38,0.12)",
+                    "borderTopColor": "rgba(30,21,71,0.12)",
                     "borderTopWidth": 0.5,
                     "minHeight": 52,
                   },
@@ -18998,7 +18998,7 @@ exports[`thème light Réglages 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#161826",
+                        "color": "#1e1547",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -19082,7 +19082,7 @@ exports[`thème light Réglages 1`] = `
                     "paddingVertical": 12,
                   },
                   {
-                    "borderTopColor": "rgba(22,24,38,0.12)",
+                    "borderTopColor": "rgba(30,21,71,0.12)",
                     "borderTopWidth": 0.5,
                     "minHeight": 52,
                   },
@@ -19109,7 +19109,7 @@ exports[`thème light Réglages 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#161826",
+                        "color": "#1e1547",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -19174,7 +19174,7 @@ exports[`thème light Session de pratique 1`] = `
           "flex": 1,
         },
         {
-          "backgroundColor": "#eef0f8",
+          "backgroundColor": "#f3f0ff",
         },
         undefined,
       ]
@@ -19229,7 +19229,7 @@ exports[`thème light Session de pratique 1`] = `
                     "paddingHorizontal": 20,
                   },
                   {
-                    "backgroundColor": "#eef0f8",
+                    "backgroundColor": "#f3f0ff",
                     "paddingTop": 65,
                   },
                 ],
@@ -19315,7 +19315,7 @@ exports[`thème light Session de pratique 1`] = `
                   bbHeight={22}
                   bbWidth={22}
                   className="caret-left-undefined__svg-icon-phosphor"
-                  color="#5d5294"
+                  color="#5f44c4"
                   fill="currentColor"
                   focusable={false}
                   height={22}
@@ -19360,7 +19360,7 @@ exports[`thème light Session de pratique 1`] = `
                     <RNSVGGroup
                       fill={
                         {
-                          "payload": 4284306068,
+                          "payload": 4284433604,
                           "type": 0,
                         }
                       }
@@ -19392,7 +19392,7 @@ exports[`thème light Session de pratique 1`] = `
                         "lineHeight": 22,
                       },
                       {
-                        "color": "#5d5294",
+                        "color": "#5f44c4",
                         "fontFamily": "Inter",
                         "fontWeight": "400",
                       },
@@ -19449,7 +19449,7 @@ exports[`thème light Session de pratique 1`] = `
                   "lineHeight": 30,
                 },
                 {
-                  "color": "#161826",
+                  "color": "#1e1547",
                   "fontFamily": "Inter-Medium",
                   "fontWeight": "500",
                 },
@@ -19494,7 +19494,7 @@ exports[`thème light Session de pratique 1`] = `
                 "overflow": "hidden",
               },
               {
-                "backgroundColor": "#fafbff",
+                "backgroundColor": "#ffffff",
               },
               {
                 "padding": 16,
@@ -19532,7 +19532,7 @@ exports[`thème light Session de pratique 1`] = `
                     "width": 20,
                   },
                   {
-                    "borderColor": "#d2cefd",
+                    "borderColor": "#d2c2ff",
                   },
                 ]
               }
@@ -19547,7 +19547,7 @@ exports[`thème light Session de pratique 1`] = `
                       "lineHeight": 14,
                     },
                     {
-                      "color": "#5d5294",
+                      "color": "#5f44c4",
                       "fontFamily": "Inter",
                       "fontWeight": "400",
                     },
@@ -19771,7 +19771,7 @@ exports[`thème light Session de pratique 1`] = `
                       "padding": 2,
                     },
                     {
-                      "backgroundColor": "#16182614",
+                      "backgroundColor": "#1e154714",
                       "height": 30,
                     },
                   ]
@@ -19830,7 +19830,7 @@ exports[`thème light Session de pratique 1`] = `
                           "lineHeight": 18,
                         },
                         {
-                          "color": "#161826",
+                          "color": "#1e1547",
                           "fontFamily": "Inter-Medium",
                           "fontWeight": "500",
                         },
@@ -20160,7 +20160,7 @@ exports[`thème light Session de pratique 1`] = `
                   },
                   {
                     "backgroundColor": "transparent",
-                    "borderColor": "#9184d9",
+                    "borderColor": "#8b6cf6",
                     "height": 42,
                     "opacity": 1,
                     "width": 42,
@@ -20175,7 +20175,7 @@ exports[`thème light Session de pratique 1`] = `
                 bbHeight={16}
                 bbWidth={16}
                 className="play-fill__svg-icon-phosphor"
-                color="#3e3566"
+                color="#3d2a8a"
                 fill="currentColor"
                 focusable={false}
                 height={16}
@@ -20220,7 +20220,7 @@ exports[`thème light Session de pratique 1`] = `
                   <RNSVGGroup
                     fill={
                       {
-                        "payload": 4282266982,
+                        "payload": 4282198666,
                         "type": 0,
                       }
                     }
@@ -20263,7 +20263,7 @@ exports[`thème light Session de pratique 1`] = `
               <View
                 style={
                   {
-                    "backgroundColor": "#9184d9",
+                    "backgroundColor": "#8b6cf6",
                     "height": "100%",
                     "width": "0%",
                   }
@@ -20306,7 +20306,7 @@ exports[`thème light Session de pratique 1`] = `
                 "overflow": "hidden",
               },
               {
-                "backgroundColor": "#fafbff",
+                "backgroundColor": "#ffffff",
               },
               {
                 "padding": 16,
@@ -20344,7 +20344,7 @@ exports[`thème light Session de pratique 1`] = `
                     "width": 20,
                   },
                   {
-                    "borderColor": "#d2cefd",
+                    "borderColor": "#d2c2ff",
                   },
                 ]
               }
@@ -20359,7 +20359,7 @@ exports[`thème light Session de pratique 1`] = `
                       "lineHeight": 14,
                     },
                     {
-                      "color": "#5d5294",
+                      "color": "#5f44c4",
                       "fontFamily": "Inter",
                       "fontWeight": "400",
                     },
@@ -20416,7 +20416,7 @@ exports[`thème light Session de pratique 1`] = `
                     },
                     {
                       "backgroundColor": "transparent",
-                      "borderColor": "rgba(22,24,38,0.16)",
+                      "borderColor": "rgba(30,21,71,0.16)",
                     },
                   ]
                 }
@@ -20432,7 +20432,7 @@ exports[`thème light Session de pratique 1`] = `
                     },
                     {
                       "backgroundColor": "transparent",
-                      "borderColor": "rgba(22,24,38,0.16)",
+                      "borderColor": "rgba(30,21,71,0.16)",
                     },
                   ]
                 }
@@ -20448,7 +20448,7 @@ exports[`thème light Session de pratique 1`] = `
                     },
                     {
                       "backgroundColor": "transparent",
-                      "borderColor": "rgba(22,24,38,0.16)",
+                      "borderColor": "rgba(30,21,71,0.16)",
                     },
                   ]
                 }
@@ -20464,7 +20464,7 @@ exports[`thème light Session de pratique 1`] = `
                     },
                     {
                       "backgroundColor": "transparent",
-                      "borderColor": "rgba(22,24,38,0.16)",
+                      "borderColor": "rgba(30,21,71,0.16)",
                     },
                   ]
                 }
@@ -20480,7 +20480,7 @@ exports[`thème light Session de pratique 1`] = `
                     },
                     {
                       "backgroundColor": "transparent",
-                      "borderColor": "rgba(22,24,38,0.16)",
+                      "borderColor": "rgba(30,21,71,0.16)",
                     },
                   ]
                 }
@@ -20538,7 +20538,7 @@ exports[`thème light Session de pratique 1`] = `
                   },
                   {
                     "backgroundColor": "transparent",
-                    "borderColor": "#9184d9",
+                    "borderColor": "#8b6cf6",
                     "height": 54,
                     "opacity": 1,
                     "width": 54,
@@ -20577,7 +20577,7 @@ exports[`thème light Session de pratique 1`] = `
                       "top": -1,
                     },
                     {
-                      "borderColor": "#9184d9",
+                      "borderColor": "#8b6cf6",
                     },
                   ]
                 }
@@ -20594,7 +20594,7 @@ exports[`thème light Session de pratique 1`] = `
                       "top": -1,
                     },
                     {
-                      "borderColor": "#9184d9",
+                      "borderColor": "#8b6cf6",
                     },
                     {
                       "opacity": 0.55,
@@ -20612,7 +20612,7 @@ exports[`thème light Session de pratique 1`] = `
                 bbHeight={20}
                 bbWidth={20}
                 className="microphone-fill__svg-icon-phosphor"
-                color="#3e3566"
+                color="#3d2a8a"
                 fill="currentColor"
                 focusable={false}
                 height={20}
@@ -20657,7 +20657,7 @@ exports[`thème light Session de pratique 1`] = `
                   <RNSVGGroup
                     fill={
                       {
-                        "payload": 4282266982,
+                        "payload": 4282198666,
                         "type": 0,
                       }
                     }

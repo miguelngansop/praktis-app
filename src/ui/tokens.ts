@@ -1,9 +1,23 @@
+import { alpha } from './color';
+
 /**
  * Tokens du design system Nocturne (design/nocturne.css) + thème clair de la maquette
- * (design/Echo.dc.html, bloc `[data-theme="light"]`). Toute couleur, espace, rayon ou ombre
+ * (design/Echo.dc.html, bloc `[data-theme="light"]`), recolorés avec l'identité Praktis
+ * (logo : indigo profond, dégradé lavande → violet). Toute couleur, espace, rayon ou ombre
  * de l'app vient d'ici.
  */
-import { alpha } from './color';
+
+/** Couleurs de marque, relevées sur le logo. */
+export const brand = {
+  /** Fond de l'icône. */
+  indigo: '#2a1a66',
+  /** Bas du dégradé du « P ». */
+  violet: '#7c5cf0',
+  /** Haut du dégradé du « P ». */
+  lavender: '#d8ccff',
+  /** Encre du mot-symbole. */
+  ink: '#2d1b5e',
+} as const;
 
 export type ThemeName = 'dark' | 'light';
 export type ThemePreference = ThemeName | 'system';
@@ -56,16 +70,17 @@ const darkNeutral: Ramp = {
   800: '#3f424d',
   900: '#292b31',
 };
+/** Rampe violette dérivée du dégradé du logo ; 900 = indigo de l'icône. */
 const darkAccent: Ramp = {
-  100: '#f5f4ff',
-  200: '#e7e5fe',
-  300: '#d2cefd',
-  400: '#b5abfc',
-  500: '#968ae0',
-  600: '#796cbf',
-  700: '#5d5294',
-  800: '#423a6a',
-  900: '#2b2741',
+  100: '#f4f0ff',
+  200: '#e6ddff',
+  300: '#d2c2ff',
+  400: '#b59cff',
+  500: '#9a7df8',
+  600: '#7c5cf0',
+  700: '#5f44c4',
+  800: '#43308e',
+  900: '#2a1a66',
 };
 const lightNeutral: Ramp = {
   100: '#292b31',
@@ -79,26 +94,27 @@ const lightNeutral: Ramp = {
   900: '#e4e7f5',
 };
 const lightAccent: Ramp = {
-  100: '#2b2741',
-  200: '#3e3566',
-  300: '#5d5294',
-  400: '#6f63b3',
-  500: '#968ae0',
-  600: '#b5abfc',
-  700: '#d2cefd',
-  800: '#e7e5fe',
-  900: '#f5f4ff',
+  100: '#2a1a66',
+  200: '#3d2a8a',
+  300: '#5f44c4',
+  400: '#6f52d8',
+  500: '#9a7df8',
+  600: '#b59cff',
+  700: '#d2c2ff',
+  800: '#e6ddff',
+  900: '#f4f0ff',
 };
 
-const ACCENT = '#9184d9';
+const ACCENT = '#8b6cf6';
 
 function build(name: ThemeName): Palette {
   const dark = name === 'dark';
-  const bg = dark ? '#161826' : '#eef0f8';
-  const text = dark ? '#e9e9ed' : '#161826';
+  // Fonds teintés indigo (sombre) et lavande (clair), dans la continuité de l'icône.
+  const bg = dark ? '#151030' : '#f3f0ff';
+  const text = dark ? '#ece9fa' : '#1e1547';
   return {
     bg,
-    surface: dark ? '#232532' : '#fafbff',
+    surface: dark ? '#211a45' : '#ffffff',
     text,
     accent: ACCENT,
     divider: alpha(text, dark ? 0.16 : 0.12),

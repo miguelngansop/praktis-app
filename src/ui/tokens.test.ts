@@ -1,11 +1,12 @@
-import { feelingColor, palettes } from './tokens';
+import { brand, feelingColor, palettes } from './tokens';
 
 describe('tokens', () => {
   it('expose les deux thèmes avec les fondamentaux Nocturne', () => {
-    expect(palettes.dark.bg).toBe('#161826');
-    expect(palettes.dark.accent).toBe('#9184d9');
-    expect(palettes.light.bg).toBe('#eef0f8');
-    expect(palettes.light.text).toBe('#161826');
+    expect(palettes.dark.bg).toBe('#151030');
+    expect(palettes.dark.accent).toBe('#8b6cf6');
+    expect(palettes.dark.accentRamp[900]).toBe(brand.indigo);
+    expect(palettes.light.bg).toBe('#f3f0ff');
+    expect(palettes.light.text).toBe('#1e1547');
   });
   it('feelingColor suit la maquette', () => {
     const p = palettes.dark;
