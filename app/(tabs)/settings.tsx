@@ -1,11 +1,3 @@
-import React from 'react';
+import { SettingsScreen } from '@/features/settings/SettingsScreen';
 
-import { Screen, Text, TitleRow } from '@/ui';
-
-export default function Placeholder() {
-  return (
-    <Screen header={<TitleRow title="settings" />} withTabBar>
-      <Text color="neutral500">Bientôt</Text>
-    </Screen>
-  );
-}
+export default SettingsScreen;

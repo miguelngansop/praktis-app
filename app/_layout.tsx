@@ -74,6 +74,7 @@ function App() {
               <Stack.Screen name="create/schedule" />
               <Stack.Screen name="practice/[exerciseId]" />
               <Stack.Screen name="exercise/[exerciseId]" />
+              <Stack.Screen name="privacy" />
             </Stack>
           </ToastProvider>
         </ThemeProvider>
