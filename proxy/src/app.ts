@@ -56,7 +56,7 @@ export function createApp({ claude, tts, limiter, log }: Deps) {
         log?.(`${path} error ${status} ${Date.now() - started}ms`);
         return c.json(
           { error: e instanceof Error ? e.message : 'Erreur' },
-          status as 429 | 500 | 502,
+          status as 429 | 500 | 502 | 503,
         );
       }
     });
@@ -96,7 +96,7 @@ export function createApp({ claude, tts, limiter, log }: Deps) {
       log?.(`/tts error ${status} ${Date.now() - started}ms`);
       return c.json(
         { error: e instanceof Error ? e.message : 'Erreur' },
-        status as 429 | 500 | 502,
+        status as 429 | 500 | 502 | 503,
       );
     }
   });
