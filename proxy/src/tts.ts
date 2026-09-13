@@ -1,0 +1,69 @@
+import OpenAI from 'openai';
+
+import { UpstreamError } from './claude.js';
+import type { TtsInput } from './schemas.js';
+
+/** Modèle TTS : gpt-4o-mini-tts accepte des `instructions` (ton, accent, rythme). */
+export const TTS_MODEL = 'gpt-4o-mini-tts';
+
+/** Voix OpenAI par genre demandé dans l'app. */
+export const VOICE_BY_GENDER: Record<'female' | 'male' | 'custom', string> = {
+  female: 'nova',
+  male: 'onyx',
+  custom: 'alloy',
+};
+
+const LOCALE_HINTS: Record<string, string> = {
+  'en-US': 'accent américain',
+  'en-GB': 'accent britannique',
+  'en-CA': 'accent canadien',
+  'fr-FR': 'accent de France',
+  'fr-CA': 'accent québécois',
+  'fr-BE': 'accent belge',
+  'es-ES': "accent d'Espagne",
+  'es-MX': 'accent mexicain',
+  'es-AR': 'accent argentin',
+  'pt-PT': 'accent portugais du Portugal',
+  'pt-BR': 'accent brésilien',
+  'de-DE': "accent d'Allemagne",
+  'de-AT': 'accent autrichien',
+  'de-CH': 'accent suisse',
+};
+
+/** Instructions de rendu : langue/accent, rythme pédagogique, description libre de la voix. */
+export function buildInstructions(input: TtsInput): string {
+  const parts = [
+    `Parle en ${input.language} avec un ${LOCALE_HINTS[input.accent] ?? `accent ${input.accent}`}.`,
+    'Articule clairement, à un rythme naturel mais posé : le texte sert de modèle à répéter par une personne qui apprend la langue.',
+    'Ne lis pas les crochets : un texte entre crochets est un espace à remplir, prononce-le comme un mot ordinaire.',
+  ];
+  if (input.voiceHint?.trim()) parts.push(`Voix demandée : ${input.voiceHint.trim()}.`);
+  if (input.tone?.trim()) parts.push(`Ton : ${input.tone.trim()}.`);
+  return parts.join(' ');
+}
+
+export function createTts(client: OpenAI = new OpenAI()) {
+  return {
+    /** Renvoie l'audio MP3 du texte. */
+    async synthesize(input: TtsInput): Promise<ArrayBuffer> {
+      try {
+        const res = await client.audio.speech.create({
+          model: TTS_MODEL,
+          voice: VOICE_BY_GENDER[input.voice],
+          input: input.text,
+          instructions: buildInstructions(input),
+          response_format: 'mp3',
+        });
+        return await res.arrayBuffer();
+      } catch (e) {
+        if (e instanceof OpenAI.RateLimitError)
+          throw new UpstreamError(429, 'Service voix saturé, réessaie dans un instant');
+        if (e instanceof OpenAI.APIError)
+          throw new UpstreamError(502, `Voix indisponible (${e.status})`);
+        throw new UpstreamError(502, 'Voix indisponible');
+      }
+    },
+  };
+}
+
+export type TtsService = ReturnType<typeof createTts>;

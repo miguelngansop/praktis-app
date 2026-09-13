@@ -24,7 +24,10 @@ export class File {
   delete() {
     files.delete(this.uri);
   }
-  move(dest: File) {
+  write(content: string | Uint8Array) {
+    files.set(this.uri, typeof content === 'string' ? content.length : content.byteLength);
+  }
+  async move(dest: File) {
     files.set(dest.uri, files.get(this.uri) ?? 0);
     files.delete(this.uri);
     this.uri = dest.uri;

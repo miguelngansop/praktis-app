@@ -57,7 +57,7 @@ export function usePracticeSession(exerciseId: string) {
     let audioPath: string | null = null;
     if (exercise.keepRecordings) {
       try {
-        audioPath = storeTake(result.uri, session.id, index);
+        audioPath = await storeTake(result.uri, session.id, index);
       } catch (e) {
         log.error(e, { where: 'storeTake' });
         audioPath = null;

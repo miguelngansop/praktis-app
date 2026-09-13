@@ -1,10 +1,11 @@
 import { useRouter } from 'expo-router';
-import { Check, Play } from 'phosphor-react-native';
+import { Check, Pause, Play } from 'phosphor-react-native';
 import React, { useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 
 import { isAiMocked } from '@/ai';
-import { pickVoice, recordingsSize, useTts } from '@/audio';
+import { recordingsSize } from '@/audio';
+import { useModelPlayback } from '@/features/model/useModelPlayback';
 import { VOICES, type Voice } from '@/db/schema';
 import { resyncNotifications } from '@/features/notifications';
 import { t } from '@/i18n';
@@ -34,7 +35,7 @@ export function SettingsScreen() {
   const router = useRouter();
   const { palette, setPreference, preference } = useTheme();
   const { settings, update } = useSettings();
-  const tts = useTts();
+  const sample = useModelPlayback(t('settings.sampleText'));
   const [sheet, setSheet] = useState<Sheet>(null);
 
   const lang = languageByCode(settings.targetLanguage);
@@ -50,15 +51,6 @@ export function SettingsScreen() {
     language: lang.label,
     accent: accentLabel(settings.targetLanguage, settings.accent),
   });
-
-  const playSample = async () => {
-    if (tts.speaking) {
-      tts.stop();
-      return;
-    }
-    const voiceId = await pickVoice(settings.accent, settings.voice);
-    tts.speak(t('settings.sampleText'), { language: settings.accent, voiceId });
-  };
 
   const sizeMb = recordingsSize() / 1_000_000;
 
@@ -99,14 +91,20 @@ export function SettingsScreen() {
             variant="filled"
             size={44}
             accessibilityLabel={t('settings.listenSample')}
-            onPress={playSample}
-            icon={<Play size={15} weight="fill" color={palette.accentRamp[100]} />}
+            onPress={sample.toggle}
+            icon={
+              sample.playing ? (
+                <Pause size={15} weight="fill" color={palette.accentRamp[100]} />
+              ) : (
+                <Play size={15} weight="fill" color={palette.accentRamp[100]} />
+              )
+            }
             style={{ backgroundColor: palette.primaryFill, shadowOpacity: 0, elevation: 0 }}
           />
           <View style={{ gap: 2, flex: 1 }}>
             <Text variant="body15">{t('settings.listenSample')}</Text>
             <Text variant="caption12" color="neutral500">
-              {voiceSummary}
+              {sample.loading ? t('settings.sampleLoading') : voiceSummary}
             </Text>
           </View>
         </ListCard>

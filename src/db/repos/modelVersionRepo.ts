@@ -47,6 +47,11 @@ export function makeModelVersionRepo(db: Db, deps: RepoDeps) {
       return db.select().from(modelVersions).where(eq(modelVersions.id, id)).get()!;
     },
 
+    /** Mémorise le chemin de l'audio synthétisé (cache TTS) d'une version. */
+    setAudioPath(versionId: string, audioPath: string | null): void {
+      db.update(modelVersions).set({ audioPath }).where(eq(modelVersions.id, versionId)).run();
+    },
+
     setCurrent(exerciseId: string, versionId: string): void {
       db.update(exercises)
         .set({ currentVersionId: versionId, updatedAt: deps.now() })

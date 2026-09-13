@@ -18,7 +18,7 @@ Pour générer, reformuler ou modifier un modèle, le **texte** de ton contexte 
 - journalise uniquement la route appelée, la latence et le code d'erreur ;
 - reçoit un identifiant d'appareil anonyme (généré aléatoirement à l'installation) servant uniquement à limiter le nombre d'appels par jour.
 
-La synthèse vocale et la transcription utilisent les services natifs de ton téléphone ; selon le système et la langue, ils peuvent s'exécuter sur l'appareil ou via les serveurs d'Apple ou de Google, dans les conditions de ces plateformes.
+Pour lire le modèle à voix haute, le **texte du modèle** est envoyé, par le même relais, à l'API de synthèse vocale d'OpenAI ; l'audio reçu est conservé sur ton téléphone pour ne pas être régénéré. La transcription de ta dictée utilise la reconnaissance vocale native du téléphone ; selon le système et la langue, elle peut s'exécuter sur l'appareil ou via les serveurs d'Apple ou de Google.
 
 ## Permissions
 

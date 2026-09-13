@@ -1,15 +1,24 @@
-import { useCallback, useEffect, useState } from 'react';
+import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
+import { useEffect, useRef, useState } from 'react';
 
-import { estimateDurationSec, pickVoice, useTts } from '@/audio';
+import { getTtsClient, type AiError, type TtsInput } from '@/ai';
+import { ensureTtsAudio, estimateDurationSec, fileFor, wordIndexAtTime } from '@/audio';
 import { useSettings } from '@/features/settings/useSettings';
 import { t } from '@/i18n';
-import { accentLabel } from '@/lib/languages';
+import { accentLabel, languageByCode } from '@/lib/languages';
+import { log } from '@/lib/log';
+import { appVersion } from '@/lib/version';
 
 export const SPEEDS = [0.75, 1, 1.25] as const;
 export type Speed = (typeof SPEEDS)[number];
 
 export interface ModelPlayback {
   playing: boolean;
+  /** Audio en cours de synthèse / téléchargement. */
+  loading: boolean;
+  /** Aucun audio disponible (mode démo ou erreur) : la lecture est simulée, sans son. */
+  simulated: boolean;
+  error: AiError | Error | null;
   wordIndex: number;
   /** 0–1 */
   progress: number;
@@ -21,41 +30,154 @@ export interface ModelPlayback {
   stop: () => void;
   restart: () => void;
   cycleSpeed: () => void;
+  retry: () => void;
 }
 
-/** Lecture TTS d'un modèle avec mot courant, vitesse et voix issues des réglages. */
+const SIM_TICK_MS = 100;
+
+/**
+ * Lecture d'un modèle avec la voix OpenAI (via le proxy) : l'audio est synthétisé au premier
+ * play, mis en cache sur disque, puis lu avec expo-audio ; le mot courant est déduit de la
+ * position. Sans audio (mode démo ou erreur), la lecture est simulée par estimation temporelle.
+ */
 export function useModelPlayback(text: string, accentOverride?: string): ModelPlayback {
   const { settings } = useSettings();
-  const tts = useTts();
-  const [speed, setSpeed] = useState<Speed>(1);
-  const [voiceId, setVoiceId] = useState<string | undefined>(undefined);
   const accent = accentOverride ?? settings.accent;
+  const [speed, setSpeed] = useState<Speed>(1);
+  const [audioPath, setAudioPath] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [simulated, setSimulated] = useState(false);
+  const [error, setError] = useState<AiError | Error | null>(null);
 
-  useEffect(() => {
-    let alive = true;
-    void pickVoice(accent, settings.voice).then((id) => {
-      if (alive) setVoiceId(id);
-    });
-    return () => {
-      alive = false;
-    };
-  }, [accent, settings.voice]);
+  const player = useAudioPlayer(audioPath ? { uri: fileFor(audioPath).uri } : null);
+  const status = useAudioPlayerStatus(player);
+  const pendingPlay = useRef(false);
 
-  const durationSec = estimateDurationSec(text, speed);
+  // Simulation (mode démo) : position avancée par minuterie.
+  const [simPos, setSimPos] = useState(0);
+  const [simPlaying, setSimPlaying] = useState(false);
+  const simTimer = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const play = useCallback(
-    () => tts.speak(text, { language: accent, voiceId, rate: speed }),
-    [accent, speed, text, tts, voiceId],
+  const estDuration = estimateDurationSec(text, speed);
+
+  function stopSim() {
+    if (simTimer.current) clearInterval(simTimer.current);
+    simTimer.current = null;
+    setSimPlaying(false);
+  }
+
+  function startSim() {
+    stopSim();
+    setSimPos(0);
+    setSimPlaying(true);
+    const started = Date.now();
+    simTimer.current = setInterval(() => {
+      const pos = (Date.now() - started) / 1000;
+      if (pos >= estDuration) {
+        setSimPos(estDuration);
+        stopSim();
+      } else setSimPos(pos);
+    }, SIM_TICK_MS);
+  }
+
+  useEffect(
+    () => () => {
+      if (simTimer.current) clearInterval(simTimer.current);
+    },
+    [],
   );
-  const toggle = useCallback(() => (tts.speaking ? tts.stop() : play()), [play, tts]);
-  const restart = useCallback(() => {
-    tts.stop();
-    play();
-  }, [play, tts]);
-  const cycleSpeed = useCallback(() => {
-    tts.stop();
+
+  // Dès que le lecteur a chargé l'audio demandé, on lance la lecture (ref : pas de setState ici).
+  useEffect(() => {
+    if (pendingPlay.current && audioPath && status.isLoaded) {
+      pendingPlay.current = false;
+      void setAudioModeAsync({ playsInSilentMode: true });
+      player.setPlaybackRate(speed, 'high');
+      player.play();
+    }
+  }, [audioPath, status.isLoaded, player, speed]);
+
+  const realPlaying = !!audioPath && status.playing;
+  const playing = realPlaying || simPlaying;
+  const durationSec = audioPath && status.duration > 0 ? status.duration / speed : estDuration;
+  const positionSec = audioPath ? status.currentTime / speed : simPos;
+  const progress = durationSec > 0 ? Math.min(1, positionSec / durationSec) : 0;
+  const finished = audioPath
+    ? status.didJustFinish || (status.duration > 0 && status.currentTime >= status.duration - 0.05)
+    : simPos >= estDuration;
+
+  async function synthesize(): Promise<string | null> {
+    const input: TtsInput = {
+      text,
+      language: languageByCode(settings.targetLanguage).label.toLowerCase(),
+      accent,
+      voice: settings.voice,
+      voiceHint: settings.voice === 'custom' ? (settings.voiceCustom ?? undefined) : undefined,
+    };
+    setLoading(true);
+    setError(null);
+    try {
+      const client = getTtsClient({ deviceId: settings.deviceId, appVersion: appVersion() });
+      return await ensureTtsAudio(client, input);
+    } catch (e) {
+      log.error(e, { where: 'tts' });
+      setError(e as Error);
+      return null;
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function stop() {
+    pendingPlay.current = false;
+    if (audioPath) player.pause();
+    stopSim();
+  }
+
+  async function play() {
+    if (loading) return;
+    if (audioPath && status.isLoaded) {
+      if (finished) await player.seekTo(0);
+      player.setPlaybackRate(speed, 'high');
+      player.play();
+      return;
+    }
+    if (simulated) {
+      startSim();
+      return;
+    }
+    const path = await synthesize();
+    if (path) {
+      pendingPlay.current = true;
+      setAudioPath(path);
+    } else {
+      setSimulated(true);
+      startSim();
+    }
+  }
+
+  function toggle() {
+    if (playing) stop();
+    else void play();
+  }
+
+  function restart() {
+    if (audioPath && status.isLoaded) {
+      void player.seekTo(0).then(() => player.play());
+    } else void play();
+  }
+
+  function cycleSpeed() {
+    stop();
     setSpeed((s) => SPEEDS[(SPEEDS.indexOf(s) + 1) % SPEEDS.length]!);
-  }, [tts]);
+  }
+
+  function retry() {
+    stop();
+    setSimulated(false);
+    setAudioPath(null);
+    void play();
+  }
 
   const voiceName =
     settings.voice === 'custom'
@@ -65,16 +187,20 @@ export function useModelPlayback(text: string, accentOverride?: string): ModelPl
       : `voix ${t(`settings.voices.${settings.voice}`).toLowerCase()}`;
 
   return {
-    playing: tts.speaking,
-    wordIndex: tts.wordIndex,
-    progress: tts.progress,
-    positionSec: Math.round(tts.progress * durationSec),
-    durationSec,
+    playing,
+    loading,
+    simulated,
+    error,
+    wordIndex: playing || finished ? wordIndexAtTime(text, positionSec, durationSec) : -1,
+    progress,
+    positionSec: Math.round(positionSec),
+    durationSec: Math.round(durationSec),
     speed,
     voiceLabel: `${voiceName} · ${accentLabel(settings.targetLanguage, accent)}`,
     toggle,
-    stop: tts.stop,
+    stop,
     restart,
     cycleSpeed,
+    retry,
   };
 }

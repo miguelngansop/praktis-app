@@ -1,8 +1,9 @@
 import { meteringToLevel } from './recorder';
 import { mergeTranscript } from './stt';
-import { countWords, estimateDurationSec, guessGender, wordIndexAtChar } from './tts';
+import { countWords, estimateDurationSec, wordIndexAtTime } from './text';
+import { ensureTtsAudio, ttsCacheKey, ttsRelativePath } from './ttsCache';
 
-describe('tts helpers', () => {
+describe('text helpers', () => {
   it('estimateDurationSec ≈ 2,5 mots/s, ajusté par la vitesse', () => {
     const text = 'mot '.repeat(75);
     expect(countWords(text)).toBe(75);
@@ -10,32 +11,39 @@ describe('tts helpers', () => {
     expect(estimateDurationSec(text, 1.25)).toBe(24);
     expect(estimateDurationSec('', 1)).toBe(1);
   });
-  it('wordIndexAtChar', () => {
-    const t = 'Bonjour, je suis Miguel.';
-    expect(wordIndexAtChar(t, 0)).toBe(0);
-    expect(wordIndexAtChar(t, 9)).toBe(1);
-    expect(wordIndexAtChar(t, 17)).toBe(3);
+  it('wordIndexAtTime répartit les mots sur la durée', () => {
+    const t = 'un deux trois quatre';
+    expect(wordIndexAtTime(t, 0, 4)).toBe(-1);
+    expect(wordIndexAtTime(t, 1, 4)).toBe(1);
+    expect(wordIndexAtTime(t, 3.9, 4)).toBe(3);
+    expect(wordIndexAtTime(t, 10, 4)).toBe(3);
+    expect(wordIndexAtTime('', 1, 4)).toBe(-1);
   });
-  it('guessGender via le nom de la voix', () => {
-    expect(
-      guessGender({
-        identifier: 'com.apple.voice.compact.en-US.Samantha',
-        name: 'Samantha',
-        language: 'en-US',
-        quality: 'Default',
-      }),
-    ).toBe('female');
-    expect(
-      guessGender({
-        identifier: 'com.apple.voice.compact.en-GB.Daniel',
-        name: 'Daniel',
-        language: 'en-GB',
-        quality: 'Default',
-      }),
-    ).toBe('male');
-    expect(
-      guessGender({ identifier: 'x', name: 'Voice 3', language: 'ja-JP', quality: 'Default' }),
-    ).toBe('custom');
+});
+
+describe('cache TTS', () => {
+  const input = { text: 'Hello.', language: 'anglais', accent: 'en-US', voice: 'female' as const };
+
+  it('clé stable, dépendante de la voix', async () => {
+    const a = await ttsCacheKey(input);
+    expect(a).toBe(await ttsCacheKey({ ...input }));
+    expect(a).not.toBe(await ttsCacheKey({ ...input, voice: 'male' }));
+    expect(ttsRelativePath(a)).toBe(`tts/${a}.mp3`);
+  });
+
+  it('synthétise une fois puis relit le cache', async () => {
+    const synthesize = jest.fn(async () => new Uint8Array([1, 2, 3]).buffer as ArrayBuffer);
+    const client = { synthesize };
+    const p1 = await ensureTtsAudio(client, input);
+    const p2 = await ensureTtsAudio(client, input);
+    expect(p1).toMatch(/^tts\/.+\.mp3$/);
+    expect(p2).toBe(p1);
+    expect(synthesize).toHaveBeenCalledTimes(1);
+  });
+
+  it('renvoie null sans audio (mode démo)', async () => {
+    const client = { synthesize: async () => new ArrayBuffer(0) };
+    expect(await ensureTtsAudio(client, { ...input, text: 'Autre.' })).toBeNull();
   });
 });
 

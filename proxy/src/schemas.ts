@@ -24,6 +24,16 @@ export const modifyModelInput = z.object({
   targetSeconds: z.number().int().min(5).max(90).optional(),
 });
 
+export const ttsInput = z.object({
+  text: z.string().trim().min(1).max(4096),
+  /** Nom de la langue en clair (« anglais ») ou code ; sert aux instructions. */
+  language: z.string().min(2).max(20),
+  accent: z.string().min(2).max(20),
+  voice: z.enum(['female', 'male', 'custom']),
+  voiceHint: z.string().max(200).optional(),
+  tone: z.string().max(200).optional(),
+});
+
 /** Sorties structurées demandées à Claude. */
 export const polishContextOutput = z.object({
   context: z.string().describe('Le contexte reformulé, 1 à 2 phrases.'),
@@ -48,3 +58,4 @@ export const modifyModelOutput = z.object({
 export type PolishContextInput = z.infer<typeof polishContextInput>;
 export type GenerateModelInput = z.infer<typeof generateModelInput>;
 export type ModifyModelInput = z.infer<typeof modifyModelInput>;
+export type TtsInput = z.infer<typeof ttsInput>;

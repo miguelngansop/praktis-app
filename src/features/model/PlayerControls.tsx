@@ -1,8 +1,9 @@
 import { ArrowCounterClockwise, Pause, Play } from 'phosphor-react-native';
 import React from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
 import { durationLabel } from '@/db';
+import { t } from '@/i18n';
 import { IconButton, Text, useTheme } from '@/ui';
 
 import type { ModelPlayback } from './useModelPlayback';
@@ -59,8 +60,11 @@ export function PlayerControls({ pb }: { pb: ModelPlayback }) {
         size={52}
         accessibilityLabel={pb.playing ? 'Pause' : 'Écouter'}
         onPress={pb.toggle}
+        disabled={pb.loading}
         icon={
-          pb.playing ? (
+          pb.loading ? (
+            <ActivityIndicator color={palette.accentRamp[200]} />
+          ) : pb.playing ? (
             <Pause size={19} weight="fill" color={palette.accentRamp[200]} />
           ) : (
             <Play size={19} weight="fill" color={palette.accentRamp[200]} />
@@ -84,8 +88,17 @@ export function PlayerControls({ pb }: { pb: ModelPlayback }) {
           {`${pb.speed}×`}
         </Text>
       </Pressable>
-      <Text variant="caption11" color="neutral600" style={{ marginLeft: 'auto' }} numberOfLines={1}>
-        {pb.voiceLabel}
+      <Text
+        variant="caption11"
+        color="neutral600"
+        style={{ marginLeft: 'auto', flexShrink: 1 }}
+        numberOfLines={1}
+      >
+        {pb.loading
+          ? t('create.voiceLoading')
+          : pb.simulated
+            ? t('create.voiceUnavailable')
+            : pb.voiceLabel}
       </Text>
     </View>
   );

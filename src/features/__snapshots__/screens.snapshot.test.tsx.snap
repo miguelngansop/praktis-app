@@ -8425,7 +8425,7 @@ exports[`thème dark Réglages 1`] = `
                     ]
                   }
                 >
-                  IA : mode démo (aucun réseau)
+                  IA et voix : mode démo (aucun réseau, lecture silencieuse)
                 </Text>
               </View>
             </View>
@@ -19195,7 +19195,7 @@ exports[`thème light Réglages 1`] = `
                     ]
                   }
                 >
-                  IA : mode démo (aucun réseau)
+                  IA et voix : mode démo (aucun réseau, lecture silencieuse)
                 </Text>
               </View>
             </View>

@@ -173,7 +173,7 @@ Scripts utiles :
 La clé Claude ne quitte jamais le serveur. Voir [proxy/README.md](proxy/README.md).
 
 ```bash
-cd proxy && cp .env.example .env   # ANTHROPIC_API_KEY
+cd proxy && cp .env.example .env   # ANTHROPIC_API_KEY + OPENAI_API_KEY
 npm install && npm run dev         # http://localhost:8787
 ```
 
@@ -183,9 +183,10 @@ Puis, dans `.env` de l'app : `EXPO_PUBLIC_AI_PROXY_URL=http://<ip-locale>:8787`.
 
 | Variable | Où | Rôle |
 | --- | --- | --- |
-| `EXPO_PUBLIC_AI_PROXY_URL` | app | URL du proxy ; vide → `MockAiClient` (mode démo, sans réseau) |
+| `EXPO_PUBLIC_AI_PROXY_URL` | app | URL du proxy ; vide → IA simulée et lecture du modèle silencieuse (mode démo) |
 | `EXPO_PUBLIC_SENTRY_DSN` | app | Si renseignée, brancher un rapporteur via `setErrorReporter` dans `app/_layout.tsx` (`src/lib/log.ts`) |
-| `ANTHROPIC_API_KEY` | proxy | Clé Claude |
+| `ANTHROPIC_API_KEY` | proxy | Clé Claude (texte) |
+| `OPENAI_API_KEY` | proxy | Clé OpenAI (voix) |
 | `DAILY_QUOTA` | proxy | Générations par appareil et par jour (défaut 50) |
 
 ## 8. Structure du code
@@ -200,7 +201,7 @@ app/                        Expo Router (fichiers = routes)
   privacy.tsx
 src/
   ai/                       AiClient (HTTP vers le proxy) + MockAiClient
-  audio/                    recorder, player, tts, stt, storage (fichiers)
+  audio/                    recorder, player, stt, ttsCache (audio OpenAI en cache), storage
   db/                       schema Drizzle, migrations, repos, selectors, useLive
   features/                 écrans et hooks par domaine (home, create, practice, history, settings)
   i18n/fr.ts                toutes les chaînes visibles
@@ -224,7 +225,8 @@ Détail dans [docs/PRD.md](docs/PRD.md) §7–8 ; écarts d'implémentation dans
 | App mobile | Expo SDK 57 / React Native + TypeScript strict, Expo Router — iOS d'abord, Android ensuite |
 | BD embarquée | SQLite (`expo-sqlite`) + Drizzle ORM, migrations versionnées ; audio sur disque, chemins en BD |
 | Génération / modification du modèle | Claude API (Haiku 4.5 · Sonnet 5) via un mini-proxy Hono (aucune clé dans l'app) |
-| Synthèse vocale / transcription | TTS et STT natifs du téléphone en v1 ; provider cloud branchable en v2 |
+| Synthèse vocale | OpenAI `gpt-4o-mini-tts` via le proxy (`/tts`), audio mis en cache sur l'appareil ; pas de voix native |
+| Transcription (dictée) | Reconnaissance vocale native du téléphone |
 | Comptes | Aucun compte en v1, tout est local et privé ([docs/PRIVACY.md](docs/PRIVACY.md)) |
 | Rappels | Notifications locales quotidiennes, une par créneau horaire, réconciliées au démarrage |
 | Monétisation | Gratuit en v1, freemium prévu plus tard |

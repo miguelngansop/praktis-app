@@ -20,13 +20,17 @@ export function fileFor(relativePath: string): File {
 }
 
 /** Déplace un enregistrement temporaire vers son emplacement définitif ; renvoie le chemin relatif. */
-export function storeTake(tempUri: string, sessionId: string, index: number): string {
+export async function storeTake(
+  tempUri: string,
+  sessionId: string,
+  index: number,
+): Promise<string> {
   const rel = takeRelativePath(sessionId, index);
   const dir = new Directory(Paths.document, ROOT, sessionId);
   if (!dir.exists) dir.create({ intermediates: true });
   const dest = new File(Paths.document, rel);
   if (dest.exists) dest.delete();
-  new File(tempUri).move(dest);
+  await new File(tempUri).move(dest);
   return rel;
 }
 
@@ -42,10 +46,8 @@ export async function purgeAudioFiles(relativePaths: string[]): Promise<void> {
   }
 }
 
-/** Taille totale des enregistrements en octets. */
+/** Taille totale des enregistrements et des audios de modèles, en octets. */
 export function recordingsSize(): number {
-  const dir = new Directory(Paths.document, ROOT);
-  if (!dir.exists) return 0;
   let total = 0;
   const walk = (d: Directory) => {
     for (const entry of d.list()) {
@@ -53,6 +55,9 @@ export function recordingsSize(): number {
       else total += entry.size ?? 0;
     }
   };
-  walk(dir);
+  for (const name of [ROOT, 'tts']) {
+    const dir = new Directory(Paths.document, name);
+    if (dir.exists) walk(dir);
+  }
   return total;
 }

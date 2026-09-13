@@ -9,7 +9,7 @@ module.exports = {
     '^@/(.*)$': '<rootDir>/src/$1',
     // Modules natifs sans implémentation JS en test.
     '^expo-audio$': '<rootDir>/src/test/mocks/expo-audio.ts',
-    '^expo-speech$': '<rootDir>/src/test/mocks/expo-speech.ts',
+    '^expo-crypto$': '<rootDir>/src/test/mocks/expo-crypto.ts',
     '^expo-speech-recognition$': '<rootDir>/src/test/mocks/expo-speech-recognition.ts',
     '^expo-notifications$': '<rootDir>/src/test/mocks/expo-notifications.ts',
     '^expo-file-system$': '<rootDir>/src/test/mocks/expo-file-system.ts',

@@ -5,6 +5,7 @@ import { UpstreamError, type ClaudeService } from './claude.js';
 import { estimateSeconds } from './prompts/index.js';
 import { createRateLimiter } from './rateLimit.js';
 import { generateModelOutput } from './schemas.js';
+import { buildInstructions, type TtsService } from './tts.js';
 
 const fakeClaude: ClaudeService = {
   polishContext: async () => ({ context: 'Pitch de 30 s' }),
@@ -18,6 +19,10 @@ const fakeClaude: ClaudeService = {
   modifyModel: async () => {
     throw new UpstreamError(502, 'IA indisponible');
   },
+};
+
+const fakeTts: TtsService = {
+  synthesize: async () => new TextEncoder().encode('ID3fake-mp3').buffer as ArrayBuffer,
 };
 
 function post(
@@ -34,7 +39,7 @@ function post(
 }
 
 describe('proxy', () => {
-  const app = createApp({ claude: fakeClaude, limiter: createRateLimiter(2) });
+  const app = createApp({ claude: fakeClaude, tts: fakeTts, limiter: createRateLimiter(2) });
 
   it('health', async () => {
     const r = await app.request('/health');
@@ -80,7 +85,7 @@ describe('proxy', () => {
   });
 
   it('mappe une erreur amont', async () => {
-    const fresh = createApp({ claude: fakeClaude, limiter: createRateLimiter(10) });
+    const fresh = createApp({ claude: fakeClaude, tts: fakeTts, limiter: createRateLimiter(10) });
     const r = await post(fresh, '/modify-model', {
       text: 'a',
       instruction: 'b',
@@ -88,6 +93,47 @@ describe('proxy', () => {
       accent: 'en-US',
     });
     expect(r.status).toBe(502);
+  });
+});
+
+describe('tts', () => {
+  const app = createApp({ claude: fakeClaude, tts: fakeTts, limiter: createRateLimiter(10) });
+
+  it('renvoie un MP3 binaire', async () => {
+    const r = await post(app, '/tts', {
+      text: 'Hello.',
+      language: 'anglais',
+      accent: 'en-US',
+      voice: 'female',
+    });
+    expect(r.status).toBe(200);
+    expect(r.headers.get('content-type')).toBe('audio/mpeg');
+    expect(new TextDecoder().decode(await r.arrayBuffer())).toBe('ID3fake-mp3');
+  });
+
+  it('valide la voix', async () => {
+    const r = await post(app, '/tts', {
+      text: 'Hello.',
+      language: 'anglais',
+      accent: 'en-US',
+      voice: 'robot',
+    });
+    expect(r.status).toBe(422);
+  });
+
+  it('construit des instructions avec accent et voix personnalisée', () => {
+    const s = buildInstructions({
+      text: 'x',
+      language: 'anglais',
+      accent: 'en-GB',
+      voice: 'custom',
+      voiceHint: 'grave et posée',
+    });
+    expect(s).toMatch(/accent britannique/);
+    expect(s).toMatch(/grave et posée/);
+    expect(
+      buildInstructions({ text: 'x', language: 'japonais', accent: 'ja-JP', voice: 'female' }),
+    ).toMatch(/accent ja-JP/);
   });
 });
 
