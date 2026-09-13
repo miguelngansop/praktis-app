@@ -61,7 +61,7 @@ export function ModelScreen() {
       flow.setGenerated(out);
       setPhase('idle');
     } catch (e) {
-      log.error(e, { where: 'generateModel' });
+      (e instanceof AiError ? log.handled : log.error)(e, { where: 'generateModel' });
       setError(e as Error);
       setPhase('error');
     }
@@ -93,7 +93,7 @@ export function ModelScreen() {
       flow.addModified(out, instruction);
       setPhase('idle');
     } catch (e) {
-      log.error(e, { where: 'modifyModel' });
+      (e instanceof AiError ? log.handled : log.error)(e, { where: 'modifyModel' });
       setError(e as Error);
       setPhase('error');
     }

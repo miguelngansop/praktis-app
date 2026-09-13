@@ -3,6 +3,7 @@ import { Check, Keyboard, PencilSimple, Sparkle } from 'phosphor-react-native';
 import React, { useEffect, useState } from 'react';
 import { KeyboardAvoidingView, Platform, StyleSheet, TextInput, View } from 'react-native';
 
+import { AiError } from '@/ai';
 import { useStt } from '@/audio';
 import { durationLabel } from '@/db';
 import { useAi } from '@/features/ai';
@@ -103,7 +104,7 @@ export function ContextScreen() {
         flow.setPolished(out.context.trim());
       }
     } catch (e) {
-      log.error(e, { where: 'polishContext' });
+      (e instanceof AiError ? log.handled : log.error)(e, { where: 'polishContext' });
       flash(t('create.aiError_server'));
     } finally {
       setPolishing(false);

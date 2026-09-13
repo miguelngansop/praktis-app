@@ -1,7 +1,7 @@
 import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import { useEffect, useRef, useState } from 'react';
 
-import { getTtsClient, type AiError, type TtsInput } from '@/ai';
+import { AiError, getTtsClient, type TtsInput } from '@/ai';
 import { ensureTtsAudio, estimateDurationSec, fileFor, wordIndexAtTime } from '@/audio';
 import { useSettings } from '@/features/settings/useSettings';
 import { t } from '@/i18n';
@@ -120,7 +120,7 @@ export function useModelPlayback(text: string, accentOverride?: string): ModelPl
       const client = getTtsClient({ deviceId: settings.deviceId, appVersion: appVersion() });
       return await ensureTtsAudio(client, input);
     } catch (e) {
-      log.error(e, { where: 'tts' });
+      (e instanceof AiError ? log.handled : log.error)(e, { where: 'tts' });
       setError(e as Error);
       return null;
     } finally {

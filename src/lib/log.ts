@@ -23,6 +23,15 @@ export const log = {
     console.warn(message, context ?? '');
     reporter?.captureMessage(message, context);
   },
+  /**
+   * Erreur attendue et déjà gérée par l'UI (IA indisponible, quota, réseau…) : avertissement
+   * sans LogBox rouge en dev, message (pas d'exception) côté rapporteur.
+   */
+  handled(error: unknown, context?: Record<string, unknown>): void {
+    const message = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+    console.warn(message, context ?? '');
+    reporter?.captureMessage(message, context);
+  },
   error(error: unknown, context?: Record<string, unknown>): void {
     console.error(error, context ?? '');
     reporter?.captureException(error, context);
