@@ -191,18 +191,27 @@ export const space = {
 
 export const radius = { sm: 4, md: 8, lg: 14, card: 16, sheet: 28, pill: 999 } as const;
 
+/**
+ * Plus Jakarta Sans : géométrique et arrondie, dans l'esprit du mot-symbole Praktis.
+ * Trois graisses chargées dans app/_layout.tsx ; les titres passent en semi-gras.
+ */
 export const font = {
-  /** Familles chargées dans app/_layout.tsx (Inter 400 et 500). */
-  family: { regular: 'Inter', medium: 'Inter-Medium' },
-  weight: { regular: '400', medium: '500' },
+  family: {
+    regular: 'PlusJakartaSans',
+    medium: 'PlusJakartaSans-Medium',
+    semibold: 'PlusJakartaSans-SemiBold',
+  },
+  weight: { regular: '400', medium: '500', semibold: '600' },
 } as const;
+
+export type FontWeight = keyof typeof font.family;
 
 /** Variantes de texte de la maquette (taille / interligne / lettrage). */
 export const type = {
-  title34: { fontSize: 34, lineHeight: 36, letterSpacing: -1.2, fontWeight: '500' },
-  title28: { fontSize: 28, lineHeight: 31, letterSpacing: -0.56, fontWeight: '500' },
-  title26: { fontSize: 26, lineHeight: 30, letterSpacing: -0.65, fontWeight: '500' },
-  title22: { fontSize: 22, lineHeight: 26, letterSpacing: -0.44, fontWeight: '500' },
+  title34: { fontSize: 34, lineHeight: 38, letterSpacing: -1.0, fontWeight: '600' },
+  title28: { fontSize: 28, lineHeight: 32, letterSpacing: -0.5, fontWeight: '600' },
+  title26: { fontSize: 26, lineHeight: 30, letterSpacing: -0.5, fontWeight: '600' },
+  title22: { fontSize: 22, lineHeight: 27, letterSpacing: -0.4, fontWeight: '600' },
   body18: { fontSize: 18, lineHeight: 29, letterSpacing: -0.18, fontWeight: '400' },
   body17: { fontSize: 17, lineHeight: 22, letterSpacing: 0, fontWeight: '400' },
   body15: { fontSize: 15, lineHeight: 21, letterSpacing: 0, fontWeight: '400' },

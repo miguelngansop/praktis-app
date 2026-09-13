@@ -1,6 +1,11 @@
 import '@/i18n';
 
-import { Inter_400Regular, Inter_500Medium, useFonts } from '@expo-google-fonts/inter';
+import {
+  PlusJakartaSans_400Regular,
+  PlusJakartaSans_500Medium,
+  PlusJakartaSans_600SemiBold,
+  useFonts,
+} from '@expo-google-fonts/plus-jakarta-sans';
 import * as Notifications from 'expo-notifications';
 import { Stack, useRouter } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -14,13 +19,17 @@ import { repos } from '@/db';
 import { useDatabaseReady } from '@/db/useDatabaseReady';
 import { resyncNotifications } from '@/features/notifications';
 import { configureNotifications, routeFromResponse } from '@/notifications';
-import { Splash, ThemeProvider, ToastProvider } from '@/ui';
+import { Splash, ThemeProvider, ToastProvider, useTheme } from '@/ui';
 
 void SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const { ready, error } = useDatabaseReady();
-  const [fontsLoaded] = useFonts({ Inter: Inter_400Regular, 'Inter-Medium': Inter_500Medium });
+  const [fontsLoaded] = useFonts({
+    PlusJakartaSans: PlusJakartaSans_400Regular,
+    'PlusJakartaSans-Medium': PlusJakartaSans_500Medium,
+    'PlusJakartaSans-SemiBold': PlusJakartaSans_600SemiBold,
+  });
 
   useEffect(() => {
     if (ready || error) void SplashScreen.hideAsync();
@@ -66,7 +75,7 @@ function App() {
           onChange={(theme) => repos.settings.update({ theme })}
         >
           <ToastProvider>
-            <StatusBar style="auto" />
+            <ThemedStatusBar />
             <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right' }}>
               <Stack.Screen name="(tabs)" />
               <Stack.Screen name="create/context" options={{ animation: 'slide_from_bottom' }} />
@@ -81,4 +90,10 @@ function App() {
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );
+}
+
+/** Barre de statut lisible quel que soit le thème de l'app (qui peut différer de celui du système). */
+function ThemedStatusBar() {
+  const { name } = useTheme();
+  return <StatusBar style={name === 'dark' ? 'light' : 'dark'} />;
 }

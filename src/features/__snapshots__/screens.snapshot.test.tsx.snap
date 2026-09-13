@@ -120,14 +120,14 @@ exports[`thème dark Accueil 1`] = `
                     [
                       {
                         "fontSize": 34,
-                        "fontWeight": "500",
-                        "letterSpacing": -1.2,
-                        "lineHeight": 36,
+                        "fontWeight": "600",
+                        "letterSpacing": -1,
+                        "lineHeight": 38,
                       },
                       {
                         "color": "#ece9fa",
-                        "fontFamily": "Inter-Medium",
-                        "fontWeight": "500",
+                        "fontFamily": "PlusJakartaSans-SemiBold",
+                        "fontWeight": "600",
                       },
                       null,
                       null,
@@ -148,7 +148,7 @@ exports[`thème dark Accueil 1`] = `
                       },
                       {
                         "color": "#9397ab",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -477,7 +477,7 @@ exports[`thème dark Accueil 1`] = `
                   },
                   {
                     "color": "#d2c2ff",
-                    "fontFamily": "Inter-Medium",
+                    "fontFamily": "PlusJakartaSans-Medium",
                     "fontWeight": "500",
                   },
                   null,
@@ -499,7 +499,7 @@ exports[`thème dark Accueil 1`] = `
                   },
                   {
                     "color": "#ece9fa",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   null,
@@ -521,7 +521,7 @@ exports[`thème dark Accueil 1`] = `
                   },
                   {
                     "color": "#9397ab",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   null,
@@ -679,7 +679,7 @@ exports[`thème dark Accueil 1`] = `
                 },
                 {
                   "color": "#9397ab",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -779,7 +779,7 @@ exports[`thème dark Accueil 1`] = `
                       },
                       {
                         "color": "#ece9fa",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -803,7 +803,7 @@ exports[`thème dark Accueil 1`] = `
                       },
                       {
                         "color": "#9397ab",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -1386,14 +1386,14 @@ exports[`thème dark Archives 1`] = `
                     [
                       {
                         "fontSize": 34,
-                        "fontWeight": "500",
-                        "letterSpacing": -1.2,
-                        "lineHeight": 36,
+                        "fontWeight": "600",
+                        "letterSpacing": -1,
+                        "lineHeight": 38,
                       },
                       {
                         "color": "#ece9fa",
-                        "fontFamily": "Inter-Medium",
-                        "fontWeight": "500",
+                        "fontFamily": "PlusJakartaSans-SemiBold",
+                        "fontWeight": "600",
                       },
                       null,
                       null,
@@ -1414,7 +1414,7 @@ exports[`thème dark Archives 1`] = `
                       },
                       {
                         "color": "#9397ab",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -1440,7 +1440,7 @@ exports[`thème dark Archives 1`] = `
               },
               {
                 "color": "#9397ab",
-                "fontFamily": "Inter",
+                "fontFamily": "PlusJakartaSans",
                 "fontWeight": "400",
               },
               null,
@@ -1683,7 +1683,7 @@ exports[`thème dark Contexte 1`] = `
                     },
                     {
                       "color": "#d2c2ff",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     null,
@@ -1725,14 +1725,14 @@ exports[`thème dark Contexte 1`] = `
               [
                 {
                   "fontSize": 28,
-                  "fontWeight": "500",
-                  "letterSpacing": -0.56,
-                  "lineHeight": 31,
+                  "fontWeight": "600",
+                  "letterSpacing": -0.5,
+                  "lineHeight": 32,
                 },
                 {
                   "color": "#ece9fa",
-                  "fontFamily": "Inter-Medium",
-                  "fontWeight": "500",
+                  "fontFamily": "PlusJakartaSans-SemiBold",
+                  "fontWeight": "600",
                 },
                 null,
                 null,
@@ -1753,7 +1753,7 @@ exports[`thème dark Contexte 1`] = `
                 },
                 {
                   "color": "#9397ab",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -1810,7 +1810,7 @@ exports[`thème dark Contexte 1`] = `
                   },
                   {
                     "color": "#9397ab",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   null,
@@ -1845,7 +1845,7 @@ exports[`thème dark Contexte 1`] = `
                   },
                   {
                     "color": "#9397ab",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   null,
@@ -2002,7 +2002,7 @@ exports[`thème dark Contexte 1`] = `
                     },
                     {
                       "color": "#cfd3e5",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     null,
@@ -2812,7 +2812,7 @@ exports[`thème dark Contexte 1`] = `
                 },
                 {
                   "color": "#9397ab",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 {
@@ -3022,7 +3022,7 @@ exports[`thème dark Contexte 1`] = `
                 },
                 {
                   "color": "#75798c",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -3280,7 +3280,7 @@ exports[`thème dark Détail 1`] = `
                       },
                       {
                         "color": "#d2c2ff",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -3311,7 +3311,7 @@ exports[`thème dark Détail 1`] = `
                     },
                     {
                       "color": "#d2c2ff",
-                      "fontFamily": "Inter-Medium",
+                      "fontFamily": "PlusJakartaSans-Medium",
                       "fontWeight": "500",
                     },
                     null,
@@ -3328,14 +3328,14 @@ exports[`thème dark Détail 1`] = `
                   [
                     {
                       "fontSize": 26,
-                      "fontWeight": "500",
-                      "letterSpacing": -0.65,
+                      "fontWeight": "600",
+                      "letterSpacing": -0.5,
                       "lineHeight": 30,
                     },
                     {
                       "color": "#ece9fa",
-                      "fontFamily": "Inter-Medium",
-                      "fontWeight": "500",
+                      "fontFamily": "PlusJakartaSans-SemiBold",
+                      "fontWeight": "600",
                     },
                     null,
                     null,
@@ -3389,7 +3389,7 @@ exports[`thème dark Détail 1`] = `
                   },
                   {
                     "color": "#ece9fa",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   {
@@ -3418,7 +3418,7 @@ exports[`thème dark Détail 1`] = `
                   },
                   {
                     "color": "#75798c",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   null,
@@ -3456,7 +3456,7 @@ exports[`thème dark Détail 1`] = `
                   },
                   {
                     "color": "#ece9fa",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   {
@@ -3485,7 +3485,7 @@ exports[`thème dark Détail 1`] = `
                   },
                   {
                     "color": "#75798c",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   null,
@@ -3523,7 +3523,7 @@ exports[`thème dark Détail 1`] = `
                   },
                   {
                     "color": "#d2c2ff",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   {
@@ -3552,7 +3552,7 @@ exports[`thème dark Détail 1`] = `
                   },
                   {
                     "color": "#75798c",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   null,
@@ -3611,7 +3611,7 @@ exports[`thème dark Détail 1`] = `
                 },
                 {
                   "color": "#75798c",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -3658,7 +3658,7 @@ exports[`thème dark Détail 1`] = `
                   },
                   {
                     "color": "#b2b6ca",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   null,
@@ -3683,7 +3683,7 @@ exports[`thème dark Détail 1`] = `
                   },
                   {
                     "color": "#75798c",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   null,
@@ -3843,7 +3843,7 @@ exports[`thème dark Détail 1`] = `
                     },
                     {
                       "color": "#e4e7f5",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     {
@@ -3869,7 +3869,7 @@ exports[`thème dark Détail 1`] = `
                     },
                     {
                       "color": "#75798c",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     null,
@@ -3961,7 +3961,7 @@ exports[`thème dark Détail 1`] = `
                     },
                     {
                       "color": "#b2b6ca",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     null,
@@ -4143,7 +4143,7 @@ exports[`thème dark Détail 1`] = `
                   },
                   {
                     "color": "#f4f0ff",
-                    "fontFamily": "Inter-Medium",
+                    "fontFamily": "PlusJakartaSans-Medium",
                     "fontWeight": "500",
                   },
                   null,
@@ -4288,7 +4288,7 @@ exports[`thème dark Détail 1`] = `
                     },
                     {
                       "color": "#9397ab",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     null,
@@ -4424,7 +4424,7 @@ exports[`thème dark Détail 1`] = `
                     },
                     {
                       "color": "#9397ab",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     null,
@@ -4564,14 +4564,14 @@ exports[`thème dark Historique 1`] = `
                     [
                       {
                         "fontSize": 34,
-                        "fontWeight": "500",
-                        "letterSpacing": -1.2,
-                        "lineHeight": 36,
+                        "fontWeight": "600",
+                        "letterSpacing": -1,
+                        "lineHeight": 38,
                       },
                       {
                         "color": "#ece9fa",
-                        "fontFamily": "Inter-Medium",
-                        "fontWeight": "500",
+                        "fontFamily": "PlusJakartaSans-SemiBold",
+                        "fontWeight": "600",
                       },
                       null,
                       null,
@@ -4592,7 +4592,7 @@ exports[`thème dark Historique 1`] = `
                       },
                       {
                         "color": "#9397ab",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -4805,7 +4805,7 @@ exports[`thème dark Historique 1`] = `
                     },
                     {
                       "color": "#ece9fa",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     null,
@@ -4829,7 +4829,7 @@ exports[`thème dark Historique 1`] = `
                     },
                     {
                       "color": "#9397ab",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     null,
@@ -5188,7 +5188,7 @@ exports[`thème dark Planning 1`] = `
                       },
                       {
                         "color": "#d2c2ff",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -5217,14 +5217,14 @@ exports[`thème dark Planning 1`] = `
               [
                 {
                   "fontSize": 28,
-                  "fontWeight": "500",
-                  "letterSpacing": -0.56,
-                  "lineHeight": 31,
+                  "fontWeight": "600",
+                  "letterSpacing": -0.5,
+                  "lineHeight": 32,
                 },
                 {
                   "color": "#ece9fa",
-                  "fontFamily": "Inter-Medium",
-                  "fontWeight": "500",
+                  "fontFamily": "PlusJakartaSans-SemiBold",
+                  "fontWeight": "600",
                 },
                 null,
                 null,
@@ -5245,7 +5245,7 @@ exports[`thème dark Planning 1`] = `
                 },
                 {
                   "color": "#9397ab",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -5278,7 +5278,7 @@ exports[`thème dark Planning 1`] = `
                 },
                 {
                   "color": "#9397ab",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -5377,7 +5377,7 @@ exports[`thème dark Planning 1`] = `
                       },
                       {
                         "color": "#ece9fa",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -5402,7 +5402,7 @@ exports[`thème dark Planning 1`] = `
                     },
                     {
                       "color": "#9397ab",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     {
@@ -5561,7 +5561,7 @@ exports[`thème dark Planning 1`] = `
                       },
                       {
                         "color": "#ece9fa",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -5586,7 +5586,7 @@ exports[`thème dark Planning 1`] = `
                     },
                     {
                       "color": "#9397ab",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     {
@@ -5695,7 +5695,7 @@ exports[`thème dark Planning 1`] = `
                 },
                 {
                   "color": "#9397ab",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -5794,7 +5794,7 @@ exports[`thème dark Planning 1`] = `
                       },
                       {
                         "color": "#ece9fa",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -5818,7 +5818,7 @@ exports[`thème dark Planning 1`] = `
                       },
                       {
                         "color": "#9397ab",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -5841,7 +5841,7 @@ exports[`thème dark Planning 1`] = `
                     },
                     {
                       "color": "#9397ab",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     {
@@ -6000,7 +6000,7 @@ exports[`thème dark Planning 1`] = `
                       },
                       {
                         "color": "#ece9fa",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -6024,7 +6024,7 @@ exports[`thème dark Planning 1`] = `
                       },
                       {
                         "color": "#9397ab",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -6047,7 +6047,7 @@ exports[`thème dark Planning 1`] = `
                     },
                     {
                       "color": "#9397ab",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     {
@@ -6147,7 +6147,7 @@ exports[`thème dark Planning 1`] = `
                 },
                 {
                   "color": "#75798c",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -6194,7 +6194,7 @@ exports[`thème dark Planning 1`] = `
                   },
                   {
                     "color": "#ece9fa",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   null,
@@ -6216,7 +6216,7 @@ exports[`thème dark Planning 1`] = `
                   },
                   {
                     "color": "#75798c",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   null,
@@ -6321,7 +6321,7 @@ exports[`thème dark Planning 1`] = `
                 },
                 {
                   "color": "#cfd3e5",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -6343,7 +6343,7 @@ exports[`thème dark Planning 1`] = `
                 },
                 {
                   "color": "#9397ab",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -6464,7 +6464,7 @@ exports[`thème dark Planning 1`] = `
               },
               {
                 "color": "#f4f0ff",
-                "fontFamily": "Inter-Medium",
+                "fontFamily": "PlusJakartaSans-Medium",
                 "fontWeight": "500",
               },
               null,
@@ -6601,14 +6601,14 @@ exports[`thème dark Réglages 1`] = `
                     [
                       {
                         "fontSize": 34,
-                        "fontWeight": "500",
-                        "letterSpacing": -1.2,
-                        "lineHeight": 36,
+                        "fontWeight": "600",
+                        "letterSpacing": -1,
+                        "lineHeight": 38,
                       },
                       {
                         "color": "#ece9fa",
-                        "fontFamily": "Inter-Medium",
-                        "fontWeight": "500",
+                        "fontFamily": "PlusJakartaSans-SemiBold",
+                        "fontWeight": "600",
                       },
                       null,
                       null,
@@ -6641,7 +6641,7 @@ exports[`thème dark Réglages 1`] = `
                 },
                 {
                   "color": "#9397ab",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -6740,7 +6740,7 @@ exports[`thème dark Réglages 1`] = `
                       },
                       {
                         "color": "#ece9fa",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -6765,7 +6765,7 @@ exports[`thème dark Réglages 1`] = `
                     },
                     {
                       "color": "#9397ab",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     {
@@ -6865,7 +6865,7 @@ exports[`thème dark Réglages 1`] = `
                 },
                 {
                   "color": "#9397ab",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -6898,7 +6898,7 @@ exports[`thème dark Réglages 1`] = `
                 },
                 {
                   "color": "#9397ab",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -6997,7 +6997,7 @@ exports[`thème dark Réglages 1`] = `
                       },
                       {
                         "color": "#ece9fa",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -7022,7 +7022,7 @@ exports[`thème dark Réglages 1`] = `
                     },
                     {
                       "color": "#9397ab",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     {
@@ -7181,7 +7181,7 @@ exports[`thème dark Réglages 1`] = `
                       },
                       {
                         "color": "#ece9fa",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -7206,7 +7206,7 @@ exports[`thème dark Réglages 1`] = `
                     },
                     {
                       "color": "#9397ab",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     {
@@ -7474,7 +7474,7 @@ exports[`thème dark Réglages 1`] = `
                     },
                     {
                       "color": "#ece9fa",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     null,
@@ -7496,7 +7496,7 @@ exports[`thème dark Réglages 1`] = `
                     },
                     {
                       "color": "#9397ab",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     null,
@@ -7529,7 +7529,7 @@ exports[`thème dark Réglages 1`] = `
                 },
                 {
                   "color": "#9397ab",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -7627,7 +7627,7 @@ exports[`thème dark Réglages 1`] = `
                       },
                       {
                         "color": "#ece9fa",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -7727,7 +7727,7 @@ exports[`thème dark Réglages 1`] = `
                 },
                 {
                   "color": "#9397ab",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -7760,7 +7760,7 @@ exports[`thème dark Réglages 1`] = `
                 },
                 {
                   "color": "#9397ab",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -7859,7 +7859,7 @@ exports[`thème dark Réglages 1`] = `
                       },
                       {
                         "color": "#ece9fa",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -7884,7 +7884,7 @@ exports[`thème dark Réglages 1`] = `
                     },
                     {
                       "color": "#9397ab",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     {
@@ -7993,7 +7993,7 @@ exports[`thème dark Réglages 1`] = `
                 },
                 {
                   "color": "#9397ab",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -8092,7 +8092,7 @@ exports[`thème dark Réglages 1`] = `
                       },
                       {
                         "color": "#ece9fa",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -8249,7 +8249,7 @@ exports[`thème dark Réglages 1`] = `
                       },
                       {
                         "color": "#ece9fa",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -8274,7 +8274,7 @@ exports[`thème dark Réglages 1`] = `
                     },
                     {
                       "color": "#9397ab",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     {
@@ -8360,7 +8360,7 @@ exports[`thème dark Réglages 1`] = `
                       },
                       {
                         "color": "#ece9fa",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -8384,7 +8384,7 @@ exports[`thème dark Réglages 1`] = `
                       },
                       {
                         "color": "#9397ab",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -8643,7 +8643,7 @@ exports[`thème dark Session de pratique 1`] = `
                       },
                       {
                         "color": "#d2c2ff",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -8666,7 +8666,7 @@ exports[`thème dark Session de pratique 1`] = `
                     },
                     {
                       "color": "#75798c",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     null,
@@ -8694,14 +8694,14 @@ exports[`thème dark Session de pratique 1`] = `
               [
                 {
                   "fontSize": 26,
-                  "fontWeight": "500",
-                  "letterSpacing": -0.65,
+                  "fontWeight": "600",
+                  "letterSpacing": -0.5,
                   "lineHeight": 30,
                 },
                 {
                   "color": "#ece9fa",
-                  "fontFamily": "Inter-Medium",
-                  "fontWeight": "500",
+                  "fontFamily": "PlusJakartaSans-SemiBold",
+                  "fontWeight": "600",
                 },
                 null,
                 null,
@@ -8722,7 +8722,7 @@ exports[`thème dark Session de pratique 1`] = `
                 },
                 {
                   "color": "#9397ab",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -8798,7 +8798,7 @@ exports[`thème dark Session de pratique 1`] = `
                     },
                     {
                       "color": "#d2c2ff",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     null,
@@ -8821,7 +8821,7 @@ exports[`thème dark Session de pratique 1`] = `
                   },
                   {
                     "color": "#cfd3e5",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   null,
@@ -8958,7 +8958,7 @@ exports[`thème dark Session de pratique 1`] = `
                     },
                     {
                       "color": "#9397ab",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     null,
@@ -8991,7 +8991,7 @@ exports[`thème dark Session de pratique 1`] = `
                   },
                   {
                     "color": "#9397ab",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   null,
@@ -9081,7 +9081,7 @@ exports[`thème dark Session de pratique 1`] = `
                         },
                         {
                           "color": "#ece9fa",
-                          "fontFamily": "Inter-Medium",
+                          "fontFamily": "PlusJakartaSans-Medium",
                           "fontWeight": "500",
                         },
                         null,
@@ -9147,7 +9147,7 @@ exports[`thème dark Session de pratique 1`] = `
                         },
                         {
                           "color": "#b2b6ca",
-                          "fontFamily": "Inter-Medium",
+                          "fontFamily": "PlusJakartaSans-Medium",
                           "fontWeight": "500",
                         },
                         null,
@@ -9213,7 +9213,7 @@ exports[`thème dark Session de pratique 1`] = `
                         },
                         {
                           "color": "#b2b6ca",
-                          "fontFamily": "Inter-Medium",
+                          "fontFamily": "PlusJakartaSans-Medium",
                           "fontWeight": "500",
                         },
                         null,
@@ -9289,7 +9289,7 @@ exports[`thème dark Session de pratique 1`] = `
                       "backgroundColor": "transparent",
                       "borderRadius": 4,
                       "color": "#75798c",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontSize": 15,
                       "letterSpacing": -0.15,
                       "lineHeight": 23.25,
@@ -9307,7 +9307,7 @@ exports[`thème dark Session de pratique 1`] = `
                       "backgroundColor": "transparent",
                       "borderRadius": 4,
                       "color": "#75798c",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontSize": 15,
                       "letterSpacing": -0.15,
                       "lineHeight": 23.25,
@@ -9325,7 +9325,7 @@ exports[`thème dark Session de pratique 1`] = `
                       "backgroundColor": "transparent",
                       "borderRadius": 4,
                       "color": "#75798c",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontSize": 15,
                       "letterSpacing": -0.15,
                       "lineHeight": 23.25,
@@ -9343,7 +9343,7 @@ exports[`thème dark Session de pratique 1`] = `
                       "backgroundColor": "transparent",
                       "borderRadius": 4,
                       "color": "#75798c",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontSize": 15,
                       "letterSpacing": -0.15,
                       "lineHeight": 23.25,
@@ -9531,7 +9531,7 @@ exports[`thème dark Session de pratique 1`] = `
                   },
                   {
                     "color": "#75798c",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   {
@@ -9610,7 +9610,7 @@ exports[`thème dark Session de pratique 1`] = `
                     },
                     {
                       "color": "#d2c2ff",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     null,
@@ -9633,7 +9633,7 @@ exports[`thème dark Session de pratique 1`] = `
                   },
                   {
                     "color": "#cfd3e5",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   null,
@@ -10567,7 +10567,7 @@ exports[`thème dark Session de pratique 1`] = `
                   },
                   {
                     "color": "#9397ab",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   {
@@ -10594,7 +10594,7 @@ exports[`thème dark Session de pratique 1`] = `
                 },
                 {
                   "color": "#75798c",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -10732,7 +10732,7 @@ exports[`thème dark Session de pratique 1`] = `
                 },
                 {
                   "color": "#9397ab",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -10870,14 +10870,14 @@ exports[`thème light Accueil 1`] = `
                     [
                       {
                         "fontSize": 34,
-                        "fontWeight": "500",
-                        "letterSpacing": -1.2,
-                        "lineHeight": 36,
+                        "fontWeight": "600",
+                        "letterSpacing": -1,
+                        "lineHeight": 38,
                       },
                       {
                         "color": "#1e1547",
-                        "fontFamily": "Inter-Medium",
-                        "fontWeight": "500",
+                        "fontFamily": "PlusJakartaSans-SemiBold",
+                        "fontWeight": "600",
                       },
                       null,
                       null,
@@ -10898,7 +10898,7 @@ exports[`thème light Accueil 1`] = `
                       },
                       {
                         "color": "#6b6f82",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -11227,7 +11227,7 @@ exports[`thème light Accueil 1`] = `
                   },
                   {
                     "color": "#5f44c4",
-                    "fontFamily": "Inter-Medium",
+                    "fontFamily": "PlusJakartaSans-Medium",
                     "fontWeight": "500",
                   },
                   null,
@@ -11249,7 +11249,7 @@ exports[`thème light Accueil 1`] = `
                   },
                   {
                     "color": "#1e1547",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   null,
@@ -11271,7 +11271,7 @@ exports[`thème light Accueil 1`] = `
                   },
                   {
                     "color": "#6b6f82",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   null,
@@ -11429,7 +11429,7 @@ exports[`thème light Accueil 1`] = `
                 },
                 {
                   "color": "#6b6f82",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -11529,7 +11529,7 @@ exports[`thème light Accueil 1`] = `
                       },
                       {
                         "color": "#1e1547",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -11553,7 +11553,7 @@ exports[`thème light Accueil 1`] = `
                       },
                       {
                         "color": "#6b6f82",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -12136,14 +12136,14 @@ exports[`thème light Archives 1`] = `
                     [
                       {
                         "fontSize": 34,
-                        "fontWeight": "500",
-                        "letterSpacing": -1.2,
-                        "lineHeight": 36,
+                        "fontWeight": "600",
+                        "letterSpacing": -1,
+                        "lineHeight": 38,
                       },
                       {
                         "color": "#1e1547",
-                        "fontFamily": "Inter-Medium",
-                        "fontWeight": "500",
+                        "fontFamily": "PlusJakartaSans-SemiBold",
+                        "fontWeight": "600",
                       },
                       null,
                       null,
@@ -12164,7 +12164,7 @@ exports[`thème light Archives 1`] = `
                       },
                       {
                         "color": "#6b6f82",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -12190,7 +12190,7 @@ exports[`thème light Archives 1`] = `
               },
               {
                 "color": "#6b6f82",
-                "fontFamily": "Inter",
+                "fontFamily": "PlusJakartaSans",
                 "fontWeight": "400",
               },
               null,
@@ -12433,7 +12433,7 @@ exports[`thème light Contexte 1`] = `
                     },
                     {
                       "color": "#5f44c4",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     null,
@@ -12475,14 +12475,14 @@ exports[`thème light Contexte 1`] = `
               [
                 {
                   "fontSize": 28,
-                  "fontWeight": "500",
-                  "letterSpacing": -0.56,
-                  "lineHeight": 31,
+                  "fontWeight": "600",
+                  "letterSpacing": -0.5,
+                  "lineHeight": 32,
                 },
                 {
                   "color": "#1e1547",
-                  "fontFamily": "Inter-Medium",
-                  "fontWeight": "500",
+                  "fontFamily": "PlusJakartaSans-SemiBold",
+                  "fontWeight": "600",
                 },
                 null,
                 null,
@@ -12503,7 +12503,7 @@ exports[`thème light Contexte 1`] = `
                 },
                 {
                   "color": "#6b6f82",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -12560,7 +12560,7 @@ exports[`thème light Contexte 1`] = `
                   },
                   {
                     "color": "#6b6f82",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   null,
@@ -12595,7 +12595,7 @@ exports[`thème light Contexte 1`] = `
                   },
                   {
                     "color": "#6b6f82",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   null,
@@ -12752,7 +12752,7 @@ exports[`thème light Contexte 1`] = `
                     },
                     {
                       "color": "#4a4d5a",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     null,
@@ -13562,7 +13562,7 @@ exports[`thème light Contexte 1`] = `
                 },
                 {
                   "color": "#6b6f82",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 {
@@ -13772,7 +13772,7 @@ exports[`thème light Contexte 1`] = `
                 },
                 {
                   "color": "#8a8ea1",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -14030,7 +14030,7 @@ exports[`thème light Détail 1`] = `
                       },
                       {
                         "color": "#5f44c4",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -14061,7 +14061,7 @@ exports[`thème light Détail 1`] = `
                     },
                     {
                       "color": "#5f44c4",
-                      "fontFamily": "Inter-Medium",
+                      "fontFamily": "PlusJakartaSans-Medium",
                       "fontWeight": "500",
                     },
                     null,
@@ -14078,14 +14078,14 @@ exports[`thème light Détail 1`] = `
                   [
                     {
                       "fontSize": 26,
-                      "fontWeight": "500",
-                      "letterSpacing": -0.65,
+                      "fontWeight": "600",
+                      "letterSpacing": -0.5,
                       "lineHeight": 30,
                     },
                     {
                       "color": "#1e1547",
-                      "fontFamily": "Inter-Medium",
-                      "fontWeight": "500",
+                      "fontFamily": "PlusJakartaSans-SemiBold",
+                      "fontWeight": "600",
                     },
                     null,
                     null,
@@ -14139,7 +14139,7 @@ exports[`thème light Détail 1`] = `
                   },
                   {
                     "color": "#1e1547",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   {
@@ -14168,7 +14168,7 @@ exports[`thème light Détail 1`] = `
                   },
                   {
                     "color": "#8a8ea1",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   null,
@@ -14206,7 +14206,7 @@ exports[`thème light Détail 1`] = `
                   },
                   {
                     "color": "#1e1547",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   {
@@ -14235,7 +14235,7 @@ exports[`thème light Détail 1`] = `
                   },
                   {
                     "color": "#8a8ea1",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   null,
@@ -14273,7 +14273,7 @@ exports[`thème light Détail 1`] = `
                   },
                   {
                     "color": "#5f44c4",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   {
@@ -14302,7 +14302,7 @@ exports[`thème light Détail 1`] = `
                   },
                   {
                     "color": "#8a8ea1",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   null,
@@ -14361,7 +14361,7 @@ exports[`thème light Détail 1`] = `
                 },
                 {
                   "color": "#8a8ea1",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -14408,7 +14408,7 @@ exports[`thème light Détail 1`] = `
                   },
                   {
                     "color": "#595d6c",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   null,
@@ -14433,7 +14433,7 @@ exports[`thème light Détail 1`] = `
                   },
                   {
                     "color": "#8a8ea1",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   null,
@@ -14593,7 +14593,7 @@ exports[`thème light Détail 1`] = `
                     },
                     {
                       "color": "#3f424d",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     {
@@ -14619,7 +14619,7 @@ exports[`thème light Détail 1`] = `
                     },
                     {
                       "color": "#8a8ea1",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     null,
@@ -14711,7 +14711,7 @@ exports[`thème light Détail 1`] = `
                     },
                     {
                       "color": "#595d6c",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     null,
@@ -14893,7 +14893,7 @@ exports[`thème light Détail 1`] = `
                   },
                   {
                     "color": "#2a1a66",
-                    "fontFamily": "Inter-Medium",
+                    "fontFamily": "PlusJakartaSans-Medium",
                     "fontWeight": "500",
                   },
                   null,
@@ -15038,7 +15038,7 @@ exports[`thème light Détail 1`] = `
                     },
                     {
                       "color": "#6b6f82",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     null,
@@ -15174,7 +15174,7 @@ exports[`thème light Détail 1`] = `
                     },
                     {
                       "color": "#6b6f82",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     null,
@@ -15314,14 +15314,14 @@ exports[`thème light Historique 1`] = `
                     [
                       {
                         "fontSize": 34,
-                        "fontWeight": "500",
-                        "letterSpacing": -1.2,
-                        "lineHeight": 36,
+                        "fontWeight": "600",
+                        "letterSpacing": -1,
+                        "lineHeight": 38,
                       },
                       {
                         "color": "#1e1547",
-                        "fontFamily": "Inter-Medium",
-                        "fontWeight": "500",
+                        "fontFamily": "PlusJakartaSans-SemiBold",
+                        "fontWeight": "600",
                       },
                       null,
                       null,
@@ -15342,7 +15342,7 @@ exports[`thème light Historique 1`] = `
                       },
                       {
                         "color": "#6b6f82",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -15555,7 +15555,7 @@ exports[`thème light Historique 1`] = `
                     },
                     {
                       "color": "#1e1547",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     null,
@@ -15579,7 +15579,7 @@ exports[`thème light Historique 1`] = `
                     },
                     {
                       "color": "#6b6f82",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     null,
@@ -15938,7 +15938,7 @@ exports[`thème light Planning 1`] = `
                       },
                       {
                         "color": "#5f44c4",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -15967,14 +15967,14 @@ exports[`thème light Planning 1`] = `
               [
                 {
                   "fontSize": 28,
-                  "fontWeight": "500",
-                  "letterSpacing": -0.56,
-                  "lineHeight": 31,
+                  "fontWeight": "600",
+                  "letterSpacing": -0.5,
+                  "lineHeight": 32,
                 },
                 {
                   "color": "#1e1547",
-                  "fontFamily": "Inter-Medium",
-                  "fontWeight": "500",
+                  "fontFamily": "PlusJakartaSans-SemiBold",
+                  "fontWeight": "600",
                 },
                 null,
                 null,
@@ -15995,7 +15995,7 @@ exports[`thème light Planning 1`] = `
                 },
                 {
                   "color": "#6b6f82",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -16028,7 +16028,7 @@ exports[`thème light Planning 1`] = `
                 },
                 {
                   "color": "#6b6f82",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -16127,7 +16127,7 @@ exports[`thème light Planning 1`] = `
                       },
                       {
                         "color": "#1e1547",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -16152,7 +16152,7 @@ exports[`thème light Planning 1`] = `
                     },
                     {
                       "color": "#6b6f82",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     {
@@ -16311,7 +16311,7 @@ exports[`thème light Planning 1`] = `
                       },
                       {
                         "color": "#1e1547",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -16336,7 +16336,7 @@ exports[`thème light Planning 1`] = `
                     },
                     {
                       "color": "#6b6f82",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     {
@@ -16445,7 +16445,7 @@ exports[`thème light Planning 1`] = `
                 },
                 {
                   "color": "#6b6f82",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -16544,7 +16544,7 @@ exports[`thème light Planning 1`] = `
                       },
                       {
                         "color": "#1e1547",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -16568,7 +16568,7 @@ exports[`thème light Planning 1`] = `
                       },
                       {
                         "color": "#6b6f82",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -16591,7 +16591,7 @@ exports[`thème light Planning 1`] = `
                     },
                     {
                       "color": "#6b6f82",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     {
@@ -16750,7 +16750,7 @@ exports[`thème light Planning 1`] = `
                       },
                       {
                         "color": "#1e1547",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -16774,7 +16774,7 @@ exports[`thème light Planning 1`] = `
                       },
                       {
                         "color": "#6b6f82",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -16797,7 +16797,7 @@ exports[`thème light Planning 1`] = `
                     },
                     {
                       "color": "#6b6f82",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     {
@@ -16897,7 +16897,7 @@ exports[`thème light Planning 1`] = `
                 },
                 {
                   "color": "#8a8ea1",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -16944,7 +16944,7 @@ exports[`thème light Planning 1`] = `
                   },
                   {
                     "color": "#1e1547",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   null,
@@ -16966,7 +16966,7 @@ exports[`thème light Planning 1`] = `
                   },
                   {
                     "color": "#8a8ea1",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   null,
@@ -17071,7 +17071,7 @@ exports[`thème light Planning 1`] = `
                 },
                 {
                   "color": "#4a4d5a",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -17093,7 +17093,7 @@ exports[`thème light Planning 1`] = `
                 },
                 {
                   "color": "#6b6f82",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -17214,7 +17214,7 @@ exports[`thème light Planning 1`] = `
               },
               {
                 "color": "#2a1a66",
-                "fontFamily": "Inter-Medium",
+                "fontFamily": "PlusJakartaSans-Medium",
                 "fontWeight": "500",
               },
               null,
@@ -17351,14 +17351,14 @@ exports[`thème light Réglages 1`] = `
                     [
                       {
                         "fontSize": 34,
-                        "fontWeight": "500",
-                        "letterSpacing": -1.2,
-                        "lineHeight": 36,
+                        "fontWeight": "600",
+                        "letterSpacing": -1,
+                        "lineHeight": 38,
                       },
                       {
                         "color": "#1e1547",
-                        "fontFamily": "Inter-Medium",
-                        "fontWeight": "500",
+                        "fontFamily": "PlusJakartaSans-SemiBold",
+                        "fontWeight": "600",
                       },
                       null,
                       null,
@@ -17391,7 +17391,7 @@ exports[`thème light Réglages 1`] = `
                 },
                 {
                   "color": "#6b6f82",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -17490,7 +17490,7 @@ exports[`thème light Réglages 1`] = `
                       },
                       {
                         "color": "#1e1547",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -17515,7 +17515,7 @@ exports[`thème light Réglages 1`] = `
                     },
                     {
                       "color": "#6b6f82",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     {
@@ -17615,7 +17615,7 @@ exports[`thème light Réglages 1`] = `
                 },
                 {
                   "color": "#6b6f82",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -17648,7 +17648,7 @@ exports[`thème light Réglages 1`] = `
                 },
                 {
                   "color": "#6b6f82",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -17747,7 +17747,7 @@ exports[`thème light Réglages 1`] = `
                       },
                       {
                         "color": "#1e1547",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -17772,7 +17772,7 @@ exports[`thème light Réglages 1`] = `
                     },
                     {
                       "color": "#6b6f82",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     {
@@ -17931,7 +17931,7 @@ exports[`thème light Réglages 1`] = `
                       },
                       {
                         "color": "#1e1547",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -17956,7 +17956,7 @@ exports[`thème light Réglages 1`] = `
                     },
                     {
                       "color": "#6b6f82",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     {
@@ -18224,7 +18224,7 @@ exports[`thème light Réglages 1`] = `
                     },
                     {
                       "color": "#1e1547",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     null,
@@ -18246,7 +18246,7 @@ exports[`thème light Réglages 1`] = `
                     },
                     {
                       "color": "#6b6f82",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     null,
@@ -18279,7 +18279,7 @@ exports[`thème light Réglages 1`] = `
                 },
                 {
                   "color": "#6b6f82",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -18377,7 +18377,7 @@ exports[`thème light Réglages 1`] = `
                       },
                       {
                         "color": "#1e1547",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -18477,7 +18477,7 @@ exports[`thème light Réglages 1`] = `
                 },
                 {
                   "color": "#6b6f82",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -18510,7 +18510,7 @@ exports[`thème light Réglages 1`] = `
                 },
                 {
                   "color": "#6b6f82",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -18609,7 +18609,7 @@ exports[`thème light Réglages 1`] = `
                       },
                       {
                         "color": "#1e1547",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -18634,7 +18634,7 @@ exports[`thème light Réglages 1`] = `
                     },
                     {
                       "color": "#6b6f82",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     {
@@ -18743,7 +18743,7 @@ exports[`thème light Réglages 1`] = `
                 },
                 {
                   "color": "#6b6f82",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -18842,7 +18842,7 @@ exports[`thème light Réglages 1`] = `
                       },
                       {
                         "color": "#1e1547",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -18999,7 +18999,7 @@ exports[`thème light Réglages 1`] = `
                       },
                       {
                         "color": "#1e1547",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -19024,7 +19024,7 @@ exports[`thème light Réglages 1`] = `
                     },
                     {
                       "color": "#6b6f82",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     {
@@ -19110,7 +19110,7 @@ exports[`thème light Réglages 1`] = `
                       },
                       {
                         "color": "#1e1547",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -19134,7 +19134,7 @@ exports[`thème light Réglages 1`] = `
                       },
                       {
                         "color": "#6b6f82",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -19393,7 +19393,7 @@ exports[`thème light Session de pratique 1`] = `
                       },
                       {
                         "color": "#5f44c4",
-                        "fontFamily": "Inter",
+                        "fontFamily": "PlusJakartaSans",
                         "fontWeight": "400",
                       },
                       null,
@@ -19416,7 +19416,7 @@ exports[`thème light Session de pratique 1`] = `
                     },
                     {
                       "color": "#8a8ea1",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     null,
@@ -19444,14 +19444,14 @@ exports[`thème light Session de pratique 1`] = `
               [
                 {
                   "fontSize": 26,
-                  "fontWeight": "500",
-                  "letterSpacing": -0.65,
+                  "fontWeight": "600",
+                  "letterSpacing": -0.5,
                   "lineHeight": 30,
                 },
                 {
                   "color": "#1e1547",
-                  "fontFamily": "Inter-Medium",
-                  "fontWeight": "500",
+                  "fontFamily": "PlusJakartaSans-SemiBold",
+                  "fontWeight": "600",
                 },
                 null,
                 null,
@@ -19472,7 +19472,7 @@ exports[`thème light Session de pratique 1`] = `
                 },
                 {
                   "color": "#6b6f82",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -19548,7 +19548,7 @@ exports[`thème light Session de pratique 1`] = `
                     },
                     {
                       "color": "#5f44c4",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     null,
@@ -19571,7 +19571,7 @@ exports[`thème light Session de pratique 1`] = `
                   },
                   {
                     "color": "#4a4d5a",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   null,
@@ -19708,7 +19708,7 @@ exports[`thème light Session de pratique 1`] = `
                     },
                     {
                       "color": "#6b6f82",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     null,
@@ -19741,7 +19741,7 @@ exports[`thème light Session de pratique 1`] = `
                   },
                   {
                     "color": "#6b6f82",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   null,
@@ -19831,7 +19831,7 @@ exports[`thème light Session de pratique 1`] = `
                         },
                         {
                           "color": "#1e1547",
-                          "fontFamily": "Inter-Medium",
+                          "fontFamily": "PlusJakartaSans-Medium",
                           "fontWeight": "500",
                         },
                         null,
@@ -19897,7 +19897,7 @@ exports[`thème light Session de pratique 1`] = `
                         },
                         {
                           "color": "#595d6c",
-                          "fontFamily": "Inter-Medium",
+                          "fontFamily": "PlusJakartaSans-Medium",
                           "fontWeight": "500",
                         },
                         null,
@@ -19963,7 +19963,7 @@ exports[`thème light Session de pratique 1`] = `
                         },
                         {
                           "color": "#595d6c",
-                          "fontFamily": "Inter-Medium",
+                          "fontFamily": "PlusJakartaSans-Medium",
                           "fontWeight": "500",
                         },
                         null,
@@ -20039,7 +20039,7 @@ exports[`thème light Session de pratique 1`] = `
                       "backgroundColor": "transparent",
                       "borderRadius": 4,
                       "color": "#8a8ea1",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontSize": 15,
                       "letterSpacing": -0.15,
                       "lineHeight": 23.25,
@@ -20057,7 +20057,7 @@ exports[`thème light Session de pratique 1`] = `
                       "backgroundColor": "transparent",
                       "borderRadius": 4,
                       "color": "#8a8ea1",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontSize": 15,
                       "letterSpacing": -0.15,
                       "lineHeight": 23.25,
@@ -20075,7 +20075,7 @@ exports[`thème light Session de pratique 1`] = `
                       "backgroundColor": "transparent",
                       "borderRadius": 4,
                       "color": "#8a8ea1",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontSize": 15,
                       "letterSpacing": -0.15,
                       "lineHeight": 23.25,
@@ -20093,7 +20093,7 @@ exports[`thème light Session de pratique 1`] = `
                       "backgroundColor": "transparent",
                       "borderRadius": 4,
                       "color": "#8a8ea1",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontSize": 15,
                       "letterSpacing": -0.15,
                       "lineHeight": 23.25,
@@ -20281,7 +20281,7 @@ exports[`thème light Session de pratique 1`] = `
                   },
                   {
                     "color": "#8a8ea1",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   {
@@ -20360,7 +20360,7 @@ exports[`thème light Session de pratique 1`] = `
                     },
                     {
                       "color": "#5f44c4",
-                      "fontFamily": "Inter",
+                      "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     null,
@@ -20383,7 +20383,7 @@ exports[`thème light Session de pratique 1`] = `
                   },
                   {
                     "color": "#4a4d5a",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   null,
@@ -21317,7 +21317,7 @@ exports[`thème light Session de pratique 1`] = `
                   },
                   {
                     "color": "#6b6f82",
-                    "fontFamily": "Inter",
+                    "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
                   },
                   {
@@ -21344,7 +21344,7 @@ exports[`thème light Session de pratique 1`] = `
                 },
                 {
                   "color": "#8a8ea1",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,
@@ -21482,7 +21482,7 @@ exports[`thème light Session de pratique 1`] = `
                 },
                 {
                   "color": "#6b6f82",
-                  "fontFamily": "Inter",
+                  "fontFamily": "PlusJakartaSans",
                   "fontWeight": "400",
                 },
                 null,

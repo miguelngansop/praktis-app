@@ -21,6 +21,7 @@ import {
   Waveform,
   useTheme,
   useToast,
+  font,
 } from '@/ui';
 import { useCreateFlow } from '@/store/createFlow';
 
@@ -278,7 +279,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 17,
     lineHeight: 26,
-    fontFamily: 'Inter',
+    fontFamily: font.family.regular,
     textAlignVertical: 'top',
     padding: 0,
   },

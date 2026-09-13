@@ -25,6 +25,7 @@ import {
   Text,
   useTheme,
   useToast,
+  font,
 } from '@/ui';
 
 import { ModifySheet } from './ModifySheet';
@@ -261,7 +262,7 @@ const styles = StyleSheet.create({
     minHeight: 150,
     fontSize: 18,
     lineHeight: 29,
-    fontFamily: 'Inter',
+    fontFamily: font.family.regular,
     textAlignVertical: 'top',
     padding: 0,
   },

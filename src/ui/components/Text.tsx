@@ -2,9 +2,16 @@ import React from 'react';
 import { Text as RNText, type TextProps as RNTextProps, type TextStyle } from 'react-native';
 
 import { useTheme } from '../ThemeProvider';
-import { type Palette, type Ramp, type, font } from '../tokens';
+import { type FontWeight, type Palette, type Ramp, type, font } from '../tokens';
 
 export type TextVariant = keyof typeof type;
+
+/** Graisse CSS de la variante → famille chargée. */
+const WEIGHT_BY_CSS: Record<string, FontWeight> = {
+  '400': 'regular',
+  '500': 'medium',
+  '600': 'semibold',
+};
 
 /** Clé de couleur : rôle direct, ou pas de rampe `neutral500` / `accent300`. */
 export type ColorKey = 'text' | 'accent' | 'bg' | `neutral${keyof Ramp}` | `accent${keyof Ramp}`;
@@ -25,7 +32,7 @@ export interface TextProps extends RNTextProps {
   /** Chiffres à largeur fixe (chronos, heures). */
   tabular?: boolean;
   align?: TextStyle['textAlign'];
-  weight?: 'regular' | 'medium';
+  weight?: FontWeight;
 }
 
 export function Text({
@@ -39,7 +46,7 @@ export function Text({
 }: TextProps) {
   const { palette } = useTheme();
   const base = type[variant];
-  const w = weight ?? (base.fontWeight === '500' ? 'medium' : 'regular');
+  const w: FontWeight = weight ?? WEIGHT_BY_CSS[base.fontWeight] ?? 'regular';
   return (
     <RNText
       {...rest}
