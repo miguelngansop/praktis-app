@@ -1,0 +1,179 @@
+# Praktis
+
+> Petites actions, tous les jours. À force de discipline, à l'aise en anglais dans 6 mois.
+
+Praktis est une application mobile pour **pratiquer une langue à l'oral** (anglais en priorité, d'autres langues prises en charge) par la répétition régulière de courts modèles audio générés par l'IA. Le cœur du produit n'est pas le contenu : c'est la **régularité**. Des rappels à heures fixes, quelques répétitions par session, un ressenti noté à chaque fois, et une courbe de progression qui se dessine semaine après semaine.
+
+Cas d'usage typiques : se présenter, pitcher un projet à un investisseur, répondre à « Parlez-moi de vous » en entretien, travailler une prononciation précise (« /θ/ », voyelles longues), etc.
+
+> **Note de nommage** — la maquette Claude Design importée s'appelle « Écho ». Le produit s'appelle **Praktis** ; les écrans, la logique et les textes de la maquette sont repris tels quels, seul le nom change.
+
+---
+
+## 1. Le concept en une phrase
+
+**Dire ce qu'on veut travailler → l'IA renvoie un modèle audio → on l'écoute, on le répète en s'enregistrant, on note son ressenti → l'app rappelle à heures fixes → on suit sa progression.**
+
+C'est une boucle courte (2 à 5 minutes) conçue pour être répétée chaque jour, pas une leçon longue à suivre une fois.
+
+## 2. La boucle utilisateur
+
+```
+ ┌─────────────┐    ┌──────────────┐    ┌──────────────┐    ┌─────────────┐
+ │ 1. Contexte │ →  │ 2. Modèle IA │ →  │ 3. Planning  │ →  │ Entraînement│
+ │ (dicté ou   │    │ (texte +     │    │ (répétitions,│    │   créé      │
+ │  écrit)     │    │  voix TTS)   │    │  rappels,    │    │             │
+ └─────────────┘    └──────────────┘    │  heures)     │    └──────┬──────┘
+                                        └──────────────┘           │
+                          ┌──────────────────────────────────────┘
+                          ▼
+ ┌──────────────────────────────────────────────────────────────────┐
+ │  À chaque rappel — SESSION DE PRATIQUE                            │
+ │   ① Écouter le modèle (mot à mot surligné, vitesse réglable)      │
+ │   ② Répéter N fois en s'enregistrant (prompteur défilant,         │
+ │      texte masquable pour tester la mémoire)                      │
+ │   ③ Noter son ressenti : Laborieux · Hésitant · Correct ·         │
+ │      Fluide · Naturel                                             │
+ └──────────────────────────────────────────────────────────────────┘
+                          │
+                          ▼
+ ┌──────────────┐     ┌──────────────┐
+ │  Historique  │ ──→ │   Archives   │   « Je le répète bien » →
+ │  (courbe de  │     │  (maîtrisé,  │   plus de rappels, réactivable
+ │   ressenti)  │     │   sans rappel)│
+ └──────────────┘     └──────────────┘
+```
+
+## 3. Écrans (d'après la maquette `design/Echo.dc.html`)
+
+L'app est un flux d'écrans unique dans un cadre iPhone (402 × 874), thème sombre par défaut avec un thème clair, 4 onglets en bas.
+
+| Écran | Rôle | Éléments clés |
+| --- | --- | --- |
+| **Accueil (« Entraîner »)** | Point d'entrée quotidien | Compteur d'entraînements actifs · carte « Prochain rappel · 18:30 » avec bouton Play · liste « En cours » avec mini-sparkline de ressenti par entraînement · bouton flottant **+** pour en créer un · toggle thème · cloche |
+| **Décrire le contexte** | Étape 1 de création | Micro avec transcription en direct (ou saisie clavier) · bouton **Reformuler** (l'IA nettoie le contexte) · édition manuelle · **Générer le modèle** |
+| **Modèle proposé** | Étape 2 de création | Texte du modèle mot à mot · lecteur audio (play/pause, restart, vitesse 0,75× / 1× / 1,25×) · étiquette de voix (« voix femme · Américain ») · **Modifier** à la main · **Demander une modification** à l'IA via chips (Plus court, Plus lent, Plus formel, Moins de jargon, Ajouter une accroche) ou dictée · versions V1 / V2 comparables · **Enregistrer ce modèle** |
+| **Écoute & répétition (planning)** | Étape 3 de création | Répétitions par session (3 / 5 / 8) · rappels par jour (1 / 2 / 3) · heures (08:00, 12:30, 18:30, 21:00) · toggle « M'enregistrer à chaque session » · résumé « Ce qui va se passer » · **Enregistrer et planifier** |
+| **Entraînement créé** (bottom sheet) | Confirmation | Rappel des 3 promesses (notification, écoute/répète/ressenti, progression dans Historique) · **Commencer la première session** / Plus tard |
+| **Session de pratique** | Le cœur quotidien | ① Écouter le modèle (surlignage mot à mot, vitesse de défilement du prompteur Lent/Normal/Rapide, masquer le texte) · ② « À toi — répétition i/N » avec micro, forme d'onde, chrono, points de progression, liste des prises · ③ Ressenti sur 5 niveaux · **Enregistrer la session** · lien « Je le répète bien — archiver » |
+| **Historique** | Suivi de progression | Total des répétitions · recherche (entraînement, « hier », « 18:32 ») · liste avec sparkline · accès au détail |
+| **Détail d'un entraînement** | Analyse | 3 stats (répétitions, ressenti actuel, progression +N) · histogramme de ressenti première → dernière session · journal groupé par jour (heure, durée, version du modèle, points de ressenti, bouton Play sur chaque prise) · **Reprendre** / Archiver |
+| **Archives** | Ce qui est maîtrisé | « Maîtrisés — plus de rappels » · date d'archivage · bouton **Réactiver** |
+| **Réglages** | Configuration | Langue à apprendre (Anglais, Français, Espagnol, Allemand, Italien, Portugais, Japonais, Mandarin) · Accent selon la langue (ex. Anglais : Américain / Canadien / Britannique) · Voix (Femme / Homme / Personnalisée avec description libre) · Écouter un extrait |
+
+Modales / feedback transverses : bottom sheets (pickers langue / accent / voix / répétitions / rappels), sheet « Demander une modification », toasts (« Session enregistrée · ressenti Fluide », « Archivé — les rappels sont arrêtés », « Réactivé · rappels repris »…).
+
+## 4. Modèle de données (déduit de la maquette)
+
+```ts
+type Feeling = 1 | 2 | 3 | 4 | 5;   // Laborieux · Hésitant · Correct · Fluide · Naturel
+
+interface Exercise {
+  id: string;
+  kicker: string;          // "Pitch · FR", "Prononciation · EN", "Entretien · FR"
+  title: string;           // "Pitch investisseurs — 30 s"
+  context: string;         // ce que l'utilisateur a dicté / écrit
+  models: ModelVersion[];  // V1 initiale, V2 modifiée, édition manuelle…
+  language: string;        // "Anglais"
+  accent: string;          // "Américain"
+  voice: 'Femme' | 'Homme' | string;  // ou description libre
+  schedule: {
+    repsPerSession: 3 | 5 | 8;
+    remindersPerDay: 1 | 2 | 3;
+    hours: string[];       // ["08:00", "18:30"]
+    keepRecordings: boolean;
+  };
+  archived: boolean;
+  archivedOn?: string;
+  log: SessionEntry[];     // du plus récent au plus ancien
+}
+
+interface ModelVersion {
+  version: number;
+  text: string;
+  audioUrl?: string;       // TTS généré
+  durationSec: number;     // ex. 28
+}
+
+interface SessionEntry {
+  ts: number;              // date de la session
+  time: string;            // "18:32"
+  dur: string;             // "0:27"
+  version: number;         // version du modèle utilisée
+  feeling: Feeling;
+  takes?: { n: number; dur: string; audioUrl?: string }[];
+}
+
+interface Settings {
+  language: string; accent: string; voice: string; voiceCustom: string;
+  theme: 'dark' | 'light';
+}
+```
+
+La **progression** est calculée uniquement à partir des ressentis auto-déclarés : sparkline des 6–8 derniers, tendance `dernier − premier`, histogramme complet dans le détail. C'est volontairement simple et honnête ; une évaluation automatique de la prononciation peut venir plus tard (la maquette y fait allusion : « Répète par-dessus le modèle — je compare ensuite »).
+
+## 5. Fonctionnalités à construire
+
+### MVP
+- [ ] Onboarding minimal : langue, accent, voix.
+- [ ] Création d'un entraînement : dictée (speech-to-text) ou saisie, reformulation IA du contexte.
+- [ ] Génération du modèle par l'IA (texte) + synthèse vocale (TTS) dans la langue / l'accent / la voix choisis.
+- [ ] Itération sur le modèle : chips de modification, dictée d'une demande, édition manuelle, versions comparables.
+- [ ] Planification : répétitions par session, rappels par jour, heures ; **notifications locales**.
+- [ ] Session de pratique : lecture avec surlignage mot à mot et vitesse, prompteur défilant, masquage du texte, enregistrement des prises, ressenti sur 5 niveaux.
+- [ ] Historique + détail avec courbes de ressenti, recherche.
+- [ ] Archivage / réactivation.
+- [ ] Persistance locale (les entraînements, prises et journaux vivent sur l'appareil).
+- [ ] Thème sombre / clair.
+
+### Plus tard
+- Comparaison automatique prise vs modèle (score de prononciation, mots ratés).
+- Streaks / rappels adaptatifs quand on décroche.
+- Voix personnalisée (clonage ou description libre).
+- Synchronisation cloud / multi-appareils.
+- Export / partage d'une prise (préparer un vrai pitch).
+
+## 6. Design system
+
+La maquette suit **Nocturne** (voir [design/_ds/nocturne/readme.md](design/_ds/nocturne/readme.md) et [design/nocturne.css](design/nocturne.css)) :
+
+- Fond sombre `#161826`, surface `#232532`, texte `#e9e9ed`, **un seul accent** blurple `#9184d9` avec rampe 100–900.
+- Inter, poids 500 pour les titres, hiérarchie par la taille et l'espace, jamais par le gras.
+- Rayons 16 px sur les cartes / listes, boutons pilules (999 px), actions primaires en teinte d'accent à 24 % (pas de fond plein).
+- Icônes **Phosphor** (regular / fill / bold).
+- Animations discrètes : pulsation du micro, forme d'onde, shimmer pendant que l'IA « réfléchit », montée des bottom sheets.
+- Thème clair défini par surcharge des mêmes variables (`[data-theme="light"]`).
+
+## 7. Arborescence actuelle
+
+```
+Praktis/
+├── README.md                      ← ce fichier
+├── docs/
+│   ├── PRD.md                     ← spécification produit complète
+│   └── PLAN.md                    ← plan d'exécution one-shot (/goal)
+└── design/                        ← import Claude Design (source de vérité UI)
+    ├── Echo.dc.html               ← maquette complète : 9 écrans + logique de démo
+    ├── nocturne.css               ← tokens et composants du design system
+    ├── ios-frame.jsx              ← cadre iPhone (status bar, dynamic island…)
+    ├── support.js                 ← runtime Claude Design (rendu des .dc.html)
+    └── _ds/nocturne/
+        ├── _ds_bundle.js
+        └── readme.md              ← guide du design system
+```
+
+`Echo.dc.html` est un fichier Claude Design : un template HTML avec `sc-if` / `sc-for` / `{{ }}` et une classe `Component extends DCLogic` dont `renderVals()` expose toutes les valeurs et handlers. La logique de démo (textes du pitch, journal généré, timers simulant l'IA et l'enregistrement) décrit précisément le comportement attendu et sert de spécification fonctionnelle.
+
+## 8. Décisions techniques
+
+Détail dans [docs/PRD.md](docs/PRD.md) §7–8.
+
+| Sujet | Décision |
+| --- | --- |
+| App mobile | Expo / React Native + TypeScript, Expo Router — iOS d'abord, Android ensuite |
+| BD embarquée | SQLite (`expo-sqlite`) + Drizzle ORM, migrations versionnées ; audio sur disque, chemins en BD |
+| Génération / modification du modèle | Claude API via un mini-proxy (aucune clé dans l'app) |
+| Synthèse vocale / transcription | TTS et STT natifs du téléphone en v1 ; provider cloud branchable en v2 |
+| Comptes | Aucun compte en v1, tout est local et privé |
+| Rappels | Notifications locales planifiées par entraînement et par heure |
+| Monétisation | Gratuit en v1, freemium prévu plus tard |
