@@ -21,6 +21,7 @@ import {
   useTheme,
 } from '@/ui';
 
+import { RemindersSheet } from './RemindersSheet';
 import { useHome, type HomeExercise } from './useHome';
 
 export function HomeScreen() {
@@ -30,6 +31,7 @@ export function HomeScreen() {
   const { active, next, nextExercise } = useHome();
   /** Entraînement dont on écoute le modèle depuis la liste (un seul à la fois). */
   const [listeningId, setListeningId] = useState<string | null>(null);
+  const [remindersOpen, setRemindersOpen] = useState(false);
 
   const openPractice = (id: string) =>
     router.push({ pathname: '/practice/[exerciseId]', params: { exerciseId: id } });
@@ -55,7 +57,7 @@ export function HomeScreen() {
           <IconButton
             accessibilityLabel={t('home.reminders')}
             badge={!!next}
-            onPress={() => router.push('/settings')}
+            onPress={() => setRemindersOpen(true)}
             icon={<Bell size={18} color={palette.neutral[300]} />}
           />
         </>
@@ -137,6 +139,13 @@ export function HomeScreen() {
           </View>
         </>
       )}
+      <RemindersSheet
+        visible={remindersOpen}
+        onClose={() => setRemindersOpen(false)}
+        nextTime={next?.timeOfDay ?? null}
+        nextExerciseId={next?.exerciseId ?? null}
+        onOpenExercise={openPractice}
+      />
     </Screen>
   );
 }

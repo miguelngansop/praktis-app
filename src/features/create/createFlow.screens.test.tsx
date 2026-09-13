@@ -112,5 +112,14 @@ describe('Flux de création', () => {
     // Le prochain rappel (07:00 ou 18:30) dépend de l'heure réelle du test.
     expect(screen.getByText(/Prochain rappel · (07:00|18:30)/)).toBeTruthy();
     expect(screen.getAllByText('Pitch investisseurs — 30 s')).toHaveLength(2);
+
+    // La cloche ouvre la feuille « Rappels » : l'entraînement avec son heure, et le bouton
+    // de la ligne ouvre la session.
+    fireEvent.press(screen.getByLabelText('Rappels'));
+    fireEvent.press(screen.getByLabelText('Pitch investisseurs — 30 s, 07:00'));
+    expect(router.push).toHaveBeenCalledWith({
+      pathname: '/practice/[exerciseId]',
+      params: { exerciseId: expect.any(String) },
+    });
   });
 });

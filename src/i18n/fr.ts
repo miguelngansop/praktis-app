@@ -37,6 +37,8 @@ export const fr = {
     metaReps: '{{reps}} · ressenti {{feeling}}',
     toggleTheme: 'Changer de thème',
     reminders: 'Rappels',
+    remindersNext: 'Prochain · {{reps}}',
+    remindersEmpty: 'Aucun rappel : crée un entraînement pour en planifier.',
   },
   create: {
     contextTitle: 'Décrire le contexte',
