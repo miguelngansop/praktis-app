@@ -1,7 +1,8 @@
 import OpenAI from 'openai';
 
-import { UpstreamError } from './textAi.js';
+import { normalizeSpeechText, stableHash } from './hash.js';
 import type { TtsInput } from './schemas.js';
+import { UpstreamError } from './textAi.js';
 
 /** Modèle TTS : gpt-4o-mini-tts accepte des `instructions` (ton, accent, rythme). */
 export const TTS_MODEL = 'gpt-4o-mini-tts';
@@ -42,6 +43,16 @@ export function buildInstructions(input: TtsInput): string {
   return parts.join(' ');
 }
 
+/** Clé de cache d'un audio : tout ce qui influence la synthèse (modèle, voix, texte, consignes). */
+export function ttsCacheKey(input: TtsInput): string {
+  return stableHash([
+    TTS_MODEL,
+    VOICE_BY_GENDER[input.voice],
+    normalizeSpeechText(input.text),
+    buildInstructions(input),
+  ]);
+}
+
 export function createTts(client: OpenAI = new OpenAI()) {
   return {
     /** Renvoie l'audio MP3 du texte. */
@@ -50,7 +61,7 @@ export function createTts(client: OpenAI = new OpenAI()) {
         const res = await client.audio.speech.create({
           model: TTS_MODEL,
           voice: VOICE_BY_GENDER[input.voice],
-          input: input.text,
+          input: normalizeSpeechText(input.text),
           instructions: buildInstructions(input),
           response_format: 'mp3',
         });

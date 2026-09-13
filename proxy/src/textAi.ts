@@ -11,15 +11,42 @@ import {
   type PolishContextInput,
 } from './schemas.js';
 
+type Effort = 'minimal' | 'low' | 'medium' | 'high';
+
+export interface TextAiConfig {
+  models: { polish: string; generate: string; modify: string };
+  effort: { polish: Effort; generate: Effort; modify: Effort };
+}
+
 /**
- * Modèles texte OpenAI : mini pour la reformulation (latence), le modèle complet pour la
- * génération et la modification du modèle oral. Même clé que la voix (`OPENAI_API_KEY`).
+ * Choix par défaut, du moins cher au plus cher : la reformulation et la modification sont des
+ * tâches courtes et cadrées → mini + effort bas ; seule la génération initiale (le cœur du
+ * produit) utilise le modèle complet, avec un effort moyen. Surchargeable par variables d'env.
  */
-export const MODELS = {
-  polish: 'gpt-5.4-mini',
-  generate: 'gpt-5.4',
-  modify: 'gpt-5.4',
-} as const;
+export const DEFAULT_CONFIG: TextAiConfig = {
+  models: { polish: 'gpt-5.4-mini', generate: 'gpt-5.4', modify: 'gpt-5.4-mini' },
+  effort: { polish: 'low', generate: 'medium', modify: 'low' },
+};
+
+/** Plafonds de sortie : un modèle oral de 90 s ≈ 300 tokens ; on garde de la marge. */
+const MAX_OUTPUT = { polish: 400, generate: 1500, modify: 1200 } as const;
+
+export function configFromEnv(env: NodeJS.ProcessEnv = process.env): TextAiConfig {
+  const effort = (v: string | undefined, d: Effort): Effort =>
+    v === 'minimal' || v === 'low' || v === 'medium' || v === 'high' ? v : d;
+  return {
+    models: {
+      polish: env.TEXT_MODEL_POLISH || DEFAULT_CONFIG.models.polish,
+      generate: env.TEXT_MODEL_GENERATE || DEFAULT_CONFIG.models.generate,
+      modify: env.TEXT_MODEL_MODIFY || DEFAULT_CONFIG.models.modify,
+    },
+    effort: {
+      polish: effort(env.TEXT_EFFORT_POLISH, DEFAULT_CONFIG.effort.polish),
+      generate: effort(env.TEXT_EFFORT_GENERATE, DEFAULT_CONFIG.effort.generate),
+      modify: effort(env.TEXT_EFFORT_MODIFY, DEFAULT_CONFIG.effort.modify),
+    },
+  };
+}
 
 export class UpstreamError extends Error {
   constructor(
@@ -30,7 +57,7 @@ export class UpstreamError extends Error {
   }
 }
 
-export function createTextAi(client: OpenAI = new OpenAI()) {
+export function createTextAi(client: OpenAI = new OpenAI(), config: TextAiConfig = DEFAULT_CONFIG) {
   async function guard<T>(fn: () => Promise<T>): Promise<T> {
     try {
       return await fn();
@@ -48,8 +75,9 @@ export function createTextAi(client: OpenAI = new OpenAI()) {
     async polishContext(input: PolishContextInput) {
       return guard(async () => {
         const res = await client.responses.parse({
-          model: MODELS.polish,
-          reasoning: { effort: 'low' },
+          model: config.models.polish,
+          reasoning: { effort: config.effort.polish },
+          max_output_tokens: MAX_OUTPUT.polish,
           instructions: polishSystem(input),
           input: input.text,
           text: { format: zodTextFormat(polishContextOutput, 'polish_context') },
@@ -62,8 +90,9 @@ export function createTextAi(client: OpenAI = new OpenAI()) {
     async generateModel(input: GenerateModelInput) {
       return guard(async () => {
         const res = await client.responses.parse({
-          model: MODELS.generate,
-          reasoning: { effort: 'medium' },
+          model: config.models.generate,
+          reasoning: { effort: config.effort.generate },
+          max_output_tokens: MAX_OUTPUT.generate,
           instructions: generateSystem(input),
           input: `Contexte : ${input.context}`,
           text: { format: zodTextFormat(generateModelOutput, 'generate_model') },
@@ -77,9 +106,9 @@ export function createTextAi(client: OpenAI = new OpenAI()) {
     async modifyModel(input: ModifyModelInput) {
       return guard(async () => {
         const res = await client.responses.parse({
-          model: MODELS.modify,
-          // Édition ciblée d'un texte court : l'effort bas suffit et divise la latence par trois.
-          reasoning: { effort: 'low' },
+          model: config.models.modify,
+          reasoning: { effort: config.effort.modify },
+          max_output_tokens: MAX_OUTPUT.modify,
           instructions: modifySystem(input),
           input: `Modèle actuel :\n${input.text}\n\nInstruction : ${input.instruction}`,
           text: { format: zodTextFormat(modifyModelOutput, 'modify_model') },

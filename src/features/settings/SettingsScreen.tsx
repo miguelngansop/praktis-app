@@ -1,9 +1,9 @@
 import { useRouter } from 'expo-router';
 import { Check, Pause, Play } from 'phosphor-react-native';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 
-import { isAiMocked } from '@/ai';
+import { isAiMocked, refreshCredits, resetTimeLabel, useCredits } from '@/ai';
 import { recordingsSize } from '@/audio';
 import { useModelPlayback } from '@/features/model/useModelPlayback';
 import { VOICES, type Voice } from '@/db/schema';
@@ -37,6 +37,13 @@ export function SettingsScreen() {
   const { settings, update } = useSettings();
   const sample = useModelPlayback(t('settings.sampleText'));
   const [sheet, setSheet] = useState<Sheet>(null);
+  const credits = useCredits((s) => s.credits);
+  const proxyUrl = process.env.EXPO_PUBLIC_AI_PROXY_URL?.trim();
+
+  // Solde à jour à l'ouverture de l'écran (les réponses IA le tiennent à jour entre-temps).
+  useEffect(() => {
+    if (proxyUrl) void refreshCredits({ baseUrl: proxyUrl, deviceId: settings.deviceId });
+  }, [proxyUrl, settings.deviceId]);
 
   const lang = languageByCode(settings.targetLanguage);
   const voiceName =
@@ -133,6 +140,41 @@ export function SettingsScreen() {
           {t('settings.notificationsHint')}
         </Text>
       </View>
+
+      {!isAiMocked() ? (
+        <View style={styles.section}>
+          <SectionLabel>{t('settings.credits')}</SectionLabel>
+          <ListCard padded style={{ gap: 10 }}>
+            <Text variant="body15" weight="medium">
+              {credits
+                ? t('settings.creditsLine', { remaining: credits.remaining, total: credits.total })
+                : t('settings.creditsUnknown')}
+            </Text>
+            {credits ? (
+              <View
+                style={[styles.creditsTrack, { backgroundColor: palette.neutral[800] }]}
+                accessible
+                accessibilityRole="progressbar"
+                accessibilityValue={{ min: 0, max: credits.total, now: credits.remaining }}
+              >
+                <View
+                  style={{
+                    height: '100%',
+                    width: `${Math.round((100 * credits.remaining) / credits.total)}%`,
+                    backgroundColor: palette.accent,
+                  }}
+                />
+              </View>
+            ) : null}
+            <Text variant="caption12" color="neutral500">
+              {t('settings.creditsHint')}
+              {credits && resetTimeLabel(credits.resetAt)
+                ? ` ${t('settings.creditsReset', { time: resetTimeLabel(credits.resetAt) })}`
+                : ''}
+            </Text>
+          </ListCard>
+        </View>
+      ) : null}
 
       <View style={styles.section}>
         <SectionLabel>{t('settings.theme')}</SectionLabel>
@@ -310,6 +352,7 @@ function VoiceSheet({
 
 const styles = StyleSheet.create({
   section: { gap: 8 },
+  creditsTrack: { height: 4, borderRadius: 2, overflow: 'hidden' },
   sampleCard: {
     flexDirection: 'row',
     alignItems: 'center',

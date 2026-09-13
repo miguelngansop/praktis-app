@@ -1,5 +1,6 @@
 import { createHttpAiClient } from './httpClient';
 import { createMockAiClient, estimateSeconds } from './mockClient';
+import { refreshCredits, resetTimeLabel, useCredits } from './credits';
 import { AiError } from './types';
 
 describe('mock client', () => {
@@ -106,5 +107,62 @@ describe('http client', () => {
     await expect(
       ai.generateModel({ context: 'c', targetLanguage: 'en', accent: 'en-US' }),
     ).rejects.toBeInstanceOf(AiError);
+    // Pas de retry après timeout : l'appel amont continue et serait facturé deux fois.
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+  });
+
+  it('lit le solde de crédits dans les en-têtes et mappe le plafond global', async () => {
+    useCredits.setState({ credits: null });
+    const headers = {
+      'X-Credits-Remaining': '37',
+      'X-Credits-Total': '60',
+      'X-Credits-Reset': '2026-09-14T00:00:00.000Z',
+    };
+    const fetchFn = jest
+      .fn()
+      .mockImplementationOnce(() =>
+        Promise.resolve(new Response(JSON.stringify({ context: 'ok' }), { status: 200, headers })),
+      )
+      .mockImplementationOnce(() =>
+        Promise.resolve(
+          new Response(JSON.stringify({ error: 'limite', code: 'budget' }), {
+            status: 503,
+            headers,
+          }),
+        ),
+      );
+    const ai = createHttpAiClient({
+      baseUrl: 'https://p.test',
+      deviceId: 'd',
+      appVersion: '1',
+      fetchFn,
+    });
+    await ai.polishContext({ text: 'x', uiLanguage: 'fr', targetLanguage: 'en' });
+    expect(useCredits.getState().credits).toMatchObject({ remaining: 37, total: 60 });
+    await expect(
+      ai.polishContext({ text: 'y', uiLanguage: 'fr', targetLanguage: 'en' }),
+    ).rejects.toMatchObject({ code: 'budget' });
+    // 503 « budget » n'est pas retenté.
+    expect(fetchFn).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('crédits', () => {
+  it('refreshCredits interroge GET /credits et resetTimeLabel formate l’heure locale', async () => {
+    const fetchFn = jest
+      .fn()
+      .mockImplementation(() =>
+        Promise.resolve(
+          new Response(
+            JSON.stringify({ remaining: 5, total: 60, resetAt: '2026-09-14T00:00:00.000Z' }),
+            { status: 200 },
+          ),
+        ),
+      );
+    const state = await refreshCredits({ baseUrl: 'https://p.test/', deviceId: 'dev', fetchFn });
+    expect(state).toMatchObject({ remaining: 5, total: 60 });
+    expect(fetchFn.mock.calls[0]?.[0]).toBe('https://p.test/credits');
+    expect(resetTimeLabel('2026-09-14T00:00:00.000Z')).toMatch(/^\d{2}:\d{2}$/);
+    expect(resetTimeLabel('nope')).toBeNull();
   });
 });

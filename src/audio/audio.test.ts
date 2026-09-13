@@ -28,6 +28,8 @@ describe('cache TTS', () => {
     const a = await ttsCacheKey(input);
     expect(a).toBe(await ttsCacheKey({ ...input }));
     expect(a).not.toBe(await ttsCacheKey({ ...input, voice: 'male' }));
+    // Espaces et sauts de ligne n'entrent pas dans la clé : pas de resynthèse pour une retouche invisible.
+    expect(a).toBe(await ttsCacheKey({ ...input, text: '  Hello.\n' }));
     expect(ttsRelativePath(a)).toBe(`tts/${a}.mp3`);
   });
 

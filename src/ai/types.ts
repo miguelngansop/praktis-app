@@ -46,7 +46,7 @@ export interface ModifyModelOutput {
   changeSummary: string;
 }
 
-export type AiErrorCode = 'network' | 'timeout' | 'quota' | 'server' | 'invalid';
+export type AiErrorCode = 'network' | 'timeout' | 'quota' | 'budget' | 'server' | 'invalid';
 
 export class AiError extends Error {
   constructor(

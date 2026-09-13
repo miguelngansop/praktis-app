@@ -1,14 +1,14 @@
 import { CryptoDigestAlgorithm, digestStringAsync } from 'expo-crypto';
 import { Directory, File, Paths } from 'expo-file-system';
 
-import type { TtsClient, TtsInput } from '@/ai/tts';
+import { normalizeSpeechText, type TtsClient, type TtsInput } from '@/ai/tts';
 
 const DIR = 'tts';
 
 /** Clé de cache : empreinte du texte et des paramètres de voix. */
 export async function ttsCacheKey(input: TtsInput): Promise<string> {
   const payload = JSON.stringify([
-    input.text,
+    normalizeSpeechText(input.text),
     input.language,
     input.accent,
     input.voice,

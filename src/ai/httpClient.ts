@@ -1,3 +1,4 @@
+import { applyCreditHeaders } from './credits';
 import { AiError, type AiClient, type AiErrorCode } from './types';
 
 interface Options {
@@ -10,13 +11,18 @@ interface Options {
 
 const DEFAULT_TIMEOUT = 20_000;
 
-function codeFor(status: number): AiErrorCode {
+function codeFor(status: number, code?: string): AiErrorCode {
   if (status === 429) return 'quota';
+  if (code === 'budget') return 'budget';
   if (status === 400 || status === 422) return 'invalid';
   return 'server';
 }
 
-/** Client HTTP vers le mini-proxy : timeout 20 s, un retry sur erreur réseau/serveur. */
+/**
+ * Client HTTP vers le mini-proxy : timeout 20 s, un retry sur erreur réseau/serveur. Pas de
+ * retry après timeout : l'appel amont continue (et est facturé) ; le proxy fusionne les requêtes
+ * identiques, donc « Réessayer » récupère le résultat sans rien redemander à OpenAI.
+ */
 export function createHttpAiClient(opts: Options): AiClient {
   const fetchFn = opts.fetchFn ?? fetch;
   const timeoutMs = opts.timeoutMs ?? DEFAULT_TIMEOUT;
@@ -35,14 +41,18 @@ export function createHttpAiClient(opts: Options): AiClient {
         body: JSON.stringify(body),
         signal: controller.signal,
       });
+      applyCreditHeaders(res.headers);
       if (!res.ok) {
         let detail = '';
+        let code: string | undefined;
         try {
-          detail = ((await res.json()) as { error?: string }).error ?? '';
+          const j = (await res.json()) as { error?: string; code?: string };
+          detail = j.error ?? '';
+          code = j.code;
         } catch {
           // corps non JSON
         }
-        throw new AiError(codeFor(res.status), detail || `HTTP ${res.status}`);
+        throw new AiError(codeFor(res.status, code), detail || `HTTP ${res.status}`);
       }
       return (await res.json()) as T;
     } catch (e) {
@@ -59,7 +69,7 @@ export function createHttpAiClient(opts: Options): AiClient {
       return await once<T>(path, body);
     } catch (e) {
       const code = (e as AiError).code;
-      if (code === 'network' || code === 'server' || code === 'timeout') return once<T>(path, body);
+      if (code === 'network' || code === 'server') return once<T>(path, body);
       throw e;
     }
   }

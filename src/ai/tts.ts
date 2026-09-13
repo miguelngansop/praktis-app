@@ -1,3 +1,4 @@
+import { applyCreditHeaders } from './credits';
 import { AiError } from './types';
 
 export interface TtsInput {
@@ -9,6 +10,11 @@ export interface TtsInput {
   voice: 'female' | 'male' | 'custom';
   voiceHint?: string;
   tone?: string;
+}
+
+/** Texte à synthétiser : espaces normalisés (même clé de cache pour une retouche invisible). */
+export function normalizeSpeechText(text: string): string {
+  return text.replace(/\s+/g, ' ').trim();
 }
 
 export interface TtsClient {
@@ -24,7 +30,7 @@ interface HttpOptions {
   fetchFn?: typeof fetch;
 }
 
-/** Client TTS vers le proxy (`POST /tts`) : timeout 30 s, un retry sur erreur réseau/serveur. */
+/** Client TTS vers le proxy (`POST /tts`) : timeout 30 s, un retry sur erreur réseau/serveur (pas après timeout). */
 export function createHttpTtsClient(opts: HttpOptions): TtsClient {
   const fetchFn = opts.fetchFn ?? fetch;
   const timeoutMs = opts.timeoutMs ?? 30_000;
@@ -40,16 +46,25 @@ export function createHttpTtsClient(opts: HttpOptions): TtsClient {
           'X-Device-Id': opts.deviceId,
           'X-App-Version': opts.appVersion,
         },
-        body: JSON.stringify(input),
+        body: JSON.stringify({ ...input, text: normalizeSpeechText(input.text) }),
         signal: controller.signal,
       });
+      applyCreditHeaders(res.headers);
       if (!res.ok) {
+        let serverCode: string | undefined;
+        try {
+          serverCode = ((await res.json()) as { code?: string }).code;
+        } catch {
+          // corps non JSON
+        }
         const code =
           res.status === 429
             ? 'quota'
-            : res.status === 422 || res.status === 400
-              ? 'invalid'
-              : 'server';
+            : serverCode === 'budget'
+              ? 'budget'
+              : res.status === 422 || res.status === 400
+                ? 'invalid'
+                : 'server';
         throw new AiError(code, `HTTP ${res.status}`);
       }
       return await res.arrayBuffer();
@@ -68,7 +83,7 @@ export function createHttpTtsClient(opts: HttpOptions): TtsClient {
         return await once(input);
       } catch (e) {
         const code = (e as AiError).code;
-        if (code === 'network' || code === 'server' || code === 'timeout') return once(input);
+        if (code === 'network' || code === 'server') return once(input);
         throw e;
       }
     },

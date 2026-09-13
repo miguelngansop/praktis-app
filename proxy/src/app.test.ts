@@ -1,11 +1,24 @@
 import { describe, expect, it } from 'vitest';
 
 import { createApp } from './app.js';
-import { UpstreamError, type TextAiService } from './textAi.js';
+import { createMemoryBlobStore } from './blobStore.js';
+import { createCredits, ROUTE_COSTS, ttsCost } from './credits.js';
 import { estimateSeconds } from './prompts/index.js';
-import { createRateLimiter } from './rateLimit.js';
 import { generateModelOutput } from './schemas.js';
+import { UpstreamError, type TextAiService } from './textAi.js';
 import { buildInstructions, type TtsService } from './tts.js';
+
+/** App de test : crédits mémoire (par défaut 10 / jour) et cache voix mémoire. */
+function testApp(dailyPerDevice = 10, budget = 10_000) {
+  const credits = createCredits({ dailyPerDevice, dailyBudget: budget, monthlyBudget: budget });
+  const app = createApp({
+    textAi: fakeTextAi,
+    tts: fakeTts,
+    credits,
+    ttsStore: createMemoryBlobStore(),
+  });
+  return { app, credits };
+}
 
 const fakeTextAi: TextAiService = {
   polishContext: async () => ({ context: 'Pitch de 30 s' }),
@@ -39,7 +52,7 @@ function post(
 }
 
 describe('proxy', () => {
-  const app = createApp({ textAi: fakeTextAi, tts: fakeTts, limiter: createRateLimiter(2) });
+  const { app } = testApp(ROUTE_COSTS.polish * 2);
 
   it('health', async () => {
     const r = await app.request('/health');
@@ -62,53 +75,89 @@ describe('proxy', () => {
     expect((await r.json()).issues).toContain('context');
   });
 
-  it('relaie une génération et applique le quota', async () => {
-    const r1 = await post(app, '/generate-model', {
-      context: 'pitch',
-      targetLanguage: 'en',
-      accent: 'en-US',
-    });
+  it('relaie une génération, décompte les crédits et resserre les entrées identiques', async () => {
+    const { app, credits } = testApp(20);
+    const gen = { context: 'pitch', targetLanguage: 'en', accent: 'en-US' };
+    const r1 = await post(app, '/generate-model', gen);
     expect(r1.status).toBe(200);
     expect(generateModelOutput.parse(await r1.json()).kind).toBe('pitch');
-    const r2 = await post(app, '/polish-context', {
-      text: 'x',
-      uiLanguage: 'fr',
-      targetLanguage: 'en',
-    });
-    expect(r2.status).toBe(200);
-    const r3 = await post(app, '/polish-context', {
-      text: 'x',
-      uiLanguage: 'fr',
-      targetLanguage: 'en',
-    });
-    expect(r3.status).toBe(429);
+    expect(r1.headers.get('x-cache')).toBe('miss');
+    expect(r1.headers.get('x-credits-remaining')).toBe(String(20 - ROUTE_COSTS.generate));
+    expect(r1.headers.get('x-credits-total')).toBe('20');
+
+    // Même entrée (retry après timeout, « Réessayer ») : servie du cache, gratuite.
+    const r2 = await post(app, '/generate-model', gen);
+    expect(r2.headers.get('x-cache')).toBe('hit');
+    expect(credits.status('device-1234').remaining).toBe(20 - ROUTE_COSTS.generate);
+
+    // Deux requêtes identiques en vol ne font qu'un appel amont.
+    const body = { text: 'y', uiLanguage: 'fr', targetLanguage: 'en' };
+    const [a, b] = await Promise.all([
+      post(app, '/polish-context', body),
+      post(app, '/polish-context', body),
+    ]);
+    expect([a.headers.get('x-cache'), b.headers.get('x-cache')].sort()).toEqual(['join', 'miss']);
+    expect(credits.status('device-1234').remaining).toBe(
+      20 - ROUTE_COSTS.generate - ROUTE_COSTS.polish,
+    );
   });
 
-  it('mappe une erreur amont', async () => {
-    const fresh = createApp({ textAi: fakeTextAi, tts: fakeTts, limiter: createRateLimiter(10) });
-    const r = await post(fresh, '/modify-model', {
+  it('refuse quand les crédits du jour sont épuisés (429) ou le budget global (503)', async () => {
+    const { app } = testApp(ROUTE_COSTS.polish);
+    const p = (text: string) => post(app, '/polish-context', { text, uiLanguage: 'fr', targetLanguage: 'en' });
+    expect((await p('a')).status).toBe(200);
+    const r = await p('b');
+    expect(r.status).toBe(429);
+    expect((await r.json()).code).toBe('credits');
+
+    const tight = testApp(100, ROUTE_COSTS.polish).app;
+    const t = (text: string) =>
+      post(tight, '/polish-context', { text, uiLanguage: 'fr', targetLanguage: 'en' });
+    expect((await t('a')).status).toBe(200);
+    const rb = await t('b');
+    expect(rb.status).toBe(503);
+    expect((await rb.json()).code).toBe('budget');
+  });
+
+  it('mappe une erreur amont et rembourse les crédits', async () => {
+    const { app, credits } = testApp();
+    const r = await post(app, '/modify-model', {
       text: 'a',
       instruction: 'b',
       targetLanguage: 'en',
       accent: 'en-US',
     });
     expect(r.status).toBe(502);
+    expect(credits.status('device-1234').remaining).toBe(10);
+  });
+
+  it('expose le solde et le barème', async () => {
+    const { app } = testApp(42);
+    const r = await app.request('/credits', { headers: { 'X-Device-Id': 'device-1234' } });
+    const j = await r.json();
+    expect(j.remaining).toBe(42);
+    expect(j.total).toBe(42);
+    expect(j.costs.generate).toBe(ROUTE_COSTS.generate);
+    expect(j.resetAt).toMatch(/T00:00:00\.000Z$/);
   });
 });
 
 describe('tts', () => {
-  const app = createApp({ textAi: fakeTextAi, tts: fakeTts, limiter: createRateLimiter(10) });
+  const { app, credits } = testApp(10);
+  const hello = { text: 'Hello.', language: 'anglais', accent: 'en-US', voice: 'female' };
 
-  it('renvoie un MP3 binaire', async () => {
-    const r = await post(app, '/tts', {
-      text: 'Hello.',
-      language: 'anglais',
-      accent: 'en-US',
-      voice: 'female',
-    });
+  it('renvoie un MP3 binaire, puis le resert du cache sans crédit', async () => {
+    const r = await post(app, '/tts', hello);
     expect(r.status).toBe(200);
     expect(r.headers.get('content-type')).toBe('audio/mpeg');
+    expect(r.headers.get('x-cache')).toBe('miss');
     expect(new TextDecoder().decode(await r.arrayBuffer())).toBe('ID3fake-mp3');
+    expect(credits.status('device-1234').remaining).toBe(10 - ttsCost('Hello.'));
+
+    // Même texte à espaces près, autre appareil : cache partagé, gratuit.
+    const r2 = await post(app, '/tts', { ...hello, text: '  Hello.\n' }, { 'X-Device-Id': 'device-5678' });
+    expect(r2.headers.get('x-cache')).toBe('hit');
+    expect(credits.status('device-5678').remaining).toBe(10);
   });
 
   it('valide la voix', async () => {
@@ -137,15 +186,22 @@ describe('tts', () => {
   });
 });
 
-describe('rate limiter', () => {
-  it('se réinitialise le jour suivant', () => {
+describe('crédits', () => {
+  it('se réinitialisent le jour suivant et coûtent selon la route', () => {
     let t = Date.UTC(2026, 8, 12, 10);
-    const rl = createRateLimiter(1, () => t);
-    expect(rl.take('d')).toBe(true);
-    expect(rl.take('d')).toBe(false);
+    const c = createCredits({ dailyPerDevice: 3, dailyBudget: 100, monthlyBudget: 100, now: () => t });
+    const r = c.reserve('d', 3);
+    expect(r.ok).toBe(true);
+    expect(c.reserve('d', 1)).toEqual({ ok: false, reason: 'device' });
+    if (r.ok) r.refund();
+    expect(c.status('d').remaining).toBe(3);
+    c.reserve('d', 3);
     t += 24 * 3600 * 1000;
-    expect(rl.take('d')).toBe(true);
-    expect(rl.remaining('d')).toBe(0);
+    expect(c.status('d').remaining).toBe(3);
+    expect(c.usage().day).toBe(0);
+    expect(c.usage().month).toBe(3);
+    expect(ttsCost('a'.repeat(450))).toBe(3);
+    expect(ttsCost('a'.repeat(60))).toBe(2);
   });
 });
 

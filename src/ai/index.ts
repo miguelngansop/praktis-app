@@ -41,4 +41,11 @@ export function __setTtsClient(c: TtsClient | null) {
 export * from './types';
 export { createMockAiClient, estimateSeconds, MOCK } from './mockClient';
 export { createHttpAiClient } from './httpClient';
-export { createHttpTtsClient, createMockTtsClient, type TtsClient, type TtsInput } from './tts';
+export {
+  createHttpTtsClient,
+  createMockTtsClient,
+  normalizeSpeechText,
+  type TtsClient,
+  type TtsInput,
+} from './tts';
+export { applyCreditHeaders, refreshCredits, resetTimeLabel, useCredits } from './credits';

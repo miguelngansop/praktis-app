@@ -186,7 +186,10 @@ Puis, dans `.env` de l'app : `EXPO_PUBLIC_AI_PROXY_URL=http://<ip-locale>:8787`.
 | `EXPO_PUBLIC_AI_PROXY_URL` | app | URL du proxy ; vide → IA simulée et lecture du modèle silencieuse (mode démo) |
 | `EXPO_PUBLIC_SENTRY_DSN` | app | Si renseignée, brancher un rapporteur via `setErrorReporter` dans `app/_layout.tsx` (`src/lib/log.ts`) |
 | `OPENAI_API_KEY` | proxy | Clé OpenAI (texte et voix) |
-| `DAILY_QUOTA` | proxy | Générations par appareil et par jour (défaut 50) |
+| `DAILY_CREDITS` | proxy | Crédits IA par appareil et par jour (défaut 60 ; reformuler 1, générer 6, modifier 2, voix 2–5) |
+| `DAILY_BUDGET_CREDITS` / `MONTHLY_BUDGET_CREDITS` | proxy | Plafonds globaux du service (défaut 5 000 / 100 000) |
+| `DATA_DIR`, `TTS_CACHE_MB` | proxy | Persistance des compteurs et cache voix (défaut `./data`, 200 Mo) |
+| `TEXT_MODEL_*`, `TEXT_EFFORT_*` | proxy | Modèles et effort de raisonnement par route |
 
 ## 8. Structure du code
 

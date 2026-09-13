@@ -28,5 +28,7 @@ coverage/
 
 # Proxy
 proxy/node_modules/
+proxy/data/
+proxy/dist/
 proxy/dist/
 .claude/

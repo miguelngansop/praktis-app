@@ -1,73 +1,73 @@
-import { Hono } from 'hono';
+import { Hono, type Context } from 'hono';
 import { logger } from 'hono/logger';
 import type { z } from 'zod';
 
-import { UpstreamError, type TextAiService } from './textAi.js';
-import type { RateLimiter } from './rateLimit.js';
+import type { BlobStore } from './blobStore.js';
+import { ROUTE_COSTS, TTS_CHARS_PER_CREDIT, ttsCost, type Credits } from './credits.js';
+import { stableHash } from './hash.js';
+import { createResponseCache, type ResponseCache } from './responseCache.js';
 import { generateModelInput, modifyModelInput, polishContextInput, ttsInput } from './schemas.js';
-import type { TtsService } from './tts.js';
+import { UpstreamError, type TextAiService } from './textAi.js';
+import { ttsCacheKey, type TtsService } from './tts.js';
 
 export interface Deps {
   textAi: TextAiService;
   tts: TtsService;
-  limiter: RateLimiter;
+  credits: Credits;
+  /** Cache des audios synthétisés (mémoire en test, disque en production). */
+  ttsStore: BlobStore;
+  /** Cache des réponses texte ; par défaut 1 h / 500 entrées. */
+  responseCache?: ResponseCache<unknown>;
   log?: (line: string) => void;
 }
 
 const DEVICE_ID_RE = /^[A-Za-z0-9-]{8,64}$/;
 
-/** Application Hono : 3 routes IA + /health. Journalise latence/erreurs, jamais le contenu. */
-export function createApp({ textAi, tts, limiter, log }: Deps) {
+type ErrorStatus = 429 | 500 | 502 | 503;
+
+/**
+ * Application Hono : 3 routes texte, /tts, /credits, /health.
+ * Ordre économique de chaque route : validation → cache (gratuit) → réservation de crédits →
+ * appel amont (remboursé en échec). Journalise latence/erreurs, jamais le contenu.
+ */
+export function createApp({ textAi, tts, credits, ttsStore, responseCache, log }: Deps) {
   const app = new Hono();
   if (log) app.use(logger(log));
+  const cache =
+    responseCache ?? createResponseCache<unknown>({ ttlMs: 60 * 60 * 1000, max: 500 });
 
   app.get('/health', (c) => c.json({ ok: true }));
 
-  function route<I extends z.ZodTypeAny>(
-    path: string,
-    schema: I,
-    handler: (input: z.infer<I>) => Promise<unknown>,
-  ) {
-    app.post(path, async (c) => {
-      const deviceId = c.req.header('X-Device-Id') ?? '';
-      if (!DEVICE_ID_RE.test(deviceId)) return c.json({ error: 'X-Device-Id manquant' }, 400);
-      let body: unknown;
-      try {
-        body = await c.req.json();
-      } catch {
-        return c.json({ error: 'JSON invalide' }, 400);
-      }
-      const parsed = schema.safeParse(body);
-      if (!parsed.success)
-        return c.json(
-          { error: 'Entrée invalide', issues: parsed.error.issues.map((i) => i.path.join('.')) },
-          422,
-        );
-      // Le quota ne compte que les requêtes valides.
-      if (!limiter.take(deviceId)) return c.json({ error: 'Quota quotidien atteint' }, 429);
-
-      const started = Date.now();
-      try {
-        const out = await handler(parsed.data);
-        log?.(`${path} ok ${Date.now() - started}ms`);
-        return c.json(out);
-      } catch (e) {
-        const status = e instanceof UpstreamError ? e.status : 500;
-        log?.(`${path} error ${status} ${Date.now() - started}ms`);
-        return c.json(
-          { error: e instanceof Error ? e.message : 'Erreur' },
-          status as 429 | 500 | 502 | 503,
-        );
-      }
+  /** Solde de l'appareil + barème, pour l'affichage dans l'app. */
+  app.get('/credits', (c) => {
+    const deviceId = c.req.header('X-Device-Id') ?? '';
+    if (!DEVICE_ID_RE.test(deviceId)) return c.json({ error: 'X-Device-Id manquant' }, 400);
+    return c.json({
+      ...credits.status(deviceId),
+      costs: { ...ROUTE_COSTS, ttsBase: 1, ttsCharsPerCredit: TTS_CHARS_PER_CREDIT },
     });
+  });
+
+  function creditHeaders(c: Context, deviceId: string, extra: Record<string, string> = {}) {
+    const s = credits.status(deviceId);
+    c.header('X-Credits-Remaining', String(s.remaining));
+    c.header('X-Credits-Total', String(s.total));
+    c.header('X-Credits-Reset', s.resetAt);
+    for (const [k, v] of Object.entries(extra)) c.header(k, v);
   }
 
-  route('/polish-context', polishContextInput, (i) => textAi.polishContext(i));
-  route('/generate-model', generateModelInput, (i) => textAi.generateModel(i));
-  route('/modify-model', modifyModelInput, (i) => textAi.modifyModel(i));
+  function denied(c: Context, reason: 'device' | 'budget', deviceId: string) {
+    creditHeaders(c, deviceId);
+    return reason === 'device'
+      ? c.json({ error: 'Crédits du jour épuisés', code: 'credits' }, 429)
+      : c.json({ error: 'Le service IA a atteint sa limite du jour', code: 'budget' }, 503);
+  }
 
-  // Synthèse vocale : même garde-fous (device id, validation, quota), réponse binaire MP3.
-  app.post('/tts', async (c) => {
+  /** Lecture + validation communes ; renvoie soit l'entrée, soit une réponse d'erreur. */
+  async function parseBody<I extends z.ZodTypeAny>(
+    c: Context,
+    schema: I,
+  ): Promise<{ input: z.infer<I>; deviceId: string } | Response> {
     const deviceId = c.req.header('X-Device-Id') ?? '';
     if (!DEVICE_ID_RE.test(deviceId)) return c.json({ error: 'X-Device-Id manquant' }, 400);
     let body: unknown;
@@ -76,30 +76,122 @@ export function createApp({ textAi, tts, limiter, log }: Deps) {
     } catch {
       return c.json({ error: 'JSON invalide' }, 400);
     }
-    const parsed = ttsInput.safeParse(body);
+    const parsed = schema.safeParse(body);
     if (!parsed.success)
       return c.json(
         { error: 'Entrée invalide', issues: parsed.error.issues.map((i) => i.path.join('.')) },
         422,
       );
-    if (!limiter.take(deviceId)) return c.json({ error: 'Quota quotidien atteint' }, 429);
+    return { input: parsed.data as z.infer<I>, deviceId };
+  }
+
+  function route<I extends z.ZodTypeAny>(
+    path: string,
+    schema: I,
+    cost: number,
+    handler: (input: z.infer<I>) => Promise<unknown>,
+  ) {
+    app.post(path, async (c) => {
+      const parsed = await parseBody(c, schema);
+      if (parsed instanceof Response) return parsed;
+      const { input, deviceId } = parsed;
+      const key = stableHash([path, input]);
+      const started = Date.now();
+      try {
+        const { value, source } = await cache.getOrCompute(key, async () => {
+          const r = credits.reserve(deviceId, cost);
+          if (!r.ok) throw new Denied(r.reason);
+          try {
+            return await handler(input);
+          } catch (e) {
+            r.refund();
+            throw e;
+          }
+        });
+        creditHeaders(c, deviceId, { 'X-Cache': source });
+        log?.(`${path} ${source} ${Date.now() - started}ms`);
+        return c.json(value);
+      } catch (e) {
+        if (e instanceof Denied) return denied(c, e.reason, deviceId);
+        const status = e instanceof UpstreamError ? e.status : 500;
+        log?.(`${path} error ${status} ${Date.now() - started}ms`);
+        return c.json({ error: e instanceof Error ? e.message : 'Erreur' }, status as ErrorStatus);
+      }
+    });
+  }
+
+  route('/polish-context', polishContextInput, ROUTE_COSTS.polish, (i) =>
+    textAi.polishContext(i),
+  );
+  route('/generate-model', generateModelInput, ROUTE_COSTS.generate, (i) =>
+    textAi.generateModel(i),
+  );
+  route('/modify-model', modifyModelInput, ROUTE_COSTS.modify, (i) => textAi.modifyModel(i));
+
+  // Synthèse vocale : audio adressé par contenu — un texte déjà synthétisé (par n'importe quel
+  // appareil) est resservi sans crédit ; sinon réservation, appel amont, mise en cache.
+  const ttsInflight = new Map<string, Promise<Uint8Array>>();
+  app.post('/tts', async (c) => {
+    const parsed = await parseBody(c, ttsInput);
+    if (parsed instanceof Response) return parsed;
+    const { input, deviceId } = parsed;
+    const key = ttsCacheKey(input);
     const started = Date.now();
-    try {
-      const audio = await tts.synthesize(parsed.data);
-      log?.(`/tts ok ${Date.now() - started}ms ${audio.byteLength}o`);
-      return c.body(audio, 200, {
+
+    const send = (bytes: Uint8Array, source: string) => {
+      creditHeaders(c, deviceId, { 'X-Cache': source });
+      log?.(`/tts ${source} ${Date.now() - started}ms ${bytes.byteLength}o`);
+      return c.body(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer, 200, {
         'Content-Type': 'audio/mpeg',
         'Cache-Control': 'private, max-age=86400',
       });
+    };
+
+    const cached = ttsStore.get(key);
+    if (cached) return send(cached, 'hit');
+    const pending = ttsInflight.get(key);
+    if (pending) {
+      try {
+        return send(await pending, 'join');
+      } catch (e) {
+        return ttsError(c, e, deviceId, started);
+      }
+    }
+
+    const r = credits.reserve(deviceId, ttsCost(input.text));
+    if (!r.ok) return denied(c, r.reason, deviceId);
+    const p = tts
+      .synthesize(input)
+      .then((audio) => {
+        const bytes = new Uint8Array(audio);
+        ttsStore.put(key, bytes);
+        return bytes;
+      })
+      .catch((e: unknown) => {
+        r.refund();
+        throw e;
+      })
+      .finally(() => ttsInflight.delete(key));
+    ttsInflight.set(key, p);
+    try {
+      return send(await p, 'miss');
     } catch (e) {
-      const status = e instanceof UpstreamError ? e.status : 500;
-      log?.(`/tts error ${status} ${Date.now() - started}ms`);
-      return c.json(
-        { error: e instanceof Error ? e.message : 'Erreur' },
-        status as 429 | 500 | 502 | 503,
-      );
+      return ttsError(c, e, deviceId, started);
     }
   });
 
+  function ttsError(c: Context, e: unknown, deviceId: string, started: number) {
+    const status = e instanceof UpstreamError ? e.status : 500;
+    log?.(`/tts error ${status} ${Date.now() - started}ms`);
+    creditHeaders(c, deviceId);
+    return c.json({ error: e instanceof Error ? e.message : 'Erreur' }, status as ErrorStatus);
+  }
+
   return app;
+}
+
+class Denied extends Error {
+  constructor(public readonly reason: 'device' | 'budget') {
+    super(reason);
+  }
 }

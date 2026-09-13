@@ -4,15 +4,28 @@ Mini-proxy IA de Praktis : relaie trois appels texte et la synthèse vocale vers
 
 ## Routes
 
-| Route | Modèle | Rôle |
-| --- | --- | --- |
-| `POST /polish-context` | gpt-5.4-mini (effort bas) | Reformule le contexte dicté |
-| `POST /generate-model` | gpt-5.4 (effort moyen) | Génère le modèle oral (titre, kicker, texte, durée) |
-| `POST /modify-model` | gpt-5.4 (effort bas) | Applique une instruction de modification |
-| `POST /tts` | gpt-4o-mini-tts | Synthèse vocale du modèle → MP3 (`audio/mpeg`) |
-| `GET /health` | — | Sonde |
+| Route | Modèle | Crédits | Rôle |
+| --- | --- | --- | --- |
+| `POST /polish-context` | gpt-5.4-mini (effort bas) | 1 | Reformule le contexte dicté |
+| `POST /generate-model` | gpt-5.4 (effort moyen) | 6 | Génère le modèle oral (titre, kicker, texte, durée) |
+| `POST /modify-model` | gpt-5.4-mini (effort bas) | 2 | Applique une instruction de modification |
+| `POST /tts` | gpt-4o-mini-tts | 1 + 1 / 400 car. | Synthèse vocale du modèle → MP3 (`audio/mpeg`) |
+| `GET /credits` | — | 0 | Solde de l'appareil, barème, heure de remise à zéro |
+| `GET /health` | — | 0 | Sonde |
 
-En-têtes requis : `X-Device-Id` (uuid anonyme, 8–64 caractères), `X-App-Version`. Quota : `DAILY_QUOTA` appels par appareil et par jour (défaut 50) → `429`.
+En-têtes requis : `X-Device-Id` (uuid anonyme, 8–64 caractères), `X-App-Version`.
+
+## Crédits et maîtrise des coûts
+
+Chaque route coûte un nombre de crédits proportionnel à ce qu'elle facture réellement chez OpenAI (1 crédit ≈ 0,3 c€). Règles :
+
+- **Cache d'abord, gratuit.** Les réponses texte sont gardées 1 h (clé = route + entrée) et les audios sont adressés par contenu sur disque (`data/tts`, LRU `TTS_CACHE_MB`). Un résultat resservi ne coûte rien — y compris pour un autre appareil (l'extrait des Réglages n'est synthétisé qu'une fois pour tout le monde).
+- **Une entrée identique en vol = un seul appel amont.** Le retry du client après timeout ou « Réessayer » rejoint la requête en cours au lieu de refacturer.
+- **Réservation puis remboursement.** Les crédits sont réservés avant l'appel et rendus si OpenAI échoue.
+- **Trois plafonds.** Par appareil et par jour (`DAILY_CREDITS`, → `429` `code: credits`), global par jour et par mois (`DAILY_BUDGET_CREDITS`, `MONTHLY_BUDGET_CREDITS`, → `503` `code: budget`). Les compteurs sont persistés dans `data/usage.json` (un redémarrage ne les remet pas à zéro).
+- Chaque réponse porte `X-Credits-Remaining`, `X-Credits-Total`, `X-Credits-Reset` et `X-Cache` (`hit` / `join` / `miss`) ; l'app affiche le solde dans Réglages.
+
+Modèles et efforts de raisonnement sont réglables par variables d'env (`TEXT_MODEL_*`, `TEXT_EFFORT_*`) ; les sorties sont plafonnées (`max_output_tokens`).
 
 ## Lancer en local
 
