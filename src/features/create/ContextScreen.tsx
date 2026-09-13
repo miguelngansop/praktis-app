@@ -8,6 +8,7 @@ import { durationLabel } from '@/db';
 import { useAi } from '@/features/ai';
 import { useSettings } from '@/features/settings/useSettings';
 import { t } from '@/i18n';
+import { log } from '@/lib/log';
 import {
   BackRow,
   ListCard,
@@ -101,7 +102,8 @@ export function ContextScreen() {
         flow.setContext(out.context.trim());
         flow.setPolished(out.context.trim());
       }
-    } catch {
+    } catch (e) {
+      log.error(e, { where: 'polishContext' });
       flash(t('create.aiError_server'));
     } finally {
       setPolishing(false);

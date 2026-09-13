@@ -6,6 +6,7 @@ import { storeTake, useRecorder } from '@/audio';
 import { repos, useLive, type Feeling } from '@/db';
 import { resyncNotifications } from '@/features/notifications';
 import { feelingLabel, t } from '@/i18n';
+import { log } from '@/lib/log';
 import { useToast } from '@/ui';
 
 import { initialSession, reduce } from './sessionMachine';
@@ -57,7 +58,8 @@ export function usePracticeSession(exerciseId: string) {
     if (exercise.keepRecordings) {
       try {
         audioPath = storeTake(result.uri, session.id, index);
-      } catch {
+      } catch (e) {
+        log.error(e, { where: 'storeTake' });
         audioPath = null;
       }
     }

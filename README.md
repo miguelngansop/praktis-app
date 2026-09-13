@@ -144,36 +144,87 @@ La maquette suit **Nocturne** (voir [design/_ds/nocturne/readme.md](design/_ds/n
 - Animations discrètes : pulsation du micro, forme d'onde, shimmer pendant que l'IA « réfléchit », montée des bottom sheets.
 - Thème clair défini par surcharge des mêmes variables (`[data-theme="light"]`).
 
-## 7. Arborescence actuelle
+## 7. Lancer le projet
 
-```
-Praktis/
-├── README.md                      ← ce fichier
-├── docs/
-│   ├── PRD.md                     ← spécification produit complète
-│   └── PLAN.md                    ← plan d'exécution one-shot (/goal)
-└── design/                        ← import Claude Design (source de vérité UI)
-    ├── Echo.dc.html               ← maquette complète : 9 écrans + logique de démo
-    ├── nocturne.css               ← tokens et composants du design system
-    ├── ios-frame.jsx              ← cadre iPhone (status bar, dynamic island…)
-    ├── support.js                 ← runtime Claude Design (rendu des .dc.html)
-    └── _ds/nocturne/
-        ├── _ds_bundle.js
-        └── readme.md              ← guide du design system
+### Pré-requis
+
+- Node ≥ 20, npm, Xcode (simulateur iOS) ou un iPhone avec Expo Go / un development build.
+- Les modules natifs (micro, reconnaissance vocale, notifications, SQLite) exigent un **development build** ; Expo Go suffit pour naviguer dans l'interface avec l'IA en mode démo.
+
+### Application mobile
+
+```bash
+npm install
+cp .env.example .env          # EXPO_PUBLIC_AI_PROXY_URL vide = IA simulée (MockAiClient)
+npm run ios                   # ou : npx expo run:ios pour un development build
 ```
 
-`Echo.dc.html` est un fichier Claude Design : un template HTML avec `sc-if` / `sc-for` / `{{ }}` et une classe `Component extends DCLogic` dont `renderVals()` expose toutes les valeurs et handlers. La logique de démo (textes du pitch, journal généré, timers simulant l'IA et l'enregistrement) décrit précisément le comportement attendu et sert de spécification fonctionnelle.
+Scripts utiles :
 
-## 8. Décisions techniques
+| Commande | Rôle |
+| --- | --- |
+| `npm run check` | typecheck + lint + tests (la vérification de référence) |
+| `npm test` | tests Jest (base SQLite en mémoire, modules natifs mockés) |
+| `npm run export:ios` | bundle iOS hors ligne (vérifie que Metro compile tout) |
+| `npm run db:generate` | régénère les migrations Drizzle après un changement de `src/db/schema.ts` |
 
-Détail dans [docs/PRD.md](docs/PRD.md) §7–8.
+### Proxy IA
+
+La clé Claude ne quitte jamais le serveur. Voir [proxy/README.md](proxy/README.md).
+
+```bash
+cd proxy && cp .env.example .env   # ANTHROPIC_API_KEY
+npm install && npm run dev         # http://localhost:8787
+```
+
+Puis, dans `.env` de l'app : `EXPO_PUBLIC_AI_PROXY_URL=http://<ip-locale>:8787`.
+
+### Variables d'environnement
+
+| Variable | Où | Rôle |
+| --- | --- | --- |
+| `EXPO_PUBLIC_AI_PROXY_URL` | app | URL du proxy ; vide → `MockAiClient` (mode démo, sans réseau) |
+| `EXPO_PUBLIC_SENTRY_DSN` | app | Si renseignée, brancher un rapporteur via `setErrorReporter` dans `app/_layout.tsx` (`src/lib/log.ts`) |
+| `ANTHROPIC_API_KEY` | proxy | Clé Claude |
+| `DAILY_QUOTA` | proxy | Générations par appareil et par jour (défaut 50) |
+
+## 8. Structure du code
+
+```
+app/                        Expo Router (fichiers = routes)
+  _layout.tsx               providers, migrations, notifications, polices
+  (tabs)/                   Entraîner · Historique · Archives · Réglages
+  create/                   context → model → schedule
+  practice/[exerciseId]     session de pratique
+  exercise/[exerciseId]     détail d'un entraînement
+  privacy.tsx
+src/
+  ai/                       AiClient (HTTP vers le proxy) + MockAiClient
+  audio/                    recorder, player, tts, stt, storage (fichiers)
+  db/                       schema Drizzle, migrations, repos, selectors, useLive
+  features/                 écrans et hooks par domaine (home, create, practice, history, settings)
+  i18n/fr.ts                toutes les chaînes visibles
+  notifications/            planification pure + scheduler expo-notifications
+  store/createFlow.ts       état du flux de création (zustand)
+  ui/                       tokens Nocturne, ThemeProvider, composants
+  test/                     helpers de test, mocks des modules natifs
+proxy/                      service Hono (Claude API) — déployable sur Railway
+docs/                       PRD.md · PLAN.md · PRIVACY.md · CHANGES.md
+design/                     maquette Claude Design (source de vérité UI)
+```
+
+Principes : toute écriture BD passe par `src/db/repos` ; toute chaîne visible par `src/i18n/fr.ts` ; les modules natifs sont derrière une interface (`Recorder`, `Player`, `Tts`, `Stt`, `AiClient`, `NotificationPort`) et mockés dans `src/test/mocks`.
+
+## 9. Décisions techniques
+
+Détail dans [docs/PRD.md](docs/PRD.md) §7–8 ; écarts d'implémentation dans [docs/CHANGES.md](docs/CHANGES.md).
 
 | Sujet | Décision |
 | --- | --- |
-| App mobile | Expo / React Native + TypeScript, Expo Router — iOS d'abord, Android ensuite |
+| App mobile | Expo SDK 57 / React Native + TypeScript strict, Expo Router — iOS d'abord, Android ensuite |
 | BD embarquée | SQLite (`expo-sqlite`) + Drizzle ORM, migrations versionnées ; audio sur disque, chemins en BD |
-| Génération / modification du modèle | Claude API via un mini-proxy (aucune clé dans l'app) |
+| Génération / modification du modèle | Claude API (Haiku 4.5 · Sonnet 5) via un mini-proxy Hono (aucune clé dans l'app) |
 | Synthèse vocale / transcription | TTS et STT natifs du téléphone en v1 ; provider cloud branchable en v2 |
-| Comptes | Aucun compte en v1, tout est local et privé |
-| Rappels | Notifications locales planifiées par entraînement et par heure |
+| Comptes | Aucun compte en v1, tout est local et privé ([docs/PRIVACY.md](docs/PRIVACY.md)) |
+| Rappels | Notifications locales quotidiennes, une par créneau horaire, réconciliées au démarrage |
 | Monétisation | Gratuit en v1, freemium prévu plus tard |

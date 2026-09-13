@@ -12,6 +12,7 @@ import { WordText } from '@/features/model/WordText';
 import { useModelPlayback } from '@/features/model/useModelPlayback';
 import { useSettings } from '@/features/settings/useSettings';
 import { t } from '@/i18n';
+import { log } from '@/lib/log';
 import { useCreateFlow } from '@/store/createFlow';
 import {
   BackRow,
@@ -60,6 +61,7 @@ export function ModelScreen() {
       flow.setGenerated(out);
       setPhase('idle');
     } catch (e) {
+      log.error(e, { where: 'generateModel' });
       setError(e as Error);
       setPhase('error');
     }
@@ -91,6 +93,7 @@ export function ModelScreen() {
       flow.addModified(out, instruction);
       setPhase('idle');
     } catch (e) {
+      log.error(e, { where: 'modifyModel' });
       setError(e as Error);
       setPhase('error');
     }
