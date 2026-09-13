@@ -1,0 +1,55 @@
+import React from 'react';
+import { Text as RNText, type TextProps as RNTextProps, type TextStyle } from 'react-native';
+
+import { useTheme } from '../ThemeProvider';
+import { type Palette, type Ramp, type, font } from '../tokens';
+
+export type TextVariant = keyof typeof type;
+
+/** Clé de couleur : rôle direct, ou pas de rampe `neutral500` / `accent300`. */
+export type ColorKey = 'text' | 'accent' | 'bg' | `neutral${keyof Ramp}` | `accent${keyof Ramp}`;
+
+export function resolveColor(p: Palette, key: ColorKey | string): string {
+  if (key === 'text' || key === 'accent' || key === 'bg') return p[key];
+  const m = /^(neutral|accent)(\d{3})$/.exec(key);
+  if (m) {
+    const step = Number(m[2]) as keyof Ramp;
+    return m[1] === 'neutral' ? p.neutral[step] : p.accentRamp[step];
+  }
+  return key;
+}
+
+export interface TextProps extends RNTextProps {
+  variant?: TextVariant;
+  color?: ColorKey | string;
+  /** Chiffres à largeur fixe (chronos, heures). */
+  tabular?: boolean;
+  align?: TextStyle['textAlign'];
+  weight?: 'regular' | 'medium';
+}
+
+export function Text({
+  variant = 'body15',
+  color = 'text',
+  tabular,
+  align,
+  weight,
+  style,
+  ...rest
+}: TextProps) {
+  const { palette } = useTheme();
+  const base = type[variant];
+  return (
+    <RNText
+      {...rest}
+      style={[
+        base as TextStyle,
+        { color: resolveColor(palette, color), fontFamily: font.family },
+        weight ? { fontWeight: font.weight[weight] } : null,
+        tabular ? { fontVariant: ['tabular-nums'] } : null,
+        align ? { textAlign: align } : null,
+        style,
+      ]}
+    />
+  );
+}
