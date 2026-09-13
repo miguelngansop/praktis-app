@@ -4,7 +4,7 @@ import React from 'react';
 import { repos } from '@/db';
 import { testDb } from '@/test/mocks/db';
 import { __setParams } from '@/test/mocks/expo-router';
-import { act, fireEvent, renderWithProviders, screen, waitFor } from '@/test/render';
+import { act, fireEvent, flushLive, renderWithProviders, screen, waitFor } from '@/test/render';
 
 import { PracticeScreen } from './PracticeScreen';
 
@@ -41,6 +41,7 @@ beforeEach(() => jest.clearAllMocks());
 describe('Session de pratique', () => {
   it('enregistre trois prises, note le ressenti, persiste et ouvre le détail', async () => {
     renderWithProviders(<PracticeScreen />);
+    await flushLive();
     expect(screen.getByText('Session 1')).toBeTruthy();
     expect(screen.getByText('À toi — répétition 1/3')).toBeTruthy();
 
@@ -58,7 +59,9 @@ describe('Session de pratique', () => {
 
     expect(screen.getByText("Comment tu t'es senti ?")).toBeTruthy();
     fireEvent.press(screen.getByLabelText('Fluide'));
-    fireEvent.press(screen.getByText('Enregistrer la session'));
+    await act(async () => {
+      fireEvent.press(screen.getByText('Enregistrer la session'));
+    });
 
     const stats = repos.sessions.statsByExercise(exerciseId);
     expect(stats.sessionCount).toBe(1);
@@ -77,6 +80,7 @@ describe('Session de pratique', () => {
 
   it('session partielle : Terminer après une prise ouvre la notation', async () => {
     renderWithProviders(<PracticeScreen />);
+    await flushLive();
     expect(screen.getByText('Session 2')).toBeTruthy();
     await act(async () => {
       fireEvent.press(screen.getByLabelText('Commencer à enregistrer'));
@@ -88,12 +92,15 @@ describe('Session de pratique', () => {
     fireEvent.press(screen.getByText('Terminer'));
     expect(screen.getByText("Comment tu t'es senti ?")).toBeTruthy();
     fireEvent.press(screen.getByLabelText('Hésitant'));
-    fireEvent.press(screen.getByText('Enregistrer la session'));
+    await act(async () => {
+      fireEvent.press(screen.getByText('Enregistrer la session'));
+    });
     expect(repos.sessions.statsByExercise(exerciseId).feelings).toEqual([4, 2]);
   });
 
   it('archiver stoppe les rappels', async () => {
     renderWithProviders(<PracticeScreen />);
+    await flushLive();
     await act(async () => {
       fireEvent.press(screen.getByLabelText('Je le répète bien — archiver'));
     });

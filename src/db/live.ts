@@ -16,7 +16,12 @@ export function bumpDb(): void {
 
 const READ_PREFIX = /^(get|list|stats|total|ensure)/;
 
-/** Enveloppe un repo : toute méthode non-lecture déclenche `bumpDb` après exécution. */
+/**
+ * Enveloppe un repo : toute méthode non-lecture déclenche `bumpDb` après exécution.
+ * Le bump est différé en microtâche : une écriture faite pendant un rendu (ex. session
+ * ouverte dans un initialiseur `useState`) ne doit pas notifier d'autres composants en
+ * plein rendu (avertissement React « Cannot update a component while rendering »).
+ */
 export function withLive<T extends object>(repo: T): T {
   return new Proxy(repo, {
     get(target, prop, receiver) {
@@ -25,7 +30,7 @@ export function withLive<T extends object>(repo: T): T {
       return (...args: unknown[]) => {
         const out = (value as (...a: unknown[]) => unknown).apply(target, args);
         if (out instanceof Promise) return out.finally(bumpDb);
-        bumpDb();
+        queueMicrotask(bumpDb);
         return out;
       };
     },

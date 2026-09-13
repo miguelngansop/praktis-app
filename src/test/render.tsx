@@ -1,4 +1,4 @@
-import { render, type RenderOptions } from '@testing-library/react-native';
+import { act, render, type RenderOptions } from '@testing-library/react-native';
 import React from 'react';
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
@@ -29,3 +29,6 @@ export function renderWithProviders(
 }
 
 export * from '@testing-library/react-native';
+
+/** Laisse passer les microtâches (bump BD différé de `withLive`) dans `act`. */
+export const flushLive = () => act(async () => {});

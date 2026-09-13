@@ -102,17 +102,25 @@ describe('Suppression', () => {
 });
 
 describe('Réglages', () => {
-  it('change de langue (accent remis par défaut) et de voix', () => {
+  it('change de langue (accent remis par défaut) et de voix', async () => {
     renderWithProviders(<SettingsScreen />);
     expect(screen.getByText('Anglais')).toBeTruthy();
     fireEvent.press(screen.getByText('Langue'));
-    fireEvent.press(screen.getByText('Allemand'));
+    await act(async () => {
+      fireEvent.press(screen.getByText('Allemand'));
+    });
     expect(repos.settings.get()).toMatchObject({ targetLanguage: 'de', accent: 'de-DE' });
     fireEvent.press(screen.getByText('Voix'));
-    fireEvent.press(screen.getByText('Personnalisée'));
-    fireEvent.changeText(screen.getByLabelText('Décris la voix que tu veux'), 'grave et posée');
+    await act(async () => {
+      fireEvent.press(screen.getByText('Personnalisée'));
+    });
+    await act(async () => {
+      fireEvent.changeText(screen.getByLabelText('Décris la voix que tu veux'), 'grave et posée');
+    });
     expect(repos.settings.get()).toMatchObject({ voice: 'custom', voiceCustom: 'grave et posée' });
-    fireEvent.press(screen.getByRole('switch', { name: 'Rappels activés' }));
+    await act(async () => {
+      fireEvent.press(screen.getByRole('switch', { name: 'Rappels activés' }));
+    });
     expect(repos.settings.get().notificationsOn).toBe(false);
   });
 });
