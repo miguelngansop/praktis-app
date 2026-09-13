@@ -78,7 +78,13 @@ export function HomeScreen() {
   );
 
   return (
-    <Screen header={header} withTabBar overlay={fab} testID="home">
+    <Screen
+      header={header}
+      withTabBar
+      overlay={fab}
+      contentStyle={active.length === 0 ? styles.emptyContent : undefined}
+      testID="home"
+    >
       {active.length === 0 ? (
         <EmptyState onCreate={goCreate} />
       ) : (
@@ -168,15 +174,17 @@ function EmptyState({ onCreate }: { onCreate: () => void }) {
       accessibilityRole="button"
       accessibilityLabel={t('home.emptyCta')}
     >
-      <Text variant="title22">{t('home.emptyTitle')}</Text>
-      <Text variant="body15" color="neutral500" style={{ maxWidth: 300 }}>
+      <Text variant="title22" align="center">
+        {t('home.emptyTitle')}
+      </Text>
+      <Text variant="body15" color="neutral500" align="center" style={{ maxWidth: 300 }}>
         {t('home.emptyBody')}
       </Text>
       <PillButton
         label={t('home.emptyCta')}
         onPress={onCreate}
         block={false}
-        style={{ marginTop: 8 }}
+        style={{ marginTop: 8, alignSelf: 'center' }}
       />
     </Pressable>
   );
@@ -185,5 +193,7 @@ function EmptyState({ onCreate }: { onCreate: () => void }) {
 const styles = StyleSheet.create({
   nextCard: { borderRadius: 16, padding: 18, flexDirection: 'row', alignItems: 'center', gap: 14 },
   fab: { position: 'absolute', right: 20 },
-  empty: { paddingVertical: 40, gap: 10 },
+  /** État vide centré dans l'espace sous le header (le FAB reste en bas à droite). */
+  emptyContent: { flexGrow: 1 },
+  empty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 10, paddingBottom: 80 },
 });
