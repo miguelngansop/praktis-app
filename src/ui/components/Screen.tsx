@@ -56,8 +56,10 @@ export function Screen({
   const insets = useSafeAreaInsets();
   const [scrolled, setScrolled] = useState(false);
   const [footerHeight, setFooterHeight] = useState(0);
+  // Avec un overlay (FAB de 58 pt à 16 pt de la barre), le contenu doit pouvoir défiler au-dessus.
   const bottomPad =
-    (withTabBar ? layout.tabBarHeight + 40 : footer ? footerHeight + 12 : 26) + insets.bottom;
+    (withTabBar ? layout.tabBarHeight + (overlay ? 96 : 40) : footer ? footerHeight + 12 : 26) +
+    insets.bottom;
 
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const next = e.nativeEvent.contentOffset.y > BLUR_AFTER;

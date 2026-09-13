@@ -31,7 +31,7 @@ exports[`thème dark Accueil 1`] = `
         [
           {
             "gap": 22,
-            "paddingBottom": 158,
+            "paddingBottom": 214,
             "paddingHorizontal": 20,
           },
           undefined,
@@ -768,6 +768,7 @@ exports[`thème dark Accueil 1`] = `
                 }
               >
                 <Text
+                  numberOfLines={2}
                   style={
                     [
                       {
@@ -815,6 +816,134 @@ exports[`thème dark Accueil 1`] = `
                 </Text>
               </View>
               <View
+                accessibilityLabel="Écouter le modèle — Pitch investisseurs — 30 s"
+                accessibilityRole="button"
+                accessibilityState={
+                  {
+                    "busy": undefined,
+                    "checked": undefined,
+                    "disabled": false,
+                    "expanded": undefined,
+                    "selected": undefined,
+                  }
+                }
+                accessibilityValue={
+                  {
+                    "max": undefined,
+                    "min": undefined,
+                    "now": undefined,
+                    "text": undefined,
+                  }
+                }
+                accessible={true}
+                collapsable={false}
+                focusable={true}
+                hitSlop={5}
+                onBlur={[Function]}
+                onClick={[Function]}
+                onFocus={[Function]}
+                onResponderGrant={[Function]}
+                onResponderMove={[Function]}
+                onResponderRelease={[Function]}
+                onResponderTerminate={[Function]}
+                onResponderTerminationRequest={[Function]}
+                onStartShouldSetResponder={[Function]}
+                style={
+                  [
+                    {
+                      "alignItems": "center",
+                      "borderRadius": 999,
+                      "borderWidth": 1,
+                      "justifyContent": "center",
+                    },
+                    {
+                      "backgroundColor": "transparent",
+                      "borderColor": "rgba(233,233,237,0.09)",
+                      "height": 34,
+                      "opacity": 1,
+                      "width": 34,
+                    },
+                    null,
+                    {
+                      "borderColor": "#5d5294",
+                    },
+                  ]
+                }
+              >
+                <RNSVGSvgView
+                  align="xMidYMid"
+                  bbHeight={12}
+                  bbWidth={12}
+                  className="play-fill__svg-icon-phosphor"
+                  color="#d2cefd"
+                  fill="currentColor"
+                  focusable={false}
+                  height={12}
+                  meetOrSlice={0}
+                  minX={0}
+                  minY={0}
+                  style={
+                    [
+                      {
+                        "backgroundColor": "transparent",
+                        "borderWidth": 0,
+                      },
+                      [
+                        undefined,
+                        undefined,
+                        {},
+                      ],
+                      {
+                        "flex": 0,
+                        "height": 12,
+                        "width": 12,
+                      },
+                    ]
+                  }
+                  testID="phosphor-react-native-play-fill"
+                  vbHeight={256}
+                  vbWidth={256}
+                  width={12}
+                >
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "type": 2,
+                      }
+                    }
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                  >
+                    <RNSVGGroup
+                      fill={
+                        {
+                          "payload": 4292005629,
+                          "type": 0,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                    >
+                      <RNSVGPath
+                        d="M240 128a15.74 15.74 0 0 1-7.6 13.51L88.32 229.65a16 16 0 0 1-16.2.3A15.86 15.86 0 0 1 64 216.13V39.87a15.86 15.86 0 0 1 8.12-13.82 16 16 0 0 1 16.2.3l144.08 88.14A15.74 15.74 0 0 1 240 128"
+                        fill={
+                          {
+                            "payload": 4278190080,
+                            "type": 0,
+                          }
+                        }
+                      />
+                    </RNSVGGroup>
+                  </RNSVGGroup>
+                </RNSVGSvgView>
+              </View>
+              <View
                 accessibilityLabel="Ressentis : 4"
                 accessible={true}
                 style={
@@ -830,6 +959,61 @@ exports[`thème dark Accueil 1`] = `
                   ]
                 }
               >
+                <View
+                  style={
+                    {
+                      "backgroundColor": "#3f424d",
+                      "borderRadius": 2,
+                      "flex": undefined,
+                      "height": 3,
+                      "width": 4,
+                    }
+                  }
+                />
+                <View
+                  style={
+                    {
+                      "backgroundColor": "#3f424d",
+                      "borderRadius": 2,
+                      "flex": undefined,
+                      "height": 3,
+                      "width": 4,
+                    }
+                  }
+                />
+                <View
+                  style={
+                    {
+                      "backgroundColor": "#3f424d",
+                      "borderRadius": 2,
+                      "flex": undefined,
+                      "height": 3,
+                      "width": 4,
+                    }
+                  }
+                />
+                <View
+                  style={
+                    {
+                      "backgroundColor": "#3f424d",
+                      "borderRadius": 2,
+                      "flex": undefined,
+                      "height": 3,
+                      "width": 4,
+                    }
+                  }
+                />
+                <View
+                  style={
+                    {
+                      "backgroundColor": "#3f424d",
+                      "borderRadius": 2,
+                      "flex": undefined,
+                      "height": 3,
+                      "width": 4,
+                    }
+                  }
+                />
                 <View
                   style={
                     {
@@ -10597,7 +10781,7 @@ exports[`thème light Accueil 1`] = `
         [
           {
             "gap": 22,
-            "paddingBottom": 158,
+            "paddingBottom": 214,
             "paddingHorizontal": 20,
           },
           undefined,
@@ -11334,6 +11518,7 @@ exports[`thème light Accueil 1`] = `
                 }
               >
                 <Text
+                  numberOfLines={2}
                   style={
                     [
                       {
@@ -11381,6 +11566,134 @@ exports[`thème light Accueil 1`] = `
                 </Text>
               </View>
               <View
+                accessibilityLabel="Écouter le modèle — Pitch investisseurs — 30 s"
+                accessibilityRole="button"
+                accessibilityState={
+                  {
+                    "busy": undefined,
+                    "checked": undefined,
+                    "disabled": false,
+                    "expanded": undefined,
+                    "selected": undefined,
+                  }
+                }
+                accessibilityValue={
+                  {
+                    "max": undefined,
+                    "min": undefined,
+                    "now": undefined,
+                    "text": undefined,
+                  }
+                }
+                accessible={true}
+                collapsable={false}
+                focusable={true}
+                hitSlop={5}
+                onBlur={[Function]}
+                onClick={[Function]}
+                onFocus={[Function]}
+                onResponderGrant={[Function]}
+                onResponderMove={[Function]}
+                onResponderRelease={[Function]}
+                onResponderTerminate={[Function]}
+                onResponderTerminationRequest={[Function]}
+                onStartShouldSetResponder={[Function]}
+                style={
+                  [
+                    {
+                      "alignItems": "center",
+                      "borderRadius": 999,
+                      "borderWidth": 1,
+                      "justifyContent": "center",
+                    },
+                    {
+                      "backgroundColor": "transparent",
+                      "borderColor": "rgba(22,24,38,0.09)",
+                      "height": 34,
+                      "opacity": 1,
+                      "width": 34,
+                    },
+                    null,
+                    {
+                      "borderColor": "#d2cefd",
+                    },
+                  ]
+                }
+              >
+                <RNSVGSvgView
+                  align="xMidYMid"
+                  bbHeight={12}
+                  bbWidth={12}
+                  className="play-fill__svg-icon-phosphor"
+                  color="#5d5294"
+                  fill="currentColor"
+                  focusable={false}
+                  height={12}
+                  meetOrSlice={0}
+                  minX={0}
+                  minY={0}
+                  style={
+                    [
+                      {
+                        "backgroundColor": "transparent",
+                        "borderWidth": 0,
+                      },
+                      [
+                        undefined,
+                        undefined,
+                        {},
+                      ],
+                      {
+                        "flex": 0,
+                        "height": 12,
+                        "width": 12,
+                      },
+                    ]
+                  }
+                  testID="phosphor-react-native-play-fill"
+                  vbHeight={256}
+                  vbWidth={256}
+                  width={12}
+                >
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "type": 2,
+                      }
+                    }
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                  >
+                    <RNSVGGroup
+                      fill={
+                        {
+                          "payload": 4284306068,
+                          "type": 0,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                    >
+                      <RNSVGPath
+                        d="M240 128a15.74 15.74 0 0 1-7.6 13.51L88.32 229.65a16 16 0 0 1-16.2.3A15.86 15.86 0 0 1 64 216.13V39.87a15.86 15.86 0 0 1 8.12-13.82 16 16 0 0 1 16.2.3l144.08 88.14A15.74 15.74 0 0 1 240 128"
+                        fill={
+                          {
+                            "payload": 4278190080,
+                            "type": 0,
+                          }
+                        }
+                      />
+                    </RNSVGGroup>
+                  </RNSVGGroup>
+                </RNSVGSvgView>
+              </View>
+              <View
                 accessibilityLabel="Ressentis : 4"
                 accessible={true}
                 style={
@@ -11396,6 +11709,61 @@ exports[`thème light Accueil 1`] = `
                   ]
                 }
               >
+                <View
+                  style={
+                    {
+                      "backgroundColor": "#d5d8e6",
+                      "borderRadius": 2,
+                      "flex": undefined,
+                      "height": 3,
+                      "width": 4,
+                    }
+                  }
+                />
+                <View
+                  style={
+                    {
+                      "backgroundColor": "#d5d8e6",
+                      "borderRadius": 2,
+                      "flex": undefined,
+                      "height": 3,
+                      "width": 4,
+                    }
+                  }
+                />
+                <View
+                  style={
+                    {
+                      "backgroundColor": "#d5d8e6",
+                      "borderRadius": 2,
+                      "flex": undefined,
+                      "height": 3,
+                      "width": 4,
+                    }
+                  }
+                />
+                <View
+                  style={
+                    {
+                      "backgroundColor": "#d5d8e6",
+                      "borderRadius": 2,
+                      "flex": undefined,
+                      "height": 3,
+                      "width": 4,
+                    }
+                  }
+                />
+                <View
+                  style={
+                    {
+                      "backgroundColor": "#d5d8e6",
+                      "borderRadius": 2,
+                      "flex": undefined,
+                      "height": 3,
+                      "width": 4,
+                    }
+                  }
+                />
                 <View
                   style={
                     {

@@ -12,6 +12,8 @@ interface Props {
   gap?: number;
   /** Hauteur relative (pourcentage de `height`) plutôt que 4 + v × k px. */
   proportional?: boolean;
+  /** Nombre fixe de barres (complété à gauche par des barres neutres) : largeur stable en liste. */
+  slots?: number;
   testID?: string;
 }
 
@@ -22,10 +24,16 @@ export function Sparkline({
   barWidth = 4,
   gap = 3,
   proportional,
+  slots,
   testID,
 }: Props) {
   const { palette } = useTheme();
-  const bars = values.length ? values : [0];
+  const shown = slots ? values.slice(-slots) : values;
+  const bars = slots
+    ? [...Array.from({ length: slots - shown.length }, () => 0), ...shown]
+    : shown.length
+      ? shown
+      : [0];
   const unit = (height - 4) / 5;
   return (
     <View

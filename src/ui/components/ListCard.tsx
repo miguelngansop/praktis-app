@@ -48,6 +48,8 @@ interface RowProps {
   minHeight?: number;
   titleColor?: string;
   subtitleColor?: string;
+  /** Tronque le titre (listes denses). */
+  titleLines?: number;
   testID?: string;
   accessibilityLabel?: string;
 }
@@ -65,6 +67,7 @@ export function ListRow({
   minHeight = 52,
   titleColor,
   subtitleColor,
+  titleLines,
   testID,
   accessibilityLabel,
 }: RowProps) {
@@ -88,7 +91,12 @@ export function ListRow({
     >
       {left}
       <View style={styles.rowText}>
-        <Text variant="body17" color={titleColor ?? 'text'} style={{ lineHeight: 21 }}>
+        <Text
+          variant="body17"
+          color={titleColor ?? 'text'}
+          numberOfLines={titleLines}
+          style={{ lineHeight: 21 }}
+        >
           {title}
         </Text>
         {subtitle ? (

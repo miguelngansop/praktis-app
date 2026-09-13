@@ -1,10 +1,11 @@
 import { useRouter } from 'expo-router';
-import { Bell, Moon, Play, Plus, Sun } from 'phosphor-react-native';
-import React from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Bell, Moon, Pause, Play, Plus, Sun } from 'phosphor-react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { plural } from '@/db';
+import { useModelPlayback } from '@/features/model/useModelPlayback';
 import { feelingLabel, t } from '@/i18n';
 import {
   IconButton,
@@ -27,6 +28,8 @@ export function HomeScreen() {
   const { palette, name, toggle } = useTheme();
   const insets = useSafeAreaInsets();
   const { active, next, nextExercise } = useHome();
+  /** Entraînement dont on écoute le modèle depuis la liste (un seul à la fois). */
+  const [listeningId, setListeningId] = useState<string | null>(null);
 
   const openPractice = (id: string) =>
     router.push({ pathname: '/practice/[exerciseId]', params: { exerciseId: id } });
@@ -124,6 +127,9 @@ export function HomeScreen() {
                   key={e.id}
                   exercise={e}
                   first={i === 0}
+                  listening={listeningId === e.id}
+                  onListen={() => setListeningId(listeningId === e.id ? null : e.id)}
+                  onStopped={() => setListeningId(null)}
                   onPress={() => openPractice(e.id)}
                 />
               ))}
@@ -138,12 +144,19 @@ export function HomeScreen() {
 function ExerciseRow({
   exercise,
   first,
+  listening,
+  onListen,
+  onStopped,
   onPress,
 }: {
   exercise: HomeExercise;
   first: boolean;
+  listening: boolean;
+  onListen: () => void;
+  onStopped: () => void;
   onPress: () => void;
 }) {
+  const { palette } = useTheme();
   const last = exercise.stats.lastSession;
   const subtitle = `${exercise.kicker} · ${
     exercise.stats.sessionCount === 0
@@ -158,10 +171,87 @@ function ExerciseRow({
       first={first}
       minHeight={64}
       title={exercise.title}
+      titleLines={2}
       subtitle={subtitle}
       onPress={onPress}
-      right={<Sparkline values={exercise.stats.feelings.slice(-6)} />}
+      right={
+        <>
+          {listening && exercise.currentVersion ? (
+            <QuickListen
+              text={exercise.currentVersion.text}
+              accent={exercise.accent}
+              title={exercise.title}
+              onStop={onListen}
+              onStopped={onStopped}
+            />
+          ) : (
+            <IconButton
+              size={34}
+              accessibilityLabel={`${t('practice.listen')} — ${exercise.title}`}
+              onPress={onListen}
+              disabled={!exercise.currentVersion}
+              icon={<Play size={12} weight="fill" color={palette.accentRamp[300]} />}
+              style={{ borderColor: palette.accentRamp[700] }}
+            />
+          )}
+          <Sparkline values={exercise.stats.feelings} slots={6} />
+        </>
+      }
       accessibilityLabel={`${exercise.title}, ${subtitle}`}
+    />
+  );
+}
+
+/**
+ * Écoute rapide depuis la liste : monté quand la rangée est active, lance la voix du modèle
+ * aussitôt, se retire à la fin (le lecteur audio est libéré au démontage).
+ */
+function QuickListen({
+  text,
+  accent,
+  title,
+  onStop,
+  onStopped,
+}: {
+  text: string;
+  accent: string;
+  title: string;
+  onStop: () => void;
+  onStopped: () => void;
+}) {
+  const { palette } = useTheme();
+  const pb = useModelPlayback(text, accent);
+  const started = useRef(false);
+  const wasPlaying = useRef(false);
+
+  useEffect(() => {
+    if (!started.current) {
+      started.current = true;
+      pb.toggle();
+    }
+    // Lancement unique au montage ; `toggle` est recréé à chaque rendu.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Fin de lecture (ou échec de synthèse) : la rangée repasse en « Écouter ».
+  useEffect(() => {
+    if (pb.playing) wasPlaying.current = true;
+    else if (wasPlaying.current && !pb.loading) onStopped();
+  }, [pb.playing, pb.loading, onStopped]);
+
+  return (
+    <IconButton
+      size={34}
+      variant="accent"
+      accessibilityLabel={`Pause — ${title}`}
+      onPress={onStop}
+      icon={
+        pb.loading ? (
+          <ActivityIndicator size="small" color={palette.accentRamp[200]} />
+        ) : (
+          <Pause size={12} weight="fill" color={palette.accentRamp[200]} />
+        )
+      }
     />
   );
 }
