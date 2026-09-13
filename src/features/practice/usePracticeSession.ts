@@ -84,6 +84,7 @@ export function usePracticeSession(exerciseId: string) {
   }, [recorder]);
 
   const finish = useCallback(() => dispatch({ type: 'FINISH' }), []);
+  const cancelRating = useCallback(() => dispatch({ type: 'RATE_CANCEL' }), []);
   const pickFeeling = useCallback(
     (f: Feeling) => dispatch({ type: 'PICK_FEELING', feeling: f }),
     [],
@@ -113,6 +114,7 @@ export function usePracticeSession(exerciseId: string) {
     recorder,
     toggleRecording,
     finish,
+    cancelRating,
     pickFeeling,
     save,
     archive,

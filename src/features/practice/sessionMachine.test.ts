@@ -4,6 +4,7 @@ import {
   reduce,
   repIndex,
   showContinue,
+  showRate,
   type SessionState,
 } from './sessionMachine';
 
@@ -56,6 +57,27 @@ describe('sessionMachine', () => {
     );
     expect(s.phase).toBe('rating');
     expect(s.takes).toHaveLength(1);
+  });
+
+  it('fermer la feuille de ressenti rend la session reprenable, puis « Noter » la rouvre', () => {
+    const partial = run(
+      initialSession(3),
+      { type: 'REC_START' },
+      { type: 'REC_STOP', durationMs: 1000, audioPath: null },
+      { type: 'FINISH' },
+      { type: 'PICK_FEELING', feeling: 4 },
+      { type: 'RATE_CANCEL' },
+    );
+    expect(partial.phase).toBe('idle');
+    expect(partial.feeling).toBeNull();
+    expect(showRate(partial)).toBe(false);
+    expect(reduce(partial, { type: 'REC_START' }).phase).toBe('recording');
+
+    const full = reduce(initialSession(1, [{ n: 1, durationMs: 1, audioPath: null }]), {
+      type: 'RATE_CANCEL',
+    });
+    expect(showRate(full)).toBe(true);
+    expect(reduce(full, { type: 'FINISH' }).phase).toBe('rating');
   });
 
   it('reprise : une session déjà complète démarre en notation', () => {

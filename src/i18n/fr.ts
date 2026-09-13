@@ -127,6 +127,7 @@ export const fr = {
     take: 'Prise {{n}}',
     nextRep: 'Répétition {{n}}',
     finish: 'Terminer',
+    rateSession: 'Noter la session',
     feelingQ: "Comment tu t'es senti ?",
     saveSession: 'Enregistrer la session',
     savedToast: 'Session enregistrée · ressenti {{feeling}}',

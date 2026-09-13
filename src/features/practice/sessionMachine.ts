@@ -23,6 +23,7 @@ export type SessionEvent =
   | { type: 'REC_STOP'; durationMs: number; audioPath: string | null }
   | { type: 'INTERRUPT' }
   | { type: 'FINISH' }
+  | { type: 'RATE_CANCEL' }
   | { type: 'PICK_FEELING'; feeling: Feeling }
   | { type: 'SAVE' };
 
@@ -55,6 +56,11 @@ export function showContinue(s: SessionState): boolean {
   );
 }
 
+/** « Noter la session » visible : toutes les prises faites, feuille de ressenti fermée. */
+export function showRate(s: SessionState): boolean {
+  return allDone(s) && s.phase === 'idle';
+}
+
 export function reduce(s: SessionState, e: SessionEvent): SessionState {
   switch (e.type) {
     case 'LISTEN_START':
@@ -78,6 +84,9 @@ export function reduce(s: SessionState, e: SessionEvent): SessionState {
       return s.phase === 'recording' || s.phase === 'listening' ? { ...s, phase: 'idle' } : s;
     case 'FINISH':
       return s.phase === 'recording' || s.phase === 'done' ? s : { ...s, phase: 'rating' };
+    case 'RATE_CANCEL':
+      // Feuille de ressenti fermée sans choix : la session reste reprenable / notable.
+      return s.phase === 'rating' ? { ...s, phase: 'idle', feeling: null } : s;
     case 'PICK_FEELING':
       return s.phase === 'rating' ? { ...s, feeling: e.feeling } : s;
     case 'SAVE':

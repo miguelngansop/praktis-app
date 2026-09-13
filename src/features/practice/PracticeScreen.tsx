@@ -10,13 +10,12 @@ import {
 } from 'phosphor-react-native';
 import React, { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
 
 import { usePlayer } from '@/audio';
-import { durationLabel, type Feeling } from '@/db';
+import { durationLabel } from '@/db';
 import { ProgressLine } from '@/features/model/PlayerControls';
 import { useModelPlayback } from '@/features/model/useModelPlayback';
-import { FEELINGS, t } from '@/i18n';
+import { t } from '@/i18n';
 import {
   BackRow,
   IconButton,
@@ -31,7 +30,8 @@ import {
 } from '@/ui';
 
 import { Prompter, type PrompterSpeed } from './Prompter';
-import { allDone, repIndex, showContinue } from './sessionMachine';
+import { FeelingSheet } from './FeelingSheet';
+import { allDone, repIndex, showContinue, showRate } from './sessionMachine';
 import { usePracticeSession } from './usePracticeSession';
 
 /** Session de pratique : ① écouter ② répéter ③ ressenti (F-40 → F-49). */
@@ -52,6 +52,7 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
     recorder,
     toggleRecording,
     finish,
+    cancelRating,
     pickFeeling,
     save,
     archive,
@@ -252,6 +253,15 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
         ) : null}
       </ListCard>
 
+      {showRate(state) ? (
+        <PillButton
+          label={t('practice.rateSession')}
+          height={48}
+          onPress={finish}
+          icon={<CheckCircle size={16} color={palette.accentRamp[100]} />}
+        />
+      ) : null}
+
       {showContinue(state) ? (
         <View style={styles.continueRow}>
           <PillButton
@@ -271,81 +281,6 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
         </View>
       ) : null}
 
-      {/* ③ Ressenti */}
-      {state.phase === 'rating' ? (
-        <Animated.View entering={FadeInDown.duration(260)}>
-          <ListCard
-            padded
-            style={[
-              styles.block,
-              { borderColor: palette.accentRamp[800], backgroundColor: palette.accentRamp[900] },
-            ]}
-          >
-            <View style={styles.blockHead}>
-              <StepBadge n={3} />
-              <Text variant="caption13" color="neutral200">
-                {t('practice.feelingQ')}
-              </Text>
-            </View>
-            <View style={{ gap: 6 }}>
-              {FEELINGS.map((label, i) => {
-                const f = (i + 1) as Feeling;
-                const on = state.feeling === f;
-                return (
-                  <Pressable
-                    key={label}
-                    accessibilityRole="radio"
-                    accessibilityState={{ selected: on }}
-                    accessibilityLabel={label}
-                    onPress={() => pickFeeling(f)}
-                    style={[
-                      styles.feeling,
-                      {
-                        borderColor: on ? palette.accent : palette.neutral[800],
-                        backgroundColor: on ? palette.accentRamp[800] : 'transparent',
-                      },
-                    ]}
-                  >
-                    <View style={styles.feelingDots}>
-                      {[1, 2, 3, 4, 5].map((d) => (
-                        <View
-                          key={d}
-                          style={[
-                            styles.feelingDot,
-                            {
-                              backgroundColor:
-                                d <= f ? palette.accentRamp[400] : palette.neutral[800],
-                            },
-                          ]}
-                        />
-                      ))}
-                    </View>
-                    <Text variant="body14" color={on ? 'accent100' : 'neutral300'}>
-                      {label}
-                    </Text>
-                    {on ? (
-                      <CheckCircle
-                        size={15}
-                        weight="fill"
-                        color={palette.accentRamp[300]}
-                        style={{ marginLeft: 'auto' }}
-                      />
-                    ) : null}
-                  </Pressable>
-                );
-              })}
-            </View>
-            <PillButton
-              label={t('practice.saveSession')}
-              height={46}
-              dimmed={!state.feeling}
-              disabled={!state.feeling}
-              onPress={save}
-            />
-          </ListCard>
-        </Animated.View>
-      ) : null}
-
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={t('practice.archiveLink')}
@@ -357,6 +292,15 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
           {t('practice.archiveLink')}
         </Text>
       </Pressable>
+
+      {/* ③ Ressenti — en feuille montante */}
+      <FeelingSheet
+        visible={state.phase === 'rating'}
+        feeling={state.feeling}
+        onPick={pickFeeling}
+        onSave={save}
+        onClose={cancelRating}
+      />
     </Screen>
   );
 }
@@ -442,17 +386,6 @@ const styles = StyleSheet.create({
   takes: { borderTopWidth: 1, paddingTop: 10, gap: 2 },
   takeRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 4 },
   continueRow: { flexDirection: 'row', gap: 8 },
-  feeling: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    padding: 10,
-    paddingHorizontal: 12,
-    borderRadius: 14,
-    borderWidth: 1,
-  },
-  feelingDots: { flexDirection: 'row', gap: 3, alignItems: 'flex-end', height: 14 },
-  feelingDot: { width: 4, height: 4, borderRadius: 999 },
   archive: {
     marginTop: 6,
     flexDirection: 'row',
