@@ -101,7 +101,6 @@ export const fr = {
     },
     hourTaken: 'Déjà pris',
     scheduleSummary: '{{reps}} à {{hours}}',
-    scheduleEmpty: 'Choisis au moins une heure',
     keepTitle: "M'enregistrer à chaque session",
     keepSub: "Garde l'historique pour suivre les progrès",
     whatHappens: 'Ce qui va se passer',

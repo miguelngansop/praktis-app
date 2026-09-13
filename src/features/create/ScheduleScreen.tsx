@@ -12,6 +12,7 @@ import {
   BottomSheet,
   ListCard,
   ListRow,
+  PickerSheet,
   PillButton,
   Screen,
   SectionLabel,
@@ -133,75 +134,46 @@ export function ScheduleScreen() {
         </Text>
       </View>
 
-      <BottomSheet
+      <PickerSheet
         visible={picker !== null}
-        onClose={() => setPicker(null)}
         title={picker === 'reps' ? t('create.repsPerSession') : t('create.remindersPerDay')}
-      >
-        <ListCard tone="bg">
-          {(picker === 'reps' ? REPS : PER_DAY).map((n, i) => {
-            const on = picker === 'reps' ? flow.reps === n : flow.perDay === n;
-            const label =
-              picker === 'reps'
-                ? plural(n, t('common.rep'))
-                : `${t('common.times', { count: n })} ${t('common.perDay')}`;
-            return (
-              <ListRow
-                key={n}
-                first={i === 0}
-                minHeight={50}
-                title={label}
-                titleColor={on ? palette.text : palette.neutral[300]}
-                chevron={false}
-                right={
-                  on ? <Check size={18} weight="bold" color={palette.accentRamp[300]} /> : null
-                }
-                onPress={() => {
-                  if (picker === 'reps') flow.setReps(n as Reps);
-                  else flow.setPerDay(n as PerDay);
-                  setPicker(null);
-                }}
-              />
-            );
-          })}
-        </ListCard>
-      </BottomSheet>
+        options={(picker === 'reps' ? REPS : PER_DAY).map((n) => ({
+          key: String(n),
+          label:
+            picker === 'reps'
+              ? plural(n, t('common.rep'))
+              : `${t('common.times', { count: n })} ${t('common.perDay')}`,
+        }))}
+        selected={String(picker === 'reps' ? flow.reps : flow.perDay)}
+        onPick={(k) => {
+          if (picker === 'reps') flow.setReps(Number(k) as Reps);
+          else flow.setPerDay(Number(k) as PerDay);
+          setPicker(null);
+        }}
+        onClose={() => setPicker(null)}
+      />
 
-      <BottomSheet
+      <PickerSheet
         visible={hourPicker !== null}
-        onClose={() => setHourPicker(null)}
         title={t('create.reminderN', { n: (hourPicker ?? 0) + 1 })}
         maxHeight={0.7}
-      >
-        <ListCard tone="bg">
-          {HOUR_OPTIONS.map((h, i) => {
-            const on = hourPicker !== null && flow.hours[hourPicker] === h;
-            const taken = !on && flow.hours.includes(h);
-            return (
-              <ListRow
-                key={h}
-                first={i === 0}
-                minHeight={48}
-                title={h}
-                titleColor={on ? palette.text : taken ? palette.neutral[600] : palette.neutral[300]}
-                subtitle={taken ? t('create.hourTaken') : undefined}
-                chevron={false}
-                right={
-                  on ? <Check size={18} weight="bold" color={palette.accentRamp[300]} /> : null
-                }
-                onPress={
-                  taken
-                    ? undefined
-                    : () => {
-                        if (hourPicker !== null) flow.setHour(hourPicker, h);
-                        setHourPicker(null);
-                      }
-                }
-              />
-            );
-          })}
-        </ListCard>
-      </BottomSheet>
+        options={HOUR_OPTIONS.map((h) => {
+          const taken =
+            hourPicker !== null && flow.hours[hourPicker] !== h && flow.hours.includes(h);
+          return {
+            key: h,
+            label: h,
+            subtitle: taken ? t('create.hourTaken') : undefined,
+            disabled: taken,
+          };
+        })}
+        selected={hourPicker !== null ? (flow.hours[hourPicker] ?? null) : null}
+        onPick={(h) => {
+          if (hourPicker !== null) flow.setHour(hourPicker, h);
+          setHourPicker(null);
+        }}
+        onClose={() => setHourPicker(null)}
+      />
 
       <BottomSheet visible={!!flow.createdId} onClose={() => finish('home')} closable={false}>
         <View style={[styles.checkCircle, { backgroundColor: `${palette.accent}33` }]}>

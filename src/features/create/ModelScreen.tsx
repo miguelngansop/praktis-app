@@ -46,6 +46,7 @@ export function ModelScreen() {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState('');
 
+  const setGenerated = useCreateFlow((s) => s.setGenerated);
   const current = flow.versions[flow.currentVersion] ?? null;
   const pb = useModelPlayback(current?.text ?? '');
 
@@ -59,15 +60,14 @@ export function ModelScreen() {
         accent: settings.accent,
         voiceHint: settings.voice === 'custom' ? (settings.voiceCustom ?? undefined) : undefined,
       });
-      flow.setGenerated(out);
+      setGenerated(out);
       setPhase('idle');
     } catch (e) {
       (e instanceof AiError ? log.handled : log.error)(e, { where: 'generateModel' });
       setError(e as Error);
       setPhase('error');
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ai, flow.contextPolished, flow.contextText, settings]);
+  }, [ai, flow.contextPolished, flow.contextText, setGenerated, settings]);
 
   useEffect(() => {
     // Différé d'un tick : la génération démarre après le premier rendu.

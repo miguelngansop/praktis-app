@@ -4981,7 +4981,7 @@ exports[`thème dark Planning 1`] = `
         [
           {
             "gap": 24,
-            "paddingBottom": 46,
+            "paddingBottom": 60,
             "paddingHorizontal": 20,
           },
           undefined,
@@ -15731,7 +15731,7 @@ exports[`thème light Planning 1`] = `
         [
           {
             "gap": 24,
-            "paddingBottom": 46,
+            "paddingBottom": 60,
             "paddingHorizontal": 20,
           },
           undefined,

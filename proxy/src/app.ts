@@ -33,8 +33,7 @@ type ErrorStatus = 429 | 500 | 502 | 503;
 export function createApp({ textAi, tts, credits, ttsStore, responseCache, log }: Deps) {
   const app = new Hono();
   if (log) app.use(logger(log));
-  const cache =
-    responseCache ?? createResponseCache<unknown>({ ttlMs: 60 * 60 * 1000, max: 500 });
+  const cache = responseCache ?? createResponseCache<unknown>({ ttlMs: 60 * 60 * 1000, max: 500 });
 
   app.get('/health', (c) => c.json({ ok: true }));
 
@@ -120,9 +119,7 @@ export function createApp({ textAi, tts, credits, ttsStore, responseCache, log }
     });
   }
 
-  route('/polish-context', polishContextInput, ROUTE_COSTS.polish, (i) =>
-    textAi.polishContext(i),
-  );
+  route('/polish-context', polishContextInput, ROUTE_COSTS.polish, (i) => textAi.polishContext(i));
   route('/generate-model', generateModelInput, ROUTE_COSTS.generate, (i) =>
     textAi.generateModel(i),
   );
@@ -138,47 +135,41 @@ export function createApp({ textAi, tts, credits, ttsStore, responseCache, log }
     const key = ttsCacheKey(input);
     const started = Date.now();
 
-    const send = (bytes: Uint8Array, source: string) => {
+    const send = (bytes: Uint8Array, source: 'hit' | 'join' | 'miss') => {
       creditHeaders(c, deviceId, { 'X-Cache': source });
       log?.(`/tts ${source} ${Date.now() - started}ms ${bytes.byteLength}o`);
-      return c.body(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer, 200, {
+      return c.body(toArrayBuffer(bytes), 200, {
         'Content-Type': 'audio/mpeg',
         'Cache-Control': 'private, max-age=86400',
       });
     };
 
-    const cached = ttsStore.get(key);
-    if (cached) return send(cached, 'hit');
-    const pending = ttsInflight.get(key);
-    if (pending) {
-      try {
-        return send(await pending, 'join');
-      } catch (e) {
-        return ttsError(c, e, deviceId, started);
-      }
-    }
-
-    const r = credits.reserve(deviceId, ttsCost(input.text));
-    if (!r.ok) return denied(c, r.reason, deviceId);
-    const p = tts
-      .synthesize(input)
-      .then((audio) => {
-        const bytes = new Uint8Array(audio);
-        ttsStore.put(key, bytes);
-        return bytes;
-      })
-      .catch((e: unknown) => {
-        r.refund();
-        throw e;
-      })
-      .finally(() => ttsInflight.delete(key));
-    ttsInflight.set(key, p);
     try {
-      return send(await p, 'miss');
+      const cached = ttsStore.get(key);
+      if (cached) return send(cached, 'hit');
+      const pending = ttsInflight.get(key);
+      if (pending) return send(await pending, 'join');
+
+      const r = credits.reserve(deviceId, ttsCost(input.text));
+      if (!r.ok) return denied(c, r.reason, deviceId);
+      const synth = synthesizeAndStore(input, key)
+        .catch((e: unknown) => {
+          r.refund();
+          throw e;
+        })
+        .finally(() => ttsInflight.delete(key));
+      ttsInflight.set(key, synth);
+      return send(await synth, 'miss');
     } catch (e) {
       return ttsError(c, e, deviceId, started);
     }
   });
+
+  async function synthesizeAndStore(input: z.infer<typeof ttsInput>, key: string) {
+    const bytes = new Uint8Array(await tts.synthesize(input));
+    ttsStore.put(key, bytes);
+    return bytes;
+  }
 
   function ttsError(c: Context, e: unknown, deviceId: string, started: number) {
     const status = e instanceof UpstreamError ? e.status : 500;
@@ -188,6 +179,10 @@ export function createApp({ textAi, tts, credits, ttsStore, responseCache, log }
   }
 
   return app;
+}
+
+function toArrayBuffer(bytes: Uint8Array): ArrayBuffer {
+  return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
 }
 
 class Denied extends Error {

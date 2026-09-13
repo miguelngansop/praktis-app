@@ -56,10 +56,8 @@ export function Screen({
   const insets = useSafeAreaInsets();
   const [scrolled, setScrolled] = useState(false);
   const [footerHeight, setFooterHeight] = useState(0);
-  // Avec un overlay (FAB de 58 pt à 16 pt de la barre), le contenu doit pouvoir défiler au-dessus.
   const bottomPad =
-    (withTabBar ? layout.tabBarHeight + (overlay ? 96 : 40) : footer ? footerHeight + 12 : 26) +
-    insets.bottom;
+    contentBottomPadding({ withTabBar, overlay: !!overlay, footerHeight }) + insets.bottom;
 
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const next = e.nativeEvent.contentOffset.y > BLUR_AFTER;
@@ -132,6 +130,25 @@ export function Screen({
       {footerNode}
     </View>
   );
+}
+
+/** Marge sous le contenu : barre d'onglets, FAB (58 pt + 16 pt d'écart) ou pied collant. */
+function contentBottomPadding({
+  withTabBar,
+  overlay,
+  footerHeight,
+}: {
+  withTabBar: boolean;
+  overlay: boolean;
+  footerHeight: number;
+}): number {
+  const FAB_CLEARANCE = 96;
+  const TAB_CLEARANCE = 40;
+  const FOOTER_GAP = 12;
+  const PLAIN = 26;
+  if (withTabBar) return layout.tabBarHeight + (overlay ? FAB_CLEARANCE : TAB_CLEARANCE);
+  if (footerHeight) return footerHeight + FOOTER_GAP;
+  return PLAIN;
 }
 
 const styles = StyleSheet.create({
