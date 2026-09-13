@@ -12,6 +12,8 @@ import Animated, {
 
 import { useTheme } from '../ThemeProvider';
 
+/** Au repos, les barres gardent leur hauteur de base (rendu de la maquette). */
+const REST = 1;
 const HEIGHTS = [40, 70, 100, 55, 85, 35, 65, 95, 45, 75, 100, 50, 80, 38, 68];
 
 interface Props {
@@ -62,7 +64,7 @@ function Bar({
   color: string;
   stretch: boolean;
 }) {
-  const scale = useSharedValue(0.28);
+  const scale = useSharedValue(REST);
 
   useEffect(() => {
     if (active) {
@@ -76,7 +78,7 @@ function Bar({
       );
     } else {
       cancelAnimation(scale);
-      scale.value = withTiming(0.28, { duration: 200 });
+      scale.value = withTiming(REST, { duration: 200 });
     }
     return () => cancelAnimation(scale);
   }, [active, index, scale]);

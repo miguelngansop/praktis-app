@@ -60,8 +60,25 @@ export function HomeScreen() {
     />
   );
 
+  // Bouton « + » de la maquette : 58 pt, à 16 pt au-dessus de la barre d'onglets.
+  const fab = (
+    <View
+      style={[styles.fab, { bottom: layout.tabBarHeight + insets.bottom + 16 }]}
+      pointerEvents="box-none"
+    >
+      <IconButton
+        variant="filled"
+        size={58}
+        accessibilityLabel={t('home.newExercise')}
+        onPress={goCreate}
+        icon={<Plus size={24} weight="bold" color={palette.bg} />}
+        style={palette.shadow.lg}
+      />
+    </View>
+  );
+
   return (
-    <Screen header={header} withTabBar testID="home">
+    <Screen header={header} withTabBar overlay={fab} testID="home">
       {active.length === 0 ? (
         <EmptyState onCreate={goCreate} />
       ) : (
@@ -108,19 +125,6 @@ export function HomeScreen() {
           </View>
         </>
       )}
-
-      <View
-        style={[styles.fab, { bottom: layout.tabBarHeight + insets.bottom + 16 }]}
-        pointerEvents="box-none"
-      >
-        <IconButton
-          variant="filled"
-          size={58}
-          accessibilityLabel={t('home.newExercise')}
-          onPress={goCreate}
-          icon={<Plus size={24} weight="bold" color={palette.bg} />}
-        />
-      </View>
     </Screen>
   );
 }

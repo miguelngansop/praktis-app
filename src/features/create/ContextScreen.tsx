@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { Check, Keyboard, PencilSimple, Sparkle } from 'phosphor-react-native';
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, StyleSheet, TextInput, View } from 'react-native';
 
 import { useStt } from '@/audio';
 import { durationLabel } from '@/db';
@@ -133,109 +133,116 @@ export function ContextScreen() {
       header={<BackRow label={t('common.cancel')} onPress={cancel} />}
       testID="create-context"
     >
-      <StepTitle title={t('create.contextTitle')} intro={t('create.contextIntro')} />
+      {/* Le clavier (saisie manuelle) réduit le panneau au lieu de masquer le micro et « Générer ». */}
+      <KeyboardAvoidingView
+        style={styles.flex}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
+        <StepTitle title={t('create.contextTitle')} intro={t('create.contextIntro')} />
 
-      <ListCard padded style={styles.panel}>
-        <View style={styles.panelHead}>
-          <Text variant="caption13" color="neutral500">
-            {panelLabel}
-          </Text>
-          {!stt.isListening && (hasText || editing) ? (
-            <View style={styles.actions}>
-              <PillButton
-                label={editing ? t('common.done') : t('common.edit')}
-                variant="secondary"
-                height={30}
-                block={false}
-                onPress={toggleEdit}
-                icon={
-                  editing ? (
-                    <Check size={13} color={palette.neutral[300]} />
-                  ) : (
-                    <PencilSimple size={13} color={palette.neutral[300]} />
-                  )
-                }
-              />
-              {hasText ? (
+        <ListCard padded style={styles.panel}>
+          <View style={styles.panelHead}>
+            <Text variant="caption13" color="neutral500">
+              {panelLabel}
+            </Text>
+            {!stt.isListening && (hasText || editing) ? (
+              <View style={styles.actions}>
                 <PillButton
-                  label={t('create.polish')}
-                  variant="accentOutline"
+                  label={editing ? t('common.done') : t('common.edit')}
+                  variant="secondary"
                   height={30}
                   block={false}
-                  onPress={polish}
-                  disabled={polishing}
-                  icon={<Sparkle size={13} color={palette.accentRamp[200]} />}
+                  onPress={toggleEdit}
+                  icon={
+                    editing ? (
+                      <Check size={13} color={palette.neutral[300]} />
+                    ) : (
+                      <PencilSimple size={13} color={palette.neutral[300]} />
+                    )
+                  }
                 />
-              ) : null}
+                {hasText ? (
+                  <PillButton
+                    label={t('create.polish')}
+                    variant="accentOutline"
+                    height={30}
+                    block={false}
+                    onPress={polish}
+                    disabled={polishing}
+                    icon={<Sparkle size={13} color={palette.accentRamp[200]} />}
+                  />
+                ) : null}
+              </View>
+            ) : null}
+          </View>
+
+          {editing ? (
+            <TextInput
+              value={draft}
+              onChangeText={setDraft}
+              multiline
+              autoFocus
+              accessibilityLabel={t('create.panelManual')}
+              style={[styles.input, { color: palette.text }]}
+            />
+          ) : hasText || stt.isListening || polishing ? (
+            <Text
+              variant="body17"
+              color="neutral200"
+              style={{ lineHeight: 26, opacity: polishing ? 0.5 : 1 }}
+            >
+              {polishing ? t('create.polishing') : liveText}
+              {stt.isListening ? <Text color="accent400">▍</Text> : null}
+            </Text>
+          ) : (
+            <View style={styles.emptyPanel}>
+              <Text variant="body15" color="neutral500">
+                {t('create.emptyHint')}
+              </Text>
+              <PillButton
+                label={t('create.typeContext')}
+                variant="secondary"
+                height={40}
+                block={false}
+                onPress={() => {
+                  setDraft('');
+                  setEditing(true);
+                }}
+                icon={<Keyboard size={15} color={palette.neutral[200]} />}
+              />
             </View>
-          ) : null}
+          )}
+        </ListCard>
+
+        <View style={styles.wave}>
+          <Waveform active={stt.isListening} />
         </View>
 
-        {editing ? (
-          <TextInput
-            value={draft}
-            onChangeText={setDraft}
-            multiline
-            autoFocus
-            accessibilityLabel={t('create.panelManual')}
-            style={[styles.input, { color: palette.text }]}
-          />
-        ) : hasText || stt.isListening || polishing ? (
-          <Text
-            variant="body17"
-            color="neutral200"
-            style={{ lineHeight: 26, opacity: polishing ? 0.5 : 1 }}
-          >
-            {polishing ? t('create.polishing') : liveText}
-            {stt.isListening ? <Text color="accent400">▍</Text> : null}
+        <View style={styles.micArea}>
+          <Text variant="caption13" color="neutral500" tabular>
+            {durationLabel(stt.isListening ? elapsed : 0)}
           </Text>
-        ) : (
-          <View style={styles.emptyPanel}>
-            <Text variant="body15" color="neutral500">
-              {t('create.emptyHint')}
-            </Text>
+          <MicButton recording={stt.isListening} onPress={toggleMic} />
+          <Text variant="caption12" color="neutral600">
+            {micHint}
+          </Text>
+          {canGenerate ? (
             <PillButton
-              label={t('create.typeContext')}
-              variant="secondary"
-              height={40}
-              block={false}
-              onPress={() => {
-                setDraft('');
-                setEditing(true);
-              }}
-              icon={<Keyboard size={15} color={palette.neutral[200]} />}
+              label={t('create.generate')}
+              onPress={() => router.push('/create/model')}
+              icon={<Sparkle size={16} color={palette.accentRamp[100]} />}
+              style={{ marginTop: 4 }}
             />
-          </View>
-        )}
-      </ListCard>
-
-      <View style={styles.wave}>
-        <Waveform active={stt.isListening} />
-      </View>
-
-      <View style={styles.micArea}>
-        <Text variant="caption13" color="neutral500" tabular>
-          {durationLabel(stt.isListening ? elapsed : 0)}
-        </Text>
-        <MicButton recording={stt.isListening} onPress={toggleMic} />
-        <Text variant="caption12" color="neutral600">
-          {micHint}
-        </Text>
-        {canGenerate ? (
-          <PillButton
-            label={t('create.generate')}
-            onPress={() => router.push('/create/model')}
-            icon={<Sparkle size={16} color={palette.accentRamp[100]} />}
-            style={{ marginTop: 4 }}
-          />
-        ) : null}
-      </View>
+          ) : null}
+        </View>
+      </KeyboardAvoidingView>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  panel: { flex: 1, minHeight: 120, marginTop: 20, gap: 12 },
+  flex: { flex: 1 },
+  panel: { flex: 1, minHeight: 120, marginTop: 26, gap: 12 },
   panelHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   actions: { marginLeft: 'auto', flexDirection: 'row', gap: 6 },
   input: {

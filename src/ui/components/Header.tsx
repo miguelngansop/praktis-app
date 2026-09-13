@@ -20,7 +20,7 @@ export function BackRow({ label, onPress, right }: BackProps) {
         accessibilityRole="button"
         accessibilityLabel={label}
         onPress={onPress}
-        hitSlop={8}
+        hitSlop={{ top: 10, bottom: 10, left: 8, right: 8 }}
         style={styles.back}
       >
         <CaretLeft size={22} color={palette.accentRamp[300]} />
@@ -93,7 +93,7 @@ export function SectionLabel({ children }: { children: string }) {
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  back: { flexDirection: 'row', alignItems: 'center', gap: 2, marginLeft: -4, minHeight: 44 },
+  back: { flexDirection: 'row', alignItems: 'center', gap: 2, marginLeft: -4, minHeight: 28 },
   titleRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
