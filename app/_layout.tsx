@@ -1,5 +1,83 @@
-import { Stack } from 'expo-router';
+import '@/i18n';
+
+import { Inter_400Regular, Inter_500Medium, useFonts } from '@expo-google-fonts/inter';
+import * as Notifications from 'expo-notifications';
+import { Stack, useRouter } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import React, { useEffect } from 'react';
+import { AppState } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
+import { repos } from '@/db';
+import { useDatabaseReady } from '@/db/useDatabaseReady';
+import { resyncNotifications } from '@/features/notifications';
+import { configureNotifications, routeFromResponse } from '@/notifications';
+import { Splash, ThemeProvider, ToastProvider } from '@/ui';
+
+void SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  return <Stack screenOptions={{ headerShown: false }} />;
+  const { ready, error } = useDatabaseReady();
+  const [fontsLoaded] = useFonts({ Inter: Inter_400Regular, 'Inter-Medium': Inter_500Medium });
+
+  useEffect(() => {
+    if (ready || error) void SplashScreen.hideAsync();
+  }, [ready, error]);
+
+  if (!ready || !fontsLoaded) return <Splash error={error} />;
+  return <App />;
+}
+
+function App() {
+  const router = useRouter();
+  const settings = repos.settings.get();
+
+  useEffect(() => {
+    void configureNotifications();
+    void repos.sessions.abandonStale();
+    void resyncNotifications();
+
+    // Tap sur une notification → écran visé (app fermée ou en arrière-plan).
+    void Notifications.getLastNotificationResponseAsync().then((r) => {
+      const route = routeFromResponse(r);
+      if (route && route !== '/') router.push(route as never);
+    });
+    const sub = Notifications.addNotificationResponseReceivedListener((r) => {
+      const route = routeFromResponse(r);
+      if (route && route !== '/') router.push(route as never);
+    });
+    // Au retour au premier plan, on réconcilie (l'OS a pu purger des notifications).
+    const app = AppState.addEventListener('change', (s) => {
+      if (s === 'active') void resyncNotifications();
+    });
+    return () => {
+      sub.remove();
+      app.remove();
+    };
+  }, [router]);
+
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <ThemeProvider
+          initial={settings.theme}
+          onChange={(theme) => repos.settings.update({ theme })}
+        >
+          <ToastProvider>
+            <StatusBar style="auto" />
+            <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right' }}>
+              <Stack.Screen name="(tabs)" />
+              <Stack.Screen name="create/context" options={{ animation: 'slide_from_bottom' }} />
+              <Stack.Screen name="create/model" />
+              <Stack.Screen name="create/schedule" />
+              <Stack.Screen name="practice/[exerciseId]" />
+              <Stack.Screen name="exercise/[exerciseId]" />
+            </Stack>
+          </ToastProvider>
+        </ThemeProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
+  );
 }

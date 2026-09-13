@@ -176,7 +176,8 @@ export const space = {
 export const radius = { sm: 4, md: 8, lg: 14, card: 16, sheet: 28, pill: 999 } as const;
 
 export const font = {
-  family: 'Inter',
+  /** Familles chargées dans app/_layout.tsx (Inter 400 et 500). */
+  family: { regular: 'Inter', medium: 'Inter-Medium' },
   weight: { regular: '400', medium: '500' },
 } as const;
 

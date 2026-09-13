@@ -10,3 +10,6 @@ export { Text, resolveColor } from './Text';
 export { ToastProvider, useToast } from './Toast';
 export { Toggle } from './Toggle';
 export { Waveform } from './Waveform';
+export { BackRow, SectionLabel, StepTitle, TitleRow } from './Header';
+export { TabBar } from './TabBar';
+export { Splash } from './Splash';

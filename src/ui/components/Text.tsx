@@ -39,13 +39,17 @@ export function Text({
 }: TextProps) {
   const { palette } = useTheme();
   const base = type[variant];
+  const w = weight ?? (base.fontWeight === '500' ? 'medium' : 'regular');
   return (
     <RNText
       {...rest}
       style={[
         base as TextStyle,
-        { color: resolveColor(palette, color), fontFamily: font.family },
-        weight ? { fontWeight: font.weight[weight] } : null,
+        {
+          color: resolveColor(palette, color),
+          fontFamily: font.family[w],
+          fontWeight: font.weight[w],
+        },
         tabular ? { fontVariant: ['tabular-nums'] } : null,
         align ? { textAlign: align } : null,
         style,

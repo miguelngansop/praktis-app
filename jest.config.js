@@ -4,6 +4,8 @@ module.exports = {
   setupFiles: ['<rootDir>/jest.setup.js'],
   resolver: 'react-native-worklets/jest/resolver',
   moduleNameMapper: {
+    '^@/db$': '<rootDir>/src/test/mocks/db.ts',
+    '^expo-router$': '<rootDir>/src/test/mocks/expo-router.tsx',
     '^@/(.*)$': '<rootDir>/src/$1',
     // Modules natifs sans implémentation JS en test.
     '^expo-audio$': '<rootDir>/src/test/mocks/expo-audio.ts',
