@@ -24,6 +24,7 @@ import {
   Text,
   TitleRow,
   Toggle,
+  font,
   useTheme,
 } from '@/ui';
 
@@ -97,12 +98,11 @@ export function SettingsScreen() {
             onPress={sample.toggle}
             icon={
               sample.playing ? (
-                <Pause size={15} weight="fill" color={palette.accentRamp[100]} />
+                <Pause size={15} weight="fill" color={palette.onPrimary} />
               ) : (
-                <Play size={15} weight="fill" color={palette.accentRamp[100]} />
+                <Play size={15} weight="fill" color={palette.onPrimary} />
               )
             }
-            style={{ backgroundColor: palette.primaryFill, shadowOpacity: 0, elevation: 0 }}
           />
           <View style={{ gap: 2, flex: 1 }}>
             <Text variant="body15">{t('settings.listenSample')}</Text>
@@ -286,5 +286,5 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: 16,
   },
-  input: { fontSize: 17, fontFamily: 'Inter', padding: 0 },
+  input: { fontSize: 17, fontFamily: font.family.regular, padding: 0 },
 });

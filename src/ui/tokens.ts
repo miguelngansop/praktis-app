@@ -48,7 +48,17 @@ export interface Palette {
   hairline: string;
   /** Piste des toggles inactifs (texte à 16 %). */
   track: string;
-  shadow: { sm: Shadow; md: Shadow; lg: Shadow };
+  /** Fond translucide des cartes (laisse transparaître l'aurore). */
+  glass: string;
+  /** Liseré des cartes en verre. */
+  glassBorder: string;
+  /** Texte posé sur un dégradé primaire. */
+  onPrimary: string;
+  /** Dégradés de marque (lavande → violet → indigo), du plus clair au plus sombre. */
+  gradient: { primary: [string, string]; hero: [string, string, string]; glow: [string, string] };
+  /** Halos de l'aurore : trois couleurs de blobs, du plus chaud au plus froid. */
+  aurora: [string, string, string];
+  shadow: { sm: Shadow; md: Shadow; lg: Shadow; glow: Shadow };
 }
 
 export interface Shadow {
@@ -123,6 +133,15 @@ function build(name: ThemeName): Palette {
     primaryFill: alpha(ACCENT, 0.24),
     hairline: alpha(text, 0.09),
     track: alpha(text, 0.16),
+    glass: dark ? alpha('#241c4d', 0.74) : alpha('#ffffff', 0.78),
+    glassBorder: dark ? alpha(brand.lavender, 0.1) : alpha(brand.violet, 0.1),
+    onPrimary: '#ffffff',
+    gradient: {
+      primary: ['#9a7df8', brand.violet],
+      hero: [brand.violet, '#5f44c4', brand.indigo],
+      glow: [alpha(brand.lavender, 0.35), alpha(brand.violet, 0)],
+    },
+    aurora: dark ? [brand.violet, '#b59cff', '#3d2a8a'] : ['#b59cff', brand.lavender, '#e6ddff'],
     shadow: dark
       ? {
           sm: {
@@ -145,6 +164,13 @@ function build(name: ThemeName): Palette {
             shadowRadius: 40,
             shadowOffset: { width: 0, height: 16 },
             elevation: 12,
+          },
+          glow: {
+            shadowColor: brand.violet,
+            shadowOpacity: 0.55,
+            shadowRadius: 18,
+            shadowOffset: { width: 0, height: 8 },
+            elevation: 8,
           },
         }
       : {
@@ -169,6 +195,13 @@ function build(name: ThemeName): Palette {
             shadowOffset: { width: 0, height: 14 },
             elevation: 12,
           },
+          glow: {
+            shadowColor: brand.violet,
+            shadowOpacity: 0.35,
+            shadowRadius: 16,
+            shadowOffset: { width: 0, height: 8 },
+            elevation: 8,
+          },
         },
   };
 }
@@ -189,7 +222,17 @@ export const space = {
   10: 34,
 } as const;
 
-export const radius = { sm: 4, md: 8, lg: 14, card: 16, sheet: 28, pill: 999 } as const;
+export const radius = { sm: 4, md: 8, lg: 14, card: 20, sheet: 32, pill: 999 } as const;
+
+/** Ressorts partagés : un seul « toucher » sur toute l'app. */
+export const motion = {
+  /** Rebond à la pression (boutons, rangées, onglets). */
+  press: { damping: 15, stiffness: 320, mass: 0.6 },
+  /** Apparition / mise en place des éléments. */
+  enter: { damping: 18, stiffness: 180, mass: 0.8 },
+  /** Curseurs et interrupteurs. */
+  snap: { damping: 20, stiffness: 300 },
+} as const;
 
 /**
  * Plus Jakarta Sans : géométrique et arrondie, dans l'esprit du mot-symbole Praktis.
@@ -230,7 +273,10 @@ export const type = {
 
 export const layout = {
   screenPadding: 20,
+  /** Hauteur réservée sous le contenu pour la barre d'onglets flottante (capsule + marge). */
   tabBarHeight: 84,
+  /** Capsule de la barre d'onglets. */
+  tabCapsuleHeight: 64,
   headerTop: 56,
   headerTopNested: 50,
   touchTarget: 44,

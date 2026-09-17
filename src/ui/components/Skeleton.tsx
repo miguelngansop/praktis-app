@@ -1,8 +1,11 @@
-import React, { useEffect } from 'react';
+import { LinearGradient } from 'expo-linear-gradient';
+import React, { useEffect, useState } from 'react';
 import { StyleSheet, View, type DimensionValue } from 'react-native';
 import Animated, {
+  Easing,
   cancelAnimation,
   useAnimatedStyle,
+  useReducedMotion,
   useSharedValue,
   withRepeat,
   withSequence,
@@ -21,47 +24,70 @@ interface Props {
   testID?: string;
 }
 
-/** Squelette scintillant pendant qu'une réponse IA arrive. */
+/** Squelette pendant qu'une réponse IA arrive : un reflet lavande balaie la carte, le libellé respire. */
 export function Skeleton({ label, widths = ['100%', '88%', '62%'], testID }: Props) {
   const { palette } = useTheme();
-  const opacity = useSharedValue(0.25);
+  const reduced = useReducedMotion();
+  const [width, setWidth] = useState(0);
+  const sweep = useSharedValue(0);
+  const breath = useSharedValue(0.6);
 
   useEffect(() => {
-    opacity.value = withRepeat(
-      withSequence(withTiming(0.7, { duration: 700 }), withTiming(0.25, { duration: 700 })),
+    if (reduced) return;
+    sweep.value = withRepeat(
+      withTiming(1, { duration: 1500, easing: Easing.inOut(Easing.quad) }),
       -1,
       false,
     );
-    return () => cancelAnimation(opacity);
-  }, [opacity]);
+    breath.value = withRepeat(
+      withSequence(withTiming(1, { duration: 800 }), withTiming(0.6, { duration: 800 })),
+      -1,
+      false,
+    );
+    return () => {
+      cancelAnimation(sweep);
+      cancelAnimation(breath);
+    };
+  }, [breath, reduced, sweep]);
 
-  const style = useAnimatedStyle(() => ({ opacity: opacity.value }));
+  const shine = useAnimatedStyle(() => ({
+    transform: [{ translateX: -width + sweep.value * width * 2 }],
+  }));
+  const pulse = useAnimatedStyle(() => ({ opacity: breath.value }));
 
   return (
     <View
       testID={testID}
-      style={[styles.card, { backgroundColor: palette.surface }]}
+      onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
+      style={[styles.card, { backgroundColor: palette.glass, borderColor: palette.glassBorder }]}
       accessibilityLabel={label}
       accessibilityRole="progressbar"
     >
       {label ? (
-        <Animated.View style={style}>
-          <Text variant="caption12" color="accent400">
+        <Animated.View style={pulse}>
+          <Text variant="caption12" color="accent400" weight="medium">
             {label}
           </Text>
         </Animated.View>
       ) : null}
       {widths.map((w, i) => (
-        <Animated.View
-          key={i}
-          style={[styles.bar, { width: w, backgroundColor: palette.neutral[800] }, style]}
-        />
+        <View key={i} style={[styles.bar, { width: w, backgroundColor: `${palette.accent}22` }]} />
       ))}
+      {width > 0 ? (
+        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, shine]}>
+          <LinearGradient
+            colors={['transparent', `${palette.accentRamp[300]}33`, 'transparent']}
+            start={{ x: 0, y: 0.5 }}
+            end={{ x: 1, y: 0.5 }}
+            style={{ width, height: '100%' }}
+          />
+        </Animated.View>
+      ) : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: radius.card, padding: 20, gap: 12 },
+  card: { borderRadius: radius.card, borderWidth: 1, padding: 20, gap: 12, overflow: 'hidden' },
   bar: { height: 12, borderRadius: 6 },
 });

@@ -5,7 +5,7 @@ import { StyleSheet, TextInput, View } from 'react-native';
 import { MODIFY_CHIPS } from '@/ai';
 import { useStt } from '@/audio';
 import { t } from '@/i18n';
-import { BottomSheet, IconButton, PillButton, useTheme } from '@/ui';
+import { BottomSheet, IconButton, PillButton, useTheme, font } from '@/ui';
 
 interface Props {
   visible: boolean;
@@ -64,9 +64,7 @@ function ModifyBody({ onSend }: { onSend: (instruction: string) => void }) {
           />
         ))}
       </View>
-      <View
-        style={[styles.box, { borderColor: palette.neutral[800], backgroundColor: palette.bg }]}
-      >
+      <View style={[styles.box, { borderColor: palette.glassBorder, backgroundColor: palette.bg }]}>
         <TextInput
           value={text}
           onChangeText={(v) => {
@@ -121,7 +119,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 15,
     lineHeight: 22,
-    fontFamily: 'Inter',
+    fontFamily: font.family.regular,
     padding: 0,
     textAlignVertical: 'top',
     minHeight: 60,

@@ -82,6 +82,10 @@ function App() {
               <Stack.Screen name="create/model" />
               <Stack.Screen name="create/schedule" />
               <Stack.Screen name="practice/[exerciseId]" />
+              <Stack.Screen
+                name="talk/[exerciseId]"
+                options={{ animation: 'slide_from_bottom', gestureEnabled: false }}
+              />
               <Stack.Screen name="exercise/[exerciseId]" />
               <Stack.Screen name="privacy" />
             </Stack>

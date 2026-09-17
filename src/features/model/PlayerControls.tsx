@@ -4,7 +4,7 @@ import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
 import { durationLabel } from '@/db';
 import { t } from '@/i18n';
-import { IconButton, Text, useTheme } from '@/ui';
+import { GradientBar, IconButton, Text, useTheme } from '@/ui';
 
 import type { ModelPlayback } from './useModelPlayback';
 
@@ -20,19 +20,8 @@ export function ProgressLine({
   durationSec: number;
   inline?: boolean;
 }) {
-  const { palette } = useTheme();
   const bar = (
-    <View
-      style={[styles.track, { backgroundColor: palette.neutral[800] }, inline ? { flex: 1 } : null]}
-    >
-      <View
-        style={{
-          height: '100%',
-          width: `${Math.round(progress * 100)}%`,
-          backgroundColor: palette.accent,
-        }}
-      />
-    </View>
+    <GradientBar progress={progress} height={3} live style={inline ? { flex: 1 } : undefined} />
   );
   if (inline) return bar;
   return (
@@ -76,13 +65,12 @@ export function PlayerControls({ pb }: { pb: ModelPlayback }) {
         accessibilityLabel="Recommencer"
         onPress={pb.restart}
         icon={<ArrowCounterClockwise size={16} color={palette.neutral[400]} />}
-        style={{ borderColor: palette.neutral[800] }}
       />
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`Vitesse ${pb.speed}`}
         onPress={pb.cycleSpeed}
-        style={[styles.speed, { borderColor: palette.neutral[800] }]}
+        style={[styles.speed, { borderColor: palette.glassBorder, backgroundColor: palette.glass }]}
       >
         <Text variant="caption13" color="neutral300" tabular>
           {`${pb.speed}×`}
@@ -105,7 +93,6 @@ export function PlayerControls({ pb }: { pb: ModelPlayback }) {
 }
 
 const styles = StyleSheet.create({
-  track: { height: 3, borderRadius: 2, overflow: 'hidden' },
   times: { flexDirection: 'row', justifyContent: 'space-between' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   speed: {

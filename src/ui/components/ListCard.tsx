@@ -1,21 +1,22 @@
 import { CaretRight } from 'phosphor-react-native';
 import React from 'react';
-import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { useTheme } from '../ThemeProvider';
 import { radius } from '../tokens';
+import { Tappable } from './Tappable';
 import { Text } from './Text';
 
 interface CardProps {
   children: React.ReactNode;
-  /** Fond : surface (défaut) ou bg (cartes imbriquées dans une sheet). */
+  /** Fond : verre translucide (défaut) ou bg (cartes imbriquées dans une sheet). */
   tone?: 'surface' | 'bg';
   padded?: boolean;
   style?: StyleProp<ViewStyle>;
   testID?: string;
 }
 
-/** Carte à rayon 16 qui contient des rangées ou du contenu libre. */
+/** Carte en verre (rayon 20, liseré lavande) qui laisse transparaître l'aurore. */
 export function ListCard({ children, tone = 'surface', padded, style, testID }: CardProps) {
   const { palette } = useTheme();
   return (
@@ -23,7 +24,9 @@ export function ListCard({ children, tone = 'surface', padded, style, testID }: 
       testID={testID}
       style={[
         styles.card,
-        { backgroundColor: tone === 'surface' ? palette.surface : palette.bg },
+        tone === 'surface'
+          ? { backgroundColor: palette.glass, borderColor: palette.glassBorder }
+          : { backgroundColor: palette.bg, borderColor: 'transparent' },
         padded ? styles.padded : null,
         style,
       ]}
@@ -73,20 +76,20 @@ export function ListRow({
 }: RowProps) {
   const { palette } = useTheme();
   return (
-    <Pressable
+    <Tappable
       testID={testID}
       accessibilityRole={onPress ? 'button' : undefined}
       accessibilityLabel={accessibilityLabel ?? (value ? `${title}, ${value}` : title)}
       onPress={onPress}
       disabled={!onPress}
-      style={({ pressed }) => [
+      pressScale={0.985}
+      style={[
         styles.row,
         {
           minHeight,
           borderTopWidth: first ? 0 : StyleSheet.hairlineWidth,
           borderTopColor: palette.divider,
         },
-        pressed ? { backgroundColor: `${palette.text}0a` } : null,
       ]}
     >
       {left}
@@ -95,6 +98,7 @@ export function ListRow({
           variant="body17"
           color={titleColor ?? 'text'}
           numberOfLines={titleLines}
+          weight="medium"
           style={{ lineHeight: 21 }}
         >
           {title}
@@ -111,13 +115,13 @@ export function ListRow({
         </Text>
       ) : null}
       {right}
-      {chevron ? <CaretRight size={16} color={palette.neutral[600]} /> : null}
-    </Pressable>
+      {chevron ? <CaretRight size={16} weight="bold" color={palette.accentRamp[500]} /> : null}
+    </Tappable>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: radius.card, overflow: 'hidden' },
+  card: { borderRadius: radius.card, borderWidth: 1, overflow: 'hidden' },
   padded: { padding: 16 },
   row: {
     flexDirection: 'row',

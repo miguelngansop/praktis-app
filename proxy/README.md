@@ -10,6 +10,7 @@ Mini-proxy IA de Praktis : relaie trois appels texte et la synthèse vocale vers
 | `POST /generate-model` | gpt-5.4 (effort moyen) | 6 | Génère le modèle oral (titre, kicker, texte, durée) |
 | `POST /modify-model` | gpt-5.4-mini (effort bas) | 2 | Applique une instruction de modification |
 | `POST /tts` | gpt-4o-mini-tts | 1 + 1 / 400 car. | Synthèse vocale du modèle → MP3 (`audio/mpeg`) |
+| `POST /realtime/session` | gpt-realtime-2.1 | 20 (forfait) | Signe une clé éphémère pour une conversation en direct (WebRTC), 4 min max |
 | `GET /credits` | — | 0 | Solde de l'appareil, barème, heure de remise à zéro |
 | `GET /health` | — | 0 | Sonde |
 
@@ -26,6 +27,10 @@ Chaque route coûte un nombre de crédits proportionnel à ce qu'elle facture r�
 - Chaque réponse porte `X-Credits-Remaining`, `X-Credits-Total`, `X-Credits-Reset` et `X-Cache` (`hit` / `join` / `miss`) ; l'app affiche le solde dans Réglages.
 
 Modèles et efforts de raisonnement sont réglables par variables d'env (`TEXT_MODEL_*`, `TEXT_EFFORT_*`) ; les sorties sont plafonnées (`max_output_tokens`).
+
+## Conversation en direct
+
+`POST /realtime/session` reçoit la situation (titre, type, contexte, texte préparé, langue, accent, voix) et renvoie `{ clientSecret, expiresAt, model, maxSeconds }`. La clé `ek_…` n'est valable que deux minutes pour se connecter ; l'app ouvre ensuite une connexion WebRTC directe avec OpenAI (audio dans les deux sens, détection sémantique de tour de parole, transcription de l'utilisateur), sans repasser par le proxy. Les instructions de session font jouer au modèle l'interlocuteur de la situation (investisseur, recruteur, public…) dans la langue cible, avec des tours courts, et un retour en français quand l'utilisateur le demande. Le forfait de 20 crédits est réservé avant la signature et rendu si OpenAI refuse ; la durée est plafonnée par l'app (`maxSeconds`, 4 min). `REALTIME_MODEL` change le modèle, `REALTIME_DISABLED=1` coupe la route (l'app masque alors le bouton grâce à `talkEnabled` dans `GET /credits`).
 
 ## Lancer en local
 

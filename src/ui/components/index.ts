@@ -1,4 +1,7 @@
+export { Aurora } from './Aurora';
 export { BottomSheet } from './BottomSheet';
+export { GradientBar } from './GradientBar';
+export { Tappable } from './Tappable';
 export { IconButton } from './IconButton';
 export { ListCard, ListRow } from './ListCard';
 export { MicButton } from './MicButton';

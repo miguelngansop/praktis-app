@@ -13,6 +13,6 @@ export function useHome() {
     const reminders = repos.reminders.listActive();
     const next = nextReminder(reminders);
     const nextExercise = next ? (active.find((e) => e.id === next.exerciseId) ?? null) : null;
-    return { active, next, nextExercise };
+    return { active, next, nextExercise, totalReps: repos.sessions.totalReps() };
   });
 }

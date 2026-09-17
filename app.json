@@ -62,7 +62,8 @@
           "backgroundColor": "#2a1a66"
         }
       ],
-      "expo-font"
+      "expo-font",
+      "@config-plugins/react-native-webrtc"
     ],
     "experiments": {
       "typedRoutes": true

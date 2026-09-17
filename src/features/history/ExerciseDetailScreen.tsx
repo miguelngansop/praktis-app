@@ -119,7 +119,7 @@ export function ExerciseDetailScreen() {
       ) : (
         groups.map((g) => (
           <View key={g.label} style={{ gap: 8 }}>
-            <View style={[styles.groupHead, { borderBottomColor: palette.neutral[900] }]}>
+            <View style={[styles.groupHead, { borderBottomColor: palette.divider }]}>
               <Text
                 variant="caption12"
                 color="neutral400"
@@ -147,7 +147,7 @@ export function ExerciseDetailScreen() {
           styles.footer,
           {
             borderTopColor: palette.divider,
-            backgroundColor: palette.bg,
+            backgroundColor: `${palette.bg}e6`,
             paddingBottom: 12 + insets.bottom,
           },
         ]}
@@ -215,15 +215,10 @@ function Stat({
     <View
       style={[
         styles.stat,
-        divider ? { borderLeftWidth: 1, borderLeftColor: palette.neutral[900] } : null,
+        divider ? { borderLeftWidth: 1, borderLeftColor: palette.divider } : null,
       ]}
     >
-      <Text
-        variant="body18"
-        color={accent ? 'accent300' : 'text'}
-        tabular
-        style={{ fontSize: 20, lineHeight: 24 }}
-      >
+      <Text variant="title26" color={accent ? 'accent300' : 'text'} tabular>
         {value}
       </Text>
       <Text variant="caption11" color="neutral600">
@@ -291,8 +286,8 @@ function SessionRow({
 }
 
 const styles = StyleSheet.create({
-  stats: { flexDirection: 'row', minHeight: 62 },
-  stat: { flex: 1, padding: 14, gap: 3 },
+  stats: { flexDirection: 'row', minHeight: 72 },
+  stat: { flex: 1, padding: 16, gap: 4 },
   groupHead: {
     flexDirection: 'row',
     alignItems: 'baseline',

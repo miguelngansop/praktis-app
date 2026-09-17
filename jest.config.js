@@ -9,11 +9,13 @@ module.exports = {
     '^@/(.*)$': '<rootDir>/src/$1',
     // Modules natifs sans implémentation JS en test.
     '^expo-audio$': '<rootDir>/src/test/mocks/expo-audio.ts',
+    '^expo-audio/build/AudioModule$': '<rootDir>/src/test/mocks/expo-audio-module.ts',
     '^expo-crypto$': '<rootDir>/src/test/mocks/expo-crypto.ts',
     '^expo-speech-recognition$': '<rootDir>/src/test/mocks/expo-speech-recognition.ts',
     '^expo-notifications$': '<rootDir>/src/test/mocks/expo-notifications.ts',
     '^expo-file-system$': '<rootDir>/src/test/mocks/expo-file-system.ts',
     '^expo-sqlite$': '<rootDir>/src/test/mocks/expo-sqlite.ts',
+    '^react-native-webrtc$': '<rootDir>/src/test/mocks/react-native-webrtc.ts',
   },
   testPathIgnorePatterns: ['/node_modules/', '/proxy/', '/dist/', '/design/'],
   transformIgnorePatterns: [

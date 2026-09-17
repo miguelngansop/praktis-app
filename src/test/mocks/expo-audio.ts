@@ -43,6 +43,10 @@ const player = {
   replace: jest.fn(),
 };
 export const useAudioPlayer = () => player;
+export const createAudioPlayer = () => ({
+  ...player,
+  addListener: () => ({ remove() {} }),
+});
 export const useAudioPlayerStatus = () => ({
   playing: false,
   currentTime: 0,

@@ -11,6 +11,8 @@ interface Props {
   allActive?: boolean;
   fontSize?: number;
   lineHeight?: number;
+  /** Graisse : régulière (lecture) ou medium (prompteur). */
+  weight?: 'regular' | 'medium';
   style?: StyleProp<ViewStyle>;
 }
 
@@ -21,6 +23,7 @@ export function WordText({
   allActive,
   fontSize = 18,
   lineHeight = 1.6,
+  weight = 'regular',
   style,
 }: Props) {
   const { palette } = useTheme();
@@ -31,16 +34,17 @@ export function WordText({
         <RNText
           key={i}
           style={{
-            fontFamily: font.family.regular,
+            fontFamily: font.family[weight],
+            fontWeight: font.weight[weight],
             fontSize,
             lineHeight: fontSize * lineHeight,
             letterSpacing: -0.01 * fontSize,
-            paddingHorizontal: 3,
+            paddingHorizontal: 4,
             paddingVertical: 1,
-            borderRadius: 4,
+            borderRadius: 6,
             overflow: 'hidden',
             color: allActive || i <= current ? palette.text : palette.neutral[600],
-            backgroundColor: i === current ? palette.accentRamp[800] : 'transparent',
+            backgroundColor: i === current ? `${palette.accent}59` : 'transparent',
           }}
         >
           {w}

@@ -1,11 +1,16 @@
 import { X } from 'phosphor-react-native';
 import React, { useEffect } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+  withTiming,
+} from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTheme } from '../ThemeProvider';
-import { radius } from '../tokens';
+import { motion, radius } from '../tokens';
 import { IconButton } from './IconButton';
 import { Text } from './Text';
 
@@ -21,7 +26,7 @@ interface Props {
   testID?: string;
 }
 
-/** Feuille montante : fond flouté, poignée, animation de montée 220 ms. */
+/** Feuille montante : fond assombri, poignée, montée à ressort depuis le bas. */
 export function BottomSheet({
   visible,
   onClose,
@@ -36,12 +41,12 @@ export function BottomSheet({
   const progress = useSharedValue(0);
 
   useEffect(() => {
-    progress.value = withTiming(visible ? 1 : 0, { duration: 220 });
+    progress.value = visible ? withSpring(1, motion.enter) : withTiming(0, { duration: 180 });
   }, [visible, progress]);
 
   const sheetStyle = useAnimatedStyle(() => ({
-    transform: [{ translateY: (1 - progress.value) * 40 }],
-    opacity: progress.value,
+    transform: [{ translateY: (1 - progress.value) * 120 }],
+    opacity: Math.min(1, progress.value * 1.5),
   }));
 
   return (
@@ -55,13 +60,15 @@ export function BottomSheet({
       <Pressable
         accessibilityLabel="Fermer"
         onPress={closable ? onClose : undefined}
-        style={[styles.backdrop, { backgroundColor: `${palette.neutral[100]}73` }]}
+        style={[styles.backdrop, { backgroundColor: `${palette.accentRamp[900]}99` }]}
       >
         <Animated.View
           style={[
             styles.sheet,
+            palette.shadow.lg,
             {
               backgroundColor: palette.surface,
+              borderColor: palette.glassBorder,
               paddingBottom: 24 + insets.bottom,
               maxHeight: maxHeight ? `${maxHeight * 100}%` : undefined,
             },
@@ -72,7 +79,7 @@ export function BottomSheet({
           <View style={[styles.handle, { backgroundColor: `${palette.text}38` }]} />
           {title ? (
             <View style={styles.titleRow}>
-              <Text variant="body17" weight="medium">
+              <Text variant="title22" weight="semibold">
                 {title}
               </Text>
               {closable ? (
@@ -104,9 +111,11 @@ const styles = StyleSheet.create({
   sheet: {
     borderTopLeftRadius: radius.sheet,
     borderTopRightRadius: radius.sheet,
+    borderWidth: 1,
+    borderBottomWidth: 0,
     paddingTop: 8,
     paddingHorizontal: 20,
-    gap: 14,
+    gap: 16,
   },
   handle: { width: 36, height: 5, borderRadius: 999, alignSelf: 'center', marginBottom: 4 },
   titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },

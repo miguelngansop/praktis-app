@@ -34,6 +34,18 @@ export const ttsInput = z.object({
   tone: z.string().max(200).optional(),
 });
 
+/** Conversation en direct : de quoi écrire le rôle du partenaire et choisir la voix. */
+export const realtimeSessionInput = z.object({
+  title: z.string().trim().min(1).max(120),
+  kind: z.enum(['pitch', 'interview', 'pronunciation', 'presentation', 'other']),
+  context: z.string().trim().min(1).max(4000),
+  modelText: z.string().trim().max(6000).optional(),
+  targetLanguage: z.string().min(2).max(10),
+  accent: z.string().min(2).max(20),
+  voice: z.enum(['female', 'male', 'custom']),
+  voiceHint: z.string().max(200).optional(),
+});
+
 /** Sorties structurées demandées au modèle texte. */
 export const polishContextOutput = z.object({
   context: z.string().describe('Le contexte reformulé, 1 à 2 phrases.'),
@@ -59,3 +71,4 @@ export type PolishContextInput = z.infer<typeof polishContextInput>;
 export type GenerateModelInput = z.infer<typeof generateModelInput>;
 export type ModifyModelInput = z.infer<typeof modifyModelInput>;
 export type TtsInput = z.infer<typeof ttsInput>;
+export type RealtimeSessionInput = z.infer<typeof realtimeSessionInput>;

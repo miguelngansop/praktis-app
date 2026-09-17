@@ -12,6 +12,11 @@ export const ROUTE_COSTS = {
   generate: 6,
   /** gpt-5.4-mini, édition ciblée. */
   modify: 2,
+  /**
+   * Conversation en direct (gpt-realtime, audio dans les deux sens) : le poste le plus cher,
+   * facturé au forfait à l'ouverture pour 4 minutes au plus (durée appliquée par l'app).
+   */
+  talk: 20,
 } as const;
 
 /** Voix : 1 crédit + 1 par tranche de 400 caractères (≈ 30 s de parole = 3 crédits). */

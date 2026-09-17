@@ -1,8 +1,15 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
+import Animated, {
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withDelay,
+  withSpring,
+} from 'react-native-reanimated';
 
 import { useTheme } from '../ThemeProvider';
-import { feelingColor } from '../tokens';
+import { feelingColor, motion } from '../tokens';
 
 interface Props {
   /** Ressentis 1–5 ; tableau vide → une barre neutre. */
@@ -17,7 +24,7 @@ interface Props {
   testID?: string;
 }
 
-/** Mini-histogramme de ressenti, coloré comme `barColor` dans la maquette. */
+/** Mini-histogramme de ressenti ; les barres poussent en cascade à l'apparition. */
 export function Sparkline({
   values,
   height = 20,
@@ -43,19 +50,53 @@ export function Sparkline({
       accessibilityLabel={`Ressentis : ${values.join(', ') || 'aucun'}`}
     >
       {bars.map((v, i) => (
-        <View
+        <Bar
           key={i}
-          style={{
-            width: proportional ? undefined : barWidth,
-            flex: proportional ? 1 : undefined,
-            borderRadius: 2,
-            height: v ? (proportional ? `${v * 20}%` : 4 + v * unit) : proportional ? '6%' : 3,
-            backgroundColor: v ? feelingColor(palette, v) : palette.neutral[800],
-          }}
+          index={i}
+          width={proportional ? undefined : barWidth}
+          height={v ? (proportional ? `${v * 20}%` : 4 + v * unit) : proportional ? '6%' : 3}
+          color={v ? feelingColor(palette, v) : palette.neutral[800]}
         />
       ))}
     </View>
   );
 }
 
-const styles = StyleSheet.create({ row: { flexDirection: 'row', alignItems: 'flex-end' } });
+function Bar({
+  index,
+  width,
+  height,
+  color,
+}: {
+  index: number;
+  width: number | undefined;
+  height: number | `${number}%`;
+  color: string;
+}) {
+  const reduced = useReducedMotion();
+  const grow = useSharedValue(reduced ? 1 : 0);
+  useEffect(() => {
+    if (!reduced) grow.value = withDelay(60 + index * 45, withSpring(1, motion.enter));
+  }, [grow, index, reduced]);
+  const style = useAnimatedStyle(() => ({ transform: [{ scaleY: grow.value }] }));
+  return (
+    <Animated.View
+      style={[
+        {
+          width,
+          flex: width == null ? 1 : undefined,
+          height,
+          borderRadius: 2,
+          backgroundColor: color,
+        },
+        styles.bar,
+        style,
+      ]}
+    />
+  );
+}
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'flex-end' },
+  bar: { transformOrigin: 'bottom' },
+});

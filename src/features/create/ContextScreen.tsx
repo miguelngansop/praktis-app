@@ -141,6 +141,7 @@ export function ContextScreen() {
   return (
     <Screen
       scroll={false}
+      energy={stt.isListening ? 0.45 : 0}
       header={<BackRow label={t('common.cancel')} onPress={cancel} />}
       testID="create-context"
     >

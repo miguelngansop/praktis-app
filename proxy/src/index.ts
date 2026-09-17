@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { createApp } from './app.js';
 import { createDiskBlobStore } from './blobStore.js';
 import { createCredits } from './credits.js';
+import { createRealtime, REALTIME_MODEL_DEFAULT } from './realtime.js';
 import { configFromEnv, createTextAi } from './textAi.js';
 import { createTts } from './tts.js';
 import { createFileUsageStore } from './usageStore.js';
@@ -28,6 +29,10 @@ const credits = createCredits({
 const app = createApp({
   textAi: createTextAi(undefined, configFromEnv(env)),
   tts: createTts(),
+  realtime:
+    env.REALTIME_DISABLED === '1'
+      ? undefined
+      : createRealtime(undefined, env.REALTIME_MODEL || REALTIME_MODEL_DEFAULT),
   credits,
   ttsStore: createDiskBlobStore(join(dataDir, 'tts'), num(env.TTS_CACHE_MB, 200) * 1024 * 1024),
   log: (line) => console.log(line),

@@ -1,13 +1,15 @@
-import { CheckCircle } from 'phosphor-react-native';
+import { CheckCircle, Sparkle } from 'phosphor-react-native';
 import React from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import type { Feeling } from '@/db';
+import { durationLabel, type Feeling } from '@/db';
 import { FEELINGS, t } from '@/i18n';
-import { BottomSheet, PillButton, Text, useTheme } from '@/ui';
+import { BottomSheet, PillButton, Tappable, Text, useTheme } from '@/ui';
 
 interface Props {
   visible: boolean;
+  takes?: number;
+  durationMs?: number;
   feeling: Feeling | null;
   onPick: (f: Feeling) => void;
   onSave: () => void;
@@ -15,17 +17,51 @@ interface Props {
 }
 
 /** ③ Ressenti — feuille montante : cinq niveaux, puis « Enregistrer la session ». */
-export function FeelingSheet({ visible, feeling, onPick, onSave, onClose }: Props) {
+export function FeelingSheet({
+  visible,
+  feeling,
+  onPick,
+  onSave,
+  onClose,
+  takes = 0,
+  durationMs = 0,
+}: Props) {
   const { palette } = useTheme();
   return (
-    <BottomSheet visible={visible} onClose={onClose} title={t('practice.feelingQ')}>
-      <View style={{ gap: 6 }}>
+    <BottomSheet
+      testID="practice-feeling"
+      visible={visible}
+      onClose={onClose}
+      title={t('practice.feelingQ')}
+      maxHeight={0.9}
+    >
+      <View
+        style={[
+          styles.recap,
+          { backgroundColor: `${palette.accent}14`, borderColor: `${palette.accent}26` },
+        ]}
+      >
+        <Sparkle size={28} weight="duotone" color={palette.accentRamp[300]} />
+        <View style={{ flex: 1, gap: 4 }}>
+          <Text variant="body15" weight="semibold">
+            {t('practice.feelingIntro')}
+          </Text>
+          <Text variant="caption12" color="neutral500">
+            {t('practice.sessionRecap', { count: takes, duration: durationLabel(durationMs) })}
+          </Text>
+        </View>
+      </View>
+      <Text variant="caption13" color="neutral500">
+        {t('practice.feelingHint')}
+      </Text>
+      <View style={{ gap: 8 }} accessibilityRole="radiogroup">
         {FEELINGS.map((label, i) => {
           const f = (i + 1) as Feeling;
           const on = feeling === f;
           return (
-            <Pressable
+            <Tappable
               key={label}
+              pressScale={0.97}
               accessibilityRole="radio"
               accessibilityState={{ selected: on }}
               accessibilityLabel={label}
@@ -33,8 +69,8 @@ export function FeelingSheet({ visible, feeling, onPick, onSave, onClose }: Prop
               style={[
                 styles.feeling,
                 {
-                  borderColor: on ? palette.accent : palette.neutral[800],
-                  backgroundColor: on ? palette.accentRamp[800] : 'transparent',
+                  borderColor: on ? palette.accent : palette.glassBorder,
+                  backgroundColor: on ? `${palette.accent}33` : palette.glass,
                 },
               ]}
             >
@@ -44,14 +80,26 @@ export function FeelingSheet({ visible, feeling, onPick, onSave, onClose }: Prop
                     key={d}
                     style={[
                       styles.dot,
-                      { backgroundColor: d <= f ? palette.accentRamp[400] : palette.neutral[800] },
+                      {
+                        height: 5 + d * 3,
+                        backgroundColor: d <= f ? palette.accentRamp[400] : palette.hairline,
+                      },
                     ]}
                   />
                 ))}
               </View>
-              <Text variant="body15" color={on ? 'accent100' : 'neutral300'}>
-                {label}
-              </Text>
+              <View style={{ flex: 1, gap: 2 }}>
+                <Text
+                  variant="body15"
+                  weight={on ? 'semibold' : 'medium'}
+                  color={on ? 'accent100' : 'neutral300'}
+                >
+                  {label}
+                </Text>
+                <Text variant="caption11" color="neutral500">
+                  {t(`practice.feelingDescriptions.${i}`)}
+                </Text>
+              </View>
               {on ? (
                 <CheckCircle
                   size={16}
@@ -60,7 +108,7 @@ export function FeelingSheet({ visible, feeling, onPick, onSave, onClose }: Prop
                   style={{ marginLeft: 'auto' }}
                 />
               ) : null}
-            </Pressable>
+            </Tappable>
           );
         })}
       </View>
@@ -76,15 +124,24 @@ export function FeelingSheet({ visible, feeling, onPick, onSave, onClose }: Prop
 }
 
 const styles = StyleSheet.create({
+  recap: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    padding: 16,
+    borderRadius: 18,
+    borderWidth: 1,
+  },
   feeling: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    minHeight: 48,
+    minHeight: 60,
+    paddingVertical: 10,
     paddingHorizontal: 14,
     borderRadius: 14,
     borderWidth: 1,
   },
-  dots: { flexDirection: 'row', gap: 3, alignItems: 'flex-end', height: 14 },
+  dots: { flexDirection: 'row', gap: 3, alignItems: 'flex-end', height: 20 },
   dot: { width: 4, height: 4, borderRadius: 999 },
 });

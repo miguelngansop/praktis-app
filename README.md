@@ -48,64 +48,67 @@ C'est une boucle courte (2 à 5 minutes) conçue pour être répétée chaque jo
 
 L'app est un flux d'écrans unique dans un cadre iPhone (402 × 874), thème sombre par défaut avec un thème clair, 4 onglets en bas.
 
-| Écran | Rôle | Éléments clés |
-| --- | --- | --- |
-| **Accueil (« Entraîner »)** | Point d'entrée quotidien | Compteur d'entraînements actifs · carte « Prochain rappel · 18:30 » avec bouton Play · liste « En cours » avec mini-sparkline de ressenti par entraînement · bouton flottant **+** pour en créer un · toggle thème · cloche |
-| **Décrire le contexte** | Étape 1 de création | Micro avec transcription en direct (ou saisie clavier) · bouton **Reformuler** (l'IA nettoie le contexte) · édition manuelle · **Générer le modèle** |
-| **Modèle proposé** | Étape 2 de création | Texte du modèle mot à mot · lecteur audio (play/pause, restart, vitesse 0,75× / 1× / 1,25×) · étiquette de voix (« voix femme · Américain ») · **Modifier** à la main · **Demander une modification** à l'IA via chips (Plus court, Plus lent, Plus formel, Moins de jargon, Ajouter une accroche) ou dictée · versions V1 / V2 comparables · **Enregistrer ce modèle** |
-| **Écoute & répétition (planning)** | Étape 3 de création | Répétitions par session (3 / 5 / 8) · rappels par jour (1 / 2 / 3) · heures (08:00, 12:30, 18:30, 21:00) · toggle « M'enregistrer à chaque session » · résumé « Ce qui va se passer » · **Enregistrer et planifier** |
-| **Entraînement créé** (bottom sheet) | Confirmation | Rappel des 3 promesses (notification, écoute/répète/ressenti, progression dans Historique) · **Commencer la première session** / Plus tard |
-| **Session de pratique** | Le cœur quotidien | ① Écouter le modèle (surlignage mot à mot, vitesse de défilement du prompteur Lent/Normal/Rapide, masquer le texte) · ② « À toi — répétition i/N » avec micro, forme d'onde, chrono, points de progression, liste des prises · ③ Ressenti sur 5 niveaux · **Enregistrer la session** · lien « Je le répète bien — archiver » |
-| **Historique** | Suivi de progression | Total des répétitions · recherche (entraînement, « hier », « 18:32 ») · liste avec sparkline · accès au détail |
-| **Détail d'un entraînement** | Analyse | 3 stats (répétitions, ressenti actuel, progression +N) · histogramme de ressenti première → dernière session · journal groupé par jour (heure, durée, version du modèle, points de ressenti, bouton Play sur chaque prise) · **Reprendre** / Archiver |
-| **Archives** | Ce qui est maîtrisé | « Maîtrisés — plus de rappels » · date d'archivage · bouton **Réactiver** |
-| **Réglages** | Configuration | Langue à apprendre (Anglais, Français, Espagnol, Allemand, Italien, Portugais, Japonais, Mandarin) · Accent selon la langue (ex. Anglais : Américain / Canadien / Britannique) · Voix (Femme / Homme / Personnalisée avec description libre) · Écouter un extrait |
+| Écran                                | Rôle                     | Éléments clés                                                                                                                                                                                                                                                                                                                                                           |
+| ------------------------------------ | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Accueil (« Entraîner »)**          | Point d'entrée quotidien | Compteur d'entraînements actifs · carte « Prochain rappel · 18:30 » avec bouton Play · liste « En cours » avec mini-sparkline de ressenti par entraînement · bouton flottant **+** pour en créer un · toggle thème · cloche                                                                                                                                             |
+| **Décrire le contexte**              | Étape 1 de création      | Micro avec transcription en direct (ou saisie clavier) · bouton **Reformuler** (l'IA nettoie le contexte) · édition manuelle · **Générer le modèle**                                                                                                                                                                                                                    |
+| **Modèle proposé**                   | Étape 2 de création      | Texte du modèle mot à mot · lecteur audio (play/pause, restart, vitesse 0,75× / 1× / 1,25×) · étiquette de voix (« voix femme · Américain ») · **Modifier** à la main · **Demander une modification** à l'IA via chips (Plus court, Plus lent, Plus formel, Moins de jargon, Ajouter une accroche) ou dictée · versions V1 / V2 comparables · **Enregistrer ce modèle** |
+| **Écoute & répétition (planning)**   | Étape 3 de création      | Répétitions par session (3 / 5 / 8) · rappels par jour (1 / 2 / 3) · heures (08:00, 12:30, 18:30, 21:00) · toggle « M'enregistrer à chaque session » · résumé « Ce qui va se passer » · **Enregistrer et planifier**                                                                                                                                                    |
+| **Entraînement créé** (bottom sheet) | Confirmation             | Rappel des 3 promesses (notification, écoute/répète/ressenti, progression dans Historique) · **Commencer la première session** / Plus tard                                                                                                                                                                                                                              |
+| **Session de pratique**              | Le cœur quotidien        | ① Écouter le modèle (surlignage mot à mot, vitesse de défilement du prompteur Lent/Normal/Rapide, masquer le texte) · ② « À toi — répétition i/N » avec micro, forme d'onde, chrono, points de progression, liste des prises · ③ Ressenti sur 5 niveaux · **Enregistrer la session** · lien « Je le répète bien — archiver »                                            |
+| **Historique**                       | Suivi de progression     | Total des répétitions · recherche (entraînement, « hier », « 18:32 ») · liste avec sparkline · accès au détail                                                                                                                                                                                                                                                          |
+| **Détail d'un entraînement**         | Analyse                  | 3 stats (répétitions, ressenti actuel, progression +N) · histogramme de ressenti première → dernière session · journal groupé par jour (heure, durée, version du modèle, points de ressenti, bouton Play sur chaque prise) · **Reprendre** / Archiver                                                                                                                   |
+| **Archives**                         | Ce qui est maîtrisé      | « Maîtrisés — plus de rappels » · date d'archivage · bouton **Réactiver**                                                                                                                                                                                                                                                                                               |
+| **Réglages**                         | Configuration            | Langue à apprendre (Anglais, Français, Espagnol, Allemand, Italien, Portugais, Japonais, Mandarin) · Accent selon la langue (ex. Anglais : Américain / Canadien / Britannique) · Voix (Femme / Homme / Personnalisée avec description libre) · Écouter un extrait                                                                                                       |
 
 Modales / feedback transverses : bottom sheets (pickers langue / accent / voix / répétitions / rappels), sheet « Demander une modification », toasts (« Session enregistrée · ressenti Fluide », « Archivé — les rappels sont arrêtés », « Réactivé · rappels repris »…).
 
 ## 4. Modèle de données (déduit de la maquette)
 
 ```ts
-type Feeling = 1 | 2 | 3 | 4 | 5;   // Laborieux · Hésitant · Correct · Fluide · Naturel
+type Feeling = 1 | 2 | 3 | 4 | 5; // Laborieux · Hésitant · Correct · Fluide · Naturel
 
 interface Exercise {
   id: string;
-  kicker: string;          // "Pitch · FR", "Prononciation · EN", "Entretien · FR"
-  title: string;           // "Pitch investisseurs — 30 s"
-  context: string;         // ce que l'utilisateur a dicté / écrit
-  models: ModelVersion[];  // V1 initiale, V2 modifiée, édition manuelle…
-  language: string;        // "Anglais"
-  accent: string;          // "Américain"
-  voice: 'Femme' | 'Homme' | string;  // ou description libre
+  kicker: string; // "Pitch · FR", "Prononciation · EN", "Entretien · FR"
+  title: string; // "Pitch investisseurs — 30 s"
+  context: string; // ce que l'utilisateur a dicté / écrit
+  models: ModelVersion[]; // V1 initiale, V2 modifiée, édition manuelle…
+  language: string; // "Anglais"
+  accent: string; // "Américain"
+  voice: 'Femme' | 'Homme' | string; // ou description libre
   schedule: {
     repsPerSession: 3 | 5 | 8;
     remindersPerDay: 1 | 2 | 3;
-    hours: string[];       // ["08:00", "18:30"]
+    hours: string[]; // ["08:00", "18:30"]
     keepRecordings: boolean;
   };
   archived: boolean;
   archivedOn?: string;
-  log: SessionEntry[];     // du plus récent au plus ancien
+  log: SessionEntry[]; // du plus récent au plus ancien
 }
 
 interface ModelVersion {
   version: number;
   text: string;
-  audioUrl?: string;       // TTS généré
-  durationSec: number;     // ex. 28
+  audioUrl?: string; // TTS généré
+  durationSec: number; // ex. 28
 }
 
 interface SessionEntry {
-  ts: number;              // date de la session
-  time: string;            // "18:32"
-  dur: string;             // "0:27"
-  version: number;         // version du modèle utilisée
+  ts: number; // date de la session
+  time: string; // "18:32"
+  dur: string; // "0:27"
+  version: number; // version du modèle utilisée
   feeling: Feeling;
   takes?: { n: number; dur: string; audioUrl?: string }[];
 }
 
 interface Settings {
-  language: string; accent: string; voice: string; voiceCustom: string;
+  language: string;
+  accent: string;
+  voice: string;
+  voiceCustom: string;
   theme: 'dark' | 'light';
 }
 ```
@@ -115,6 +118,7 @@ La **progression** est calculée uniquement à partir des ressentis auto-déclar
 ## 5. Fonctionnalités à construire
 
 ### MVP
+
 - [ ] Onboarding minimal : langue, accent, voix.
 - [ ] Création d'un entraînement : dictée (speech-to-text) ou saisie, reformulation IA du contexte.
 - [ ] Génération du modèle par l'IA (texte) + synthèse vocale (TTS) dans la langue / l'accent / la voix choisis.
@@ -127,6 +131,7 @@ La **progression** est calculée uniquement à partir des ressentis auto-déclar
 - [ ] Thème sombre / clair.
 
 ### Plus tard
+
 - Comparaison automatique prise vs modèle (score de prononciation, mots ratés).
 - Streaks / rappels adaptatifs quand on décroche.
 - Voix personnalisée (clonage ou description libre).
@@ -161,11 +166,11 @@ npm run ios                   # ou : npx expo run:ios pour un development build
 
 Scripts utiles :
 
-| Commande | Rôle |
-| --- | --- |
-| `npm run check` | typecheck + lint + tests (la vérification de référence) |
-| `npm test` | tests Jest (base SQLite en mémoire, modules natifs mockés) |
-| `npm run export:ios` | bundle iOS hors ligne (vérifie que Metro compile tout) |
+| Commande              | Rôle                                                                      |
+| --------------------- | ------------------------------------------------------------------------- |
+| `npm run check`       | typecheck + lint + tests (la vérification de référence)                   |
+| `npm test`            | tests Jest (base SQLite en mémoire, modules natifs mockés)                |
+| `npm run export:ios`  | bundle iOS hors ligne (vérifie que Metro compile tout)                    |
 | `npm run db:generate` | régénère les migrations Drizzle après un changement de `src/db/schema.ts` |
 
 ### Proxy IA
@@ -181,15 +186,16 @@ Puis, dans `.env` de l'app : `EXPO_PUBLIC_AI_PROXY_URL=http://<ip-locale>:8787`.
 
 ### Variables d'environnement
 
-| Variable | Où | Rôle |
-| --- | --- | --- |
-| `EXPO_PUBLIC_AI_PROXY_URL` | app | URL du proxy ; vide → IA simulée et lecture du modèle silencieuse (mode démo) |
-| `EXPO_PUBLIC_SENTRY_DSN` | app | Si renseignée, brancher un rapporteur via `setErrorReporter` dans `app/_layout.tsx` (`src/lib/log.ts`) |
-| `OPENAI_API_KEY` | proxy | Clé OpenAI (texte et voix) |
-| `DAILY_CREDITS` | proxy | Crédits IA par appareil et par jour (défaut 60 ; reformuler 1, générer 6, modifier 2, voix 2–5) |
-| `DAILY_BUDGET_CREDITS` / `MONTHLY_BUDGET_CREDITS` | proxy | Plafonds globaux du service (défaut 5 000 / 100 000) |
-| `DATA_DIR`, `TTS_CACHE_MB` | proxy | Persistance des compteurs et cache voix (défaut `./data`, 200 Mo) |
-| `TEXT_MODEL_*`, `TEXT_EFFORT_*` | proxy | Modèles et effort de raisonnement par route |
+| Variable                                          | Où    | Rôle                                                                                                             |
+| ------------------------------------------------- | ----- | ---------------------------------------------------------------------------------------------------------------- |
+| `EXPO_PUBLIC_AI_PROXY_URL`                        | app   | URL du proxy ; vide → IA simulée et lecture du modèle silencieuse (mode démo)                                    |
+| `EXPO_PUBLIC_SENTRY_DSN`                          | app   | Si renseignée, brancher un rapporteur via `setErrorReporter` dans `app/_layout.tsx` (`src/lib/log.ts`)           |
+| `OPENAI_API_KEY`                                  | proxy | Clé OpenAI (texte et voix)                                                                                       |
+| `DAILY_CREDITS`                                   | proxy | Crédits IA par appareil et par jour (défaut 60 ; reformuler 1, générer 6, modifier 2, voix 2–5, conversation 20) |
+| `DAILY_BUDGET_CREDITS` / `MONTHLY_BUDGET_CREDITS` | proxy | Plafonds globaux du service (défaut 5 000 / 100 000)                                                             |
+| `DATA_DIR`, `TTS_CACHE_MB`                        | proxy | Persistance des compteurs et cache voix (défaut `./data`, 200 Mo)                                                |
+| `TEXT_MODEL_*`, `TEXT_EFFORT_*`                   | proxy | Modèles et effort de raisonnement par route                                                                      |
+| `REALTIME_MODEL`, `REALTIME_DISABLED`             | proxy | Modèle de la conversation en direct (défaut `gpt-realtime-2.1`) ; `1` pour couper la route                       |
 
 ## 8. Structure du code
 
@@ -203,6 +209,7 @@ app/                        Expo Router (fichiers = routes)
   privacy.tsx
 src/
   ai/                       AiClient (HTTP vers le proxy) + MockAiClient
+  features/talk/            conversation en direct (WebRTC ↔ OpenAI Realtime), machine d'état, écran
   audio/                    recorder, player, stt, ttsCache (audio OpenAI en cache), storage
   db/                       schema Drizzle, migrations, repos, selectors, useLive
   features/                 écrans et hooks par domaine (home, create, practice, history, settings)
@@ -222,13 +229,13 @@ Principes : toute écriture BD passe par `src/db/repos` ; toute chaîne visible 
 
 Détail dans [docs/PRD.md](docs/PRD.md) §7–8 ; écarts d'implémentation dans [docs/CHANGES.md](docs/CHANGES.md).
 
-| Sujet | Décision |
-| --- | --- |
-| App mobile | Expo SDK 57 / React Native + TypeScript strict, Expo Router — iOS d'abord, Android ensuite |
-| BD embarquée | SQLite (`expo-sqlite`) + Drizzle ORM, migrations versionnées ; audio sur disque, chemins en BD |
+| Sujet                               | Décision                                                                                                |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| App mobile                          | Expo SDK 57 / React Native + TypeScript strict, Expo Router — iOS d'abord, Android ensuite              |
+| BD embarquée                        | SQLite (`expo-sqlite`) + Drizzle ORM, migrations versionnées ; audio sur disque, chemins en BD          |
 | Génération / modification du modèle | OpenAI (`gpt-5.4-mini` · `gpt-5.4`, sorties structurées) via un mini-proxy Hono (aucune clé dans l'app) |
-| Synthèse vocale | OpenAI `gpt-4o-mini-tts` via le proxy (`/tts`), audio mis en cache sur l'appareil ; pas de voix native |
-| Transcription (dictée) | Reconnaissance vocale native du téléphone |
-| Comptes | Aucun compte en v1, tout est local et privé ([docs/PRIVACY.md](docs/PRIVACY.md)) |
-| Rappels | Notifications locales quotidiennes, une par créneau horaire, réconciliées au démarrage |
-| Monétisation | Gratuit en v1, freemium prévu plus tard |
+| Synthèse vocale                     | OpenAI `gpt-4o-mini-tts` via le proxy (`/tts`), audio mis en cache sur l'appareil ; pas de voix native  |
+| Transcription (dictée)              | Reconnaissance vocale native du téléphone                                                               |
+| Comptes                             | Aucun compte en v1, tout est local et privé ([docs/PRIVACY.md](docs/PRIVACY.md))                        |
+| Rappels                             | Notifications locales quotidiennes, une par créneau horaire, réconciliées au démarrage                  |
+| Monétisation                        | Gratuit en v1, freemium prévu plus tard                                                                 |

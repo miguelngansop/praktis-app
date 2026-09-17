@@ -6,13 +6,22 @@ import type { BlobStore } from './blobStore.js';
 import { ROUTE_COSTS, TTS_CHARS_PER_CREDIT, ttsCost, type Credits } from './credits.js';
 import { stableHash } from './hash.js';
 import { createResponseCache, type ResponseCache } from './responseCache.js';
-import { generateModelInput, modifyModelInput, polishContextInput, ttsInput } from './schemas.js';
+import type { RealtimeService } from './realtime.js';
+import {
+  generateModelInput,
+  modifyModelInput,
+  polishContextInput,
+  realtimeSessionInput,
+  ttsInput,
+} from './schemas.js';
 import { UpstreamError, type TextAiService } from './textAi.js';
 import { ttsCacheKey, type TtsService } from './tts.js';
 
 export interface Deps {
   textAi: TextAiService;
   tts: TtsService;
+  /** Conversation en direct ; absent = route désactivée (503). */
+  realtime?: RealtimeService;
   credits: Credits;
   /** Cache des audios synthétisés (mémoire en test, disque en production). */
   ttsStore: BlobStore;
@@ -26,11 +35,19 @@ const DEVICE_ID_RE = /^[A-Za-z0-9-]{8,64}$/;
 type ErrorStatus = 429 | 500 | 502 | 503;
 
 /**
- * Application Hono : 3 routes texte, /tts, /credits, /health.
+ * Application Hono : 3 routes texte, /tts, /realtime/session, /credits, /health.
  * Ordre économique de chaque route : validation → cache (gratuit) → réservation de crédits →
  * appel amont (remboursé en échec). Journalise latence/erreurs, jamais le contenu.
  */
-export function createApp({ textAi, tts, credits, ttsStore, responseCache, log }: Deps) {
+export function createApp({
+  textAi,
+  tts,
+  realtime,
+  credits,
+  ttsStore,
+  responseCache,
+  log,
+}: Deps) {
   const app = new Hono();
   if (log) app.use(logger(log));
   const cache = responseCache ?? createResponseCache<unknown>({ ttlMs: 60 * 60 * 1000, max: 500 });
@@ -44,6 +61,7 @@ export function createApp({ textAi, tts, credits, ttsStore, responseCache, log }
     return c.json({
       ...credits.status(deviceId),
       costs: { ...ROUTE_COSTS, ttsBase: 1, ttsCharsPerCredit: TTS_CHARS_PER_CREDIT },
+      talkEnabled: !!realtime,
     });
   });
 
@@ -162,6 +180,33 @@ export function createApp({ textAi, tts, credits, ttsStore, responseCache, log }
       return send(await synth, 'miss');
     } catch (e) {
       return ttsError(c, e, deviceId, started);
+    }
+  });
+
+  // Conversation en direct : jamais de cache (une clé éphémère par appel), forfait réservé avant
+  // la signature et rendu si OpenAI refuse. L'app coupe d'elle-même après `maxSeconds`.
+  app.post('/realtime/session', async (c) => {
+    const parsed = await parseBody(c, realtimeSessionInput);
+    if (parsed instanceof Response) return parsed;
+    const { input, deviceId } = parsed;
+    const started = Date.now();
+    if (!realtime) {
+      creditHeaders(c, deviceId);
+      return c.json({ error: 'Conversation en direct désactivée sur ce serveur' }, 503);
+    }
+    const r = credits.reserve(deviceId, ROUTE_COSTS.talk);
+    if (!r.ok) return denied(c, r.reason, deviceId);
+    try {
+      const session = await realtime.mint(input);
+      creditHeaders(c, deviceId, { 'X-Cache': 'miss' });
+      log?.(`/realtime/session miss ${Date.now() - started}ms`);
+      return c.json(session);
+    } catch (e) {
+      r.refund();
+      const status = e instanceof UpstreamError ? e.status : 500;
+      log?.(`/realtime/session error ${status} ${Date.now() - started}ms`);
+      creditHeaders(c, deviceId);
+      return c.json({ error: e instanceof Error ? e.message : 'Erreur' }, status as ErrorStatus);
     }
   });
 

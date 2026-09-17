@@ -1,8 +1,10 @@
 import React, { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, {
+  Easing,
   cancelAnimation,
   useAnimatedStyle,
+  useReducedMotion,
   useSharedValue,
   withDelay,
   withRepeat,
@@ -25,13 +27,15 @@ interface Props {
   bars?: number;
   /** Barres à largeur fixe 3 px centrées (contexte) ou étirées (session). */
   stretch?: boolean;
+  /** Au repos, respiration lente et discrète (état vide, invitation à parler). */
+  idle?: boolean;
   testID?: string;
 }
 
 /** Forme d'onde décorative : barres qui pulsent en cascade, grises au repos. */
-export function Waveform({ active, level, height = 54, bars = 15, stretch, testID }: Props) {
+export function Waveform({ active, level, height = 54, bars = 15, stretch, idle, testID }: Props) {
   const { palette } = useTheme();
-  const color = active ? palette.accent : palette.neutral[800];
+  const color = active ? palette.accent : idle ? palette.accentRamp[700] : palette.neutral[800];
   return (
     <View testID={testID} style={[styles.row, { height, gap: stretch ? 2 : 3 }]} accessible={false}>
       {Array.from({ length: bars }).map((_, i) => (
@@ -43,6 +47,7 @@ export function Waveform({ active, level, height = 54, bars = 15, stretch, testI
           level={level}
           color={color}
           stretch={!!stretch}
+          idle={!!idle}
         />
       ))}
     </View>
@@ -56,6 +61,7 @@ function Bar({
   level,
   color,
   stretch,
+  idle,
 }: {
   index: number;
   base: number;
@@ -63,15 +69,29 @@ function Bar({
   level?: number;
   color: string;
   stretch: boolean;
+  idle: boolean;
 }) {
   const scale = useSharedValue(REST);
+  const reduced = useReducedMotion();
 
   useEffect(() => {
-    if (active) {
+    if (active && !reduced) {
       scale.value = withDelay(
         index * 80,
         withRepeat(
           withSequence(withTiming(1, { duration: 450 }), withTiming(0.28, { duration: 450 })),
+          -1,
+          false,
+        ),
+      );
+    } else if (idle && !reduced) {
+      scale.value = withDelay(
+        index * 140,
+        withRepeat(
+          withSequence(
+            withTiming(0.55, { duration: 1400, easing: Easing.inOut(Easing.sin) }),
+            withTiming(REST, { duration: 1400, easing: Easing.inOut(Easing.sin) }),
+          ),
           -1,
           false,
         ),
@@ -81,7 +101,7 @@ function Bar({
       scale.value = withTiming(REST, { duration: 200 });
     }
     return () => cancelAnimation(scale);
-  }, [active, index, scale]);
+  }, [active, idle, index, reduced, scale]);
 
   const style = useAnimatedStyle(() => ({
     transform: [{ scaleY: scale.value * (level == null ? 1 : 0.4 + level * 0.6) }],

@@ -32,3 +32,6 @@ proxy/data/
 proxy/dist/
 proxy/dist/
 .claude/
+
+# Python
+__pycache__/

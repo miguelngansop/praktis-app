@@ -113,6 +113,14 @@ describe('Flux de création', () => {
     expect(screen.getByText(/Prochain rappel · (07:00|18:30)/)).toBeTruthy();
     expect(screen.getAllByText('Pitch investisseurs — 30 s')).toHaveLength(2);
 
+    fireEvent.press(screen.getByLabelText('Lancer ma session — Pitch investisseurs — 30 s'));
+    expect(router.push).toHaveBeenCalledWith({
+      pathname: '/practice/[exerciseId]',
+      params: { exerciseId: repos.exercises.listActive()[0]!.id },
+    });
+    fireEvent.press(screen.getByRole('button', { name: /Voir ma progression/ }));
+    expect(router.push).toHaveBeenCalledWith('/history');
+
     // La cloche ouvre la feuille « Rappels » : l'entraînement avec son heure, et le bouton
     // de la ligne ouvre la session.
     fireEvent.press(screen.getByLabelText('Rappels'));

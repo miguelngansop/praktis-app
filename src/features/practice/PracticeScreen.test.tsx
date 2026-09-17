@@ -4,7 +4,15 @@ import React from 'react';
 import { repos } from '@/db';
 import { testDb } from '@/test/mocks/db';
 import { __setParams } from '@/test/mocks/expo-router';
-import { act, fireEvent, flushLive, renderWithProviders, screen, waitFor } from '@/test/render';
+import {
+  act,
+  fireEvent,
+  flushLive,
+  renderWithProviders,
+  screen,
+  waitFor,
+  within,
+} from '@/test/render';
 
 import { PracticeScreen } from './PracticeScreen';
 
@@ -43,7 +51,13 @@ describe('Session de pratique', () => {
     renderWithProviders(<PracticeScreen />);
     await flushLive();
     expect(screen.getByText('Session 1')).toBeTruthy();
-    expect(screen.getByText('À toi — répétition 1/3')).toBeTruthy();
+    expect(screen.getByText('Répétition 1 sur 3')).toBeTruthy();
+
+    fireEvent.press(screen.getByLabelText('Masquer'));
+    expect(screen.queryByLabelText('Hello, I am Miguel and this is Praktis.')).toBeNull();
+    expect(screen.getByText('Fais-toi confiance.')).toBeTruthy();
+    fireEvent.press(screen.getByLabelText('Afficher'));
+    expect(screen.getByLabelText('Hello, I am Miguel and this is Praktis.')).toBeTruthy();
 
     for (let i = 1; i <= 3; i++) {
       await act(async () => {
@@ -54,10 +68,16 @@ describe('Session de pratique', () => {
         fireEvent.press(screen.getByLabelText("Arrêter l'enregistrement"));
       });
       await waitFor(() => expect(screen.getByText(`Prise ${i}`)).toBeTruthy());
-      if (i < 3) expect(screen.getByText(`Répétition ${i + 1}`)).toBeTruthy();
+      if (i < 3) expect(screen.getByText(`Répétition ${i + 1} sur 3`)).toBeTruthy();
     }
 
     expect(screen.getByText("Comment tu t'es senti ?")).toBeTruthy();
+    // Fermer le ressenti ne bloque pas une session dont toutes les prises sont faites.
+    fireEvent.press(
+      within(screen.getByTestId('practice-feeling')).getByRole('button', { name: 'Fermer' }),
+    );
+    expect(screen.getByText('Noter la session')).toBeTruthy();
+    fireEvent.press(screen.getByText('Noter la session'));
     fireEvent.press(screen.getByLabelText('Fluide'));
     await act(async () => {
       fireEvent.press(screen.getByText('Enregistrer la session'));
@@ -101,6 +121,9 @@ describe('Session de pratique', () => {
   it('archiver stoppe les rappels', async () => {
     renderWithProviders(<PracticeScreen />);
     await flushLive();
+    await act(async () => {
+      fireEvent.press(screen.getByLabelText('Options de la session'));
+    });
     await act(async () => {
       fireEvent.press(screen.getByLabelText('Je le répète bien — archiver'));
     });

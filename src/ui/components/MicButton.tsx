@@ -1,15 +1,20 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { Microphone, Stop } from 'phosphor-react-native';
 import React, { useEffect } from 'react';
-import { Pressable, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 import Animated, {
   cancelAnimation,
   useAnimatedStyle,
+  useReducedMotion,
   useSharedValue,
+  withDelay,
   withRepeat,
   withTiming,
 } from 'react-native-reanimated';
 
 import { useTheme } from '../ThemeProvider';
+import { radius } from '../tokens';
+import { Tappable } from './Tappable';
 
 interface Props {
   recording: boolean;
@@ -19,69 +24,105 @@ interface Props {
   testID?: string;
 }
 
-/** Bouton micro : contour accent, fond accent-800 et anneau pulsant pendant l'enregistrement. */
+/**
+ * Bouton micro : au repos, verre à contour accent ; en enregistrement, dégradé plein avec halo
+ * et deux anneaux qui s'échappent en cadence (comme une onde qui part de la voix).
+ */
 export function MicButton({ recording, onPress, size = 78, disabled, testID }: Props) {
   const { palette } = useTheme();
-  const pulse = useSharedValue(0);
+  const reduced = useReducedMotion();
+  const a = useSharedValue(0);
+  const b = useSharedValue(0);
 
   useEffect(() => {
-    if (recording) {
-      pulse.value = withRepeat(withTiming(1, { duration: 1600 }), -1, false);
+    if (recording && !reduced) {
+      a.value = withRepeat(withTiming(1, { duration: 1800 }), -1, false);
+      b.value = withDelay(900, withRepeat(withTiming(1, { duration: 1800 }), -1, false));
     } else {
-      cancelAnimation(pulse);
-      pulse.value = 0;
+      cancelAnimation(a);
+      cancelAnimation(b);
+      a.value = 0;
+      b.value = 0;
     }
-    return () => cancelAnimation(pulse);
-  }, [recording, pulse]);
+    return () => {
+      cancelAnimation(a);
+      cancelAnimation(b);
+    };
+  }, [recording, reduced, a, b]);
 
-  const ring = useAnimatedStyle(() => ({
-    transform: [{ scale: 1 + pulse.value * 0.35 }],
-    opacity: 0.55 * (1 - pulse.value),
+  const ringA = useAnimatedStyle(() => ({
+    transform: [{ scale: 1 + a.value * 0.6 }],
+    opacity: 0.6 * (1 - a.value),
+  }));
+  const ringB = useAnimatedStyle(() => ({
+    transform: [{ scale: 1 + b.value * 0.6 }],
+    opacity: 0.6 * (1 - b.value),
   }));
 
-  const iconSize = size >= 78 ? 28 : size >= 54 ? 20 : 15;
+  const iconSize = size >= 78 ? 30 : size >= 54 ? 20 : 15;
+  const iconColor = recording ? palette.onPrimary : palette.accentRamp[200];
 
   return (
-    <Pressable
+    <Tappable
       testID={testID}
       accessibilityRole="button"
       accessibilityLabel={recording ? "Arrêter l'enregistrement" : 'Commencer à enregistrer'}
       accessibilityState={{ disabled: !!disabled }}
       disabled={disabled}
       onPress={onPress}
+      pressScale={0.92}
       style={[
         styles.base,
         {
           width: size,
           height: size,
-          borderColor: palette.accent,
-          backgroundColor: recording ? palette.accentRamp[800] : 'transparent',
+          borderColor: recording ? 'transparent' : palette.accent,
+          backgroundColor: recording ? 'transparent' : `${palette.accent}1f`,
           opacity: disabled ? 0.45 : 1,
         },
+        recording ? palette.shadow.glow : null,
       ]}
     >
       <Animated.View
         pointerEvents="none"
-        style={[styles.ring, { borderColor: palette.accent }, ring]}
+        style={[styles.ring, { borderColor: palette.accent }, ringA]}
+      />
+      <Animated.View
+        pointerEvents="none"
+        style={[styles.ring, { borderColor: palette.accentRamp[400] }, ringB]}
       />
       {recording ? (
-        <Stop size={iconSize} weight="fill" color={palette.accentRamp[200]} />
+        <LinearGradient
+          pointerEvents="none"
+          colors={palette.gradient.primary}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={[StyleSheet.absoluteFill, { borderRadius: radius.pill }]}
+        />
+      ) : null}
+      {recording ? (
+        <Stop size={iconSize} weight="fill" color={iconColor} />
       ) : (
-        <Microphone size={iconSize} weight="fill" color={palette.accentRamp[200]} />
+        <Microphone size={iconSize} weight="fill" color={iconColor} />
       )}
-    </Pressable>
+    </Tappable>
   );
 }
 
 const styles = StyleSheet.create({
-  base: { borderRadius: 999, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  base: {
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   ring: {
     position: 'absolute',
     top: -1,
     left: -1,
     right: -1,
     bottom: -1,
-    borderRadius: 999,
-    borderWidth: 1,
+    borderRadius: radius.pill,
+    borderWidth: 1.5,
   },
 });

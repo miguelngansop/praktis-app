@@ -12,6 +12,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTheme } from '../ThemeProvider';
 import { layout } from '../tokens';
+import { Aurora } from './Aurora';
 
 interface Props {
   children: React.ReactNode;
@@ -27,6 +28,10 @@ interface Props {
   overlay?: React.ReactNode;
   /** Pied collant (action principale) : toujours visible, le contenu défile dessous. */
   footer?: React.ReactNode;
+  /** Énergie 0–1 transmise à l'aurore (niveau micro pendant une prise). */
+  energy?: number;
+  /** Intensité de l'aurore (1 par défaut ; 0 pour la couper). */
+  aurora?: number;
   style?: ViewStyle;
   contentStyle?: ViewStyle;
   testID?: string;
@@ -36,9 +41,8 @@ interface Props {
 const BLUR_AFTER = 6;
 
 /**
- * Écran de base : fond du thème, safe area, header collant flouté comme dans la maquette,
- * gouttière de 20 pt. Le flou n'apparaît qu'une fois du contenu passé sous le header, pour
- * que celui-ci se fonde dans le fond au repos.
+ * Écran de base : fond du thème avec l'aurore qui dérive derrière, safe area, header collant
+ * flouté, gouttière de 20 pt. Le flou n'apparaît qu'une fois du contenu passé sous le header.
  */
 export function Screen({
   children,
@@ -48,6 +52,8 @@ export function Screen({
   gap = 22,
   overlay,
   footer,
+  energy,
+  aurora = 1,
   style,
   contentStyle,
   testID,
@@ -56,8 +62,10 @@ export function Screen({
   const insets = useSafeAreaInsets();
   const [scrolled, setScrolled] = useState(false);
   const [footerHeight, setFooterHeight] = useState(0);
-  const bottomPad =
-    contentBottomPadding({ withTabBar, overlay: !!overlay, footerHeight }) + insets.bottom;
+  // Colonne fixe (écrans d'enregistrement) : juste la safe area, chaque point compte.
+  const bottomPad = scroll
+    ? contentBottomPadding({ withTabBar, overlay: !!overlay, footerHeight }) + insets.bottom
+    : Math.max(insets.bottom, 12);
 
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const next = e.nativeEvent.contentOffset.y > BLUR_AFTER;
@@ -66,13 +74,14 @@ export function Screen({
 
   const headerNode = header ? (
     <BlurView
-      intensity={scrolled ? 40 : 0}
+      intensity={scrolled ? 50 : 0}
       tint={name}
       style={[
         styles.header,
         {
           paddingTop: Math.max(insets.top, 20) + 6,
-          backgroundColor: scrolled ? `${palette.bg}dd` : palette.bg,
+          backgroundColor: scrolled ? `${palette.bg}cc` : 'transparent',
+          borderBottomColor: scrolled ? palette.glassBorder : 'transparent',
         },
       ]}
     >
@@ -107,15 +116,15 @@ export function Screen({
 
   const footerNode = footer ? (
     <BlurView
-      intensity={40}
+      intensity={50}
       tint={name}
       onLayout={(e) => setFooterHeight(e.nativeEvent.layout.height)}
       style={[
         styles.footer,
         {
           paddingBottom: Math.max(insets.bottom, 12) + 8,
-          borderTopColor: palette.divider,
-          backgroundColor: `${palette.bg}dd`,
+          borderTopColor: palette.glassBorder,
+          backgroundColor: `${palette.bg}cc`,
         },
       ]}
     >
@@ -125,6 +134,7 @@ export function Screen({
 
   return (
     <View testID={testID} style={[styles.flex, { backgroundColor: palette.bg }, style]}>
+      {aurora > 0 ? <Aurora energy={energy} intensity={aurora} /> : null}
       {body}
       {overlay}
       {footerNode}
@@ -154,7 +164,12 @@ function contentBottomPadding({
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   stickyWrap: { marginHorizontal: -layout.screenPadding, zIndex: 5 },
-  header: { paddingHorizontal: layout.screenPadding, paddingBottom: 12, gap: 12 },
+  header: {
+    paddingHorizontal: layout.screenPadding,
+    paddingBottom: 12,
+    gap: 12,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+  },
   footer: {
     position: 'absolute',
     left: 0,

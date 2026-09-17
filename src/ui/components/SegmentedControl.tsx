@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
-import Animated, { useAnimatedStyle, withTiming } from 'react-native-reanimated';
+import { StyleSheet, View } from 'react-native';
+import Animated, { useAnimatedStyle, withSpring } from 'react-native-reanimated';
 
 import { useTheme } from '../ThemeProvider';
+import { motion } from '../tokens';
+import { Tappable } from './Tappable';
 import { Text } from './Text';
 
 interface Props {
@@ -23,7 +25,7 @@ export function SegmentedControl({ options, selected, onChange, height = 36, tes
 
   const thumb = useAnimatedStyle(() => ({
     width: segment,
-    transform: [{ translateX: withTiming(selected * segment, { duration: 200 }) }],
+    transform: [{ translateX: withSpring(selected * segment, motion.snap) }],
   }));
 
   return (
@@ -40,7 +42,7 @@ export function SegmentedControl({ options, selected, onChange, height = 36, tes
             styles.thumb,
             {
               height: height - PAD * 2,
-              backgroundColor: name === 'dark' ? palette.neutral[700] : palette.surface,
+              backgroundColor: name === 'dark' ? `${palette.accent}40` : palette.surface,
             },
             palette.shadow.sm,
             thumb,
@@ -50,8 +52,9 @@ export function SegmentedControl({ options, selected, onChange, height = 36, tes
       {options.map((o, i) => {
         const on = i === selected;
         return (
-          <Pressable
+          <Tappable
             key={i}
+            pressScale={0.95}
             accessibilityRole="tab"
             accessibilityState={{ selected: on }}
             accessibilityLabel={o.accessibilityLabel ?? o.label}
@@ -67,7 +70,7 @@ export function SegmentedControl({ options, selected, onChange, height = 36, tes
             >
               {o.label}
             </Text>
-          </Pressable>
+          </Tappable>
         );
       })}
     </View>

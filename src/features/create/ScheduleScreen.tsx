@@ -1,7 +1,9 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { Bell, ChartLineUp, Check, Microphone, Play } from 'phosphor-react-native';
 import React, { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import Animated, { ZoomIn } from 'react-native-reanimated';
 
 import { plural } from '@/db';
 import { t } from '@/i18n';
@@ -111,7 +113,7 @@ export function ScheduleScreen() {
         </Text>
       </View>
 
-      <View style={[styles.keepRow, { borderTopColor: palette.neutral[900] }]}>
+      <View style={[styles.keepRow, { borderTopColor: palette.divider }]}>
         <View style={{ flex: 1, gap: 2 }}>
           <Text variant="body15">{t('create.keepTitle')}</Text>
           <Text variant="caption12" color="neutral600">
@@ -176,9 +178,18 @@ export function ScheduleScreen() {
       />
 
       <BottomSheet visible={!!flow.createdId} onClose={() => finish('home')} closable={false}>
-        <View style={[styles.checkCircle, { backgroundColor: `${palette.accent}33` }]}>
-          <Check size={26} weight="bold" color={palette.accentRamp[200]} />
-        </View>
+        <Animated.View
+          entering={ZoomIn.springify().damping(12).stiffness(220)}
+          style={[styles.checkCircle, palette.shadow.glow]}
+        >
+          <LinearGradient
+            colors={palette.gradient.primary}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={[StyleSheet.absoluteFill, { borderRadius: 999 }]}
+          />
+          <Check size={28} weight="bold" color={palette.onPrimary} />
+        </Animated.View>
         <View style={{ alignItems: 'center', gap: 6 }}>
           <Text variant="title22" accessibilityRole="header">
             {t('create.createdTitle')}
@@ -237,8 +248,8 @@ const styles = StyleSheet.create({
   },
   explain: { gap: 4, paddingHorizontal: 4 },
   checkCircle: {
-    width: 56,
-    height: 56,
+    width: 64,
+    height: 64,
     borderRadius: 999,
     alignItems: 'center',
     justifyContent: 'center',

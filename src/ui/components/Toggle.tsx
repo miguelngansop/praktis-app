@@ -1,7 +1,15 @@
-import React from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import React, { useEffect } from 'react';
+import { StyleSheet } from 'react-native';
+import Animated, {
+  interpolateColor,
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+} from 'react-native-reanimated';
 
 import { useTheme } from '../ThemeProvider';
+import { motion } from '../tokens';
+import { Tappable } from './Tappable';
 
 interface Props {
   value: boolean;
@@ -11,43 +19,50 @@ interface Props {
   testID?: string;
 }
 
-/** Interrupteur iOS 51 × 31 tel que dessiné dans la maquette. */
+const W = 51;
+const H = 31;
+const KNOB = 27;
+
+/** Interrupteur 51 × 31 : le bouton glisse à ressort, la piste fond vers l'accent. */
 export function Toggle({ value, onChange, accessibilityLabel, disabled, testID }: Props) {
   const { palette } = useTheme();
+  const on = useSharedValue(value ? 1 : 0);
+
+  useEffect(() => {
+    on.value = withSpring(value ? 1 : 0, motion.snap);
+  }, [on, value]);
+
+  const track = useAnimatedStyle(() => ({
+    backgroundColor: interpolateColor(on.value, [0, 1], [palette.track, palette.accent]),
+  }));
+  const knob = useAnimatedStyle(() => ({
+    transform: [{ translateX: on.value * (W - KNOB - 4) }],
+  }));
+
   return (
-    <Pressable
+    <Tappable
       testID={testID}
       accessibilityRole="switch"
       accessibilityLabel={accessibilityLabel}
       accessibilityState={{ checked: value, disabled: !!disabled }}
       disabled={disabled}
       onPress={() => onChange(!value)}
+      pressScale={0.94}
       hitSlop={8}
-      style={[
-        styles.track,
-        {
-          backgroundColor: value ? palette.accent : palette.track,
-          justifyContent: value ? 'flex-end' : 'flex-start',
-        },
-      ]}
+      style={{ opacity: disabled ? 0.45 : 1 }}
     >
-      <View style={[styles.knob, { backgroundColor: palette.neutral[100] }]} />
-    </Pressable>
+      <Animated.View style={[styles.track, track]}>
+        <Animated.View style={[styles.knob, { backgroundColor: '#ffffff' }, knob]} />
+      </Animated.View>
+    </Tappable>
   );
 }
 
 const styles = StyleSheet.create({
-  track: {
-    width: 51,
-    height: 31,
-    borderRadius: 999,
-    padding: 2,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
+  track: { width: W, height: H, borderRadius: 999, padding: 2, justifyContent: 'center' },
   knob: {
-    width: 27,
-    height: 27,
+    width: KNOB,
+    height: KNOB,
     borderRadius: 999,
     shadowColor: '#000',
     shadowOpacity: 0.3,

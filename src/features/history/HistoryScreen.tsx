@@ -5,7 +5,7 @@ import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { dayLabel, plural, timeLabel } from '@/db';
 import { t } from '@/i18n';
-import { ListCard, ListRow, Screen, Sparkline, Text, TitleRow, useTheme } from '@/ui';
+import { ListCard, ListRow, Screen, Sparkline, Text, TitleRow, useTheme, font } from '@/ui';
 
 import { useHistory, type HistoryItem } from './useHistory';
 
@@ -123,5 +123,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     borderRadius: 16,
   },
-  input: { flex: 1, minWidth: 0, fontSize: 15, fontFamily: 'Inter', padding: 0 },
+  input: { flex: 1, minWidth: 0, fontSize: 15, fontFamily: font.family.regular, padding: 0 },
 });

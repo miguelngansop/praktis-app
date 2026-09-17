@@ -4,6 +4,7 @@ import { createApp } from './app.js';
 import { createMemoryBlobStore } from './blobStore.js';
 import { createCredits, ROUTE_COSTS, ttsCost } from './credits.js';
 import { estimateSeconds } from './prompts/index.js';
+import { buildTalkInstructions } from './realtime.js';
 import { generateModelOutput } from './schemas.js';
 import { UpstreamError, type TextAiService } from './textAi.js';
 import { buildInstructions, type TtsService } from './tts.js';
@@ -208,5 +209,82 @@ describe('crédits', () => {
 describe('prompts', () => {
   it('estimateSeconds ≈ 2,5 mots/s', () => {
     expect(estimateSeconds('mot '.repeat(50))).toBe(20);
+  });
+});
+
+describe('conversation en direct', () => {
+  const talkInput = {
+    title: 'Pitch investisseurs — 30 s',
+    kind: 'pitch',
+    context: 'Un pitch de trente secondes pour un investisseur',
+    modelText: 'Hello, I am Miguel.',
+    targetLanguage: 'en',
+    accent: 'en-US',
+    voice: 'female',
+  };
+
+  it('signe une clé éphémère, réserve le forfait, jamais de cache', async () => {
+    const credits = createCredits({ dailyPerDevice: 50, dailyBudget: 1000, monthlyBudget: 1000 });
+    let calls = 0;
+    const app = createApp({
+      textAi: fakeTextAi,
+      tts: fakeTts,
+      credits,
+      ttsStore: createMemoryBlobStore(),
+      realtime: {
+        model: 'gpt-realtime-2.1',
+        mint: async () => {
+          calls++;
+          return { clientSecret: 'ek_test', expiresAt: 1, model: 'gpt-realtime-2.1', maxSeconds: 240 };
+        },
+      },
+    });
+    const r1 = await post(app, '/realtime/session', talkInput);
+    expect(r1.status).toBe(200);
+    expect(await r1.json()).toMatchObject({ clientSecret: 'ek_test', maxSeconds: 240 });
+    expect(r1.headers.get('X-Credits-Remaining')).toBe(String(50 - ROUTE_COSTS.talk));
+    const r2 = await post(app, '/realtime/session', talkInput);
+    expect(r2.status).toBe(200);
+    expect(calls).toBe(2);
+    expect(r2.headers.get('X-Credits-Remaining')).toBe(String(50 - 2 * ROUTE_COSTS.talk));
+    const r3 = await post(app, '/realtime/session', talkInput);
+    expect(r3.status).toBe(429);
+  });
+
+  it('rembourse quand OpenAI refuse, et répond 503 si la route est désactivée', async () => {
+    const credits = createCredits({ dailyPerDevice: 50, dailyBudget: 1000, monthlyBudget: 1000 });
+    const failing = createApp({
+      textAi: fakeTextAi,
+      tts: fakeTts,
+      credits,
+      ttsStore: createMemoryBlobStore(),
+      realtime: {
+        model: 'x',
+        mint: async () => {
+          throw new UpstreamError(502, 'Conversation indisponible');
+        },
+      },
+    });
+    const r = await post(failing, '/realtime/session', talkInput);
+    expect(r.status).toBe(502);
+    expect(credits.status('device-1234').remaining).toBe(50);
+
+    const off = createApp({
+      textAi: fakeTextAi,
+      tts: fakeTts,
+      credits,
+      ttsStore: createMemoryBlobStore(),
+    });
+    const r2 = await post(off, '/realtime/session', talkInput);
+    expect(r2.status).toBe(503);
+    const c = await (await off.request('/credits', { headers: { 'X-Device-Id': 'device-1234' } })).json();
+    expect(c).toMatchObject({ talkEnabled: false });
+  });
+
+  it('écrit le rôle du partenaire dans la langue cible', () => {
+    const text = buildTalkInstructions({ ...talkInput, kind: 'interview' } as never);
+    expect(text).toContain('recruteur');
+    expect(text).toContain('anglais');
+    expect(text).toContain('Pitch investisseurs');
   });
 });

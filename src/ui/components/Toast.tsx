@@ -1,3 +1,4 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import React, {
   createContext,
   useCallback,
@@ -8,10 +9,10 @@ import React, {
   useState,
 } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown, FadeOut } from 'react-native-reanimated';
+import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated';
 
 import { useTheme } from '../ThemeProvider';
-import { radius } from '../tokens';
+import { motion, radius } from '../tokens';
 import { Text } from './Text';
 
 interface ToastContextValue {
@@ -55,16 +56,20 @@ function ToastView({ message }: { message: string }) {
   return (
     <View pointerEvents="none" style={styles.host}>
       <Animated.View
-        entering={FadeInDown.duration(220)}
-        exiting={FadeOut.duration(160)}
+        entering={FadeInDown.springify()
+          .damping(motion.enter.damping)
+          .stiffness(motion.enter.stiffness)}
+        exiting={FadeOutDown.duration(180)}
         accessibilityLiveRegion="polite"
-        style={[
-          styles.pill,
-          { backgroundColor: palette.accentRamp[900], borderColor: palette.accentRamp[700] },
-          palette.shadow.md,
-        ]}
+        style={[styles.pill, palette.shadow.glow]}
       >
-        <Text variant="caption13" color="accent200">
+        <LinearGradient
+          colors={palette.gradient.hero}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={[StyleSheet.absoluteFill, { borderRadius: radius.pill }]}
+        />
+        <Text variant="caption13" color={palette.onPrimary} weight="medium">
           {message}
         </Text>
       </Animated.View>
@@ -83,9 +88,13 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: 20,
     right: 20,
-    bottom: 150,
+    bottom: 120,
     alignItems: 'center',
     zIndex: 30,
   },
-  pill: { paddingVertical: 11, paddingHorizontal: 18, borderRadius: radius.pill, borderWidth: 1 },
+  pill: {
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: radius.pill,
+  },
 });

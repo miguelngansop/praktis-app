@@ -1,43 +1,49 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import {
   Archive,
+  ChatCircleDots,
+  Check,
   CheckCircle,
+  DotsThree,
   Eye,
   EyeSlash,
+  Headphones,
   Microphone,
   Pause,
   Play,
+  SlidersHorizontal,
+  Smiley,
+  X,
 } from 'phosphor-react-native';
 import React, { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 
+import { isAiMocked } from '@/ai';
 import { usePlayer } from '@/audio';
 import { durationLabel } from '@/db';
-import { ProgressLine } from '@/features/model/PlayerControls';
 import { useModelPlayback } from '@/features/model/useModelPlayback';
 import { t } from '@/i18n';
 import {
-  BackRow,
+  BottomSheet,
+  GradientBar,
   IconButton,
-  ListCard,
-  MicButton,
   PillButton,
   Screen,
   SegmentedControl,
-  StepTitle,
+  Tappable,
   Text,
-  Waveform,
   useTheme,
 } from '@/ui';
 
-import { Prompter, type PrompterSpeed } from './Prompter';
 import { FeelingSheet } from './FeelingSheet';
-import { allDone, repIndex, showContinue, showRate } from './sessionMachine';
+import { Prompter, type PrompterSpeed } from './Prompter';
+import { allDone, repIndex, showRate } from './sessionMachine';
 import { usePracticeSession } from './usePracticeSession';
+import { VoiceOrb, type OrbMode } from './VoiceOrb';
 
 const SPEEDS: PrompterSpeed[] = ['slow', 'normal', 'fast'];
 
-/** Session de pratique : ① écouter ② répéter ③ ressenti (F-40 → F-49). */
 export function PracticeScreen() {
   const router = useRouter();
   const { exerciseId } = useLocalSearchParams<{ exerciseId: string }>();
@@ -46,7 +52,9 @@ export function PracticeScreen() {
   );
 }
 
+/** Un studio personnel : parcours, texte et console vocale dans trois zones distinctes. */
 function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () => void }) {
+  const router = useRouter();
   const { palette } = useTheme();
   const {
     exercise,
@@ -63,96 +71,185 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
   } = usePracticeSession(exerciseId);
   const text = exercise?.currentVersion?.text ?? '';
   const pb = useModelPlayback(text, exercise?.accent);
+  const { stop: stopModel, playing: modelPlaying } = pb;
   const [prompterSpeed, setPrompterSpeed] = useState<PrompterSpeed>('slow');
   const [hidden, setHidden] = useState(false);
-
+  const [optionsOpen, setOptionsOpen] = useState(false);
+  const [activeTake, setActiveTake] = useState<number | null>(null);
+  const { height, width, fontScale } = useWindowDimensions();
+  const compact = height < 760;
+  // Le contenu reste accessible avec une grande police ou un petit écran.
+  const scroll = compact || fontScale > 1.2;
   const recording = state.phase === 'recording';
+  const rating = state.phase === 'rating';
 
-  // La lecture TTS pilote l'état « listening ».
   useEffect(() => {
     dispatch({ type: pb.playing ? 'LISTEN_START' : 'LISTEN_END' });
   }, [pb.playing, dispatch]);
 
-  if (!exercise || !exercise.currentVersion) {
+  useEffect(() => {
+    if (rating && modelPlaying) stopModel();
+  }, [rating, modelPlaying, stopModel]);
+
+  const leave = () => {
+    pb.stop();
+    onHome();
+  };
+  const finishSession = () => {
+    pb.stop();
+    finish();
+  };
+
+  if (!exercise?.currentVersion) {
     return (
-      <Screen header={<BackRow label={t('common.home')} onPress={onHome} />}>
+      <Screen
+        header={
+          <IconButton
+            accessibilityLabel={t('common.close')}
+            onPress={onHome}
+            icon={<X color={palette.text} />}
+          />
+        }
+      >
         <Text color="neutral500">{t('detail.noSessions')}</Text>
       </Screen>
     );
   }
 
   const rep = repIndex(state);
-  const hint = recording
-    ? t('practice.hintRecording')
-    : allDone(state)
-      ? t('practice.hintDone')
-      : state.takes.length
-        ? t('practice.hintKept')
-        : t('practice.hintFirst');
+  const done = allDone(state);
+  const mode: OrbMode = recording ? 'recording' : pb.playing ? 'listening' : 'idle';
+  const canFinish = state.takes.length > 0 && !recording && !rating && state.phase !== 'done';
+  const step = done || rating ? 2 : recording || state.takes.length > 0 ? 1 : 0;
+  const hint = pb.loading
+    ? t('create.voiceLoading')
+    : pb.simulated && pb.playing
+      ? t('create.voiceUnavailable')
+      : recording
+        ? t('practice.studioRecordingHint')
+        : done
+          ? t('practice.hintDone')
+          : pb.playing
+            ? t('practice.studioListeningHint')
+            : t('practice.studioReadyHint');
+  const status = recording
+    ? t('practice.recordingNow')
+    : pb.playing
+      ? t('practice.listeningNow')
+      : done
+        ? t('practice.sessionComplete')
+        : t('practice.yourVoice');
+  const timer = recording
+    ? durationLabel(recorder.durationMs)
+    : pb.playing
+      ? durationLabel(pb.positionSec * 1000)
+      : durationLabel(state.takes.reduce((sum, take) => sum + take.durationMs, 0));
+  const orbSize = Math.max(132, Math.min(done ? 148 : compact ? 160 : 184, width - 188));
 
   return (
     <Screen
       testID="practice"
+      scroll={scroll}
+      gap={0}
+      aurora={0.65}
+      energy={recording ? recorder.level : pb.playing ? 0.25 : 0}
       header={
-        <BackRow
-          label={t('common.home')}
-          onPress={() => {
-            pb.stop();
-            onHome();
-          }}
-          right={
-            <Text variant="caption12" color="neutral600">
+        <View style={styles.topBar}>
+          <IconButton
+            size={44}
+            accessibilityLabel={t('common.close')}
+            onPress={leave}
+            icon={<X size={19} color={palette.neutral[300]} />}
+          />
+          <View style={styles.headerCenter}>
+            <Text variant="caption11" color="neutral500" weight="semibold" style={styles.overline}>
+              {t('practice.studio')}
+            </Text>
+            <Text variant="caption13" weight="medium">
               {t('practice.sessionN', { n: stats.sessionCount + 1 })}
             </Text>
-          }
-        />
-      }
-      gap={12}
-    >
-      <StepTitle size={26} title={exercise.title} intro={exercise.kicker} />
-
-      {/* ① Écouter */}
-      <ListCard
-        padded
-        style={[
-          styles.block,
-          { borderColor: pb.playing ? palette.accentRamp[700] : palette.neutral[800] },
-        ]}
-      >
-        <View style={styles.blockHead}>
-          <StepBadge n={1} />
-          <Text variant="caption13" color="neutral300">
-            {recording ? t('practice.readAlong') : t('practice.listen')}
-          </Text>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={hidden ? t('practice.show') : t('practice.hide')}
-            onPress={() => setHidden((h) => !h)}
-            style={styles.hideBtn}
-            hitSlop={8}
-          >
-            {hidden ? (
-              <Eye size={14} color={palette.neutral[500]} />
-            ) : (
-              <EyeSlash size={14} color={palette.neutral[500]} />
-            )}
-            <Text variant="caption11" color="neutral500">
-              {hidden ? t('practice.show') : t('practice.hide')}
-            </Text>
-          </Pressable>
+          </View>
+          <IconButton
+            size={44}
+            accessibilityLabel={t('practice.options')}
+            onPress={() => setOptionsOpen(true)}
+            icon={<DotsThree size={24} weight="bold" color={palette.neutral[300]} />}
+          />
         </View>
-        <View style={styles.speedRow}>
-          <Text variant="caption12" color="neutral500">
-            {t('practice.scroll')}
-          </Text>
-          <View style={{ flex: 1, maxWidth: 220 }}>
-            <SegmentedControl
-              height={30}
-              options={SPEEDS.map((k) => ({ label: t(`practice.speeds.${k}`) }))}
-              selected={SPEEDS.indexOf(prompterSpeed)}
-              onChange={(i) => setPrompterSpeed(SPEEDS[i]!)}
+      }
+    >
+      <View style={[styles.titleBlock, compact && styles.compactTitle]}>
+        <Text variant="caption12" weight="medium" color="accent300">
+          {exercise.kicker}
+        </Text>
+        <Text
+          variant={compact ? 'title22' : 'title26'}
+          accessibilityRole="header"
+          numberOfLines={2}
+        >
+          {exercise.title}
+        </Text>
+      </View>
+
+      <View style={styles.journey} accessibilityLabel={t('practice.stepOf', { n: step + 1 })}>
+        {[Headphones, Microphone, Smiley].map((Icon, i) => (
+          <View key={i} style={styles.journeyItem}>
+            <View style={styles.journeyLabel}>
+              <Icon
+                size={14}
+                weight={i === step ? 'fill' : 'regular'}
+                color={i <= step ? palette.accentRamp[300] : palette.neutral[500]}
+              />
+              <Text
+                variant="caption12"
+                weight={i === step ? 'semibold' : 'regular'}
+                color={i <= step ? 'accent300' : 'neutral500'}
+              >
+                {t(`practice.steps.${['listen', 'repeat', 'feel'][i]}`)}
+              </Text>
+            </View>
+            <View
+              style={[
+                styles.journeyLine,
+                { backgroundColor: i <= step ? palette.accentRamp[400] : palette.hairline },
+              ]}
             />
           </View>
+        ))}
+      </View>
+
+      <View
+        style={[
+          styles.reader,
+          { backgroundColor: palette.surface, borderColor: palette.glassBorder },
+          scroll ? { height: compact ? 228 : 300 } : styles.readerFlexible,
+        ]}
+      >
+        <LinearGradient
+          pointerEvents="none"
+          colors={[`${palette.accent}12`, `${palette.accent}00`]}
+          style={[StyleSheet.absoluteFill, styles.readerGradient]}
+        />
+        <View style={styles.readerHeader}>
+          <View style={styles.readerLabel}>
+            <Headphones size={16} color={palette.accentRamp[300]} />
+            <Text variant="caption11" weight="semibold" color="accent300" style={styles.overline}>
+              {hidden ? t('practice.memoryMode') : t('practice.script')}
+            </Text>
+          </View>
+          <IconButton
+            size={44}
+            variant="subtle"
+            accessibilityLabel={hidden ? t('practice.show') : t('practice.hide')}
+            onPress={() => setHidden((value) => !value)}
+            icon={
+              hidden ? (
+                <Eye size={18} color={palette.neutral[400]} />
+              ) : (
+                <EyeSlash size={18} color={palette.neutral[400]} />
+              )
+            }
+          />
         </View>
         <Prompter
           text={text}
@@ -160,222 +257,414 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
           active={recording}
           speed={prompterSpeed}
           hidden={hidden}
+          surface={palette.surface}
         />
-        <View style={styles.playRow}>
-          <IconButton
-            variant="accent"
-            size={42}
-            accessibilityLabel={pb.playing ? 'Pause' : t('practice.listen')}
+        <View style={[styles.readerFooter, { borderTopColor: palette.hairline }]}>
+          <View style={styles.readerMeta}>
+            <Text
+              variant="caption12"
+              color="neutral500"
+              numberOfLines={1}
+              style={{ flexShrink: 1 }}
+            >
+              {pb.loading
+                ? t('create.voiceLoading')
+                : pb.simulated
+                  ? t('create.voiceUnavailable')
+                  : pb.voiceLabel}
+            </Text>
+            <Text variant="caption12" color="neutral500" tabular>
+              {durationLabel(pb.durationSec * 1000)}
+            </Text>
+          </View>
+          <Tappable
+            accessibilityRole="button"
+            accessibilityLabel={t('practice.prompterSettings')}
+            onPress={() => setOptionsOpen(true)}
+            style={styles.settingsButton}
+          >
+            <SlidersHorizontal size={16} color={palette.accentRamp[300]} />
+            <Text variant="caption12" color="accent300">
+              {t(`practice.speeds.${prompterSpeed}`)}
+            </Text>
+          </Tappable>
+        </View>
+        {pb.playing ? (
+          <View style={styles.audioProgress}>
+            <GradientBar progress={pb.progress} height={2} />
+          </View>
+        ) : null}
+      </View>
+
+      <View style={styles.console}>
+        <View style={styles.sessionProgress}>
+          <View style={{ gap: 5 }}>
+            <Text variant="caption13" weight="medium" color="neutral300">
+              {t('practice.repOf', { i: rep, n: state.plannedReps })}
+            </Text>
+            <View
+              style={styles.repDots}
+              accessible
+              accessibilityLabel={t('practice.repsCompleted', {
+                count: state.takes.length,
+                total: state.plannedReps,
+              })}
+            >
+              {Array.from({ length: state.plannedReps }, (_, i) => (
+                <View
+                  key={i}
+                  style={[
+                    styles.repDot,
+                    {
+                      width: i === rep - 1 && !done ? 22 : 7,
+                      backgroundColor:
+                        i < state.takes.length
+                          ? palette.accentRamp[400]
+                          : i === rep - 1 && !done
+                            ? `${palette.accent}66`
+                            : palette.hairline,
+                    },
+                  ]}
+                />
+              ))}
+            </View>
+          </View>
+          <View style={styles.timer}>
+            {recording ? (
+              <View style={[styles.liveDot, { backgroundColor: palette.accentRamp[400] }]} />
+            ) : null}
+            <Text variant="title22" tabular color={recording ? 'accent300' : 'neutral400'}>
+              {timer}
+            </Text>
+          </View>
+        </View>
+
+        <View style={styles.stage}>
+          <StageAction
+            label={t('practice.steps.listen')}
+            accessibilityLabel={pb.playing ? t('practice.pauseModel') : t('practice.listen')}
             onPress={pb.toggle}
+            disabled={pb.loading || rating || state.phase === 'done'}
+            active={pb.playing}
             icon={
-              pb.playing ? (
-                <Pause size={16} weight="fill" color={palette.accentRamp[200]} />
+              pb.loading ? (
+                <ActivityIndicator size="small" color={palette.accentRamp[300]} />
+              ) : pb.playing ? (
+                <Pause size={19} weight="fill" color={palette.accentRamp[300]} />
               ) : (
-                <Play size={16} weight="fill" color={palette.accentRamp[200]} />
+                <Play size={19} weight="fill" color={palette.accentRamp[300]} />
               )
             }
           />
-          <ProgressLine
-            inline
-            progress={pb.progress}
-            positionSec={pb.positionSec}
-            durationSec={pb.durationSec}
+          <VoiceOrb
+            mode={mode}
+            level={recorder.level}
+            done={state.takes.length}
+            total={state.plannedReps}
+            onPress={toggleRecording}
+            disabled={done || rating || state.phase === 'done' || pb.loading}
+            size={orbSize}
           />
-          <Text variant="caption11" color="neutral600" tabular>
-            {durationLabel(pb.positionSec * 1000)}
+          <StageAction
+            label={t('practice.finish')}
+            accessibilityLabel={t('practice.finish')}
+            onPress={finishSession}
+            disabled={!canFinish}
+            icon={<Check size={22} weight="bold" color={palette.neutral[300]} />}
+          />
+        </View>
+
+        <View style={styles.status}>
+          <Text variant="body17" weight="semibold" align="center">
+            {status}
+          </Text>
+          <Text variant="caption12" color="neutral500" align="center">
+            {hint}
           </Text>
         </View>
-      </ListCard>
 
-      {/* ② Répéter */}
-      <ListCard
-        padded
-        style={[
-          styles.block,
-          { borderColor: recording ? palette.accentRamp[700] : palette.neutral[800] },
-        ]}
-      >
-        <View style={styles.blockHead}>
-          <StepBadge n={2} />
-          <Text variant="caption13" color="neutral300">
-            {t('practice.yourTurn', { i: rep, n: state.plannedReps })}
-          </Text>
-          <View
-            style={styles.dots}
-            accessible
-            accessibilityLabel={`${state.takes.length} / ${state.plannedReps}`}
+        {state.takes.length > 0 ? (
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            style={styles.takesStrip}
+            contentContainerStyle={styles.takes}
           >
-            {Array.from({ length: state.plannedReps }).map((_, i) => (
-              <View
-                key={i}
-                style={[
-                  styles.dot,
-                  {
-                    borderColor: i < state.takes.length ? palette.accent : palette.track,
-                    backgroundColor: i < state.takes.length ? palette.accent : 'transparent',
-                  },
-                ]}
+            {state.takes.map((take) => (
+              <TakeChip
+                key={take.n}
+                {...take}
+                disabled={recording || pb.playing || pb.loading || rating}
+                selected={activeTake === take.n}
+                onSelect={() => setActiveTake(take.n)}
               />
             ))}
-          </View>
-        </View>
-        <View style={styles.recRow}>
-          <MicButton
-            size={54}
-            recording={recording}
-            onPress={toggleRecording}
-            disabled={allDone(state) || state.phase === 'rating' || state.phase === 'done'}
-          />
-          <View style={{ flex: 1, height: 34 }}>
-            <Waveform active={recording} level={recorder.level} height={34} bars={12} stretch />
-          </View>
-          <Text variant="caption12" color="neutral500" tabular>
-            {durationLabel(recording ? recorder.durationMs : 0)}
-          </Text>
-        </View>
-        <Text variant="caption12" color="neutral600">
-          {hint}
-        </Text>
-        {state.takes.length ? (
-          <View style={[styles.takes, { borderTopColor: `${palette.text}12` }]}>
-            {state.takes.map((tk) => (
-              <TakeRow key={tk.n} n={tk.n} durationMs={tk.durationMs} audioPath={tk.audioPath} />
-            ))}
+          </ScrollView>
+        ) : null}
+        {showRate(state) ? (
+          <View style={styles.rate}>
+            <PillButton
+              label={t('practice.rateSession')}
+              onPress={finishSession}
+              icon={<CheckCircle size={18} weight="fill" color={palette.onPrimary} />}
+            />
           </View>
         ) : null}
-      </ListCard>
+        {!showRate(state) && !recording && !isAiMocked() ? (
+          <View style={styles.rate}>
+            <PillButton
+              label={t('talk.cta')}
+              variant="accentOutline"
+              height={40}
+              block={false}
+              style={{ alignSelf: 'center' }}
+              onPress={() => {
+                pb.stop();
+                router.push({ pathname: '/talk/[exerciseId]', params: { exerciseId } });
+              }}
+              icon={<ChatCircleDots size={16} weight="fill" color={palette.accentRamp[200]} />}
+            />
+          </View>
+        ) : null}
+      </View>
 
-      {showRate(state) ? (
-        <PillButton
-          label={t('practice.rateSession')}
-          height={48}
-          onPress={finish}
-          icon={<CheckCircle size={16} color={palette.accentRamp[100]} />}
-        />
-      ) : null}
-
-      {showContinue(state) ? (
-        <View style={styles.continueRow}>
-          <PillButton
-            label={t('practice.nextRep', { n: rep })}
-            height={48}
-            style={{ flex: 1 }}
-            onPress={toggleRecording}
-            icon={<Microphone size={16} color={palette.accentRamp[100]} />}
-          />
-          <PillButton
-            label={t('practice.finish')}
-            variant="secondary"
-            height={48}
-            block={false}
-            onPress={finish}
-          />
-        </View>
-      ) : null}
-
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={t('practice.archiveLink')}
-        onPress={archive}
-        style={styles.archive}
+      <BottomSheet
+        visible={optionsOpen}
+        onClose={() => setOptionsOpen(false)}
+        title={t('practice.options')}
+        maxHeight={0.85}
       >
-        <Archive size={15} color={palette.neutral[500]} />
-        <Text variant="caption13" color="neutral500">
-          {t('practice.archiveLink')}
+        <Text variant="caption13" color="neutral400">
+          {t('practice.scroll')}
         </Text>
-      </Pressable>
-
-      {/* ③ Ressenti — en feuille montante */}
+        <SegmentedControl
+          height={44}
+          options={SPEEDS.map((speed) => ({ label: t(`practice.speeds.${speed}`) }))}
+          selected={SPEEDS.indexOf(prompterSpeed)}
+          onChange={(index) => setPrompterSpeed(SPEEDS[index]!)}
+        />
+        <Tappable
+          accessibilityRole="button"
+          accessibilityLabel={t('practice.playbackSpeed', { speed: pb.speed })}
+          onPress={pb.cycleSpeed}
+          disabled={pb.loading}
+          style={[styles.optionRow, { backgroundColor: palette.glass }]}
+        >
+          <Text variant="body14">{t('practice.modelSpeed')}</Text>
+          <Text variant="body14" color="accent300" weight="semibold">{`${pb.speed}×`}</Text>
+        </Tappable>
+        <Text variant="caption12" color="neutral500">
+          {t('practice.settingsHint')}
+        </Text>
+        <Tappable
+          accessibilityRole="button"
+          accessibilityLabel={t('practice.archiveLink')}
+          onPress={() => {
+            setOptionsOpen(false);
+            pb.stop();
+            void archive();
+          }}
+          style={styles.archive}
+        >
+          <Archive size={18} color={palette.neutral[400]} />
+          <Text variant="body14" color="neutral400">
+            {t('practice.archiveLink')}
+          </Text>
+        </Tappable>
+      </BottomSheet>
       <FeelingSheet
-        visible={state.phase === 'rating'}
+        visible={rating}
         feeling={state.feeling}
         onPick={pickFeeling}
         onSave={save}
         onClose={cancelRating}
+        takes={state.takes.length}
+        durationMs={state.takes.reduce((sum, take) => sum + take.durationMs, 0)}
       />
     </Screen>
   );
 }
 
-function StepBadge({ n }: { n: number }) {
+function StageAction({
+  label,
+  accessibilityLabel,
+  icon,
+  onPress,
+  disabled,
+  active,
+}: {
+  label: string;
+  accessibilityLabel: string;
+  icon: React.ReactNode;
+  onPress: () => void;
+  disabled?: boolean;
+  active?: boolean;
+}) {
   const { palette } = useTheme();
   return (
-    <View style={[styles.badge, { borderColor: palette.accentRamp[700] }]}>
-      <Text variant="caption11" color="accent300">
-        {String(n)}
+    <Tappable
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      accessibilityState={{ disabled: !!disabled }}
+      onPress={onPress}
+      disabled={disabled}
+      pressScale={0.94}
+      style={[styles.action, { opacity: disabled ? 0.38 : 1 }]}
+    >
+      <View
+        style={[
+          styles.actionCircle,
+          {
+            backgroundColor: active ? palette.primaryFill : palette.glass,
+            borderColor: active ? `${palette.accent}8c` : palette.glassBorder,
+          },
+        ]}
+      >
+        {icon}
+      </View>
+      <Text variant="caption12" weight="medium" color="neutral400">
+        {label}
       </Text>
-    </View>
+    </Tappable>
   );
 }
 
-function TakeRow({
+function TakeChip({
   n,
   durationMs,
   audioPath,
+  disabled,
+  selected,
+  onSelect,
 }: {
   n: number;
   durationMs: number;
   audioPath: string | null;
+  disabled: boolean;
+  selected: boolean;
+  onSelect: () => void;
 }) {
   const { palette } = useTheme();
   const player = usePlayer(audioPath);
+  const { pause } = player;
+  useEffect(() => {
+    if (disabled || !selected) pause();
+  }, [disabled, selected, pause]);
   return (
-    <View style={styles.takeRow}>
-      <IconButton
-        size={34}
-        accessibilityLabel={`${t('practice.take', { n })} — ${player.playing ? 'Pause' : 'Écouter'}`}
-        onPress={player.toggle}
-        disabled={!audioPath}
-        icon={
-          player.playing ? (
-            <Pause size={11} weight="fill" color={palette.neutral[300]} />
-          ) : (
-            <Play size={11} weight="fill" color={palette.neutral[300]} />
-          )
-        }
-      />
-      <Text variant="caption13" color="neutral300">
+    <Tappable
+      accessibilityRole="button"
+      accessibilityLabel={t(player.playing ? 'practice.pauseTake' : 'practice.listenTake', { n })}
+      accessibilityState={{ disabled: disabled || !audioPath }}
+      onPress={() => {
+        onSelect();
+        player.toggle();
+      }}
+      disabled={disabled || !audioPath}
+      pressScale={0.96}
+      style={[
+        styles.chip,
+        {
+          backgroundColor: player.playing ? palette.primaryFill : palette.glass,
+          borderColor: player.playing ? `${palette.accent}8c` : palette.glassBorder,
+        },
+      ]}
+    >
+      {player.playing ? (
+        <Pause size={12} weight="fill" color={palette.accentRamp[300]} />
+      ) : audioPath ? (
+        <Play size={12} weight="fill" color={palette.accentRamp[300]} />
+      ) : (
+        <Check size={14} color={palette.accentRamp[300]} />
+      )}
+      <Text variant="caption12" weight="medium" color="neutral300">
         {t('practice.take', { n })}
       </Text>
-      <Text variant="caption12" color="neutral600" tabular style={{ marginLeft: 'auto' }}>
+      <Text variant="caption12" color="neutral500" tabular>
         {durationLabel(durationMs)}
       </Text>
-    </View>
+    </Tappable>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { borderWidth: 1, gap: 14 },
-  blockHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  badge: {
-    width: 20,
-    height: 20,
-    borderRadius: 999,
+  topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  headerCenter: { alignItems: 'center', gap: 3 },
+  overline: { letterSpacing: 1.6, textTransform: 'uppercase' },
+  titleBlock: { gap: 6, paddingTop: 8, paddingBottom: 18 },
+  compactTitle: { paddingTop: 2, paddingBottom: 12 },
+  journey: { flexDirection: 'row', gap: 12, paddingBottom: 18 },
+  journeyItem: { flex: 1, gap: 9 },
+  journeyLabel: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  journeyLine: { height: 2, borderRadius: 2 },
+  reader: { borderWidth: 1, borderRadius: 24, paddingHorizontal: 18, overflow: 'hidden' },
+  readerGradient: { borderRadius: 24 },
+  readerFlexible: { flex: 1, minHeight: 180 },
+  readerHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingTop: 3,
+    marginRight: -8,
+  },
+  readerLabel: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  readerFooter: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    borderTopWidth: StyleSheet.hairlineWidth,
+  },
+  readerMeta: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8 },
+  settingsButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    minHeight: 44,
+    minWidth: 60,
+  },
+  audioProgress: { position: 'absolute', bottom: 0, left: 16, right: 16 },
+  console: { paddingTop: 18, paddingBottom: 8 },
+  sessionProgress: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  repDots: { flexDirection: 'row', gap: 5, alignItems: 'center', height: 8 },
+  repDot: { height: 5, borderRadius: 3 },
+  timer: { flexDirection: 'row', alignItems: 'center', gap: 7 },
+  liveDot: { width: 6, height: 6, borderRadius: 3 },
+  stage: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    paddingTop: 4,
+  },
+  action: { alignItems: 'center', gap: 8, width: 66, minHeight: 76 },
+  actionCircle: {
+    width: 50,
+    height: 50,
+    borderRadius: 25,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  hideBtn: {
-    marginLeft: 'auto',
+  status: { alignItems: 'center', gap: 5, paddingHorizontal: 8, paddingTop: 2 },
+  takesStrip: { flexGrow: 0, marginTop: 14, marginHorizontal: -20 },
+  takes: { gap: 8, paddingHorizontal: 20 },
+  chip: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
-    minHeight: 32,
+    gap: 8,
+    minHeight: 44,
+    paddingHorizontal: 14,
+    borderRadius: 14,
+    borderWidth: 1,
   },
-  speedRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  playRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  dots: { marginLeft: 'auto', flexDirection: 'row', gap: 4 },
-  dot: { width: 7, height: 7, borderRadius: 999, borderWidth: 1 },
-  recRow: { flexDirection: 'row', alignItems: 'center', gap: 14 },
-  takes: { borderTopWidth: 1, paddingTop: 10, gap: 2 },
-  takeRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 4 },
-  continueRow: { flexDirection: 'row', gap: 8 },
-  archive: {
-    marginTop: 6,
+  rate: { marginTop: 14 },
+  optionRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    gap: 7,
-    padding: 12,
+    justifyContent: 'space-between',
+    minHeight: 52,
+    borderRadius: 14,
+    paddingHorizontal: 16,
   },
+  archive: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52 },
 });
