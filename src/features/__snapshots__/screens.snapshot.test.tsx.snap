@@ -7617,6 +7617,9 @@ exports[`thème dark Détail 1`] = `
             }
           >
             <Text
+              adjustsFontSizeToFit={true}
+              minimumFontScale={0.6}
+              numberOfLines={1}
               style={
                 [
                   {
@@ -7681,6 +7684,9 @@ exports[`thème dark Détail 1`] = `
             }
           >
             <Text
+              adjustsFontSizeToFit={true}
+              minimumFontScale={0.6}
+              numberOfLines={1}
               style={
                 [
                   {
@@ -7745,6 +7751,9 @@ exports[`thème dark Détail 1`] = `
             }
           >
             <Text
+              adjustsFontSizeToFit={true}
+              minimumFontScale={0.6}
+              numberOfLines={1}
               style={
                 [
                   {
@@ -17493,6 +17502,7 @@ exports[`thème dark Session de pratique 1`] = `
             }
           >
             <RCTScrollView
+              collapsable={false}
               contentContainerStyle={
                 [
                   {
@@ -17503,6 +17513,20 @@ exports[`thème dark Session de pratique 1`] = `
                   },
                 ]
               }
+              forwardedRef={[Function]}
+              jestAnimatedProps={
+                {
+                  "value": {},
+                }
+              }
+              jestAnimatedStyle={
+                {
+                  "value": {},
+                }
+              }
+              onContentSizeChange={[Function]}
+              scrollEnabled={true}
+              scrollEventThrottle={1}
               showsVerticalScrollIndicator={false}
             >
               <View>
@@ -29799,6 +29823,9 @@ exports[`thème light Détail 1`] = `
             }
           >
             <Text
+              adjustsFontSizeToFit={true}
+              minimumFontScale={0.6}
+              numberOfLines={1}
               style={
                 [
                   {
@@ -29863,6 +29890,9 @@ exports[`thème light Détail 1`] = `
             }
           >
             <Text
+              adjustsFontSizeToFit={true}
+              minimumFontScale={0.6}
+              numberOfLines={1}
               style={
                 [
                   {
@@ -29927,6 +29957,9 @@ exports[`thème light Détail 1`] = `
             }
           >
             <Text
+              adjustsFontSizeToFit={true}
+              minimumFontScale={0.6}
+              numberOfLines={1}
               style={
                 [
                   {
@@ -39675,6 +39708,7 @@ exports[`thème light Session de pratique 1`] = `
             }
           >
             <RCTScrollView
+              collapsable={false}
               contentContainerStyle={
                 [
                   {
@@ -39685,6 +39719,20 @@ exports[`thème light Session de pratique 1`] = `
                   },
                 ]
               }
+              forwardedRef={[Function]}
+              jestAnimatedProps={
+                {
+                  "value": {},
+                }
+              }
+              jestAnimatedStyle={
+                {
+                  "value": {},
+                }
+              }
+              onContentSizeChange={[Function]}
+              scrollEnabled={true}
+              scrollEventThrottle={1}
               showsVerticalScrollIndicator={false}
             >
               <View>

@@ -218,7 +218,15 @@ function Stat({
         divider ? { borderLeftWidth: 1, borderLeftColor: palette.divider } : null,
       ]}
     >
-      <Text variant="title26" color={accent ? 'accent300' : 'text'} tabular>
+      {/* Un mot (« Correct ») ne se coupe pas : la taille s'adapte à la largeur de la case. */}
+      <Text
+        variant="title26"
+        color={accent ? 'accent300' : 'text'}
+        tabular
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.6}
+      >
         {value}
       </Text>
       <Text variant="caption11" color="neutral600">

@@ -1,11 +1,13 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { Sparkle } from 'phosphor-react-native';
 import React, { useEffect, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
   cancelAnimation,
-  useAnimatedStyle,
+  scrollTo,
+  useAnimatedReaction,
+  useAnimatedRef,
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
@@ -25,13 +27,19 @@ interface Props {
   surface?: string;
 }
 
-/** Le texte reste lisible au repos ; le mode mémoire le retire aussi de VoiceOver. */
+/**
+ * Le texte reste lisible au repos ; le mode mémoire le retire aussi de VoiceOver.
+ *
+ * Un seul défileur pour les deux modes : à l'écoute, il suit la ligne prononcée ; pendant une
+ * prise, il devient un prompteur — le défilement est piloté depuis le fil UI (`scrollTo`), sans
+ * vue transformée au-dessus du texte, que Fabric mesure mal (paragraphe sur une seule ligne).
+ */
 export function Prompter({ text, current, active, speed, hidden, surface }: Props) {
   const { palette } = useTheme();
   const y = useSharedValue(0);
   const [viewport, setViewport] = useState(0);
   const [measured, setMeasured] = useState(0);
-  const scroller = useRef<ScrollView>(null);
+  const scroller = useAnimatedRef<Animated.ScrollView>();
   const lines = useRef<{ end: number; y: number; height: number }[]>([]);
   const lastScroll = useRef(0);
 
@@ -41,12 +49,20 @@ export function Prompter({ text, current, active, speed, hidden, surface }: Prop
     if (!active || hidden) return;
     const max = Math.max(0, measured - viewport);
     if (max > 0)
-      y.value = withTiming(-max, {
+      y.value = withTiming(max, {
         duration: (max / PROMPTER_SPEEDS[speed]) * 1000,
         easing: Easing.linear,
       });
     return () => cancelAnimation(y);
   }, [active, hidden, speed, y, measured, viewport]);
+
+  useAnimatedReaction(
+    () => y.value,
+    (value, previous) => {
+      if (active && value !== previous) scrollTo(scroller, 0, value, false);
+    },
+    [active],
+  );
 
   // La ligne prononcée reste visible pendant l'écoute d'un modèle long.
   useEffect(() => {
@@ -62,9 +78,8 @@ export function Prompter({ text, current, active, speed, hidden, surface }: Prop
       scroller.current?.scrollTo({ y: target, animated: true });
       lastScroll.current = target;
     }
-  }, [current, text, active, hidden, viewport]);
+  }, [current, text, active, hidden, viewport, scroller]);
 
-  const animatedStyle = useAnimatedStyle(() => ({ transform: [{ translateY: y.value }] }));
   const tailPad = Math.max(40, viewport - 72);
   const background = surface ?? palette.bg;
   const words = text.split(/\s+/).filter(Boolean);
@@ -124,22 +139,15 @@ export function Prompter({ text, current, active, speed, hidden, surface }: Prop
         </View>
       ) : (
         <>
-          {active ? (
-            <Animated.View
-              style={[styles.content, { paddingBottom: tailPad }, animatedStyle]}
-              onLayout={(event) => setMeasured(event.nativeEvent.layout.height)}
-            >
-              {content}
-            </Animated.View>
-          ) : (
-            <ScrollView
-              ref={scroller}
-              showsVerticalScrollIndicator={false}
-              contentContainerStyle={[styles.content, { paddingBottom: tailPad }]}
-            >
-              {content}
-            </ScrollView>
-          )}
+          <Animated.ScrollView
+            ref={scroller}
+            scrollEnabled={!active}
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={[styles.content, { paddingBottom: tailPad }]}
+            onContentSizeChange={(_, height) => setMeasured(height)}
+          >
+            {content}
+          </Animated.ScrollView>
           <LinearGradient
             pointerEvents="none"
             colors={[`${background}00`, background]}
