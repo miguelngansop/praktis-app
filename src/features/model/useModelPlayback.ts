@@ -87,15 +87,17 @@ export function useModelPlayback(text: string, accentOverride?: string): ModelPl
     [],
   );
 
-  // Dès que le lecteur a chargé l'audio demandé, on lance la lecture (ref : pas de setState ici).
+  // Dès que le lecteur de l'audio demandé existe, on lance la lecture : AVPlayer démarre de
+  // lui-même quand le fichier est prêt. On n'attend surtout pas `status.isLoaded` — le statut
+  // n'est qu'une photo prise à la création, et le natif n'émet rien avant la première lecture.
   useEffect(() => {
-    if (pendingPlay.current && audioPath && status.isLoaded) {
+    if (pendingPlay.current && audioPath) {
       pendingPlay.current = false;
       void setAudioModeAsync({ playsInSilentMode: true });
       player.setPlaybackRate(speed, 'high');
       player.play();
     }
-  }, [audioPath, status.isLoaded, player, speed]);
+  }, [audioPath, player, speed]);
 
   const realPlaying = !!audioPath && status.playing;
   const playing = realPlaying || simPlaying;
@@ -136,7 +138,7 @@ export function useModelPlayback(text: string, accentOverride?: string): ModelPl
 
   async function play() {
     if (loading) return;
-    if (audioPath && status.isLoaded) {
+    if (audioPath) {
       if (finished) await player.seekTo(0);
       player.setPlaybackRate(speed, 'high');
       player.play();
@@ -162,7 +164,7 @@ export function useModelPlayback(text: string, accentOverride?: string): ModelPl
   }
 
   function restart() {
-    if (audioPath && status.isLoaded) {
+    if (audioPath) {
       void player.seekTo(0).then(() => player.play());
     } else void play();
   }
