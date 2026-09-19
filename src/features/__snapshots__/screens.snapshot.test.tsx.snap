@@ -7182,13 +7182,11 @@ exports[`thème dark Détail 1`] = `
       contentContainerStyle={
         [
           {
-            "gap": 18,
+            "gap": 16,
             "paddingBottom": 60,
             "paddingHorizontal": 20,
           },
-          {
-            "paddingBottom": 0,
-          },
+          undefined,
         ]
       }
       jestAnimatedProps={
@@ -7531,7 +7529,7 @@ exports[`thème dark Détail 1`] = `
               <View
                 style={
                   {
-                    "gap": 5,
+                    "gap": 4,
                   }
                 }
               >
@@ -7580,6 +7578,28 @@ exports[`thème dark Détail 1`] = `
                 >
                   Pitch investisseurs — 30 s
                 </Text>
+                <Text
+                  style={
+                    [
+                      {
+                        "fontSize": 12,
+                        "fontWeight": "400",
+                        "letterSpacing": 0,
+                        "lineHeight": 16,
+                      },
+                      {
+                        "color": "#9397ab",
+                        "fontFamily": "PlusJakartaSans",
+                        "fontWeight": "400",
+                      },
+                      null,
+                      null,
+                      undefined,
+                    ]
+                  }
+                >
+                  Anglais · Américain · 0:05
+                </Text>
               </View>
             </View>
           </View>
@@ -7596,68 +7616,38 @@ exports[`thème dark Détail 1`] = `
                 "backgroundColor": "rgba(36,28,77,0.74)",
                 "borderColor": "rgba(216,204,255,0.1)",
               },
-              null,
               {
-                "flexDirection": "row",
-                "minHeight": 72,
+                "padding": 16,
+              },
+              {
+                "gap": 12,
               },
             ]
           }
         >
           <View
             style={
-              [
-                {
-                  "flex": 1,
-                  "gap": 4,
-                  "padding": 16,
-                },
-                null,
-              ]
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+                "gap": 10,
+                "justifyContent": "space-between",
+              }
             }
           >
             <Text
-              adjustsFontSizeToFit={true}
-              minimumFontScale={0.6}
-              numberOfLines={1}
               style={
                 [
                   {
-                    "fontSize": 26,
-                    "fontWeight": "600",
-                    "letterSpacing": -0.5,
-                    "lineHeight": 30,
+                    "fontSize": 15,
+                    "fontWeight": "400",
+                    "letterSpacing": 0,
+                    "lineHeight": 21,
                   },
                   {
                     "color": "#ece9fa",
-                    "fontFamily": "PlusJakartaSans-SemiBold",
-                    "fontWeight": "600",
-                  },
-                  {
-                    "fontVariant": [
-                      "tabular-nums",
-                    ],
-                  },
-                  null,
-                  undefined,
-                ]
-              }
-            >
-              1
-            </Text>
-            <Text
-              style={
-                [
-                  {
-                    "fontSize": 11,
-                    "fontWeight": "400",
-                    "letterSpacing": 0,
-                    "lineHeight": 14,
-                  },
-                  {
-                    "color": "#75798c",
-                    "fontFamily": "PlusJakartaSans",
-                    "fontWeight": "400",
+                    "fontFamily": "PlusJakartaSans-Medium",
+                    "fontWeight": "500",
                   },
                   null,
                   null,
@@ -7665,269 +7655,42 @@ exports[`thème dark Détail 1`] = `
                 ]
               }
             >
-              répétitions
+              Ton ressenti
             </Text>
           </View>
-          <View
-            style={
-              [
-                {
-                  "flex": 1,
-                  "gap": 4,
-                  "padding": 16,
-                },
-                {
-                  "borderLeftColor": "rgba(236,233,250,0.16)",
-                  "borderLeftWidth": 1,
-                },
-              ]
-            }
-          >
-            <Text
-              adjustsFontSizeToFit={true}
-              minimumFontScale={0.6}
-              numberOfLines={1}
-              style={
-                [
-                  {
-                    "fontSize": 26,
-                    "fontWeight": "600",
-                    "letterSpacing": -0.5,
-                    "lineHeight": 30,
-                  },
-                  {
-                    "color": "#ece9fa",
-                    "fontFamily": "PlusJakartaSans-SemiBold",
-                    "fontWeight": "600",
-                  },
-                  {
-                    "fontVariant": [
-                      "tabular-nums",
-                    ],
-                  },
-                  null,
-                  undefined,
-                ]
-              }
-            >
-              Fluide
-            </Text>
-            <Text
-              style={
-                [
-                  {
-                    "fontSize": 11,
-                    "fontWeight": "400",
-                    "letterSpacing": 0,
-                    "lineHeight": 14,
-                  },
-                  {
-                    "color": "#75798c",
-                    "fontFamily": "PlusJakartaSans",
-                    "fontWeight": "400",
-                  },
-                  null,
-                  null,
-                  undefined,
-                ]
-              }
-            >
-              ressenti actuel
-            </Text>
-          </View>
-          <View
-            style={
-              [
-                {
-                  "flex": 1,
-                  "gap": 4,
-                  "padding": 16,
-                },
-                {
-                  "borderLeftColor": "rgba(236,233,250,0.16)",
-                  "borderLeftWidth": 1,
-                },
-              ]
-            }
-          >
-            <Text
-              adjustsFontSizeToFit={true}
-              minimumFontScale={0.6}
-              numberOfLines={1}
-              style={
-                [
-                  {
-                    "fontSize": 26,
-                    "fontWeight": "600",
-                    "letterSpacing": -0.5,
-                    "lineHeight": 30,
-                  },
-                  {
-                    "color": "#d2c2ff",
-                    "fontFamily": "PlusJakartaSans-SemiBold",
-                    "fontWeight": "600",
-                  },
-                  {
-                    "fontVariant": [
-                      "tabular-nums",
-                    ],
-                  },
-                  null,
-                  undefined,
-                ]
-              }
-            >
-              —
-            </Text>
-            <Text
-              style={
-                [
-                  {
-                    "fontSize": 11,
-                    "fontWeight": "400",
-                    "letterSpacing": 0,
-                    "lineHeight": 14,
-                  },
-                  {
-                    "color": "#75798c",
-                    "fontFamily": "PlusJakartaSans",
-                    "fontWeight": "400",
-                  },
-                  null,
-                  null,
-                  undefined,
-                ]
-              }
-            >
-              progression
-            </Text>
-          </View>
-        </View>
-        <View
-          style={
-            {
-              "gap": 8,
-            }
-          }
-        >
           <View
             accessibilityLabel="Ressentis : 4"
             accessible={true}
+            onLayout={[Function]}
             style={
-              [
-                {
-                  "alignItems": "flex-end",
-                  "flexDirection": "row",
-                },
-                {
-                  "gap": 3,
-                  "height": 54,
-                },
-              ]
+              {
+                "height": 92,
+              }
+            }
+          />
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+                "gap": 8,
+              }
             }
           >
             <View
-              collapsable={false}
-              jestAnimatedProps={
-                {
-                  "value": {},
-                }
-              }
-              jestAnimatedStyle={
-                {
-                  "value": {
-                    "transform": [
-                      {
-                        "scaleY": 0,
-                      },
-                    ],
-                  },
-                }
-              }
-              jestInlineStyle={
-                [
-                  {
-                    "backgroundColor": "#8b6cf6",
-                    "borderRadius": 2,
-                    "flex": 1,
-                    "height": "80%",
-                    "width": undefined,
-                  },
-                  {
-                    "transformOrigin": "bottom",
-                  },
-                ]
-              }
               style={
                 [
                   {
+                    "borderRadius": 4,
+                    "height": 8,
+                    "width": 8,
+                  },
+                  {
                     "backgroundColor": "#8b6cf6",
-                    "borderRadius": 2,
-                    "flex": 1,
-                    "height": "80%",
-                    "width": undefined,
-                  },
-                  {
-                    "transformOrigin": "bottom",
-                  },
-                  {
-                    "transform": [
-                      {
-                        "scaleY": 0,
-                      },
-                    ],
                   },
                 ]
               }
             />
-          </View>
-          <Text
-            style={
-              [
-                {
-                  "fontSize": 11,
-                  "fontWeight": "400",
-                  "letterSpacing": 0,
-                  "lineHeight": 14,
-                },
-                {
-                  "color": "#75798c",
-                  "fontFamily": "PlusJakartaSans",
-                  "fontWeight": "400",
-                },
-                null,
-                null,
-                undefined,
-              ]
-            }
-          >
-            Ressenti, de la première à la dernière session
-          </Text>
-        </View>
-        <View
-          style={
-            {
-              "gap": 8,
-            }
-          }
-        >
-          <View
-            style={
-              [
-                {
-                  "alignItems": "baseline",
-                  "borderBottomWidth": 1,
-                  "flexDirection": "row",
-                  "gap": 10,
-                  "justifyContent": "space-between",
-                  "paddingBottom": 6,
-                },
-                {
-                  "borderBottomColor": "rgba(236,233,250,0.16)",
-                },
-              ]
-            }
-          >
             <Text
               style={
                 [
@@ -7945,233 +7708,50 @@ exports[`thème dark Détail 1`] = `
                   null,
                   null,
                   {
-                    "letterSpacing": 0.7,
-                    "textTransform": "uppercase",
+                    "flex": 1,
                   },
                 ]
               }
             >
-              Aujourd'hui
-            </Text>
-            <Text
-              style={
-                [
-                  {
-                    "fontSize": 11,
-                    "fontWeight": "400",
-                    "letterSpacing": 0,
-                    "lineHeight": 14,
-                  },
-                  {
-                    "color": "#75798c",
-                    "fontFamily": "PlusJakartaSans",
-                    "fontWeight": "400",
-                  },
-                  null,
-                  null,
-                  undefined,
-                ]
-              }
-            >
-              1 répétition
+              Première session : Fluide. La courbe se dessine dès la deuxième.
             </Text>
           </View>
           <View
             style={
-              {
-                "alignItems": "center",
-                "flexDirection": "row",
-                "gap": 12,
-                "paddingVertical": 6,
-              }
+              [
+                {
+                  "borderTopWidth": 1,
+                  "flexDirection": "row",
+                  "gap": 12,
+                  "paddingTop": 12,
+                },
+                {
+                  "borderTopColor": "rgba(236,233,250,0.09)",
+                },
+              ]
             }
           >
             <View
-              accessibilityLabel="18:32 — Écouter"
-              accessibilityRole="button"
-              accessibilityState={
-                {
-                  "busy": undefined,
-                  "checked": undefined,
-                  "disabled": true,
-                  "expanded": undefined,
-                  "selected": undefined,
-                }
-              }
-              accessibilityValue={
-                {
-                  "max": undefined,
-                  "min": undefined,
-                  "now": undefined,
-                  "text": undefined,
-                }
-              }
-              accessible={true}
-              collapsable={false}
-              focusable={true}
-              hitSlop={1}
-              jestAnimatedProps={
-                {
-                  "value": {},
-                }
-              }
-              jestAnimatedStyle={
-                {
-                  "value": {
-                    "transform": [
-                      {
-                        "scale": 1,
-                      },
-                    ],
-                  },
-                }
-              }
-              jestInlineStyle={
-                [
-                  [
-                    {
-                      "alignItems": "center",
-                      "borderRadius": 999,
-                      "borderWidth": 1,
-                      "justifyContent": "center",
-                      "overflow": "visible",
-                    },
-                    {
-                      "backgroundColor": "rgba(36,28,77,0.74)",
-                      "borderColor": "rgba(216,204,255,0.1)",
-                      "height": 42,
-                      "opacity": 0.45,
-                      "width": 42,
-                    },
-                    null,
-                    undefined,
-                  ],
-                ]
-              }
-              onBlur={[Function]}
-              onClick={[Function]}
-              onFocus={[Function]}
-              onResponderGrant={[Function]}
-              onResponderMove={[Function]}
-              onResponderRelease={[Function]}
-              onResponderTerminate={[Function]}
-              onResponderTerminationRequest={[Function]}
-              onStartShouldSetResponder={[Function]}
               style={
-                [
-                  {
-                    "alignItems": "center",
-                    "borderRadius": 999,
-                    "borderWidth": 1,
-                    "justifyContent": "center",
-                    "overflow": "visible",
-                  },
-                  {
-                    "backgroundColor": "rgba(36,28,77,0.74)",
-                    "borderColor": "rgba(216,204,255,0.1)",
-                    "height": 42,
-                    "opacity": 0.45,
-                    "width": 42,
-                  },
-                  null,
-                  undefined,
-                  {
-                    "transform": [
-                      {
-                        "scale": 1,
-                      },
-                    ],
-                  },
-                ]
+                {
+                  "flex": 1,
+                  "gap": 1,
+                }
               }
             >
-              <RNSVGSvgView
-                align="xMidYMid"
-                bbHeight={13}
-                bbWidth={13}
-                className="play-fill__svg-icon-phosphor"
-                color="#b2b6ca"
-                fill="currentColor"
-                focusable={false}
-                height={13}
-                meetOrSlice={0}
-                minX={0}
-                minY={0}
-                style={
-                  [
-                    {
-                      "backgroundColor": "transparent",
-                      "borderWidth": 0,
-                    },
-                    [
-                      undefined,
-                      undefined,
-                      {},
-                    ],
-                    {
-                      "flex": 0,
-                      "height": 13,
-                      "width": 13,
-                    },
-                  ]
-                }
-                testID="phosphor-react-native-play-fill"
-                vbHeight={256}
-                vbWidth={256}
-                width={13}
-              >
-                <RNSVGGroup
-                  fill={
-                    {
-                      "type": 2,
-                    }
-                  }
-                  propList={
-                    [
-                      "fill",
-                    ]
-                  }
-                >
-                  <RNSVGGroup
-                    fill={
-                      {
-                        "payload": 4289902282,
-                        "type": 0,
-                      }
-                    }
-                    propList={
-                      [
-                        "fill",
-                      ]
-                    }
-                  >
-                    <RNSVGPath
-                      d="M240 128a15.74 15.74 0 0 1-7.6 13.51L88.32 229.65a16 16 0 0 1-16.2.3A15.86 15.86 0 0 1 64 216.13V39.87a15.86 15.86 0 0 1 8.12-13.82 16 16 0 0 1 16.2.3l144.08 88.14A15.74 15.74 0 0 1 240 128"
-                      fill={
-                        {
-                          "payload": 4278190080,
-                          "type": 0,
-                        }
-                      }
-                    />
-                  </RNSVGGroup>
-                </RNSVGGroup>
-              </RNSVGSvgView>
-            </View>
-            <View>
               <Text
                 style={
                   [
                     {
-                      "fontSize": 14,
+                      "fontSize": 15,
                       "fontWeight": "400",
                       "letterSpacing": 0,
-                      "lineHeight": 20,
+                      "lineHeight": 21,
                     },
                     {
-                      "color": "#e4e7f5",
-                      "fontFamily": "PlusJakartaSans",
-                      "fontWeight": "400",
+                      "color": "#ece9fa",
+                      "fontFamily": "PlusJakartaSans-SemiBold",
+                      "fontWeight": "600",
                     },
                     {
                       "fontVariant": [
@@ -8183,7 +7763,7 @@ exports[`thème dark Détail 1`] = `
                   ]
                 }
               >
-                18:32
+                1
               </Text>
               <Text
                 style={
@@ -8205,77 +7785,314 @@ exports[`thème dark Détail 1`] = `
                   ]
                 }
               >
-                0:27 · modèle v1
+                répétitions
               </Text>
             </View>
             <View
               style={
                 {
+                  "flex": 1,
+                  "gap": 1,
+                }
+              }
+            >
+              <Text
+                style={
+                  [
+                    {
+                      "fontSize": 15,
+                      "fontWeight": "400",
+                      "letterSpacing": 0,
+                      "lineHeight": 21,
+                    },
+                    {
+                      "color": "#ece9fa",
+                      "fontFamily": "PlusJakartaSans-SemiBold",
+                      "fontWeight": "600",
+                    },
+                    {
+                      "fontVariant": [
+                        "tabular-nums",
+                      ],
+                    },
+                    null,
+                    undefined,
+                  ]
+                }
+              >
+                1
+              </Text>
+              <Text
+                style={
+                  [
+                    {
+                      "fontSize": 11,
+                      "fontWeight": "400",
+                      "letterSpacing": 0,
+                      "lineHeight": 14,
+                    },
+                    {
+                      "color": "#75798c",
+                      "fontFamily": "PlusJakartaSans",
+                      "fontWeight": "400",
+                    },
+                    null,
+                    null,
+                    undefined,
+                  ]
+                }
+              >
+                session
+              </Text>
+            </View>
+            <View
+              style={
+                {
+                  "flex": 1,
+                  "gap": 1,
+                }
+              }
+            >
+              <Text
+                style={
+                  [
+                    {
+                      "fontSize": 15,
+                      "fontWeight": "400",
+                      "letterSpacing": 0,
+                      "lineHeight": 21,
+                    },
+                    {
+                      "color": "#ece9fa",
+                      "fontFamily": "PlusJakartaSans-SemiBold",
+                      "fontWeight": "600",
+                    },
+                    {
+                      "fontVariant": [
+                        "tabular-nums",
+                      ],
+                    },
+                    null,
+                    undefined,
+                  ]
+                }
+              >
+                0:27
+              </Text>
+              <Text
+                style={
+                  [
+                    {
+                      "fontSize": 11,
+                      "fontWeight": "400",
+                      "letterSpacing": 0,
+                      "lineHeight": 14,
+                    },
+                    {
+                      "color": "#75798c",
+                      "fontFamily": "PlusJakartaSans",
+                      "fontWeight": "400",
+                    },
+                    null,
+                    null,
+                    undefined,
+                  ]
+                }
+              >
+                de pratique
+              </Text>
+            </View>
+          </View>
+        </View>
+        <View
+          accessibilityLabel="Voir tout"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+        >
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 20,
+                  "borderWidth": 1,
+                  "overflow": "hidden",
+                },
+                {
+                  "backgroundColor": "rgba(36,28,77,0.74)",
+                  "borderColor": "rgba(216,204,255,0.1)",
+                },
+                {
+                  "padding": 16,
+                },
+                {
+                  "gap": 10,
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                {
                   "alignItems": "center",
                   "flexDirection": "row",
-                  "gap": 8,
-                  "marginLeft": "auto",
+                  "gap": 10,
+                  "justifyContent": "space-between",
                 }
               }
             >
               <View
                 style={
                   {
+                    "alignItems": "center",
                     "flexDirection": "row",
-                    "gap": 3,
+                    "gap": 6,
                   }
                 }
               >
-                <View
+                <RNSVGSvgView
+                  align="xMidYMid"
+                  bbHeight={15}
+                  bbWidth={15}
+                  className="headphones-undefined__svg-icon-phosphor"
+                  color="#d2c2ff"
+                  fill="currentColor"
+                  focusable={false}
+                  height={15}
+                  meetOrSlice={0}
+                  minX={0}
+                  minY={0}
                   style={
-                    {
-                      "backgroundColor": "#b59cff",
-                      "borderRadius": 999,
-                      "height": 4,
-                      "width": 4,
-                    }
+                    [
+                      {
+                        "backgroundColor": "transparent",
+                        "borderWidth": 0,
+                      },
+                      [
+                        undefined,
+                        undefined,
+                        {},
+                      ],
+                      {
+                        "flex": 0,
+                        "height": 15,
+                        "width": 15,
+                      },
+                    ]
                   }
-                />
-                <View
+                  testID="phosphor-react-native-headphones-undefined"
+                  vbHeight={256}
+                  vbWidth={256}
+                  width={15}
+                >
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "type": 2,
+                      }
+                    }
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                  >
+                    <RNSVGGroup
+                      fill={
+                        {
+                          "payload": 4292002559,
+                          "type": 0,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                    >
+                      <RNSVGPath
+                        d="M201.89 54.66A103.43 103.43 0 0 0 128.79 24H128A104 104 0 0 0 24 128v56a24 24 0 0 0 24 24h16a24 24 0 0 0 24-24v-40a24 24 0 0 0-24-24H40.36A88 88 0 0 1 128 40h.67a87.71 87.71 0 0 1 87 80H192a24 24 0 0 0-24 24v40a24 24 0 0 0 24 24h16a24 24 0 0 0 24-24v-56a103.4 103.4 0 0 0-30.11-73.34M64 136a8 8 0 0 1 8 8v40a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8v-48Zm152 48a8 8 0 0 1-8 8h-16a8 8 0 0 1-8-8v-40a8 8 0 0 1 8-8h24Z"
+                        fill={
+                          {
+                            "payload": 4278190080,
+                            "type": 0,
+                          }
+                        }
+                      />
+                    </RNSVGGroup>
+                  </RNSVGGroup>
+                </RNSVGSvgView>
+                <Text
                   style={
-                    {
-                      "backgroundColor": "#b59cff",
-                      "borderRadius": 999,
-                      "height": 4,
-                      "width": 4,
-                    }
+                    [
+                      {
+                        "fontSize": 12,
+                        "fontWeight": "400",
+                        "letterSpacing": 0,
+                        "lineHeight": 16,
+                      },
+                      {
+                        "color": "#d2c2ff",
+                        "fontFamily": "PlusJakartaSans-SemiBold",
+                        "fontWeight": "600",
+                      },
+                      null,
+                      null,
+                      undefined,
+                    ]
                   }
-                />
-                <View
+                >
+                  Le modèle
+                </Text>
+                <Text
                   style={
-                    {
-                      "backgroundColor": "#b59cff",
-                      "borderRadius": 999,
-                      "height": 4,
-                      "width": 4,
-                    }
+                    [
+                      {
+                        "fontSize": 12,
+                        "fontWeight": "400",
+                        "letterSpacing": 0,
+                        "lineHeight": 16,
+                      },
+                      {
+                        "color": "#75798c",
+                        "fontFamily": "PlusJakartaSans",
+                        "fontWeight": "400",
+                      },
+                      null,
+                      null,
+                      undefined,
+                    ]
                   }
-                />
-                <View
-                  style={
-                    {
-                      "backgroundColor": "#b59cff",
-                      "borderRadius": 999,
-                      "height": 4,
-                      "width": 4,
-                    }
-                  }
-                />
-                <View
-                  style={
-                    {
-                      "backgroundColor": "#3f424d",
-                      "borderRadius": 999,
-                      "height": 4,
-                      "width": 4,
-                    }
-                  }
-                />
+                >
+                  v1
+                </Text>
               </View>
               <Text
                 style={
@@ -8287,41 +8104,570 @@ exports[`thème dark Détail 1`] = `
                       "lineHeight": 16,
                     },
                     {
-                      "color": "#b2b6ca",
+                      "color": "#9397ab",
                       "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     null,
                     null,
-                    {
-                      "textAlign": "right",
-                      "width": 66,
-                    },
+                    undefined,
                   ]
                 }
               >
-                Fluide
+                Voir tout
               </Text>
             </View>
+            <Text
+              numberOfLines={3}
+              style={
+                [
+                  {
+                    "fontSize": 15,
+                    "fontWeight": "400",
+                    "letterSpacing": 0,
+                    "lineHeight": 21,
+                  },
+                  {
+                    "color": "#e4e7f5",
+                    "fontFamily": "PlusJakartaSans",
+                    "fontWeight": "400",
+                  },
+                  null,
+                  null,
+                  {
+                    "lineHeight": 23,
+                  },
+                ]
+              }
+            >
+              Hello, I am Miguel.
+            </Text>
           </View>
         </View>
         <View
           style={
+            {
+              "gap": 8,
+            }
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "baseline",
+                "flexDirection": "row",
+                "gap": 10,
+                "justifyContent": "space-between",
+                "paddingHorizontal": 4,
+              }
+            }
+          >
+            <Text
+              style={
+                [
+                  {
+                    "fontSize": 13,
+                    "fontWeight": "400",
+                    "letterSpacing": 0,
+                    "lineHeight": 18,
+                  },
+                  {
+                    "color": "#cfd3e5",
+                    "fontFamily": "PlusJakartaSans-Medium",
+                    "fontWeight": "500",
+                  },
+                  null,
+                  null,
+                  undefined,
+                ]
+              }
+            >
+              Aujourd'hui
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontSize": 12,
+                    "fontWeight": "400",
+                    "letterSpacing": 0,
+                    "lineHeight": 16,
+                  },
+                  {
+                    "color": "#75798c",
+                    "fontFamily": "PlusJakartaSans",
+                    "fontWeight": "400",
+                  },
+                  null,
+                  null,
+                  undefined,
+                ]
+              }
+            >
+              1 session
+            </Text>
+          </View>
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 20,
+                  "borderWidth": 1,
+                  "overflow": "hidden",
+                },
+                {
+                  "backgroundColor": "rgba(36,28,77,0.74)",
+                  "borderColor": "rgba(216,204,255,0.1)",
+                },
+                null,
+                undefined,
+              ]
+            }
+          >
+            <View
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "flexDirection": "row",
+                    "gap": 12,
+                    "paddingHorizontal": 12,
+                    "paddingVertical": 10,
+                  },
+                  null,
+                ]
+              }
+            >
+              <View
+                accessibilityLabel="18:32 — Écouter"
+                accessibilityRole="button"
+                accessibilityState={
+                  {
+                    "busy": undefined,
+                    "checked": undefined,
+                    "disabled": true,
+                    "expanded": undefined,
+                    "selected": undefined,
+                  }
+                }
+                accessibilityValue={
+                  {
+                    "max": undefined,
+                    "min": undefined,
+                    "now": undefined,
+                    "text": undefined,
+                  }
+                }
+                accessible={true}
+                collapsable={false}
+                focusable={true}
+                hitSlop={2}
+                jestAnimatedProps={
+                  {
+                    "value": {},
+                  }
+                }
+                jestAnimatedStyle={
+                  {
+                    "value": {
+                      "transform": [
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  }
+                }
+                jestInlineStyle={
+                  [
+                    [
+                      {
+                        "alignItems": "center",
+                        "borderRadius": 999,
+                        "borderWidth": 1,
+                        "justifyContent": "center",
+                        "overflow": "visible",
+                      },
+                      {
+                        "backgroundColor": "rgba(36,28,77,0.74)",
+                        "borderColor": "rgba(216,204,255,0.1)",
+                        "height": 40,
+                        "opacity": 0.45,
+                        "width": 40,
+                      },
+                      null,
+                      undefined,
+                    ],
+                  ]
+                }
+                onBlur={[Function]}
+                onClick={[Function]}
+                onFocus={[Function]}
+                onResponderGrant={[Function]}
+                onResponderMove={[Function]}
+                onResponderRelease={[Function]}
+                onResponderTerminate={[Function]}
+                onResponderTerminationRequest={[Function]}
+                onStartShouldSetResponder={[Function]}
+                style={
+                  [
+                    {
+                      "alignItems": "center",
+                      "borderRadius": 999,
+                      "borderWidth": 1,
+                      "justifyContent": "center",
+                      "overflow": "visible",
+                    },
+                    {
+                      "backgroundColor": "rgba(36,28,77,0.74)",
+                      "borderColor": "rgba(216,204,255,0.1)",
+                      "height": 40,
+                      "opacity": 0.45,
+                      "width": 40,
+                    },
+                    null,
+                    undefined,
+                    {
+                      "transform": [
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <RNSVGSvgView
+                  align="xMidYMid"
+                  bbHeight={13}
+                  bbWidth={13}
+                  className="play-fill__svg-icon-phosphor"
+                  color="#e6ddff"
+                  fill="currentColor"
+                  focusable={false}
+                  height={13}
+                  meetOrSlice={0}
+                  minX={0}
+                  minY={0}
+                  style={
+                    [
+                      {
+                        "backgroundColor": "transparent",
+                        "borderWidth": 0,
+                      },
+                      [
+                        undefined,
+                        undefined,
+                        {},
+                      ],
+                      {
+                        "flex": 0,
+                        "height": 13,
+                        "width": 13,
+                      },
+                    ]
+                  }
+                  testID="phosphor-react-native-play-fill"
+                  vbHeight={256}
+                  vbWidth={256}
+                  width={13}
+                >
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "type": 2,
+                      }
+                    }
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                  >
+                    <RNSVGGroup
+                      fill={
+                        {
+                          "payload": 4293320191,
+                          "type": 0,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                    >
+                      <RNSVGPath
+                        d="M240 128a15.74 15.74 0 0 1-7.6 13.51L88.32 229.65a16 16 0 0 1-16.2.3A15.86 15.86 0 0 1 64 216.13V39.87a15.86 15.86 0 0 1 8.12-13.82 16 16 0 0 1 16.2.3l144.08 88.14A15.74 15.74 0 0 1 240 128"
+                        fill={
+                          {
+                            "payload": 4278190080,
+                            "type": 0,
+                          }
+                        }
+                      />
+                    </RNSVGGroup>
+                  </RNSVGGroup>
+                </RNSVGSvgView>
+              </View>
+              <View
+                style={
+                  {
+                    "flex": 1,
+                    "gap": 1,
+                  }
+                }
+              >
+                <Text
+                  style={
+                    [
+                      {
+                        "fontSize": 15,
+                        "fontWeight": "400",
+                        "letterSpacing": 0,
+                        "lineHeight": 21,
+                      },
+                      {
+                        "color": "#ece9fa",
+                        "fontFamily": "PlusJakartaSans",
+                        "fontWeight": "400",
+                      },
+                      {
+                        "fontVariant": [
+                          "tabular-nums",
+                        ],
+                      },
+                      null,
+                      undefined,
+                    ]
+                  }
+                >
+                  18:32
+                </Text>
+                <Text
+                  style={
+                    [
+                      {
+                        "fontSize": 12,
+                        "fontWeight": "400",
+                        "letterSpacing": 0,
+                        "lineHeight": 16,
+                      },
+                      {
+                        "color": "#9397ab",
+                        "fontFamily": "PlusJakartaSans",
+                        "fontWeight": "400",
+                      },
+                      null,
+                      null,
+                      undefined,
+                    ]
+                  }
+                >
+                  0:27 · modèle v1
+                </Text>
+              </View>
+              <View
+                style={
+                  {
+                    "alignItems": "center",
+                    "flexDirection": "row",
+                    "gap": 7,
+                  }
+                }
+              >
+                <View
+                  style={
+                    [
+                      {
+                        "borderRadius": 4,
+                        "height": 8,
+                        "width": 8,
+                      },
+                      {
+                        "backgroundColor": "#8b6cf6",
+                      },
+                    ]
+                  }
+                />
+                <Text
+                  style={
+                    [
+                      {
+                        "fontSize": 13,
+                        "fontWeight": "400",
+                        "letterSpacing": 0,
+                        "lineHeight": 18,
+                      },
+                      {
+                        "color": "#cfd3e5",
+                        "fontFamily": "PlusJakartaSans",
+                        "fontWeight": "400",
+                      },
+                      null,
+                      null,
+                      undefined,
+                    ]
+                  }
+                >
+                  Fluide
+                </Text>
+              </View>
+            </View>
+          </View>
+        </View>
+      </View>
+    </RCTScrollView>
+    <View
+      onLayout={[Function]}
+      pointerEvents="box-none"
+      style={
+        [
+          [
+            {
+              "bottom": 0,
+              "gap": 6,
+              "left": 0,
+              "paddingHorizontal": 20,
+              "position": "absolute",
+              "right": 0,
+            },
+            {
+              "paddingBottom": 42,
+            },
+          ],
+          {
+            "marginTop": -36,
+          },
+        ]
+      }
+    >
+      <View
+        style={
+          {
+            "bottom": 0,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          }
+        }
+      >
+        <View
+          collapsable={false}
+          jestAnimatedProps={
+            {
+              "value": {
+                "intensity": 40,
+              },
+            }
+          }
+          jestAnimatedStyle={
+            {
+              "value": {},
+            }
+          }
+          jestInlineStyle={
+            {
+              "bottom": 0,
+              "left": 0,
+              "position": "absolute",
+              "right": 0,
+              "top": 0,
+            }
+          }
+          style={
             [
               {
-                "borderTopWidth": 1,
-                "gap": 6,
-                "marginHorizontal": -20,
-                "marginTop": "auto",
-                "paddingHorizontal": 20,
-                "paddingTop": 12,
+                "backgroundColor": "transparent",
+              },
+              [
+                {
+                  "bottom": 0,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                },
+              ],
+            ]
+          }
+        >
+          <ViewManagerAdapter_ExpoBlur
+            blurMethod="none"
+            blurReductionFactor={4}
+            intensity={40}
+            style={
+              {
+                "bottom": 0,
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
+              }
+            }
+            tint="dark"
+          />
+        </View>
+        <View
+          collapsable={false}
+          jestAnimatedProps={
+            {
+              "value": {},
+            }
+          }
+          jestAnimatedStyle={
+            {
+              "value": {
+                "opacity": 0.9,
+              },
+            }
+          }
+          jestInlineStyle={
+            [
+              {
+                "bottom": 0,
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               },
               {
-                "backgroundColor": "#151030e6",
-                "borderTopColor": "rgba(236,233,250,0.16)",
-                "paddingBottom": 46,
+                "backgroundColor": "#151030",
               },
             ]
+          }
+          style={
+            [
+              {
+                "bottom": 0,
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
+              },
+              {
+                "backgroundColor": "#151030",
+              },
+              {
+                "opacity": 0.9,
+              },
+            ]
+          }
+        />
+      </View>
+      <View
+        style={
+          {
+            "paddingTop": 36,
+          }
+        }
+      >
+        <View
+          style={
+            {
+              "gap": 2,
+            }
           }
         >
           <View
@@ -8587,7 +8933,7 @@ exports[`thème dark Détail 1`] = `
             style={
               {
                 "flexDirection": "row",
-                "gap": 18,
+                "gap": 14,
                 "justifyContent": "center",
               }
             }
@@ -8628,20 +8974,21 @@ exports[`thème dark Détail 1`] = `
                 {
                   "alignItems": "center",
                   "flexDirection": "row",
-                  "gap": 7,
-                  "padding": 10,
+                  "gap": 6,
+                  "paddingHorizontal": 8,
+                  "paddingVertical": 8,
                 }
               }
             >
               <RNSVGSvgView
                 align="xMidYMid"
-                bbHeight={15}
-                bbWidth={15}
+                bbHeight={14}
+                bbWidth={14}
                 className="archive-undefined__svg-icon-phosphor"
                 color="#9397ab"
                 fill="currentColor"
                 focusable={false}
-                height={15}
+                height={14}
                 meetOrSlice={0}
                 minX={0}
                 minY={0}
@@ -8658,15 +9005,15 @@ exports[`thème dark Détail 1`] = `
                     ],
                     {
                       "flex": 0,
-                      "height": 15,
-                      "width": 15,
+                      "height": 14,
+                      "width": 14,
                     },
                   ]
                 }
                 testID="phosphor-react-native-archive-undefined"
                 vbHeight={256}
                 vbWidth={256}
-                width={15}
+                width={14}
               >
                 <RNSVGGroup
                   fill={
@@ -8709,10 +9056,10 @@ exports[`thème dark Détail 1`] = `
                 style={
                   [
                     {
-                      "fontSize": 13,
+                      "fontSize": 12,
                       "fontWeight": "400",
                       "letterSpacing": 0,
-                      "lineHeight": 18,
+                      "lineHeight": 16,
                     },
                     {
                       "color": "#9397ab",
@@ -8764,20 +9111,21 @@ exports[`thème dark Détail 1`] = `
                 {
                   "alignItems": "center",
                   "flexDirection": "row",
-                  "gap": 7,
-                  "padding": 10,
+                  "gap": 6,
+                  "paddingHorizontal": 8,
+                  "paddingVertical": 8,
                 }
               }
             >
               <RNSVGSvgView
                 align="xMidYMid"
-                bbHeight={15}
-                bbWidth={15}
+                bbHeight={14}
+                bbWidth={14}
                 className="trash-undefined__svg-icon-phosphor"
                 color="#9397ab"
                 fill="currentColor"
                 focusable={false}
-                height={15}
+                height={14}
                 meetOrSlice={0}
                 minX={0}
                 minY={0}
@@ -8794,15 +9142,15 @@ exports[`thème dark Détail 1`] = `
                     ],
                     {
                       "flex": 0,
-                      "height": 15,
-                      "width": 15,
+                      "height": 14,
+                      "width": 14,
                     },
                   ]
                 }
                 testID="phosphor-react-native-trash-undefined"
                 vbHeight={256}
                 vbWidth={256}
-                width={15}
+                width={14}
               >
                 <RNSVGGroup
                   fill={
@@ -8845,10 +9193,10 @@ exports[`thème dark Détail 1`] = `
                 style={
                   [
                     {
-                      "fontSize": 13,
+                      "fontSize": 12,
                       "fontWeight": "400",
                       "letterSpacing": 0,
-                      "lineHeight": 18,
+                      "lineHeight": 16,
                     },
                     {
                       "color": "#9397ab",
@@ -8867,7 +9215,7 @@ exports[`thème dark Détail 1`] = `
           </View>
         </View>
       </View>
-    </RCTScrollView>
+    </View>
   </View>
 </RNCSafeAreaProvider>
 `;
@@ -29388,13 +29736,11 @@ exports[`thème light Détail 1`] = `
       contentContainerStyle={
         [
           {
-            "gap": 18,
+            "gap": 16,
             "paddingBottom": 60,
             "paddingHorizontal": 20,
           },
-          {
-            "paddingBottom": 0,
-          },
+          undefined,
         ]
       }
       jestAnimatedProps={
@@ -29737,7 +30083,7 @@ exports[`thème light Détail 1`] = `
               <View
                 style={
                   {
-                    "gap": 5,
+                    "gap": 4,
                   }
                 }
               >
@@ -29786,6 +30132,28 @@ exports[`thème light Détail 1`] = `
                 >
                   Pitch investisseurs — 30 s
                 </Text>
+                <Text
+                  style={
+                    [
+                      {
+                        "fontSize": 12,
+                        "fontWeight": "400",
+                        "letterSpacing": 0,
+                        "lineHeight": 16,
+                      },
+                      {
+                        "color": "#6b6f82",
+                        "fontFamily": "PlusJakartaSans",
+                        "fontWeight": "400",
+                      },
+                      null,
+                      null,
+                      undefined,
+                    ]
+                  }
+                >
+                  Anglais · Américain · 0:05
+                </Text>
               </View>
             </View>
           </View>
@@ -29802,68 +30170,38 @@ exports[`thème light Détail 1`] = `
                 "backgroundColor": "rgba(255,255,255,0.78)",
                 "borderColor": "rgba(124,92,240,0.1)",
               },
-              null,
               {
-                "flexDirection": "row",
-                "minHeight": 72,
+                "padding": 16,
+              },
+              {
+                "gap": 12,
               },
             ]
           }
         >
           <View
             style={
-              [
-                {
-                  "flex": 1,
-                  "gap": 4,
-                  "padding": 16,
-                },
-                null,
-              ]
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+                "gap": 10,
+                "justifyContent": "space-between",
+              }
             }
           >
             <Text
-              adjustsFontSizeToFit={true}
-              minimumFontScale={0.6}
-              numberOfLines={1}
               style={
                 [
                   {
-                    "fontSize": 26,
-                    "fontWeight": "600",
-                    "letterSpacing": -0.5,
-                    "lineHeight": 30,
+                    "fontSize": 15,
+                    "fontWeight": "400",
+                    "letterSpacing": 0,
+                    "lineHeight": 21,
                   },
                   {
                     "color": "#1e1547",
-                    "fontFamily": "PlusJakartaSans-SemiBold",
-                    "fontWeight": "600",
-                  },
-                  {
-                    "fontVariant": [
-                      "tabular-nums",
-                    ],
-                  },
-                  null,
-                  undefined,
-                ]
-              }
-            >
-              1
-            </Text>
-            <Text
-              style={
-                [
-                  {
-                    "fontSize": 11,
-                    "fontWeight": "400",
-                    "letterSpacing": 0,
-                    "lineHeight": 14,
-                  },
-                  {
-                    "color": "#8a8ea1",
-                    "fontFamily": "PlusJakartaSans",
-                    "fontWeight": "400",
+                    "fontFamily": "PlusJakartaSans-Medium",
+                    "fontWeight": "500",
                   },
                   null,
                   null,
@@ -29871,269 +30209,42 @@ exports[`thème light Détail 1`] = `
                 ]
               }
             >
-              répétitions
+              Ton ressenti
             </Text>
           </View>
-          <View
-            style={
-              [
-                {
-                  "flex": 1,
-                  "gap": 4,
-                  "padding": 16,
-                },
-                {
-                  "borderLeftColor": "rgba(30,21,71,0.12)",
-                  "borderLeftWidth": 1,
-                },
-              ]
-            }
-          >
-            <Text
-              adjustsFontSizeToFit={true}
-              minimumFontScale={0.6}
-              numberOfLines={1}
-              style={
-                [
-                  {
-                    "fontSize": 26,
-                    "fontWeight": "600",
-                    "letterSpacing": -0.5,
-                    "lineHeight": 30,
-                  },
-                  {
-                    "color": "#1e1547",
-                    "fontFamily": "PlusJakartaSans-SemiBold",
-                    "fontWeight": "600",
-                  },
-                  {
-                    "fontVariant": [
-                      "tabular-nums",
-                    ],
-                  },
-                  null,
-                  undefined,
-                ]
-              }
-            >
-              Fluide
-            </Text>
-            <Text
-              style={
-                [
-                  {
-                    "fontSize": 11,
-                    "fontWeight": "400",
-                    "letterSpacing": 0,
-                    "lineHeight": 14,
-                  },
-                  {
-                    "color": "#8a8ea1",
-                    "fontFamily": "PlusJakartaSans",
-                    "fontWeight": "400",
-                  },
-                  null,
-                  null,
-                  undefined,
-                ]
-              }
-            >
-              ressenti actuel
-            </Text>
-          </View>
-          <View
-            style={
-              [
-                {
-                  "flex": 1,
-                  "gap": 4,
-                  "padding": 16,
-                },
-                {
-                  "borderLeftColor": "rgba(30,21,71,0.12)",
-                  "borderLeftWidth": 1,
-                },
-              ]
-            }
-          >
-            <Text
-              adjustsFontSizeToFit={true}
-              minimumFontScale={0.6}
-              numberOfLines={1}
-              style={
-                [
-                  {
-                    "fontSize": 26,
-                    "fontWeight": "600",
-                    "letterSpacing": -0.5,
-                    "lineHeight": 30,
-                  },
-                  {
-                    "color": "#5f44c4",
-                    "fontFamily": "PlusJakartaSans-SemiBold",
-                    "fontWeight": "600",
-                  },
-                  {
-                    "fontVariant": [
-                      "tabular-nums",
-                    ],
-                  },
-                  null,
-                  undefined,
-                ]
-              }
-            >
-              —
-            </Text>
-            <Text
-              style={
-                [
-                  {
-                    "fontSize": 11,
-                    "fontWeight": "400",
-                    "letterSpacing": 0,
-                    "lineHeight": 14,
-                  },
-                  {
-                    "color": "#8a8ea1",
-                    "fontFamily": "PlusJakartaSans",
-                    "fontWeight": "400",
-                  },
-                  null,
-                  null,
-                  undefined,
-                ]
-              }
-            >
-              progression
-            </Text>
-          </View>
-        </View>
-        <View
-          style={
-            {
-              "gap": 8,
-            }
-          }
-        >
           <View
             accessibilityLabel="Ressentis : 4"
             accessible={true}
+            onLayout={[Function]}
             style={
-              [
-                {
-                  "alignItems": "flex-end",
-                  "flexDirection": "row",
-                },
-                {
-                  "gap": 3,
-                  "height": 54,
-                },
-              ]
+              {
+                "height": 92,
+              }
+            }
+          />
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+                "gap": 8,
+              }
             }
           >
             <View
-              collapsable={false}
-              jestAnimatedProps={
-                {
-                  "value": {},
-                }
-              }
-              jestAnimatedStyle={
-                {
-                  "value": {
-                    "transform": [
-                      {
-                        "scaleY": 0,
-                      },
-                    ],
-                  },
-                }
-              }
-              jestInlineStyle={
-                [
-                  {
-                    "backgroundColor": "#8b6cf6",
-                    "borderRadius": 2,
-                    "flex": 1,
-                    "height": "80%",
-                    "width": undefined,
-                  },
-                  {
-                    "transformOrigin": "bottom",
-                  },
-                ]
-              }
               style={
                 [
                   {
+                    "borderRadius": 4,
+                    "height": 8,
+                    "width": 8,
+                  },
+                  {
                     "backgroundColor": "#8b6cf6",
-                    "borderRadius": 2,
-                    "flex": 1,
-                    "height": "80%",
-                    "width": undefined,
-                  },
-                  {
-                    "transformOrigin": "bottom",
-                  },
-                  {
-                    "transform": [
-                      {
-                        "scaleY": 0,
-                      },
-                    ],
                   },
                 ]
               }
             />
-          </View>
-          <Text
-            style={
-              [
-                {
-                  "fontSize": 11,
-                  "fontWeight": "400",
-                  "letterSpacing": 0,
-                  "lineHeight": 14,
-                },
-                {
-                  "color": "#8a8ea1",
-                  "fontFamily": "PlusJakartaSans",
-                  "fontWeight": "400",
-                },
-                null,
-                null,
-                undefined,
-              ]
-            }
-          >
-            Ressenti, de la première à la dernière session
-          </Text>
-        </View>
-        <View
-          style={
-            {
-              "gap": 8,
-            }
-          }
-        >
-          <View
-            style={
-              [
-                {
-                  "alignItems": "baseline",
-                  "borderBottomWidth": 1,
-                  "flexDirection": "row",
-                  "gap": 10,
-                  "justifyContent": "space-between",
-                  "paddingBottom": 6,
-                },
-                {
-                  "borderBottomColor": "rgba(30,21,71,0.12)",
-                },
-              ]
-            }
-          >
             <Text
               style={
                 [
@@ -30151,233 +30262,50 @@ exports[`thème light Détail 1`] = `
                   null,
                   null,
                   {
-                    "letterSpacing": 0.7,
-                    "textTransform": "uppercase",
+                    "flex": 1,
                   },
                 ]
               }
             >
-              Aujourd'hui
-            </Text>
-            <Text
-              style={
-                [
-                  {
-                    "fontSize": 11,
-                    "fontWeight": "400",
-                    "letterSpacing": 0,
-                    "lineHeight": 14,
-                  },
-                  {
-                    "color": "#8a8ea1",
-                    "fontFamily": "PlusJakartaSans",
-                    "fontWeight": "400",
-                  },
-                  null,
-                  null,
-                  undefined,
-                ]
-              }
-            >
-              1 répétition
+              Première session : Fluide. La courbe se dessine dès la deuxième.
             </Text>
           </View>
           <View
             style={
-              {
-                "alignItems": "center",
-                "flexDirection": "row",
-                "gap": 12,
-                "paddingVertical": 6,
-              }
+              [
+                {
+                  "borderTopWidth": 1,
+                  "flexDirection": "row",
+                  "gap": 12,
+                  "paddingTop": 12,
+                },
+                {
+                  "borderTopColor": "rgba(30,21,71,0.09)",
+                },
+              ]
             }
           >
             <View
-              accessibilityLabel="18:32 — Écouter"
-              accessibilityRole="button"
-              accessibilityState={
-                {
-                  "busy": undefined,
-                  "checked": undefined,
-                  "disabled": true,
-                  "expanded": undefined,
-                  "selected": undefined,
-                }
-              }
-              accessibilityValue={
-                {
-                  "max": undefined,
-                  "min": undefined,
-                  "now": undefined,
-                  "text": undefined,
-                }
-              }
-              accessible={true}
-              collapsable={false}
-              focusable={true}
-              hitSlop={1}
-              jestAnimatedProps={
-                {
-                  "value": {},
-                }
-              }
-              jestAnimatedStyle={
-                {
-                  "value": {
-                    "transform": [
-                      {
-                        "scale": 1,
-                      },
-                    ],
-                  },
-                }
-              }
-              jestInlineStyle={
-                [
-                  [
-                    {
-                      "alignItems": "center",
-                      "borderRadius": 999,
-                      "borderWidth": 1,
-                      "justifyContent": "center",
-                      "overflow": "visible",
-                    },
-                    {
-                      "backgroundColor": "rgba(255,255,255,0.78)",
-                      "borderColor": "rgba(124,92,240,0.1)",
-                      "height": 42,
-                      "opacity": 0.45,
-                      "width": 42,
-                    },
-                    null,
-                    undefined,
-                  ],
-                ]
-              }
-              onBlur={[Function]}
-              onClick={[Function]}
-              onFocus={[Function]}
-              onResponderGrant={[Function]}
-              onResponderMove={[Function]}
-              onResponderRelease={[Function]}
-              onResponderTerminate={[Function]}
-              onResponderTerminationRequest={[Function]}
-              onStartShouldSetResponder={[Function]}
               style={
-                [
-                  {
-                    "alignItems": "center",
-                    "borderRadius": 999,
-                    "borderWidth": 1,
-                    "justifyContent": "center",
-                    "overflow": "visible",
-                  },
-                  {
-                    "backgroundColor": "rgba(255,255,255,0.78)",
-                    "borderColor": "rgba(124,92,240,0.1)",
-                    "height": 42,
-                    "opacity": 0.45,
-                    "width": 42,
-                  },
-                  null,
-                  undefined,
-                  {
-                    "transform": [
-                      {
-                        "scale": 1,
-                      },
-                    ],
-                  },
-                ]
+                {
+                  "flex": 1,
+                  "gap": 1,
+                }
               }
             >
-              <RNSVGSvgView
-                align="xMidYMid"
-                bbHeight={13}
-                bbWidth={13}
-                className="play-fill__svg-icon-phosphor"
-                color="#595d6c"
-                fill="currentColor"
-                focusable={false}
-                height={13}
-                meetOrSlice={0}
-                minX={0}
-                minY={0}
-                style={
-                  [
-                    {
-                      "backgroundColor": "transparent",
-                      "borderWidth": 0,
-                    },
-                    [
-                      undefined,
-                      undefined,
-                      {},
-                    ],
-                    {
-                      "flex": 0,
-                      "height": 13,
-                      "width": 13,
-                    },
-                  ]
-                }
-                testID="phosphor-react-native-play-fill"
-                vbHeight={256}
-                vbWidth={256}
-                width={13}
-              >
-                <RNSVGGroup
-                  fill={
-                    {
-                      "type": 2,
-                    }
-                  }
-                  propList={
-                    [
-                      "fill",
-                    ]
-                  }
-                >
-                  <RNSVGGroup
-                    fill={
-                      {
-                        "payload": 4284046700,
-                        "type": 0,
-                      }
-                    }
-                    propList={
-                      [
-                        "fill",
-                      ]
-                    }
-                  >
-                    <RNSVGPath
-                      d="M240 128a15.74 15.74 0 0 1-7.6 13.51L88.32 229.65a16 16 0 0 1-16.2.3A15.86 15.86 0 0 1 64 216.13V39.87a15.86 15.86 0 0 1 8.12-13.82 16 16 0 0 1 16.2.3l144.08 88.14A15.74 15.74 0 0 1 240 128"
-                      fill={
-                        {
-                          "payload": 4278190080,
-                          "type": 0,
-                        }
-                      }
-                    />
-                  </RNSVGGroup>
-                </RNSVGGroup>
-              </RNSVGSvgView>
-            </View>
-            <View>
               <Text
                 style={
                   [
                     {
-                      "fontSize": 14,
+                      "fontSize": 15,
                       "fontWeight": "400",
                       "letterSpacing": 0,
-                      "lineHeight": 20,
+                      "lineHeight": 21,
                     },
                     {
-                      "color": "#3f424d",
-                      "fontFamily": "PlusJakartaSans",
-                      "fontWeight": "400",
+                      "color": "#1e1547",
+                      "fontFamily": "PlusJakartaSans-SemiBold",
+                      "fontWeight": "600",
                     },
                     {
                       "fontVariant": [
@@ -30389,7 +30317,7 @@ exports[`thème light Détail 1`] = `
                   ]
                 }
               >
-                18:32
+                1
               </Text>
               <Text
                 style={
@@ -30411,77 +30339,314 @@ exports[`thème light Détail 1`] = `
                   ]
                 }
               >
-                0:27 · modèle v1
+                répétitions
               </Text>
             </View>
             <View
               style={
                 {
+                  "flex": 1,
+                  "gap": 1,
+                }
+              }
+            >
+              <Text
+                style={
+                  [
+                    {
+                      "fontSize": 15,
+                      "fontWeight": "400",
+                      "letterSpacing": 0,
+                      "lineHeight": 21,
+                    },
+                    {
+                      "color": "#1e1547",
+                      "fontFamily": "PlusJakartaSans-SemiBold",
+                      "fontWeight": "600",
+                    },
+                    {
+                      "fontVariant": [
+                        "tabular-nums",
+                      ],
+                    },
+                    null,
+                    undefined,
+                  ]
+                }
+              >
+                1
+              </Text>
+              <Text
+                style={
+                  [
+                    {
+                      "fontSize": 11,
+                      "fontWeight": "400",
+                      "letterSpacing": 0,
+                      "lineHeight": 14,
+                    },
+                    {
+                      "color": "#8a8ea1",
+                      "fontFamily": "PlusJakartaSans",
+                      "fontWeight": "400",
+                    },
+                    null,
+                    null,
+                    undefined,
+                  ]
+                }
+              >
+                session
+              </Text>
+            </View>
+            <View
+              style={
+                {
+                  "flex": 1,
+                  "gap": 1,
+                }
+              }
+            >
+              <Text
+                style={
+                  [
+                    {
+                      "fontSize": 15,
+                      "fontWeight": "400",
+                      "letterSpacing": 0,
+                      "lineHeight": 21,
+                    },
+                    {
+                      "color": "#1e1547",
+                      "fontFamily": "PlusJakartaSans-SemiBold",
+                      "fontWeight": "600",
+                    },
+                    {
+                      "fontVariant": [
+                        "tabular-nums",
+                      ],
+                    },
+                    null,
+                    undefined,
+                  ]
+                }
+              >
+                0:27
+              </Text>
+              <Text
+                style={
+                  [
+                    {
+                      "fontSize": 11,
+                      "fontWeight": "400",
+                      "letterSpacing": 0,
+                      "lineHeight": 14,
+                    },
+                    {
+                      "color": "#8a8ea1",
+                      "fontFamily": "PlusJakartaSans",
+                      "fontWeight": "400",
+                    },
+                    null,
+                    null,
+                    undefined,
+                  ]
+                }
+              >
+                de pratique
+              </Text>
+            </View>
+          </View>
+        </View>
+        <View
+          accessibilityLabel="Voir tout"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+        >
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 20,
+                  "borderWidth": 1,
+                  "overflow": "hidden",
+                },
+                {
+                  "backgroundColor": "rgba(255,255,255,0.78)",
+                  "borderColor": "rgba(124,92,240,0.1)",
+                },
+                {
+                  "padding": 16,
+                },
+                {
+                  "gap": 10,
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                {
                   "alignItems": "center",
                   "flexDirection": "row",
-                  "gap": 8,
-                  "marginLeft": "auto",
+                  "gap": 10,
+                  "justifyContent": "space-between",
                 }
               }
             >
               <View
                 style={
                   {
+                    "alignItems": "center",
                     "flexDirection": "row",
-                    "gap": 3,
+                    "gap": 6,
                   }
                 }
               >
-                <View
+                <RNSVGSvgView
+                  align="xMidYMid"
+                  bbHeight={15}
+                  bbWidth={15}
+                  className="headphones-undefined__svg-icon-phosphor"
+                  color="#5f44c4"
+                  fill="currentColor"
+                  focusable={false}
+                  height={15}
+                  meetOrSlice={0}
+                  minX={0}
+                  minY={0}
                   style={
-                    {
-                      "backgroundColor": "#6f52d8",
-                      "borderRadius": 999,
-                      "height": 4,
-                      "width": 4,
-                    }
+                    [
+                      {
+                        "backgroundColor": "transparent",
+                        "borderWidth": 0,
+                      },
+                      [
+                        undefined,
+                        undefined,
+                        {},
+                      ],
+                      {
+                        "flex": 0,
+                        "height": 15,
+                        "width": 15,
+                      },
+                    ]
                   }
-                />
-                <View
+                  testID="phosphor-react-native-headphones-undefined"
+                  vbHeight={256}
+                  vbWidth={256}
+                  width={15}
+                >
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "type": 2,
+                      }
+                    }
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                  >
+                    <RNSVGGroup
+                      fill={
+                        {
+                          "payload": 4284433604,
+                          "type": 0,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                    >
+                      <RNSVGPath
+                        d="M201.89 54.66A103.43 103.43 0 0 0 128.79 24H128A104 104 0 0 0 24 128v56a24 24 0 0 0 24 24h16a24 24 0 0 0 24-24v-40a24 24 0 0 0-24-24H40.36A88 88 0 0 1 128 40h.67a87.71 87.71 0 0 1 87 80H192a24 24 0 0 0-24 24v40a24 24 0 0 0 24 24h16a24 24 0 0 0 24-24v-56a103.4 103.4 0 0 0-30.11-73.34M64 136a8 8 0 0 1 8 8v40a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8v-48Zm152 48a8 8 0 0 1-8 8h-16a8 8 0 0 1-8-8v-40a8 8 0 0 1 8-8h24Z"
+                        fill={
+                          {
+                            "payload": 4278190080,
+                            "type": 0,
+                          }
+                        }
+                      />
+                    </RNSVGGroup>
+                  </RNSVGGroup>
+                </RNSVGSvgView>
+                <Text
                   style={
-                    {
-                      "backgroundColor": "#6f52d8",
-                      "borderRadius": 999,
-                      "height": 4,
-                      "width": 4,
-                    }
+                    [
+                      {
+                        "fontSize": 12,
+                        "fontWeight": "400",
+                        "letterSpacing": 0,
+                        "lineHeight": 16,
+                      },
+                      {
+                        "color": "#5f44c4",
+                        "fontFamily": "PlusJakartaSans-SemiBold",
+                        "fontWeight": "600",
+                      },
+                      null,
+                      null,
+                      undefined,
+                    ]
                   }
-                />
-                <View
+                >
+                  Le modèle
+                </Text>
+                <Text
                   style={
-                    {
-                      "backgroundColor": "#6f52d8",
-                      "borderRadius": 999,
-                      "height": 4,
-                      "width": 4,
-                    }
+                    [
+                      {
+                        "fontSize": 12,
+                        "fontWeight": "400",
+                        "letterSpacing": 0,
+                        "lineHeight": 16,
+                      },
+                      {
+                        "color": "#8a8ea1",
+                        "fontFamily": "PlusJakartaSans",
+                        "fontWeight": "400",
+                      },
+                      null,
+                      null,
+                      undefined,
+                    ]
                   }
-                />
-                <View
-                  style={
-                    {
-                      "backgroundColor": "#6f52d8",
-                      "borderRadius": 999,
-                      "height": 4,
-                      "width": 4,
-                    }
-                  }
-                />
-                <View
-                  style={
-                    {
-                      "backgroundColor": "#d5d8e6",
-                      "borderRadius": 999,
-                      "height": 4,
-                      "width": 4,
-                    }
-                  }
-                />
+                >
+                  v1
+                </Text>
               </View>
               <Text
                 style={
@@ -30493,41 +30658,570 @@ exports[`thème light Détail 1`] = `
                       "lineHeight": 16,
                     },
                     {
-                      "color": "#595d6c",
+                      "color": "#6b6f82",
                       "fontFamily": "PlusJakartaSans",
                       "fontWeight": "400",
                     },
                     null,
                     null,
-                    {
-                      "textAlign": "right",
-                      "width": 66,
-                    },
+                    undefined,
                   ]
                 }
               >
-                Fluide
+                Voir tout
               </Text>
             </View>
+            <Text
+              numberOfLines={3}
+              style={
+                [
+                  {
+                    "fontSize": 15,
+                    "fontWeight": "400",
+                    "letterSpacing": 0,
+                    "lineHeight": 21,
+                  },
+                  {
+                    "color": "#3f424d",
+                    "fontFamily": "PlusJakartaSans",
+                    "fontWeight": "400",
+                  },
+                  null,
+                  null,
+                  {
+                    "lineHeight": 23,
+                  },
+                ]
+              }
+            >
+              Hello, I am Miguel.
+            </Text>
           </View>
         </View>
         <View
           style={
+            {
+              "gap": 8,
+            }
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "baseline",
+                "flexDirection": "row",
+                "gap": 10,
+                "justifyContent": "space-between",
+                "paddingHorizontal": 4,
+              }
+            }
+          >
+            <Text
+              style={
+                [
+                  {
+                    "fontSize": 13,
+                    "fontWeight": "400",
+                    "letterSpacing": 0,
+                    "lineHeight": 18,
+                  },
+                  {
+                    "color": "#4a4d5a",
+                    "fontFamily": "PlusJakartaSans-Medium",
+                    "fontWeight": "500",
+                  },
+                  null,
+                  null,
+                  undefined,
+                ]
+              }
+            >
+              Aujourd'hui
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontSize": 12,
+                    "fontWeight": "400",
+                    "letterSpacing": 0,
+                    "lineHeight": 16,
+                  },
+                  {
+                    "color": "#8a8ea1",
+                    "fontFamily": "PlusJakartaSans",
+                    "fontWeight": "400",
+                  },
+                  null,
+                  null,
+                  undefined,
+                ]
+              }
+            >
+              1 session
+            </Text>
+          </View>
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 20,
+                  "borderWidth": 1,
+                  "overflow": "hidden",
+                },
+                {
+                  "backgroundColor": "rgba(255,255,255,0.78)",
+                  "borderColor": "rgba(124,92,240,0.1)",
+                },
+                null,
+                undefined,
+              ]
+            }
+          >
+            <View
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "flexDirection": "row",
+                    "gap": 12,
+                    "paddingHorizontal": 12,
+                    "paddingVertical": 10,
+                  },
+                  null,
+                ]
+              }
+            >
+              <View
+                accessibilityLabel="18:32 — Écouter"
+                accessibilityRole="button"
+                accessibilityState={
+                  {
+                    "busy": undefined,
+                    "checked": undefined,
+                    "disabled": true,
+                    "expanded": undefined,
+                    "selected": undefined,
+                  }
+                }
+                accessibilityValue={
+                  {
+                    "max": undefined,
+                    "min": undefined,
+                    "now": undefined,
+                    "text": undefined,
+                  }
+                }
+                accessible={true}
+                collapsable={false}
+                focusable={true}
+                hitSlop={2}
+                jestAnimatedProps={
+                  {
+                    "value": {},
+                  }
+                }
+                jestAnimatedStyle={
+                  {
+                    "value": {
+                      "transform": [
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  }
+                }
+                jestInlineStyle={
+                  [
+                    [
+                      {
+                        "alignItems": "center",
+                        "borderRadius": 999,
+                        "borderWidth": 1,
+                        "justifyContent": "center",
+                        "overflow": "visible",
+                      },
+                      {
+                        "backgroundColor": "rgba(255,255,255,0.78)",
+                        "borderColor": "rgba(124,92,240,0.1)",
+                        "height": 40,
+                        "opacity": 0.45,
+                        "width": 40,
+                      },
+                      null,
+                      undefined,
+                    ],
+                  ]
+                }
+                onBlur={[Function]}
+                onClick={[Function]}
+                onFocus={[Function]}
+                onResponderGrant={[Function]}
+                onResponderMove={[Function]}
+                onResponderRelease={[Function]}
+                onResponderTerminate={[Function]}
+                onResponderTerminationRequest={[Function]}
+                onStartShouldSetResponder={[Function]}
+                style={
+                  [
+                    {
+                      "alignItems": "center",
+                      "borderRadius": 999,
+                      "borderWidth": 1,
+                      "justifyContent": "center",
+                      "overflow": "visible",
+                    },
+                    {
+                      "backgroundColor": "rgba(255,255,255,0.78)",
+                      "borderColor": "rgba(124,92,240,0.1)",
+                      "height": 40,
+                      "opacity": 0.45,
+                      "width": 40,
+                    },
+                    null,
+                    undefined,
+                    {
+                      "transform": [
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <RNSVGSvgView
+                  align="xMidYMid"
+                  bbHeight={13}
+                  bbWidth={13}
+                  className="play-fill__svg-icon-phosphor"
+                  color="#3d2a8a"
+                  fill="currentColor"
+                  focusable={false}
+                  height={13}
+                  meetOrSlice={0}
+                  minX={0}
+                  minY={0}
+                  style={
+                    [
+                      {
+                        "backgroundColor": "transparent",
+                        "borderWidth": 0,
+                      },
+                      [
+                        undefined,
+                        undefined,
+                        {},
+                      ],
+                      {
+                        "flex": 0,
+                        "height": 13,
+                        "width": 13,
+                      },
+                    ]
+                  }
+                  testID="phosphor-react-native-play-fill"
+                  vbHeight={256}
+                  vbWidth={256}
+                  width={13}
+                >
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "type": 2,
+                      }
+                    }
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                  >
+                    <RNSVGGroup
+                      fill={
+                        {
+                          "payload": 4282198666,
+                          "type": 0,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                    >
+                      <RNSVGPath
+                        d="M240 128a15.74 15.74 0 0 1-7.6 13.51L88.32 229.65a16 16 0 0 1-16.2.3A15.86 15.86 0 0 1 64 216.13V39.87a15.86 15.86 0 0 1 8.12-13.82 16 16 0 0 1 16.2.3l144.08 88.14A15.74 15.74 0 0 1 240 128"
+                        fill={
+                          {
+                            "payload": 4278190080,
+                            "type": 0,
+                          }
+                        }
+                      />
+                    </RNSVGGroup>
+                  </RNSVGGroup>
+                </RNSVGSvgView>
+              </View>
+              <View
+                style={
+                  {
+                    "flex": 1,
+                    "gap": 1,
+                  }
+                }
+              >
+                <Text
+                  style={
+                    [
+                      {
+                        "fontSize": 15,
+                        "fontWeight": "400",
+                        "letterSpacing": 0,
+                        "lineHeight": 21,
+                      },
+                      {
+                        "color": "#1e1547",
+                        "fontFamily": "PlusJakartaSans",
+                        "fontWeight": "400",
+                      },
+                      {
+                        "fontVariant": [
+                          "tabular-nums",
+                        ],
+                      },
+                      null,
+                      undefined,
+                    ]
+                  }
+                >
+                  18:32
+                </Text>
+                <Text
+                  style={
+                    [
+                      {
+                        "fontSize": 12,
+                        "fontWeight": "400",
+                        "letterSpacing": 0,
+                        "lineHeight": 16,
+                      },
+                      {
+                        "color": "#6b6f82",
+                        "fontFamily": "PlusJakartaSans",
+                        "fontWeight": "400",
+                      },
+                      null,
+                      null,
+                      undefined,
+                    ]
+                  }
+                >
+                  0:27 · modèle v1
+                </Text>
+              </View>
+              <View
+                style={
+                  {
+                    "alignItems": "center",
+                    "flexDirection": "row",
+                    "gap": 7,
+                  }
+                }
+              >
+                <View
+                  style={
+                    [
+                      {
+                        "borderRadius": 4,
+                        "height": 8,
+                        "width": 8,
+                      },
+                      {
+                        "backgroundColor": "#8b6cf6",
+                      },
+                    ]
+                  }
+                />
+                <Text
+                  style={
+                    [
+                      {
+                        "fontSize": 13,
+                        "fontWeight": "400",
+                        "letterSpacing": 0,
+                        "lineHeight": 18,
+                      },
+                      {
+                        "color": "#4a4d5a",
+                        "fontFamily": "PlusJakartaSans",
+                        "fontWeight": "400",
+                      },
+                      null,
+                      null,
+                      undefined,
+                    ]
+                  }
+                >
+                  Fluide
+                </Text>
+              </View>
+            </View>
+          </View>
+        </View>
+      </View>
+    </RCTScrollView>
+    <View
+      onLayout={[Function]}
+      pointerEvents="box-none"
+      style={
+        [
+          [
+            {
+              "bottom": 0,
+              "gap": 6,
+              "left": 0,
+              "paddingHorizontal": 20,
+              "position": "absolute",
+              "right": 0,
+            },
+            {
+              "paddingBottom": 42,
+            },
+          ],
+          {
+            "marginTop": -36,
+          },
+        ]
+      }
+    >
+      <View
+        style={
+          {
+            "bottom": 0,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          }
+        }
+      >
+        <View
+          collapsable={false}
+          jestAnimatedProps={
+            {
+              "value": {
+                "intensity": 40,
+              },
+            }
+          }
+          jestAnimatedStyle={
+            {
+              "value": {},
+            }
+          }
+          jestInlineStyle={
+            {
+              "bottom": 0,
+              "left": 0,
+              "position": "absolute",
+              "right": 0,
+              "top": 0,
+            }
+          }
+          style={
             [
               {
-                "borderTopWidth": 1,
-                "gap": 6,
-                "marginHorizontal": -20,
-                "marginTop": "auto",
-                "paddingHorizontal": 20,
-                "paddingTop": 12,
+                "backgroundColor": "transparent",
+              },
+              [
+                {
+                  "bottom": 0,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                },
+              ],
+            ]
+          }
+        >
+          <ViewManagerAdapter_ExpoBlur
+            blurMethod="none"
+            blurReductionFactor={4}
+            intensity={40}
+            style={
+              {
+                "bottom": 0,
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
+              }
+            }
+            tint="light"
+          />
+        </View>
+        <View
+          collapsable={false}
+          jestAnimatedProps={
+            {
+              "value": {},
+            }
+          }
+          jestAnimatedStyle={
+            {
+              "value": {
+                "opacity": 0.9,
+              },
+            }
+          }
+          jestInlineStyle={
+            [
+              {
+                "bottom": 0,
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               },
               {
-                "backgroundColor": "#f3f0ffe6",
-                "borderTopColor": "rgba(30,21,71,0.12)",
-                "paddingBottom": 46,
+                "backgroundColor": "#f3f0ff",
               },
             ]
+          }
+          style={
+            [
+              {
+                "bottom": 0,
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
+              },
+              {
+                "backgroundColor": "#f3f0ff",
+              },
+              {
+                "opacity": 0.9,
+              },
+            ]
+          }
+        />
+      </View>
+      <View
+        style={
+          {
+            "paddingTop": 36,
+          }
+        }
+      >
+        <View
+          style={
+            {
+              "gap": 2,
+            }
           }
         >
           <View
@@ -30793,7 +31487,7 @@ exports[`thème light Détail 1`] = `
             style={
               {
                 "flexDirection": "row",
-                "gap": 18,
+                "gap": 14,
                 "justifyContent": "center",
               }
             }
@@ -30834,20 +31528,21 @@ exports[`thème light Détail 1`] = `
                 {
                   "alignItems": "center",
                   "flexDirection": "row",
-                  "gap": 7,
-                  "padding": 10,
+                  "gap": 6,
+                  "paddingHorizontal": 8,
+                  "paddingVertical": 8,
                 }
               }
             >
               <RNSVGSvgView
                 align="xMidYMid"
-                bbHeight={15}
-                bbWidth={15}
+                bbHeight={14}
+                bbWidth={14}
                 className="archive-undefined__svg-icon-phosphor"
                 color="#6b6f82"
                 fill="currentColor"
                 focusable={false}
-                height={15}
+                height={14}
                 meetOrSlice={0}
                 minX={0}
                 minY={0}
@@ -30864,15 +31559,15 @@ exports[`thème light Détail 1`] = `
                     ],
                     {
                       "flex": 0,
-                      "height": 15,
-                      "width": 15,
+                      "height": 14,
+                      "width": 14,
                     },
                   ]
                 }
                 testID="phosphor-react-native-archive-undefined"
                 vbHeight={256}
                 vbWidth={256}
-                width={15}
+                width={14}
               >
                 <RNSVGGroup
                   fill={
@@ -30915,10 +31610,10 @@ exports[`thème light Détail 1`] = `
                 style={
                   [
                     {
-                      "fontSize": 13,
+                      "fontSize": 12,
                       "fontWeight": "400",
                       "letterSpacing": 0,
-                      "lineHeight": 18,
+                      "lineHeight": 16,
                     },
                     {
                       "color": "#6b6f82",
@@ -30970,20 +31665,21 @@ exports[`thème light Détail 1`] = `
                 {
                   "alignItems": "center",
                   "flexDirection": "row",
-                  "gap": 7,
-                  "padding": 10,
+                  "gap": 6,
+                  "paddingHorizontal": 8,
+                  "paddingVertical": 8,
                 }
               }
             >
               <RNSVGSvgView
                 align="xMidYMid"
-                bbHeight={15}
-                bbWidth={15}
+                bbHeight={14}
+                bbWidth={14}
                 className="trash-undefined__svg-icon-phosphor"
                 color="#6b6f82"
                 fill="currentColor"
                 focusable={false}
-                height={15}
+                height={14}
                 meetOrSlice={0}
                 minX={0}
                 minY={0}
@@ -31000,15 +31696,15 @@ exports[`thème light Détail 1`] = `
                     ],
                     {
                       "flex": 0,
-                      "height": 15,
-                      "width": 15,
+                      "height": 14,
+                      "width": 14,
                     },
                   ]
                 }
                 testID="phosphor-react-native-trash-undefined"
                 vbHeight={256}
                 vbWidth={256}
-                width={15}
+                width={14}
               >
                 <RNSVGGroup
                   fill={
@@ -31051,10 +31747,10 @@ exports[`thème light Détail 1`] = `
                 style={
                   [
                     {
-                      "fontSize": 13,
+                      "fontSize": 12,
                       "fontWeight": "400",
                       "letterSpacing": 0,
-                      "lineHeight": 18,
+                      "lineHeight": 16,
                     },
                     {
                       "color": "#6b6f82",
@@ -31073,7 +31769,7 @@ exports[`thème light Détail 1`] = `
           </View>
         </View>
       </View>
-    </RCTScrollView>
+    </View>
   </View>
 </RNCSafeAreaProvider>
 `;

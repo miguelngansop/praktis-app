@@ -61,7 +61,8 @@ describe('Détail', () => {
   it('stats, journal, archiver puis supprimer', async () => {
     renderWithProviders(<ExerciseDetailScreen />);
     expect(screen.getByText('+2')).toBeTruthy(); // 4 − 2
-    expect(screen.getAllByText('Fluide').length).toBeGreaterThanOrEqual(2); // stat + journal
+    expect(screen.getByText(/Dernière session : Fluide/)).toBeTruthy(); // légende de la courbe
+    expect(screen.getAllByText('Fluide').length).toBeGreaterThanOrEqual(1); // journal
     expect(screen.getByText("Aujourd'hui")).toBeTruthy();
     expect(screen.getAllByText(/modèle v1/)).toHaveLength(3);
 
