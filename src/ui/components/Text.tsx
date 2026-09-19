@@ -14,10 +14,11 @@ const WEIGHT_BY_CSS: Record<string, FontWeight> = {
 };
 
 /** Clé de couleur : rôle direct, ou pas de rampe `neutral500` / `accent300`. */
-export type ColorKey = 'text' | 'accent' | 'bg' | `neutral${keyof Ramp}` | `accent${keyof Ramp}`;
+export type ColorKey =
+  'text' | 'accent' | 'bg' | 'danger' | `neutral${keyof Ramp}` | `accent${keyof Ramp}`;
 
 export function resolveColor(p: Palette, key: ColorKey | string): string {
-  if (key === 'text' || key === 'accent' || key === 'bg') return p[key];
+  if (key === 'text' || key === 'accent' || key === 'bg' || key === 'danger') return p[key];
   const m = /^(neutral|accent)(\d{3})$/.exec(key);
   if (m) {
     const step = Number(m[2]) as keyof Ramp;

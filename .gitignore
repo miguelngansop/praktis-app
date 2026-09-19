@@ -35,3 +35,4 @@ proxy/dist/
 
 # Python
 __pycache__/
+.playwright-mcp/

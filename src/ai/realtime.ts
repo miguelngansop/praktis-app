@@ -1,5 +1,6 @@
 import { applyCreditHeaders } from './credits';
-import { AiError, type AiErrorCode } from './types';
+import { errorCodeFor, proxyHeaders, type ProxyContext } from './headers';
+import { AiError } from './types';
 
 /** Situation à jouer, envoyée au proxy qui écrit le rôle du partenaire (miroir de proxy/schemas). */
 export interface TalkSessionInput {
@@ -26,19 +27,10 @@ export interface TalkClient {
   mint(input: TalkSessionInput): Promise<TalkSession>;
 }
 
-interface Options {
+interface Options extends ProxyContext {
   baseUrl: string;
-  deviceId: string;
-  appVersion: string;
   timeoutMs?: number;
   fetchFn?: typeof fetch;
-}
-
-function codeFor(status: number, code?: string): AiErrorCode {
-  if (status === 429) return 'quota';
-  if (code === 'budget') return 'budget';
-  if (status === 400 || status === 422) return 'invalid';
-  return 'server';
 }
 
 /** Client de la route conversation : un seul essai (chaque clé signée coûte un forfait). */
@@ -51,11 +43,7 @@ export function createHttpTalkClient(opts: Options): TalkClient {
       try {
         const res = await fetchFn(`${opts.baseUrl.replace(/\/$/, '')}/realtime/session`, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'X-Device-Id': opts.deviceId,
-            'X-App-Version': opts.appVersion,
-          },
+          headers: await proxyHeaders(opts),
           body: JSON.stringify(input),
           signal: controller.signal,
         });
@@ -70,7 +58,7 @@ export function createHttpTalkClient(opts: Options): TalkClient {
           } catch {
             // corps non JSON
           }
-          throw new AiError(codeFor(res.status, code), detail || `HTTP ${res.status}`);
+          throw new AiError(errorCodeFor(res.status, code), detail || `HTTP ${res.status}`);
         }
         return (await res.json()) as TalkSession;
       } catch (e) {

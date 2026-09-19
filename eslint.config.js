@@ -7,7 +7,17 @@ module.exports = defineConfig([
   expoConfig,
   prettier,
   {
-    ignores: ['dist/*', 'design/*', 'proxy/*', 'src/db/migrations/*', '.expo/*', 'coverage/*'],
+    ignores: [
+      'dist/*',
+      'design/*',
+      'proxy/*',
+      'src/db/migrations/*',
+      '.expo/*',
+      'coverage/*',
+      // Skills d'agents (templates d'autres frameworks), pas du code de l'app.
+      '.agents/*',
+      '.claude/*',
+    ],
   },
   {
     rules: {

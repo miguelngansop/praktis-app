@@ -1,11 +1,16 @@
 import { create } from 'zustand';
 
-/** Solde de crédits IA de l'appareil, tel que le proxy le renvoie (en-têtes ou GET /credits). */
+import { proxyHeaders, type ProxyContext } from './headers';
+
+export type Plan = 'free' | 'pro';
+
+/** Solde de crédits IA du compte (ou de l'appareil), tel que le proxy le renvoie. */
 export interface CreditsState {
   remaining: number;
   total: number;
   /** Prochaine remise à zéro (ISO). */
   resetAt: string | null;
+  plan: Plan;
   updatedAt: number;
 }
 
@@ -22,28 +27,38 @@ export function applyCreditHeaders(headers: Headers): void {
     remaining,
     total,
     resetAt: headers.get('X-Credits-Reset'),
+    plan: headers.get('X-Credits-Plan') === 'pro' ? 'pro' : 'free',
     updatedAt: Date.now(),
   });
 }
 
-interface FetchOptions {
+interface FetchOptions extends Omit<ProxyContext, 'appVersion'> {
   baseUrl: string;
-  deviceId: string;
+  appVersion?: string;
+  /** Force le proxy à relire le plan (juste après un achat). */
+  fresh?: boolean;
   fetchFn?: typeof fetch;
 }
 
-/** Interroge `GET /credits` (écran Réglages) ; silencieux en cas d'échec. */
+/** Interroge `GET /credits` (écran Réglages, après un achat) ; silencieux en cas d'échec. */
 export async function refreshCredits(opts: FetchOptions): Promise<CreditsState | null> {
   try {
-    const res = await (opts.fetchFn ?? fetch)(`${opts.baseUrl.replace(/\/$/, '')}/credits`, {
-      headers: { 'X-Device-Id': opts.deviceId },
+    const url = `${opts.baseUrl.replace(/\/$/, '')}/credits${opts.fresh ? '?refresh=1' : ''}`;
+    const res = await (opts.fetchFn ?? fetch)(url, {
+      headers: await proxyHeaders({ ...opts, appVersion: opts.appVersion ?? '' }, false),
     });
     if (!res.ok) return null;
-    const j = (await res.json()) as { remaining: number; total: number; resetAt: string };
-    const state = {
+    const j = (await res.json()) as {
+      remaining: number;
+      total: number;
+      resetAt: string;
+      plan?: Plan;
+    };
+    const state: CreditsState = {
       remaining: j.remaining,
       total: j.total,
       resetAt: j.resetAt,
+      plan: j.plan === 'pro' ? 'pro' : 'free',
       updatedAt: Date.now(),
     };
     useCredits.getState().set(state);

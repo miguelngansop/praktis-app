@@ -173,6 +173,20 @@ Scripts utiles :
 | `npm run export:ios`  | bundle iOS hors ligne (vérifie que Metro compile tout)                    |
 | `npm run db:generate` | régénère les migrations Drizzle après un changement de `src/db/schema.ts` |
 
+**Development build sans Xcode récent** (le SDK 57 exige Xcode 26) : EAS compile un dev client
+pour le simulateur dans le cloud, profil `development` de `eas.json` (projet EAS `your-expo-account/praktis`).
+
+```bash
+npx eas-cli@latest login
+npx eas-cli@latest build --profile development --platform ios   # ~10 min, .tar.gz à télécharger
+tar -xzf build.tar.gz && xcrun simctl install booted Praktis.app
+npx expo start --dev-client                                       # puis ouvrir l'app Praktis sur le simulateur
+```
+
+Le JS vient de Metro (donc du `.env` local) : le build n'est à refaire qu'après l'ajout d'un module
+natif. C'est la seule façon de tester les achats (RevenueCat), la conversation WebRTC et les
+notifications ; Expo Go ne les embarque pas.
+
 ### Proxy IA
 
 La clé OpenAI ne quitte jamais le serveur. Voir [proxy/README.md](proxy/README.md).
@@ -184,42 +198,59 @@ npm install && npm run dev         # http://localhost:8787
 
 Puis, dans `.env` de l'app : `EXPO_PUBLIC_AI_PROXY_URL=http://<ip-locale>:8787`.
 
+### Comptes et abonnements (Clerk + RevenueCat)
+
+Sans clé Clerk, l'app s'ouvre directement (mode démo, Expo Go, tests). Avec, l'écran de connexion s'impose au premier lancement : e-mail → code à 6 chiffres (le compte est créé au passage s'il n'existe pas). Le jeton de session est joint à chaque appel du proxy, qui compte les crédits par utilisateur et non plus par appareil.
+
+Réglage de l'instance Clerk (dashboard → _User & authentication_) : **Email address** requis, vérifié à l'inscription par **code**, connexion par **code e-mail** ; **Password** désactivé ; _Sign in with Apple / Google_ seulement si `EXPO_PUBLIC_CLERK_SSO` les liste (ajouter `praktis://sso-callback` aux _Redirect URLs_ des _Native applications_).
+
+Réglage RevenueCat (projet Praktis) : un droit (**entitlement**) `praktis_pro`, une offre (**offering**) `default` avec les forfaits `$rc_monthly` et `$rc_annual` reliés aux produits App Store Connect (`com.softlydesign.praktis.pro.monthly` / `.yearly`). Le proxy lit ce droit avec la clé secrète REST (`REVENUECAT_SECRET_KEY`) ; l'identifiant client RevenueCat est l'identifiant utilisateur Clerk, donc l'abonnement suit le compte. Les achats ne fonctionnent que dans une build native (TestFlight / dev client, cf. plus haut), pas dans Expo Go ; avec une clé **Test Store** (`test_…`), RevenueCat simule la feuille d'achat sur le simulateur, sans App Store Connect.
+
 ### Variables d'environnement
 
-| Variable                                          | Où    | Rôle                                                                                                             |
-| ------------------------------------------------- | ----- | ---------------------------------------------------------------------------------------------------------------- |
-| `EXPO_PUBLIC_AI_PROXY_URL`                        | app   | URL du proxy ; vide → IA simulée et lecture du modèle silencieuse (mode démo)                                    |
-| `EXPO_PUBLIC_SENTRY_DSN`                          | app   | Si renseignée, brancher un rapporteur via `setErrorReporter` dans `app/_layout.tsx` (`src/lib/log.ts`)           |
-| `OPENAI_API_KEY`                                  | proxy | Clé OpenAI (texte et voix)                                                                                       |
-| `DAILY_CREDITS`                                   | proxy | Crédits IA par appareil et par jour (défaut 60 ; reformuler 1, générer 6, modifier 2, voix 2–5, conversation 20) |
-| `DAILY_BUDGET_CREDITS` / `MONTHLY_BUDGET_CREDITS` | proxy | Plafonds globaux du service (défaut 5 000 / 100 000)                                                             |
-| `DATA_DIR`, `TTS_CACHE_MB`                        | proxy | Persistance des compteurs et cache voix (défaut `./data`, 200 Mo)                                                |
-| `TEXT_MODEL_*`, `TEXT_EFFORT_*`                   | proxy | Modèles et effort de raisonnement par route                                                                      |
-| `REALTIME_MODEL`, `REALTIME_DISABLED`             | proxy | Modèle de la conversation en direct (défaut `gpt-realtime-2.1`) ; `1` pour couper la route                       |
+| Variable                                          | Où    | Rôle                                                                                                                                                          |
+| ------------------------------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `EXPO_PUBLIC_AI_PROXY_URL`                        | app   | URL du proxy ; vide → IA simulée et lecture du modèle silencieuse (mode démo)                                                                                 |
+| `EXPO_PUBLIC_SENTRY_DSN`                          | app   | Si renseignée, brancher un rapporteur via `setErrorReporter` dans `app/_layout.tsx` (`src/lib/log.ts`)                                                        |
+| `EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY`               | app   | Clé publique Clerk : connexion obligatoire (e-mail + code) ; vide → pas de compte, app ouverte (démo, tests)                                                  |
+| `EXPO_PUBLIC_CLERK_SSO`                           | app   | Boutons sociaux sur l'écran de connexion : `apple,google` (à activer aussi dans le dashboard Clerk)                                                           |
+| `EXPO_PUBLIC_REVENUECAT_IOS_KEY` / `_ANDROID_KEY` | app   | Clés publiques RevenueCat par plateforme : active Praktis Pro (paywall, section Réglages) ; build native requise                                              |
+| `OPENAI_API_KEY`                                  | proxy | Clé OpenAI (texte et voix)                                                                                                                                    |
+| `DAILY_CREDITS` / `PRO_DAILY_CREDITS`             | proxy | Crédits IA par compte et par jour, plan gratuit / Pro (défaut 60 / 300 ; reformuler 1, générer 6, modifier 2, voix 2–5, conversation 20)                      |
+| `CLERK_SECRET_KEY` (ou `CLERK_JWT_KEY`)           | proxy | Vérifie le jeton de session Clerk (`Authorization: Bearer`) ; les crédits sont comptés par utilisateur. Vide → par appareil (développement)                   |
+| `REVENUECAT_SECRET_KEY`                           | proxy | Clé secrète REST v1 : lit le droit `praktis_pro` de l'utilisateur (cache 5 min, `GET /credits?refresh=1` force la relecture). Vide → tout le monde en gratuit |
+| `DAILY_BUDGET_CREDITS` / `MONTHLY_BUDGET_CREDITS` | proxy | Plafonds globaux du service (défaut 5 000 / 100 000)                                                                                                          |
+| `DATA_DIR`, `TTS_CACHE_MB`                        | proxy | Persistance des compteurs et cache voix (défaut `./data`, 200 Mo)                                                                                             |
+| `TEXT_MODEL_*`, `TEXT_EFFORT_*`                   | proxy | Modèles et effort de raisonnement par route                                                                                                                   |
+| `REALTIME_MODEL`, `REALTIME_DISABLED`             | proxy | Modèle de la conversation en direct (défaut `gpt-realtime-2.1`) ; `1` pour couper la route                                                                    |
 
 ## 8. Structure du code
 
 ```
 app/                        Expo Router (fichiers = routes)
-  _layout.tsx               providers, migrations, notifications, polices
+  _layout.tsx               providers, migrations, notifications, polices, garde de connexion
+  sign-in.tsx               connexion (e-mail + code, Apple / Google en option)
+  paywall.tsx               Praktis Pro (forfaits RevenueCat, achat, restauration)
   (tabs)/                   Entraîner · Historique · Archives · Réglages
   create/                   context → model → schedule
   practice/[exerciseId]     session de pratique
   exercise/[exerciseId]     détail d'un entraînement
   privacy.tsx
 src/
-  ai/                       AiClient (HTTP vers le proxy) + MockAiClient
+  ai/                       AiClient (HTTP vers le proxy) + MockAiClient ; jeton de session joint aux appels
+  auth/                     Clerk : AuthProvider / useSession, jeton pour les clients IA, erreurs traduites
+  billing/                  RevenueCat : configuration liée au compte, droit `praktis_pro`, forfaits, achat, restauration
   features/talk/            conversation en direct (WebRTC ↔ OpenAI Realtime), machine d'état, écran
   audio/                    recorder, player, stt, ttsCache (audio OpenAI en cache), storage
   db/                       schema Drizzle, migrations, repos, selectors, useLive
-  features/                 écrans et hooks par domaine (home, create, practice, history, settings)
+  features/                 écrans et hooks par domaine (home, create, practice, history, settings, auth, billing)
   i18n/fr.ts                toutes les chaînes visibles
   notifications/            planification pure + scheduler expo-notifications
   store/createFlow.ts       état du flux de création (zustand)
   ui/                       tokens Nocturne, ThemeProvider, composants
   test/                     helpers de test, mocks des modules natifs
 proxy/                      service Hono (API OpenAI) — déployable sur Railway
-docs/                       PRD.md · PLAN.md · PRIVACY.md · CHANGES.md
+docs/                       PRD.md · PLAN.md · BACKLOG.md · PRIVACY.md · CHANGES.md
 design/                     maquette Claude Design (source de vérité UI)
 ```
 
@@ -229,13 +260,13 @@ Principes : toute écriture BD passe par `src/db/repos` ; toute chaîne visible 
 
 Détail dans [docs/PRD.md](docs/PRD.md) §7–8 ; écarts d'implémentation dans [docs/CHANGES.md](docs/CHANGES.md).
 
-| Sujet                               | Décision                                                                                                |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| App mobile                          | Expo SDK 57 / React Native + TypeScript strict, Expo Router — iOS d'abord, Android ensuite              |
-| BD embarquée                        | SQLite (`expo-sqlite`) + Drizzle ORM, migrations versionnées ; audio sur disque, chemins en BD          |
-| Génération / modification du modèle | OpenAI (`gpt-5.4-mini` · `gpt-5.4`, sorties structurées) via un mini-proxy Hono (aucune clé dans l'app) |
-| Synthèse vocale                     | OpenAI `gpt-4o-mini-tts` via le proxy (`/tts`), audio mis en cache sur l'appareil ; pas de voix native  |
-| Transcription (dictée)              | Reconnaissance vocale native du téléphone                                                               |
-| Comptes                             | Aucun compte en v1, tout est local et privé ([docs/PRIVACY.md](docs/PRIVACY.md))                        |
-| Rappels                             | Notifications locales quotidiennes, une par créneau horaire, réconciliées au démarrage                  |
-| Monétisation                        | Gratuit en v1, freemium prévu plus tard                                                                 |
+| Sujet                               | Décision                                                                                                                                                                                       |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| App mobile                          | Expo SDK 57 / React Native + TypeScript strict, Expo Router — iOS d'abord, Android ensuite                                                                                                     |
+| BD embarquée                        | SQLite (`expo-sqlite`) + Drizzle ORM, migrations versionnées ; audio sur disque, chemins en BD                                                                                                 |
+| Génération / modification du modèle | OpenAI (`gpt-5.4-mini` · `gpt-5.4`, sorties structurées) via un mini-proxy Hono (aucune clé dans l'app)                                                                                        |
+| Synthèse vocale                     | OpenAI `gpt-4o-mini-tts` via le proxy (`/tts`), audio mis en cache sur l'appareil ; pas de voix native                                                                                         |
+| Transcription (dictée)              | Reconnaissance vocale native du téléphone                                                                                                                                                      |
+| Comptes                             | Clerk (e-mail + code, Apple / Google en option) ; le proxy vérifie le jeton et compte les crédits par utilisateur. Entraînements et prises restent locaux ([docs/PRIVACY.md](docs/PRIVACY.md)) |
+| Rappels                             | Notifications locales quotidiennes, une par créneau horaire, réconciliées au démarrage                                                                                                         |
+| Monétisation                        | Freemium : 60 crédits IA / jour gratuits, Praktis Pro (RevenueCat + StoreKit / Play Billing) = 300 / jour                                                                                      |

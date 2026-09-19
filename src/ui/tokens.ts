@@ -54,6 +54,8 @@ export interface Palette {
   glassBorder: string;
   /** Texte posé sur un dégradé primaire. */
   onPrimary: string;
+  /** Erreurs de formulaire (corail lisible sur les deux fonds). */
+  danger: string;
   /** Dégradés de marque (lavande → violet → indigo), du plus clair au plus sombre. */
   gradient: { primary: [string, string]; hero: [string, string, string]; glow: [string, string] };
   /** Halos de l'aurore : trois couleurs de blobs, du plus chaud au plus froid. */
@@ -136,6 +138,7 @@ function build(name: ThemeName): Palette {
     glass: dark ? alpha('#241c4d', 0.74) : alpha('#ffffff', 0.78),
     glassBorder: dark ? alpha(brand.lavender, 0.1) : alpha(brand.violet, 0.1),
     onPrimary: '#ffffff',
+    danger: dark ? '#f39b93' : '#c2413a',
     gradient: {
       primary: ['#9a7df8', brand.violet],
       hero: [brand.violet, '#5f44c4', brand.indigo],

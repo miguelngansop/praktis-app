@@ -2,8 +2,10 @@ import { Hono, type Context } from 'hono';
 import { logger } from 'hono/logger';
 import type { z } from 'zod';
 
+import { createDeviceAuth, type Authenticator, type Identity } from './auth.js';
 import type { BlobStore } from './blobStore.js';
 import { ROUTE_COSTS, TTS_CHARS_PER_CREDIT, ttsCost, type Credits } from './credits.js';
+import { createStaticEntitlements, type Entitlements, type Plan } from './entitlements.js';
 import { stableHash } from './hash.js';
 import { createResponseCache, type ResponseCache } from './responseCache.js';
 import type { RealtimeService } from './realtime.js';
@@ -23,6 +25,10 @@ export interface Deps {
   /** Conversation en direct ; absent = route désactivée (503). */
   realtime?: RealtimeService;
   credits: Credits;
+  /** Qui appelle : utilisateur Clerk (production) ou appareil (défaut, développement). */
+  auth?: Authenticator;
+  /** Plan de chaque utilisateur (RevenueCat) ; défaut : tout le monde en gratuit. */
+  entitlements?: Entitlements;
   /** Cache des audios synthétisés (mémoire en test, disque en production). */
   ttsStore: BlobStore;
   /** Cache des réponses texte ; par défaut 1 h / 500 entrées. */
@@ -30,20 +36,26 @@ export interface Deps {
   log?: (line: string) => void;
 }
 
-const DEVICE_ID_RE = /^[A-Za-z0-9-]{8,64}$/;
-
 type ErrorStatus = 429 | 500 | 502 | 503;
+
+/** Appelant identifié, avec son plan (lu une fois par requête). */
+interface Caller extends Identity {
+  plan: Plan;
+}
 
 /**
  * Application Hono : 3 routes texte, /tts, /realtime/session, /credits, /health.
- * Ordre économique de chaque route : validation → cache (gratuit) → réservation de crédits →
- * appel amont (remboursé en échec). Journalise latence/erreurs, jamais le contenu.
+ * Ordre économique de chaque route : identification → validation → cache (gratuit) →
+ * réservation de crédits → appel amont (remboursé en échec). Journalise latence/erreurs,
+ * jamais le contenu.
  */
 export function createApp({
   textAi,
   tts,
   realtime,
   credits,
+  auth = createDeviceAuth(),
+  entitlements = createStaticEntitlements('free'),
   ttsStore,
   responseCache,
   log,
@@ -54,39 +66,56 @@ export function createApp({
 
   app.get('/health', (c) => c.json({ ok: true }));
 
-  /** Solde de l'appareil + barème, pour l'affichage dans l'app. */
-  app.get('/credits', (c) => {
-    const deviceId = c.req.header('X-Device-Id') ?? '';
-    if (!DEVICE_ID_RE.test(deviceId)) return c.json({ error: 'X-Device-Id manquant' }, 400);
+  /** Qui appelle, et à quel plan ; sinon la réponse d'erreur (400 appareil, 401 jeton). */
+  async function identify(c: Context, opts: { fresh?: boolean } = {}): Promise<Caller | Response> {
+    const id = await auth.identify({
+      authorization: c.req.header('Authorization'),
+      deviceId: c.req.header('X-Device-Id'),
+    });
+    if ('error' in id) {
+      return id.error === 'device'
+        ? c.json({ error: 'X-Device-Id manquant' }, 400)
+        : c.json({ error: 'Connexion requise', code: 'auth' }, 401);
+    }
+    const plan = id.userId ? await entitlements.planFor(id.userId, opts) : 'free';
+    return { ...id, plan };
+  }
+
+  /** Solde de l'appelant + barème, pour l'affichage dans l'app. `?refresh=1` relit le plan. */
+  app.get('/credits', async (c) => {
+    const caller = await identify(c, { fresh: c.req.query('refresh') === '1' });
+    if (caller instanceof Response) return caller;
     return c.json({
-      ...credits.status(deviceId),
+      ...credits.status(caller.subject, caller.plan),
+      plan: caller.plan,
       costs: { ...ROUTE_COSTS, ttsBase: 1, ttsCharsPerCredit: TTS_CHARS_PER_CREDIT },
       talkEnabled: !!realtime,
     });
   });
 
-  function creditHeaders(c: Context, deviceId: string, extra: Record<string, string> = {}) {
-    const s = credits.status(deviceId);
+  function creditHeaders(c: Context, caller: Caller, extra: Record<string, string> = {}) {
+    const s = credits.status(caller.subject, caller.plan);
     c.header('X-Credits-Remaining', String(s.remaining));
     c.header('X-Credits-Total', String(s.total));
     c.header('X-Credits-Reset', s.resetAt);
+    c.header('X-Credits-Plan', caller.plan);
     for (const [k, v] of Object.entries(extra)) c.header(k, v);
   }
 
-  function denied(c: Context, reason: 'device' | 'budget', deviceId: string) {
-    creditHeaders(c, deviceId);
+  function denied(c: Context, reason: 'device' | 'budget', caller: Caller) {
+    creditHeaders(c, caller);
     return reason === 'device'
       ? c.json({ error: 'Crédits du jour épuisés', code: 'credits' }, 429)
       : c.json({ error: 'Le service IA a atteint sa limite du jour', code: 'budget' }, 503);
   }
 
-  /** Lecture + validation communes ; renvoie soit l'entrée, soit une réponse d'erreur. */
+  /** Identification + lecture + validation ; renvoie soit l'entrée, soit une réponse d'erreur. */
   async function parseBody<I extends z.ZodTypeAny>(
     c: Context,
     schema: I,
-  ): Promise<{ input: z.infer<I>; deviceId: string } | Response> {
-    const deviceId = c.req.header('X-Device-Id') ?? '';
-    if (!DEVICE_ID_RE.test(deviceId)) return c.json({ error: 'X-Device-Id manquant' }, 400);
+  ): Promise<{ input: z.infer<I>; caller: Caller } | Response> {
+    const caller = await identify(c);
+    if (caller instanceof Response) return caller;
     let body: unknown;
     try {
       body = await c.req.json();
@@ -99,7 +128,7 @@ export function createApp({
         { error: 'Entrée invalide', issues: parsed.error.issues.map((i) => i.path.join('.')) },
         422,
       );
-    return { input: parsed.data as z.infer<I>, deviceId };
+    return { input: parsed.data as z.infer<I>, caller };
   }
 
   function route<I extends z.ZodTypeAny>(
@@ -111,12 +140,12 @@ export function createApp({
     app.post(path, async (c) => {
       const parsed = await parseBody(c, schema);
       if (parsed instanceof Response) return parsed;
-      const { input, deviceId } = parsed;
+      const { input, caller } = parsed;
       const key = stableHash([path, input]);
       const started = Date.now();
       try {
         const { value, source } = await cache.getOrCompute(key, async () => {
-          const r = credits.reserve(deviceId, cost);
+          const r = credits.reserve(caller.subject, cost, caller.plan);
           if (!r.ok) throw new Denied(r.reason);
           try {
             return await handler(input);
@@ -125,11 +154,11 @@ export function createApp({
             throw e;
           }
         });
-        creditHeaders(c, deviceId, { 'X-Cache': source });
+        creditHeaders(c, caller, { 'X-Cache': source });
         log?.(`${path} ${source} ${Date.now() - started}ms`);
         return c.json(value);
       } catch (e) {
-        if (e instanceof Denied) return denied(c, e.reason, deviceId);
+        if (e instanceof Denied) return denied(c, e.reason, caller);
         const status = e instanceof UpstreamError ? e.status : 500;
         log?.(`${path} error ${status} ${Date.now() - started}ms`);
         return c.json({ error: e instanceof Error ? e.message : 'Erreur' }, status as ErrorStatus);
@@ -149,12 +178,12 @@ export function createApp({
   app.post('/tts', async (c) => {
     const parsed = await parseBody(c, ttsInput);
     if (parsed instanceof Response) return parsed;
-    const { input, deviceId } = parsed;
+    const { input, caller } = parsed;
     const key = ttsCacheKey(input);
     const started = Date.now();
 
     const send = (bytes: Uint8Array, source: 'hit' | 'join' | 'miss') => {
-      creditHeaders(c, deviceId, { 'X-Cache': source });
+      creditHeaders(c, caller, { 'X-Cache': source });
       log?.(`/tts ${source} ${Date.now() - started}ms ${bytes.byteLength}o`);
       return c.body(toArrayBuffer(bytes), 200, {
         'Content-Type': 'audio/mpeg',
@@ -168,8 +197,8 @@ export function createApp({
       const pending = ttsInflight.get(key);
       if (pending) return send(await pending, 'join');
 
-      const r = credits.reserve(deviceId, ttsCost(input.text));
-      if (!r.ok) return denied(c, r.reason, deviceId);
+      const r = credits.reserve(caller.subject, ttsCost(input.text), caller.plan);
+      if (!r.ok) return denied(c, r.reason, caller);
       const synth = synthesizeAndStore(input, key)
         .catch((e: unknown) => {
           r.refund();
@@ -179,7 +208,7 @@ export function createApp({
       ttsInflight.set(key, synth);
       return send(await synth, 'miss');
     } catch (e) {
-      return ttsError(c, e, deviceId, started);
+      return ttsError(c, e, caller, started);
     }
   });
 
@@ -188,24 +217,24 @@ export function createApp({
   app.post('/realtime/session', async (c) => {
     const parsed = await parseBody(c, realtimeSessionInput);
     if (parsed instanceof Response) return parsed;
-    const { input, deviceId } = parsed;
+    const { input, caller } = parsed;
     const started = Date.now();
     if (!realtime) {
-      creditHeaders(c, deviceId);
+      creditHeaders(c, caller);
       return c.json({ error: 'Conversation en direct désactivée sur ce serveur' }, 503);
     }
-    const r = credits.reserve(deviceId, ROUTE_COSTS.talk);
-    if (!r.ok) return denied(c, r.reason, deviceId);
+    const r = credits.reserve(caller.subject, ROUTE_COSTS.talk, caller.plan);
+    if (!r.ok) return denied(c, r.reason, caller);
     try {
       const session = await realtime.mint(input);
-      creditHeaders(c, deviceId, { 'X-Cache': 'miss' });
+      creditHeaders(c, caller, { 'X-Cache': 'miss' });
       log?.(`/realtime/session miss ${Date.now() - started}ms`);
       return c.json(session);
     } catch (e) {
       r.refund();
       const status = e instanceof UpstreamError ? e.status : 500;
       log?.(`/realtime/session error ${status} ${Date.now() - started}ms`);
-      creditHeaders(c, deviceId);
+      creditHeaders(c, caller);
       return c.json({ error: e instanceof Error ? e.message : 'Erreur' }, status as ErrorStatus);
     }
   });
@@ -216,10 +245,10 @@ export function createApp({
     return bytes;
   }
 
-  function ttsError(c: Context, e: unknown, deviceId: string, started: number) {
+  function ttsError(c: Context, e: unknown, caller: Caller, started: number) {
     const status = e instanceof UpstreamError ? e.status : 500;
     log?.(`/tts error ${status} ${Date.now() - started}ms`);
-    creditHeaders(c, deviceId);
+    creditHeaders(c, caller);
     return c.json({ error: e instanceof Error ? e.message : 'Erreur' }, status as ErrorStatus);
   }
 

@@ -12,12 +12,13 @@
       "bundleIdentifier": "com.softlydesign.praktis",
       "supportsTablet": false,
       "infoPlist": {
-        "NSMicrophoneUsageDescription": "Praktis enregistre ta voix pour que tu puisses répéter le modèle et te réécouter. Les enregistrements restent sur ton téléphone.",
+        "NSMicrophoneUsageDescription": "Praktis enregistre ta voix pour que tu puisses répéter le modèle et te réécouter.",
         "NSSpeechRecognitionUsageDescription": "Praktis transcrit ce que tu dis pour décrire le contexte de ton entraînement.",
         "UIBackgroundModes": [
           "audio"
         ]
-      }
+      },
+      "bitcode": false
     },
     "android": {
       "package": "com.softlydesign.praktis",
@@ -29,7 +30,17 @@
       },
       "permissions": [
         "RECORD_AUDIO",
-        "POST_NOTIFICATIONS"
+        "POST_NOTIFICATIONS",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.CAMERA",
+        "android.permission.INTERNET",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.WAKE_LOCK",
+        "android.permission.BLUETOOTH"
       ],
       "predictiveBackGestureEnabled": false
     },
@@ -63,10 +74,20 @@
         }
       ],
       "expo-font",
-      "@config-plugins/react-native-webrtc"
+      "@config-plugins/react-native-webrtc",
+      "@clerk/expo",
+      "expo-secure-store",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "00000000-0000-0000-0000-000000000000"
+      }
+    },
+    "owner": "your-expo-account"
   }
 }

@@ -15,6 +15,8 @@ import { AppState } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { AuthProvider, useSession } from '@/auth';
+import { BillingSync } from '@/billing';
 import { repos } from '@/db';
 import { useDatabaseReady } from '@/db/useDatabaseReady';
 import { resyncNotifications } from '@/features/notifications';
@@ -36,12 +38,19 @@ export default function RootLayout() {
   }, [ready, error]);
 
   if (!ready || !fontsLoaded) return <Splash error={error} />;
-  return <App />;
+  return (
+    <AuthProvider>
+      <App />
+    </AuthProvider>
+  );
 }
 
 function App() {
   const router = useRouter();
   const settings = repos.settings.get();
+  const session = useSession();
+  // Sans clé Clerk : pas de compte, tout est ouvert. Avec : connexion obligatoire.
+  const signedIn = !session.configured || session.signedIn;
 
   useEffect(() => {
     void configureNotifications();
@@ -67,6 +76,9 @@ function App() {
     };
   }, [router]);
 
+  // Clerk restaure la session depuis le trousseau : on garde le splash le temps de savoir.
+  if (!session.loaded) return <Splash />;
+
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
@@ -76,18 +88,26 @@ function App() {
         >
           <ToastProvider>
             <ThemedStatusBar />
+            <BillingSync />
             <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right' }}>
-              <Stack.Screen name="(tabs)" />
-              <Stack.Screen name="create/context" options={{ animation: 'slide_from_bottom' }} />
-              <Stack.Screen name="create/model" />
-              <Stack.Screen name="create/schedule" />
-              <Stack.Screen name="practice/[exerciseId]" />
-              <Stack.Screen
-                name="talk/[exerciseId]"
-                options={{ animation: 'slide_from_bottom', gestureEnabled: false }}
-              />
-              <Stack.Screen name="exercise/[exerciseId]" />
+              <Stack.Protected guard={signedIn}>
+                <Stack.Screen name="(tabs)" />
+                <Stack.Screen name="create/context" options={{ animation: 'slide_from_bottom' }} />
+                <Stack.Screen name="create/model" />
+                <Stack.Screen name="create/schedule" />
+                <Stack.Screen name="practice/[exerciseId]" />
+                <Stack.Screen
+                  name="talk/[exerciseId]"
+                  options={{ animation: 'slide_from_bottom', gestureEnabled: false }}
+                />
+                <Stack.Screen name="exercise/[exerciseId]" />
+                <Stack.Screen name="paywall" options={{ animation: 'slide_from_bottom' }} />
+              </Stack.Protected>
+              <Stack.Protected guard={!signedIn}>
+                <Stack.Screen name="sign-in" options={{ animation: 'fade' }} />
+              </Stack.Protected>
               <Stack.Screen name="privacy" />
+              <Stack.Screen name="sso-callback" />
             </Stack>
           </ToastProvider>
         </ThemeProvider>

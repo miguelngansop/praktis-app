@@ -1,3 +1,5 @@
+import { getSessionToken } from '@/auth/token';
+
 import { createHttpAiClient } from './httpClient';
 import { createMockAiClient } from './mockClient';
 import { createHttpTalkClient, createMockTalkClient, type TalkClient } from './realtime';
@@ -8,13 +10,21 @@ let cached: AiClient | null = null;
 let cachedTts: TtsClient | null = null;
 let cachedTalk: TalkClient | null = null;
 
+interface Ctx {
+  deviceId: string;
+  appVersion: string;
+}
+
+/** Contexte HTTP : appareil, version, et le jeton de session Clerk quand il y en a un. */
+function httpCtx(ctx: Ctx) {
+  return { ...ctx, getToken: getSessionToken };
+}
+
 /** Client IA de l'app : HTTP si `EXPO_PUBLIC_AI_PROXY_URL` est défini, sinon mock (démo). */
-export function getAiClient(ctx: { deviceId: string; appVersion: string }): AiClient {
+export function getAiClient(ctx: Ctx): AiClient {
   if (cached) return cached;
   const url = process.env.EXPO_PUBLIC_AI_PROXY_URL?.trim();
-  cached = url
-    ? createHttpAiClient({ baseUrl: url, deviceId: ctx.deviceId, appVersion: ctx.appVersion })
-    : createMockAiClient();
+  cached = url ? createHttpAiClient({ baseUrl: url, ...httpCtx(ctx) }) : createMockAiClient();
   return cached;
 }
 
@@ -23,21 +33,19 @@ export function isAiMocked(): boolean {
 }
 
 /** Client TTS : HTTP si le proxy est configuré, sinon mock silencieux. */
-export function getTtsClient(ctx: { deviceId: string; appVersion: string }): TtsClient {
+export function getTtsClient(ctx: Ctx): TtsClient {
   if (cachedTts) return cachedTts;
   const url = process.env.EXPO_PUBLIC_AI_PROXY_URL?.trim();
-  cachedTts = url
-    ? createHttpTtsClient({ baseUrl: url, deviceId: ctx.deviceId, appVersion: ctx.appVersion })
-    : createMockTtsClient();
+  cachedTts = url ? createHttpTtsClient({ baseUrl: url, ...httpCtx(ctx) }) : createMockTtsClient();
   return cachedTts;
 }
 
 /** Client conversation en direct : HTTP si le proxy est configuré, sinon mock (refuse). */
-export function getTalkClient(ctx: { deviceId: string; appVersion: string }): TalkClient {
+export function getTalkClient(ctx: Ctx): TalkClient {
   if (cachedTalk) return cachedTalk;
   const url = process.env.EXPO_PUBLIC_AI_PROXY_URL?.trim();
   cachedTalk = url
-    ? createHttpTalkClient({ baseUrl: url, deviceId: ctx.deviceId, appVersion: ctx.appVersion })
+    ? createHttpTalkClient({ baseUrl: url, ...httpCtx(ctx) })
     : createMockTalkClient();
   return cachedTalk;
 }
@@ -63,7 +71,15 @@ export {
   type TtsClient,
   type TtsInput,
 } from './tts';
-export { applyCreditHeaders, refreshCredits, resetTimeLabel, useCredits } from './credits';
+export {
+  applyCreditHeaders,
+  refreshCredits,
+  resetTimeLabel,
+  useCredits,
+  type CreditsState,
+  type Plan,
+} from './credits';
+export { proxyHeaders, type ProxyContext } from './headers';
 export {
   createHttpTalkClient,
   createMockTalkClient,

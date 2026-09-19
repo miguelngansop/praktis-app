@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import { createApp } from './app.js';
+import { createClerkAuth } from './auth.js';
 import { createMemoryBlobStore } from './blobStore.js';
 import { createCredits, ROUTE_COSTS, ttsCost } from './credits.js';
+import { createStaticEntitlements } from './entitlements.js';
 import { estimateSeconds } from './prompts/index.js';
 import { buildTalkInstructions } from './realtime.js';
 import { generateModelOutput } from './schemas.js';
@@ -51,6 +53,58 @@ function post(
     body: JSON.stringify(body),
   });
 }
+
+describe('proxy avec comptes', () => {
+  function authedApp(plan: 'free' | 'pro') {
+    const credits = createCredits({
+      dailyPerDevice: 10,
+      dailyPro: 50,
+      dailyBudget: 1e4,
+      monthlyBudget: 1e4,
+    });
+    const app = createApp({
+      textAi: fakeTextAi,
+      tts: fakeTts,
+      credits,
+      auth: createClerkAuth({
+        verify: async (token) => {
+          if (token !== 'good') throw new Error('bad');
+          return { sub: 'user_1' };
+        },
+      }),
+      entitlements: createStaticEntitlements(plan),
+      ttsStore: createMemoryBlobStore(),
+    });
+    return { app, credits };
+  }
+  const body = { text: 'x', uiLanguage: 'fr', targetLanguage: 'en' };
+
+  it('refuse sans jeton (401, code auth) et accepte un jeton valide', async () => {
+    const { app, credits } = authedApp('free');
+    const r = await post(app, '/polish-context', body);
+    expect(r.status).toBe(401);
+    expect((await r.json()).code).toBe('auth');
+    const ok = await post(app, '/polish-context', body, { Authorization: 'Bearer good' });
+    expect(ok.status).toBe(200);
+    expect(ok.headers.get('x-credits-plan')).toBe('free');
+    expect(ok.headers.get('x-credits-total')).toBe('10');
+    // Compté par utilisateur, pas par appareil.
+    expect(credits.status('u:user_1').remaining).toBe(10 - ROUTE_COSTS.polish);
+    expect(credits.status('device-1234').remaining).toBe(10);
+  });
+
+  it('le plan pro élargit le quota ; /credits le renvoie', async () => {
+    const { app } = authedApp('pro');
+    const r = await app.request('/credits?refresh=1', {
+      headers: { 'X-Device-Id': 'device-1234', Authorization: 'Bearer good' },
+    });
+    const j = await r.json();
+    expect(j.plan).toBe('pro');
+    expect(j.total).toBe(50);
+    const anon = await app.request('/credits', { headers: { 'X-Device-Id': 'device-1234' } });
+    expect(anon.status).toBe(401);
+  });
+});
 
 describe('proxy', () => {
   const { app } = testApp(ROUTE_COSTS.polish * 2);
@@ -105,7 +159,8 @@ describe('proxy', () => {
 
   it('refuse quand les crédits du jour sont épuisés (429) ou le budget global (503)', async () => {
     const { app } = testApp(ROUTE_COSTS.polish);
-    const p = (text: string) => post(app, '/polish-context', { text, uiLanguage: 'fr', targetLanguage: 'en' });
+    const p = (text: string) =>
+      post(app, '/polish-context', { text, uiLanguage: 'fr', targetLanguage: 'en' });
     expect((await p('a')).status).toBe(200);
     const r = await p('b');
     expect(r.status).toBe(429);
@@ -156,7 +211,12 @@ describe('tts', () => {
     expect(credits.status('device-1234').remaining).toBe(10 - ttsCost('Hello.'));
 
     // Même texte à espaces près, autre appareil : cache partagé, gratuit.
-    const r2 = await post(app, '/tts', { ...hello, text: '  Hello.\n' }, { 'X-Device-Id': 'device-5678' });
+    const r2 = await post(
+      app,
+      '/tts',
+      { ...hello, text: '  Hello.\n' },
+      { 'X-Device-Id': 'device-5678' },
+    );
     expect(r2.headers.get('x-cache')).toBe('hit');
     expect(credits.status('device-5678').remaining).toBe(10);
   });
@@ -190,7 +250,12 @@ describe('tts', () => {
 describe('crédits', () => {
   it('se réinitialisent le jour suivant et coûtent selon la route', () => {
     let t = Date.UTC(2026, 8, 12, 10);
-    const c = createCredits({ dailyPerDevice: 3, dailyBudget: 100, monthlyBudget: 100, now: () => t });
+    const c = createCredits({
+      dailyPerDevice: 3,
+      dailyBudget: 100,
+      monthlyBudget: 100,
+      now: () => t,
+    });
     const r = c.reserve('d', 3);
     expect(r.ok).toBe(true);
     expect(c.reserve('d', 1)).toEqual({ ok: false, reason: 'device' });
@@ -235,7 +300,12 @@ describe('conversation en direct', () => {
         model: 'gpt-realtime-2.1',
         mint: async () => {
           calls++;
-          return { clientSecret: 'ek_test', expiresAt: 1, model: 'gpt-realtime-2.1', maxSeconds: 240 };
+          return {
+            clientSecret: 'ek_test',
+            expiresAt: 1,
+            model: 'gpt-realtime-2.1',
+            maxSeconds: 240,
+          };
         },
       },
     });
@@ -277,7 +347,9 @@ describe('conversation en direct', () => {
     });
     const r2 = await post(off, '/realtime/session', talkInput);
     expect(r2.status).toBe(503);
-    const c = await (await off.request('/credits', { headers: { 'X-Device-Id': 'device-1234' } })).json();
+    const c = await (
+      await off.request('/credits', { headers: { 'X-Device-Id': 'device-1234' } })
+    ).json();
     expect(c).toMatchObject({ talkEnabled: false });
   });
 

@@ -1,22 +1,14 @@
 import { applyCreditHeaders } from './credits';
-import { AiError, type AiClient, type AiErrorCode } from './types';
+import { errorCodeFor, proxyHeaders, type ProxyContext } from './headers';
+import { AiError, type AiClient } from './types';
 
-interface Options {
+interface Options extends ProxyContext {
   baseUrl: string;
-  deviceId: string;
-  appVersion: string;
   timeoutMs?: number;
   fetchFn?: typeof fetch;
 }
 
 const DEFAULT_TIMEOUT = 20_000;
-
-function codeFor(status: number, code?: string): AiErrorCode {
-  if (status === 429) return 'quota';
-  if (code === 'budget') return 'budget';
-  if (status === 400 || status === 422) return 'invalid';
-  return 'server';
-}
 
 /**
  * Client HTTP vers le mini-proxy : timeout 20 s, un retry sur erreur réseau/serveur. Pas de
@@ -33,11 +25,7 @@ export function createHttpAiClient(opts: Options): AiClient {
     try {
       const res = await fetchFn(`${opts.baseUrl.replace(/\/$/, '')}${path}`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Device-Id': opts.deviceId,
-          'X-App-Version': opts.appVersion,
-        },
+        headers: await proxyHeaders(opts),
         body: JSON.stringify(body),
         signal: controller.signal,
       });
@@ -52,7 +40,7 @@ export function createHttpAiClient(opts: Options): AiClient {
         } catch {
           // corps non JSON
         }
-        throw new AiError(codeFor(res.status, code), detail || `HTTP ${res.status}`);
+        throw new AiError(errorCodeFor(res.status, code), detail || `HTTP ${res.status}`);
       }
       return (await res.json()) as T;
     } catch (e) {

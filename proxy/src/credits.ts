@@ -1,3 +1,4 @@
+import type { Plan } from './entitlements.js';
 import { createMemoryUsageStore, type UsageStore } from './usageStore.js';
 
 /**
@@ -26,8 +27,10 @@ export function ttsCost(text: string): number {
 }
 
 export interface CreditsOptions {
-  /** Crédits par appareil et par jour (UTC). */
+  /** Crédits par identité (utilisateur ou appareil) et par jour (UTC), plan gratuit. */
   dailyPerDevice: number;
+  /** Même chose pour le plan Pro (défaut : 5 × le gratuit). */
+  dailyPro?: number;
   /** Plafond global du service par jour, tous appareils confondus (protège la facture). */
   dailyBudget: number;
   /** Plafond global par mois. */
@@ -65,6 +68,8 @@ export function createCredits(opts: CreditsOptions) {
   const dayKey = (t = now()) => new Date(t).toISOString().slice(0, 10);
   const monthKey = (t = now()) => new Date(t).toISOString().slice(0, 7);
   const deviceKey = (id: string) => `d:${id}:${dayKey()}`;
+  const dailyPro = opts.dailyPro ?? opts.dailyPerDevice * 5;
+  const quota = (plan: Plan) => (plan === 'pro' ? dailyPro : opts.dailyPerDevice);
 
   let lastPruneDay = '';
   function pruneIfNewDay() {
@@ -76,15 +81,15 @@ export function createCredits(opts: CreditsOptions) {
     store.prune((k) => k.endsWith(`:${day}`) || k === `g:${day}` || k === `m:${month}`);
   }
 
-  function remainingFor(deviceId: string): number {
-    return Math.max(0, opts.dailyPerDevice - store.get(deviceKey(deviceId)));
+  function remainingFor(deviceId: string, plan: Plan): number {
+    return Math.max(0, quota(plan) - store.get(deviceKey(deviceId)));
   }
 
   return {
-    /** Réserve `cost` crédits pour l'appareil (et le budget global), ou refuse. */
-    reserve(deviceId: string, cost: number): Reservation | Denial {
+    /** Réserve `cost` crédits pour l'identité (et le budget global), ou refuse. */
+    reserve(deviceId: string, cost: number, plan: Plan = 'free'): Reservation | Denial {
       pruneIfNewDay();
-      if (remainingFor(deviceId) < cost) return { ok: false, reason: 'device' };
+      if (remainingFor(deviceId, plan) < cost) return { ok: false, reason: 'device' };
       const g = `g:${dayKey()}`;
       const m = `m:${monthKey()}`;
       if (store.get(g) + cost > opts.dailyBudget || store.get(m) + cost > opts.monthlyBudget)
@@ -107,11 +112,11 @@ export function createCredits(opts: CreditsOptions) {
       };
     },
 
-    status(deviceId: string): CreditsStatus {
+    status(deviceId: string, plan: Plan = 'free'): CreditsStatus {
       pruneIfNewDay();
       const t = now();
       const resetAt = new Date(Math.floor(t / DAY_MS) * DAY_MS + DAY_MS).toISOString();
-      return { remaining: remainingFor(deviceId), total: opts.dailyPerDevice, resetAt };
+      return { remaining: remainingFor(deviceId, plan), total: quota(plan), resetAt };
     },
 
     /** Consommation globale du jour et du mois (supervision). */

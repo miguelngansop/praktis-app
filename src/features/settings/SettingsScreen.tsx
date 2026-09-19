@@ -28,7 +28,7 @@ import {
   useTheme,
 } from '@/ui';
 
-import { CreditsCard } from './CreditsCard';
+import { AccountActions, AccountSection } from './AccountSection';
 import { useSettings } from './useSettings';
 
 type Sheet = 'lang' | 'accent' | 'voice' | 'theme' | null;
@@ -60,6 +60,8 @@ export function SettingsScreen() {
 
   return (
     <Screen header={<TitleRow title={t('settings.title')} />} withTabBar testID="settings">
+      <AccountSection proxyUrl={proxyUrl} deviceId={settings.deviceId} />
+
       <View style={styles.section}>
         <SectionLabel>{t('settings.targetLanguage')}</SectionLabel>
         <ListCard>
@@ -137,13 +139,6 @@ export function SettingsScreen() {
         </Text>
       </View>
 
-      {proxyUrl ? (
-        <View style={styles.section}>
-          <SectionLabel>{t('settings.credits')}</SectionLabel>
-          <CreditsCard proxyUrl={proxyUrl} deviceId={settings.deviceId} />
-        </View>
-      ) : null}
-
       <View style={styles.section}>
         <SectionLabel>{t('settings.theme')}</SectionLabel>
         <ListCard>
@@ -172,6 +167,8 @@ export function SettingsScreen() {
           />
         </ListCard>
       </View>
+
+      <AccountActions />
 
       <PickerSheet
         visible={sheet === 'lang'}

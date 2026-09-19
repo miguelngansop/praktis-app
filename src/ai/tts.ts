@@ -1,4 +1,5 @@
 import { applyCreditHeaders } from './credits';
+import { errorCodeFor, proxyHeaders, type ProxyContext } from './headers';
 import { AiError } from './types';
 
 export interface TtsInput {
@@ -22,10 +23,8 @@ export interface TtsClient {
   synthesize(input: TtsInput): Promise<ArrayBuffer>;
 }
 
-interface HttpOptions {
+interface HttpOptions extends ProxyContext {
   baseUrl: string;
-  deviceId: string;
-  appVersion: string;
   timeoutMs?: number;
   fetchFn?: typeof fetch;
 }
@@ -41,11 +40,7 @@ export function createHttpTtsClient(opts: HttpOptions): TtsClient {
     try {
       const res = await fetchFn(`${opts.baseUrl.replace(/\/$/, '')}/tts`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Device-Id': opts.deviceId,
-          'X-App-Version': opts.appVersion,
-        },
+        headers: await proxyHeaders(opts),
         body: JSON.stringify({ ...input, text: normalizeSpeechText(input.text) }),
         signal: controller.signal,
       });
@@ -57,15 +52,7 @@ export function createHttpTtsClient(opts: HttpOptions): TtsClient {
         } catch {
           // corps non JSON
         }
-        const code =
-          res.status === 429
-            ? 'quota'
-            : serverCode === 'budget'
-              ? 'budget'
-              : res.status === 422 || res.status === 400
-                ? 'invalid'
-                : 'server';
-        throw new AiError(code, `HTTP ${res.status}`);
+        throw new AiError(errorCodeFor(res.status, serverCode), `HTTP ${res.status}`);
       }
       return await res.arrayBuffer();
     } catch (e) {

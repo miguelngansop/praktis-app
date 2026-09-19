@@ -36,7 +36,7 @@ Modèles et efforts de raisonnement sont réglables par variables d'env (`TEXT_M
 
 ```bash
 cd proxy
-cp .env.example .env   # renseigner OPENAI_API_KEY
+cp .env.example .env   # renseigner OPENAI_API_KEY (chargé par `npm run dev` via node --env-file)
 npm install
 npm run dev            # http://localhost:8787
 ```

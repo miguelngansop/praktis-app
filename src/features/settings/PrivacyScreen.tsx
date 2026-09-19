@@ -9,7 +9,7 @@ import { BackRow, Screen, StepTitle, Text } from '@/ui';
 export function PrivacyScreen() {
   const router = useRouter();
   return (
-    <Screen header={<BackRow label={t('settings.title')} onPress={() => router.back()} />} gap={18}>
+    <Screen header={<BackRow label={t('common.back')} onPress={() => router.back()} />} gap={18}>
       <StepTitle title={t('settings.privacy')} />
       {PRIVACY_SECTIONS.map((s) => (
         <View key={s.title} style={{ gap: 6 }}>

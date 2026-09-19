@@ -20,7 +20,10 @@ export const useFocusEffect = (cb: () => void | (() => void)) => {
 };
 export const Stack = Object.assign(
   ({ children }: { children?: React.ReactNode }) => <>{children}</>,
-  { Screen: () => null },
+  {
+    Screen: () => null,
+    Protected: ({ children }: { children?: React.ReactNode; guard: boolean }) => <>{children}</>,
+  },
 );
 export const Tabs = Object.assign(
   ({ children }: { children?: React.ReactNode }) => <>{children}</>,

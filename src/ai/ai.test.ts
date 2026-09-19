@@ -147,6 +147,84 @@ describe('http client', () => {
   });
 });
 
+describe('http client avec compte', () => {
+  it('joint le jeton de session, et 401 → erreur « auth » sans retry', async () => {
+    const fetchFn = jest
+      .fn()
+      .mockImplementationOnce(() =>
+        Promise.resolve(new Response(JSON.stringify({ context: 'ok' }), { status: 200 })),
+      )
+      .mockImplementationOnce(() =>
+        Promise.resolve(
+          new Response(JSON.stringify({ error: 'Connexion requise', code: 'auth' }), {
+            status: 401,
+          }),
+        ),
+      );
+    const ai = createHttpAiClient({
+      baseUrl: 'https://p.test',
+      deviceId: 'd',
+      appVersion: '1',
+      getToken: async () => 'jwt-1',
+      fetchFn,
+    });
+    await ai.polishContext({ text: 'x', uiLanguage: 'fr', targetLanguage: 'en' });
+    const [, init] = fetchFn.mock.calls[0] as [string, RequestInit];
+    expect((init.headers as Record<string, string>).Authorization).toBe('Bearer jwt-1');
+    await expect(
+      ai.polishContext({ text: 'y', uiLanguage: 'fr', targetLanguage: 'en' }),
+    ).rejects.toMatchObject({ code: 'auth' });
+    expect(fetchFn).toHaveBeenCalledTimes(2);
+  });
+
+  it('sans jeton, aucun en-tête Authorization', async () => {
+    const fetchFn = jest
+      .fn()
+      .mockImplementation(() =>
+        Promise.resolve(new Response(JSON.stringify({ context: 'ok' }), { status: 200 })),
+      );
+    const ai = createHttpAiClient({
+      baseUrl: 'https://p.test',
+      deviceId: 'd',
+      appVersion: '1',
+      getToken: async () => null,
+      fetchFn,
+    });
+    await ai.polishContext({ text: 'x', uiLanguage: 'fr', targetLanguage: 'en' });
+    const [, init] = fetchFn.mock.calls[0] as [string, RequestInit];
+    expect((init.headers as Record<string, string>).Authorization).toBeUndefined();
+  });
+
+  it('refreshCredits lit le plan et force la relecture après un achat', async () => {
+    const fetchFn = jest
+      .fn()
+      .mockImplementation(() =>
+        Promise.resolve(
+          new Response(
+            JSON.stringify({
+              remaining: 290,
+              total: 300,
+              resetAt: '2026-09-19T00:00:00Z',
+              plan: 'pro',
+            }),
+            { status: 200 },
+          ),
+        ),
+      );
+    const state = await refreshCredits({
+      baseUrl: 'https://p.test',
+      deviceId: 'd',
+      getToken: async () => 'jwt',
+      fresh: true,
+      fetchFn,
+    });
+    expect(state).toMatchObject({ remaining: 290, total: 300, plan: 'pro' });
+    const [url, init] = fetchFn.mock.calls[0] as [string, RequestInit];
+    expect(url).toBe('https://p.test/credits?refresh=1');
+    expect((init.headers as Record<string, string>).Authorization).toBe('Bearer jwt');
+  });
+});
+
 describe('crédits', () => {
   it('refreshCredits interroge GET /credits et resetTimeLabel formate l’heure locale', async () => {
     const fetchFn = jest
