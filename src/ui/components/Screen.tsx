@@ -1,18 +1,12 @@
-import { BlurView } from 'expo-blur';
 import React, { useState } from 'react';
-import {
-  ScrollView,
-  StyleSheet,
-  View,
-  type NativeScrollEvent,
-  type NativeSyntheticEvent,
-  type ViewStyle,
-} from 'react-native';
+import { StyleSheet, View, type ViewStyle } from 'react-native';
+import Animated, { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTheme } from '../ThemeProvider';
 import { layout } from '../tokens';
 import { Aurora } from './Aurora';
+import { FadingBlur } from './FadingBlur';
 
 interface Props {
   children: React.ReactNode;
@@ -37,12 +31,13 @@ interface Props {
   testID?: string;
 }
 
-/** Décalage de défilement à partir duquel le header se floute (contenu dessous). */
-const BLUR_AFTER = 6;
+/** Défilement sur lequel le voile du header monte de 0 à 1 (continu, jamais un « clic »). */
+const BLUR_OVER = 48;
 
 /**
- * Écran de base : fond du thème avec l'aurore qui dérive derrière, safe area, header collant
- * flouté, gouttière de 20 pt. Le flou n'apparaît qu'une fois du contenu passé sous le header.
+ * Écran de base : fond du thème avec l'aurore qui dérive derrière, safe area, header collant,
+ * gouttière de 20 pt. Le header n'a ni fond ni trait : quand du contenu passe dessous, un flou
+ * monte avec le défilement et s'évanouit vers le bas, sans bord visible.
  */
 export function Screen({
   children,
@@ -58,39 +53,30 @@ export function Screen({
   contentStyle,
   testID,
 }: Props) {
-  const { palette, name } = useTheme();
+  const { palette } = useTheme();
   const insets = useSafeAreaInsets();
-  const [scrolled, setScrolled] = useState(false);
+  const progress = useSharedValue(0);
   const [footerHeight, setFooterHeight] = useState(0);
   // Colonne fixe (écrans d'enregistrement) : juste la safe area, chaque point compte.
   const bottomPad = scroll
     ? contentBottomPadding({ withTabBar, overlay: !!overlay, footerHeight }) + insets.bottom
     : Math.max(insets.bottom, 12);
 
-  const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const next = e.nativeEvent.contentOffset.y > BLUR_AFTER;
-    if (next !== scrolled) setScrolled(next);
-  };
+  const onScroll = useAnimatedScrollHandler((e) => {
+    progress.value = Math.min(1, Math.max(0, e.contentOffset.y / BLUR_OVER));
+  });
 
   const headerNode = header ? (
-    <BlurView
-      intensity={scrolled ? 50 : 0}
-      tint={name}
-      style={[
-        styles.header,
-        {
-          paddingTop: Math.max(insets.top, 20) + 6,
-          backgroundColor: scrolled ? `${palette.bg}cc` : 'transparent',
-          borderBottomColor: scrolled ? palette.glassBorder : 'transparent',
-        },
-      ]}
+    <FadingBlur
+      progress={progress}
+      style={[styles.header, { paddingTop: Math.max(insets.top, 20) + 6 }]}
     >
       {header}
-    </BlurView>
+    </FadingBlur>
   ) : null;
 
   const body = scroll ? (
-    <ScrollView
+    <Animated.ScrollView
       style={styles.flex}
       contentContainerStyle={[
         { paddingHorizontal: layout.screenPadding, paddingBottom: bottomPad, gap },
@@ -98,13 +84,13 @@ export function Screen({
       ]}
       stickyHeaderIndices={header ? [0] : undefined}
       onScroll={onScroll}
-      scrollEventThrottle={32}
+      scrollEventThrottle={16}
       keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
     >
       {headerNode ? <View style={styles.stickyWrap}>{headerNode}</View> : null}
       {children}
-    </ScrollView>
+    </Animated.ScrollView>
   ) : (
     <View
       style={[styles.flex, { paddingHorizontal: layout.screenPadding, paddingBottom: bottomPad }]}
@@ -115,21 +101,13 @@ export function Screen({
   );
 
   const footerNode = footer ? (
-    <BlurView
-      intensity={50}
-      tint={name}
+    <FadingBlur
+      edge="top"
       onLayout={(e) => setFooterHeight(e.nativeEvent.layout.height)}
-      style={[
-        styles.footer,
-        {
-          paddingBottom: Math.max(insets.bottom, 12) + 8,
-          borderTopColor: palette.glassBorder,
-          backgroundColor: `${palette.bg}cc`,
-        },
-      ]}
+      style={[styles.footer, { paddingBottom: Math.max(insets.bottom, 12) + 8 }]}
     >
       {footer}
-    </BlurView>
+    </FadingBlur>
   ) : null;
 
   return (
@@ -164,20 +142,13 @@ function contentBottomPadding({
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   stickyWrap: { marginHorizontal: -layout.screenPadding, zIndex: 5 },
-  header: {
-    paddingHorizontal: layout.screenPadding,
-    paddingBottom: 12,
-    gap: 12,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-  },
+  header: { paddingHorizontal: layout.screenPadding, paddingBottom: 12, gap: 12 },
   footer: {
     position: 'absolute',
     left: 0,
     right: 0,
     bottom: 0,
     paddingHorizontal: layout.screenPadding,
-    paddingTop: 12,
     gap: 6,
-    borderTopWidth: StyleSheet.hairlineWidth,
   },
 });

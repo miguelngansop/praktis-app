@@ -1,4 +1,5 @@
 export { Aurora } from './Aurora';
+export { FadingBlur } from './FadingBlur';
 export { BottomSheet } from './BottomSheet';
 export { GradientBar } from './GradientBar';
 export { Tappable } from './Tappable';

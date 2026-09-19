@@ -21,6 +21,7 @@ module.exports = {
     '^expo-secure-store$': '<rootDir>/src/test/mocks/expo-secure-store.ts',
     '^expo-web-browser$': '<rootDir>/src/test/mocks/expo-web-browser.ts',
     '^expo-auth-session$': '<rootDir>/src/test/mocks/expo-auth-session.ts',
+    '^@react-native-masked-view/masked-view$': '<rootDir>/src/test/mocks/masked-view.tsx',
   },
   testPathIgnorePatterns: [
     '/node_modules/',
