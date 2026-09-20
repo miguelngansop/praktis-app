@@ -168,7 +168,7 @@ export const fr = {
     repsCompleted_one: '{{count}} répétition terminée sur {{total}}',
     repsCompleted_other: '{{count}} répétitions terminées sur {{total}}',
     yourVoice: 'À toi de jouer',
-    recordingNow: 'Ta voix prend sa place',
+    recordingNow: 'Enregistrement en cours',
     listeningNow: 'Trouve le rythme',
     sessionComplete: 'Bien joué !',
     studioReadyHint: 'Touche le micro et fais-toi entendre.',
