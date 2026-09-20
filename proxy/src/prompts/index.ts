@@ -29,7 +29,8 @@ export const SPEAKABLE_RULES = `Le texte produit sera lu à voix haute par une s
 - Longueur ≈ ${WORDS_PER_SECOND} mots par seconde × la durée cible.
 - Respecte la langue cible et l'orthographe de l'accent demandé (ex. colour vs color).
 - Niveau de langue intermédiaire sauf indication contraire.
-- N'invente jamais de faits, de chiffres, de noms ou de dates absents du contexte : mets à la place un [placeholder] court entre crochets que l'utilisateur remplacera.`;
+- Jamais de trou à remplir : aucun crochet, aucun « [nom] », « [entreprise] », « X », « ... ». Le texte doit être complet et prononçable tel quel, du premier au dernier mot.
+- N'invente pas de faits précis absents du contexte (chiffres, noms propres, dates, employeurs). Quand un détail manque, formule sans lui, comme on le ferait à l'oral : « depuis quelques années » plutôt qu'un nombre, « mon entreprise actuelle » plutôt qu'un nom, « ce projet » plutôt qu'un intitulé. Un prénom n'est pas nécessaire pour se présenter.`;
 
 export function polishSystem(input: PolishContextInput): string {
   return `Tu aides à préparer un entraînement oral en ${languageName(input.targetLanguage)}. L'utilisateur a dicté ou écrit, en ${languageName(input.uiLanguage)}, ce qu'il veut travailler ; la transcription peut être hésitante ou mal ponctuée.

@@ -40,7 +40,6 @@ export function buildInstructions(input: TtsInput): string {
     `Parle en ${input.language} avec un ${LOCALE_HINTS[input.accent] ?? `accent ${input.accent}`}.`,
     "Parle comme dans une vraie conversation, pas comme une lecture : ton chaleureux et vivant, avec les intonations et les respirations de quelqu'un qui dit ces mots pour de vrai.",
     'Articule clairement, à un rythme naturel : le texte sert de modèle à répéter par une personne qui apprend la langue.',
-    'Ne lis pas les crochets : un texte entre crochets est un espace à remplir, prononce-le comme un mot ordinaire.',
   ];
   if (input.voiceHint?.trim()) parts.push(`Voix demandée : ${input.voiceHint.trim()}.`);
   if (input.tone?.trim()) parts.push(`Ton : ${input.tone.trim()}.`);
