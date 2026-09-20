@@ -234,7 +234,7 @@ function TalkBody({ exerciseId, onBack }: { exerciseId: string; onBack: () => vo
           <PillButton
             label={t('talk.back')}
             onPress={onBack}
-            icon={<ArrowLeft size={18} weight="bold" color={palette.onPrimary} />}
+            icon={<ArrowLeft size={18} weight="bold" />}
           />
         </Animated.View>
       ) : (

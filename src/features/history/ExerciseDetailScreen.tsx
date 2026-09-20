@@ -128,7 +128,7 @@ export function ExerciseDetailScreen() {
                   params: { exerciseId: exercise.id },
                 })
               }
-              icon={<Play size={15} weight="fill" color={palette.accentRamp[100]} />}
+              icon={<Play size={15} weight="fill" />}
             />
           )}
           <View style={styles.footerLinks}>

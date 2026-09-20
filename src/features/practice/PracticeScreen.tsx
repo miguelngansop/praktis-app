@@ -393,9 +393,9 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
                 onPress={toggleVoice}
                 icon={
                   voice.playing ? (
-                    <Pause size={14} weight="fill" color={palette.neutral[200]} />
+                    <Pause size={14} weight="fill" />
                   ) : (
-                    <Play size={14} weight="fill" color={palette.neutral[200]} />
+                    <Play size={14} weight="fill" />
                   )
                 }
               />
@@ -412,7 +412,7 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
                 void retake();
               }}
               icon={
-                <ArrowCounterClockwise size={14} weight="bold" color={palette.accentRamp[200]} />
+                <ArrowCounterClockwise size={14} weight="bold" />
               }
             />
           </View>
@@ -430,7 +430,7 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
                 voice.pause();
                 router.push({ pathname: '/talk/[exerciseId]', params: { exerciseId } });
               }}
-              icon={<ChatCircleDots size={16} weight="fill" color={palette.accentRamp[200]} />}
+              icon={<ChatCircleDots size={16} weight="fill" />}
             />
           </View>
         ) : null}

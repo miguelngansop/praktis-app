@@ -181,9 +181,9 @@ export function ContextScreen() {
                   onPress={toggleEdit}
                   icon={
                     editing ? (
-                      <Check size={13} color={palette.neutral[300]} />
+                      <Check size={13} />
                     ) : (
-                      <PencilSimple size={13} color={palette.neutral[300]} />
+                      <PencilSimple size={13} />
                     )
                   }
                 />
@@ -195,7 +195,7 @@ export function ContextScreen() {
                     block={false}
                     onPress={polish}
                     disabled={polishing}
-                    icon={<Sparkle size={13} color={palette.accentRamp[200]} />}
+                    icon={<Sparkle size={13} />}
                   />
                 ) : null}
               </View>
@@ -271,7 +271,7 @@ export function ContextScreen() {
             onPress={generateFromDraft}
             dimmed={!draft.trim()}
             disabled={!draft.trim()}
-            icon={<Sparkle size={16} color={palette.accentRamp[100]} />}
+            icon={<Sparkle size={16} />}
             style={{ marginTop: 16 }}
           />
         ) : (
@@ -292,7 +292,7 @@ export function ContextScreen() {
                 <PillButton
                   label={t('create.generate')}
                   onPress={() => router.push('/create/model')}
-                  icon={<Sparkle size={16} color={palette.accentRamp[100]} />}
+                  icon={<Sparkle size={16} />}
                   style={{ marginTop: 4 }}
                 />
               ) : null}

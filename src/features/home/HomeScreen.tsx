@@ -599,7 +599,7 @@ function EmptyState({ onCreate }: { onCreate: () => void }) {
         label={t('home.emptyCta')}
         accessibilityLabel={t('home.newExercise')}
         onPress={onCreate}
-        icon={<Plus size={18} weight="bold" color={palette.onPrimary} />}
+        icon={<Plus size={18} weight="bold" />}
       />
       <Text variant="caption12" color="neutral500" align="center">
         {t('home.emptyReassurance')}

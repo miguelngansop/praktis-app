@@ -133,7 +133,7 @@ export function SignInScreen() {
                   height={36}
                   block={false}
                   disabled={flow.busy}
-                  icon={<CaretLeft size={16} weight="bold" color={palette.accentRamp[300]} />}
+                  icon={<CaretLeft size={16} weight="bold" />}
                   style={{ marginLeft: -14 }}
                   onPress={() => {
                     setCode('');
@@ -209,9 +209,9 @@ export function SignInScreen() {
                   disabled={flow.busy}
                   icon={
                     flow.busy ? (
-                      <ActivityIndicator size="small" color={palette.onPrimary} />
+                      <ActivityIndicator size="small" />
                     ) : (
-                      <ArrowRight size={18} weight="bold" color={palette.onPrimary} />
+                      <ArrowRight size={18} weight="bold" />
                     )
                   }
                   testID="sign-in-send"

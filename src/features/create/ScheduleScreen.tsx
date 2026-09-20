@@ -225,7 +225,7 @@ export function ScheduleScreen() {
         <PillButton
           label={t('create.startFirst')}
           onPress={() => finish('practice')}
-          icon={<Play size={15} weight="fill" color={palette.accentRamp[100]} />}
+          icon={<Play size={15} weight="fill" />}
         />
         <PillButton
           label={t('create.laterReminder')}

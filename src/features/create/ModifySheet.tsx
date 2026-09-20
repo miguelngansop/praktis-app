@@ -97,7 +97,7 @@ function ModifyBody({ onSend }: { onSend: (instruction: string) => void }) {
         dimmed={!instruction}
         disabled={!instruction}
         onPress={() => onSend(instruction)}
-        icon={<PaperPlaneTilt size={16} color={palette.accentRamp[100]} />}
+        icon={<PaperPlaneTilt size={16} />}
       />
     </>
   );

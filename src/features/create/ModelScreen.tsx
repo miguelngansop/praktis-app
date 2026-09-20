@@ -195,9 +195,9 @@ export function ModelScreen() {
                 onPress={toggleEdit}
                 icon={
                   editing ? (
-                    <Check size={13} color={palette.neutral[300]} />
+                    <Check size={13} />
                   ) : (
-                    <PencilSimple size={13} color={palette.neutral[300]} />
+                    <PencilSimple size={13} />
                   )
                 }
               />
@@ -207,7 +207,7 @@ export function ModelScreen() {
                 height={30}
                 block={false}
                 onPress={() => setShowModify(true)}
-                icon={<Sparkle size={13} color={palette.accentRamp[200]} />}
+                icon={<Sparkle size={13} />}
               />
             </View>
           </View>
@@ -239,7 +239,7 @@ export function ModelScreen() {
             variant="secondary"
             height={46}
             onPress={() => setShowModify(true)}
-            icon={<PencilSimple size={16} color={palette.neutral[200]} />}
+            icon={<PencilSimple size={16} />}
           />
           <PillButton
             label={t('create.saveModel')}
@@ -247,7 +247,7 @@ export function ModelScreen() {
               pb.stop();
               router.push('/create/schedule');
             }}
-            icon={<Check size={17} color={palette.accentRamp[100]} />}
+            icon={<Check size={17} />}
           />
         </View>
       ) : null}

@@ -15,6 +15,7 @@ interface Props {
   variant?: Variant;
   /** Hauteur : 50 (CTA principal), 48, 46, 40, 36 (chips), 30 (mini). */
   height?: 50 | 48 | 46 | 40 | 36 | 30;
+  /** Icône (Phosphor, ActivityIndicator…) : sa couleur est imposée, celle du libellé. */
   icon?: React.ReactNode;
   disabled?: boolean;
   /** Affiche le bouton à 45 % sans le désactiver (CTA non prêts). */
@@ -102,7 +103,13 @@ export function PillButton({
           style={[StyleSheet.absoluteFill, { borderRadius: radius.pill }]}
         />
       ) : null}
-      {icon ? <View style={styles.icon}>{icon}</View> : null}
+      {icon ? (
+        <View style={styles.icon}>
+          {React.isValidElement<{ color?: string }>(icon)
+            ? React.cloneElement(icon, { color: colors.fg })
+            : icon}
+        </View>
+      ) : null}
       <Text variant={fontVariant} color={colors.fg} weight={primary ? 'semibold' : 'medium'}>
         {label}
       </Text>
