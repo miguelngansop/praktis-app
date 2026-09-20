@@ -308,7 +308,7 @@ export const fr = {
     noResults: 'Pas encore les bons mots ?',
     noResultsHint: 'Essaie un autre mot ou explore les situations de ce niveau.',
     resetFilters: 'Effacer les filtres',
-    savedHint: 'Retrouve ton texte, tes prises et tes progrès.',
+    archivedHint: 'Cet entraînement est archivé : ouvre-le pour le restaurer.',
     customVoiceHint: 'La voix personnalisée peut utiliser des crédits.',
     alreadySaved: 'Dans tes entraînements',
     readyToPractice: 'Ton texte est prêt pour ta prochaine pratique.',

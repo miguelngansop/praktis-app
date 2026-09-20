@@ -108,16 +108,30 @@ describe('Bibliothèque', () => {
     r2.unmount();
   });
 
-  it('un texte déjà ajouté : « Ouvrir mon entraînement » et coche dans la liste', async () => {
+  it('un texte déjà ajouté : « Lancer ma session » (fiche si archivé) et coche dans la liste', async () => {
     __setParams({ itemId: 'en-out-decline' });
     const ex = repos.exercises.getByLibraryItem('en-out-decline')!;
     const r = renderWithProviders(<LibraryItemScreen />);
+    // Actif : droit en session, comme depuis l'accueil.
+    fireEvent.press(screen.getByText('Lancer ma session'));
+    expect(router.push).toHaveBeenCalledWith({
+      pathname: '/practice/[exerciseId]',
+      params: { exerciseId: ex.id },
+    });
+    r.unmount();
+
+    // Archivé : la fiche, d'où on le restaure.
+    repos.exercises.archive(ex.id);
+    await flushLive();
+    const r1 = renderWithProviders(<LibraryItemScreen />);
     fireEvent.press(screen.getByText('Ouvrir mon entraînement'));
     expect(router.push).toHaveBeenCalledWith({
       pathname: '/exercise/[exerciseId]',
       params: { exerciseId: ex.id },
     });
-    r.unmount();
+    r1.unmount();
+    repos.exercises.restore(ex.id);
+    await flushLive();
 
     repos.settings.update({ libraryLevel: 'B1' });
     await flushLive();
@@ -218,9 +232,9 @@ describe('Bibliothèque', () => {
     renderWithProviders(<LibraryItemScreen />);
     expect(screen.getByText('Dans tes entraînements')).toBeTruthy();
     expect(screen.getByText(/Dernière pratique · .* ·/)).toBeTruthy();
-    fireEvent.press(screen.getByText('Ouvrir mon entraînement'));
+    fireEvent.press(screen.getByText('Lancer ma session'));
     expect(router.push).toHaveBeenCalledWith({
-      pathname: '/exercise/[exerciseId]',
+      pathname: '/practice/[exerciseId]',
       params: { exerciseId: ex.id },
     });
   });

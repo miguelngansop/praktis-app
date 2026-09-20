@@ -86,13 +86,16 @@ export function useLibrarySync(language: string) {
 export interface LibraryEntry extends LibraryItem {
   /** Entraînement créé depuis ce texte, s'il existe (actif ou archivé). */
   exerciseId: string | null;
+  exerciseArchived: boolean;
   isNew: boolean;
 }
 
 function entry(item: LibraryItem): LibraryEntry {
+  const exercise = repos.exercises.getByLibraryItem(item.id);
   return {
     ...item,
-    exerciseId: repos.exercises.getByLibraryItem(item.id)?.id ?? null,
+    exerciseId: exercise?.id ?? null,
+    exerciseArchived: exercise?.status === 'archived',
     isNew: isNew(item),
   };
 }

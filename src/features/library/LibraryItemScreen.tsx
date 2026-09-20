@@ -5,6 +5,7 @@ import {
   CaretUp,
   CheckCircle,
   Clock,
+  Play,
   Plus,
   Quotes,
   Translate,
@@ -56,10 +57,15 @@ export function LibraryItemScreen() {
     useCreateFlow.getState().startFromLibrary(item);
     router.push('/create/schedule');
   };
+  // Un entraînement actif s'ouvre directement en session, comme depuis l'accueil ; archivé,
+  // on passe par sa fiche pour le restaurer.
   const open = () => {
     if (!item?.exerciseId) return;
     pb.stop();
-    router.push({ pathname: '/exercise/[exerciseId]', params: { exerciseId: item.exerciseId } });
+    router.push({
+      pathname: item.exerciseArchived ? '/exercise/[exerciseId]' : '/practice/[exerciseId]',
+      params: { exerciseId: item.exerciseId },
+    });
   };
 
   if (!item)
@@ -88,24 +94,34 @@ export function LibraryItemScreen() {
           <PlayerControls pb={pb} />
           <Text variant="caption12" color="neutral400" align="center">
             {t(
-              item.exerciseId
-                ? 'library.savedHint'
-                : settings.voice === 'custom'
-                  ? 'library.customVoiceHint'
-                  : 'library.free',
+              item.exerciseArchived
+                ? 'library.archivedHint'
+                : item.exerciseId
+                  ? 'library.readyToPractice'
+                  : settings.voice === 'custom'
+                    ? 'library.customVoiceHint'
+                    : 'library.free',
             )}
           </Text>
-          <PillButton
-            label={t(item.exerciseId ? 'library.open' : 'library.add')}
-            onPress={item.exerciseId ? open : add}
-            icon={
-              item.exerciseId ? (
-                <ArrowRight size={17} weight="bold" />
-              ) : (
-                <Plus size={17} weight="bold" />
-              )
-            }
-          />
+          {item.exerciseArchived ? (
+            <PillButton
+              label={t('library.open')}
+              onPress={open}
+              icon={<ArrowRight size={17} weight="bold" />}
+            />
+          ) : item.exerciseId ? (
+            <PillButton
+              label={t('home.startSession')}
+              onPress={open}
+              icon={<Play size={15} weight="fill" />}
+            />
+          ) : (
+            <PillButton
+              label={t('library.add')}
+              onPress={add}
+              icon={<Plus size={17} weight="bold" />}
+            />
+          )}
         </View>
       }
       testID="library-item"
