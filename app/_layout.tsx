@@ -17,7 +17,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { AuthProvider, useSession } from '@/auth';
 import { BillingSync } from '@/billing';
-import { repos } from '@/db';
+import { bumpDb, repos } from '@/db';
 import { useDatabaseReady } from '@/db/useDatabaseReady';
 import { resyncNotifications } from '@/features/notifications';
 import { configureNotifications, routeFromResponse } from '@/notifications';
@@ -66,9 +66,13 @@ function App() {
       const route = routeFromResponse(r);
       if (route && route !== '/') router.push(route as never);
     });
-    // Au retour au premier plan, on réconcilie (l'OS a pu purger des notifications).
+    // Au retour au premier plan : les écrans relisent la base (les lectures liées à l'heure —
+    // « aujourd'hui », « il y a 2 h » — datent du dernier rendu) et on réconcilie les
+    // notifications (l'OS a pu en purger).
     const app = AppState.addEventListener('change', (s) => {
-      if (s === 'active') void resyncNotifications();
+      if (s !== 'active') return;
+      bumpDb();
+      void resyncNotifications();
     });
     return () => {
       sub.remove();
