@@ -437,12 +437,9 @@ export const fr = {
     promiseBody:
       'Explique la situation à Praktis. L’IA t’aide à dire ce que tu veux vraiment dire en anglais, te le fait écouter, et tu le répètes jusqu’à ce que les mots viennent naturellement.',
     problemTitle: 'Tu sais souvent ce que tu veux dire.',
-    problemSubtitle: 'Le problème, c’est de réussir à le dire en anglais au bon moment.',
-    problemSymptoms: [
-      'Tu cherches tes mots.',
-      'Tu traduis dans ta tête.',
-      'Tu simplifies ce que tu voulais dire.',
-    ],
+    problemSubtitle:
+      'Le problème, c’est de réussir à le dire clairement, sans hésiter ni chercher tes mots.',
+    problemSymptoms: ['Tu traduis dans ta tête.', 'Tu simplifies ce que tu voulais dire.'],
     problemClosing: 'Et parfois, la bonne phrase te vient seulement après la conversation.',
     howTitle: 'Dis simplement à Praktis ce que tu dois préparer.',
     howSteps: {

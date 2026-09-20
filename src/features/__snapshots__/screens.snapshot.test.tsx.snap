@@ -8400,7 +8400,7 @@ exports[`thème dark Bienvenue 1`] = `
                 ]
               }
             >
-              Le problème, c’est de réussir à le dire en anglais au bon moment.
+              Le problème, c’est de réussir à le dire clairement, sans hésiter ni chercher tes mots.
             </Text>
             <Text
               style={
@@ -8425,7 +8425,7 @@ exports[`thème dark Bienvenue 1`] = `
                 ]
               }
             >
-              Tu cherches tes mots. Tu traduis dans ta tête. Tu simplifies ce que tu voulais dire.
+              Tu traduis dans ta tête. Tu simplifies ce que tu voulais dire.
                
               Et parfois, la bonne phrase te vient seulement après la conversation.
             </Text>
@@ -41032,7 +41032,7 @@ exports[`thème light Bienvenue 1`] = `
                 ]
               }
             >
-              Le problème, c’est de réussir à le dire en anglais au bon moment.
+              Le problème, c’est de réussir à le dire clairement, sans hésiter ni chercher tes mots.
             </Text>
             <Text
               style={
@@ -41057,7 +41057,7 @@ exports[`thème light Bienvenue 1`] = `
                 ]
               }
             >
-              Tu cherches tes mots. Tu traduis dans ta tête. Tu simplifies ce que tu voulais dire.
+              Tu traduis dans ta tête. Tu simplifies ce que tu voulais dire.
                
               Et parfois, la bonne phrase te vient seulement après la conversation.
             </Text>
