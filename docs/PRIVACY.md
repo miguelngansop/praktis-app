@@ -6,7 +6,7 @@ Praktis est une application de pratique orale. Elle a été conçue pour que tes
 
 ## Ce que l'app enregistre
 
-- **Tes entraînements** (contexte, modèles, planning) et **tes sessions** (durées, ressentis) sont stockés dans une base de données locale sur ton appareil.
+- **Tes entraînements** (contexte, textes, planning) et **tes sessions** (durées, ressentis) sont stockés dans une base de données locale sur ton appareil.
 - **Tes enregistrements vocaux** (les prises) sont des fichiers audio stockés sur ton appareil, uniquement si l'option « M'enregistrer à chaque session » est activée. Ils ne quittent jamais le téléphone.
 - **Ton compte** ne contient que ton adresse e-mail (ou l'identifiant fourni par Apple ou Google). Il sert à retrouver ton solde de crédits IA et ton abonnement d'un téléphone à l'autre. Aucune autre donnée personnelle (nom, position) n'est collectée.
 
@@ -17,13 +17,13 @@ Praktis est une application de pratique orale. Elle a été conçue pour que tes
 
 ## Ce qui est envoyé à un serveur
 
-Pour générer, reformuler ou modifier un modèle, le **texte** de ton contexte ou du modèle est envoyé à un service relais opéré par l'éditeur, qui le transmet à l'API OpenAI et te renvoie la réponse. Ce relais :
+Pour écrire, reformuler ou modifier ton texte, ton **contexte** ou le texte lui-même est envoyé à un service relais opéré par l'éditeur, qui le transmet à l'API OpenAI et te renvoie la réponse. Ce relais :
 
 - ne stocke pas le contenu de tes demandes ;
 - journalise uniquement la route appelée, la latence et le code d'erreur ;
 - reçoit ton jeton de session et un identifiant d'appareil anonyme (généré aléatoirement à l'installation), uniquement pour compter tes crédits IA du jour (par compte).
 
-Pour lire le modèle à voix haute, le **texte du modèle** est envoyé, par le même relais, à l'API de synthèse vocale d'OpenAI ; l'audio reçu est conservé sur ton téléphone pour ne pas être régénéré. La transcription de ta dictée utilise la reconnaissance vocale native du téléphone ; selon le système et la langue, elle peut s'exécuter sur l'appareil ou via les serveurs d'Apple ou de Google.
+Pour lire ton texte à voix haute, **ce texte** est envoyé, par le même relais, à l'API de synthèse vocale d'OpenAI ; l'audio reçu est conservé sur ton téléphone pour ne pas être régénéré. La transcription de ta dictée utilise la reconnaissance vocale native du téléphone ; selon le système et la langue, elle peut s'exécuter sur l'appareil ou via les serveurs d'Apple ou de Google.
 
 ## Permissions
 
@@ -33,7 +33,7 @@ Pour lire le modèle à voix haute, le **texte du modèle** est envoyé, par le 
 
 ## Suppression
 
-Supprimer un entraînement efface son modèle, ses sessions et ses enregistrements. Désinstaller l'app supprime toutes les données locales. Pour supprimer ton compte, écris à l'adresse ci-dessous.
+Supprimer un entraînement efface son texte, ses sessions et ses enregistrements. Désinstaller l'app supprime toutes les données locales. Pour supprimer ton compte, écris à l'adresse ci-dessous.
 
 ## Contact
 

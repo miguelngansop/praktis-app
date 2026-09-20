@@ -7,7 +7,7 @@ export const MOCK = {
   modelV1:
     "Bonjour, je suis Miguel. Praktis transforme n'importe quel objectif dit à voix haute en séance d'entraînement vocal : l'IA te répond en audio, et tu répètes jusqu'à ce que ce soit naturel. Trois cents personnes testent déjà la bêta.",
   modelV2:
-    "Bonjour, je suis Miguel. Avec Praktis, tu dis ton objectif à voix haute et l'IA te renvoie un modèle audio à répéter jusqu'à ce qu'il devienne naturel. Trois cents bêta-testeurs, en six semaines.",
+    "Bonjour, je suis Miguel. Avec Praktis, tu dis ton objectif à voix haute et l'IA t'écrit un texte à écouter et à répéter jusqu'à ce qu'il devienne naturel. Trois cents bêta-testeurs, en six semaines.",
   modelEn:
     "Hi, I'm Miguel. Praktis turns any goal you say out loud into a voice workout: the AI answers in audio, and you repeat until it sounds natural. Three hundred people are already testing the beta.",
 };

@@ -64,7 +64,7 @@ describe('Détail', () => {
     expect(screen.getByText(/Dernière session : Fluide/)).toBeTruthy(); // légende de la courbe
     expect(screen.getAllByText('Fluide').length).toBeGreaterThanOrEqual(1); // journal
     expect(screen.getByText("Aujourd'hui")).toBeTruthy();
-    expect(screen.getAllByText(/modèle v1/)).toHaveLength(3);
+    expect(screen.getAllByText(/texte v1/)).toHaveLength(3);
 
     await act(async () => {
       fireEvent.press(screen.getByLabelText('Archiver cet entraînement'));

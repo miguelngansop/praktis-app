@@ -36,7 +36,7 @@ describe('Flux de création', () => {
     renderWithProviders(<ContextScreen />);
     // Durée maximale : 30 s par défaut, choisie avant la génération.
     expect(useCreateFlow.getState().maxSeconds).toBe(30);
-    fireEvent.press(screen.getByLabelText('Durée maximale du modèle : 30 secondes'));
+    fireEvent.press(screen.getByLabelText('Durée maximale du texte : 30 secondes'));
     fireEvent.press(screen.getByText('60 s'));
     expect(useCreateFlow.getState().maxSeconds).toBe(60);
     expect(screen.getByText('60 s max')).toBeTruthy();
@@ -47,16 +47,16 @@ describe('Flux de création', () => {
     );
     // En saisie manuelle : pas de micro, « Générer » valide le brouillon directement.
     expect(screen.queryByLabelText('Commencer à enregistrer')).toBeNull();
-    fireEvent.press(screen.getByText('Générer le modèle'));
+    fireEvent.press(screen.getByText('Écrire mon texte'));
     expect(useCreateFlow.getState().contextText).toMatch(/pitch/);
     expect(router.push).toHaveBeenCalledWith('/create/model');
   });
 
-  it('Modèle : génération via le mock, modification IA, enregistrement', async () => {
+  it('Texte : génération via le mock, modification IA, enregistrement', async () => {
     useCreateFlow.getState().setContext('Un pitch investisseur');
     renderWithProviders(<ModelScreen />);
-    expect(screen.getByText("L'IA prépare ton modèle…")).toBeTruthy();
-    await waitFor(() => expect(screen.getByText('Modèle · modifiable')).toBeTruthy());
+    expect(screen.getByText("L'IA écrit ton texte…")).toBeTruthy();
+    await waitFor(() => expect(screen.getByText('Texte · modifiable')).toBeTruthy());
     expect(useCreateFlow.getState().versions).toHaveLength(1);
     expect(screen.queryByTestId('versions')).toBeNull(); // une seule version : pas de sélecteur
 
@@ -67,7 +67,7 @@ describe('Flux de création', () => {
     await waitFor(() => expect(screen.getByText('V2 · modifiée')).toBeTruthy());
     expect(screen.getByRole('tab', { name: 'V2 · modifiée', selected: true })).toBeTruthy();
 
-    fireEvent.press(screen.getByText('Enregistrer ce modèle'));
+    fireEvent.press(screen.getByText('Garder ce texte'));
     expect(router.push).toHaveBeenCalledWith('/create/schedule');
   });
 

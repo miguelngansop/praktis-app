@@ -3014,7 +3014,7 @@ exports[`thème dark Accueil 1`] = `
                 </View>
               </View>
               <View
-                accessibilityLabel="Écouter le modèle — Pitch investisseurs — 30 s"
+                accessibilityLabel="Écouter ton texte — Pitch investisseurs — 30 s"
                 accessibilityRole="button"
                 accessibilityState={
                   {
@@ -5277,7 +5277,7 @@ exports[`thème dark Contexte 1`] = `
               ]
             }
           >
-            Dis à voix haute ce que tu veux travailler. L'IA te renverra un modèle audio à répéter.
+            Dis à voix haute ce que tu veux travailler. L'IA t'écrit un texte à écouter, puis à répéter.
           </Text>
         </View>
         <View
@@ -5390,7 +5390,7 @@ exports[`thème dark Contexte 1`] = `
             }
           >
             <View
-              accessibilityLabel="Durée maximale du modèle : 30 secondes"
+              accessibilityLabel="Durée maximale du texte : 30 secondes"
               accessibilityRole="button"
               accessibilityState={
                 {
@@ -8163,7 +8163,7 @@ exports[`thème dark Détail 1`] = `
                     ]
                   }
                 >
-                  Le modèle
+                  Ton texte
                 </Text>
                 <Text
                   style={
@@ -8558,7 +8558,7 @@ exports[`thème dark Détail 1`] = `
                     ]
                   }
                 >
-                  0:27 · modèle v1
+                  0:27 · texte v1
                 </Text>
               </View>
               <View
@@ -11147,7 +11147,7 @@ exports[`thème dark Planning 1`] = `
                 }
               >
                 <View
-                  accessibilityLabel="Modèle"
+                  accessibilityLabel="Texte"
                   accessibilityRole="button"
                   accessibilityState={
                     {
@@ -11288,7 +11288,7 @@ exports[`thème dark Planning 1`] = `
                       ]
                     }
                   >
-                    Modèle
+                    Texte
                   </Text>
                 </View>
               </View>
@@ -11348,7 +11348,7 @@ exports[`thème dark Planning 1`] = `
               ]
             }
           >
-            À quelle fréquence veux-tu réentendre et répéter ce modèle ?
+            À quelle fréquence veux-tu réentendre et répéter ce texte ?
           </Text>
         </View>
         <View
@@ -12718,7 +12718,7 @@ exports[`thème dark Planning 1`] = `
               ]
             }
           >
-            Le modèle est gardé dans tes entraînements. À chaque rappel, tu l’écoutes, tu le répètes 5 répétitions, tu notes ton ressenti.
+            Ton texte est gardé dans tes entraînements. À chaque rappel, tu l’écoutes, tu le répètes 5 répétitions, tu notes ton ressenti.
           </Text>
         </View>
       </View>
@@ -17758,7 +17758,7 @@ exports[`thème dark Session de pratique 1`] = `
                   ]
                 }
               >
-                Le modèle
+                Ton texte
               </Text>
             </View>
             <View
@@ -18466,7 +18466,7 @@ exports[`thème dark Session de pratique 1`] = `
             }
           >
             <View
-              accessibilityLabel="Écouter le modèle"
+              accessibilityLabel="Écouter ton texte"
               accessibilityRole="button"
               accessibilityState={
                 {
@@ -25463,7 +25463,7 @@ exports[`thème light Accueil 1`] = `
                 </View>
               </View>
               <View
-                accessibilityLabel="Écouter le modèle — Pitch investisseurs — 30 s"
+                accessibilityLabel="Écouter ton texte — Pitch investisseurs — 30 s"
                 accessibilityRole="button"
                 accessibilityState={
                   {
@@ -27726,7 +27726,7 @@ exports[`thème light Contexte 1`] = `
               ]
             }
           >
-            Dis à voix haute ce que tu veux travailler. L'IA te renverra un modèle audio à répéter.
+            Dis à voix haute ce que tu veux travailler. L'IA t'écrit un texte à écouter, puis à répéter.
           </Text>
         </View>
         <View
@@ -27839,7 +27839,7 @@ exports[`thème light Contexte 1`] = `
             }
           >
             <View
-              accessibilityLabel="Durée maximale du modèle : 30 secondes"
+              accessibilityLabel="Durée maximale du texte : 30 secondes"
               accessibilityRole="button"
               accessibilityState={
                 {
@@ -30612,7 +30612,7 @@ exports[`thème light Détail 1`] = `
                     ]
                   }
                 >
-                  Le modèle
+                  Ton texte
                 </Text>
                 <Text
                   style={
@@ -31007,7 +31007,7 @@ exports[`thème light Détail 1`] = `
                     ]
                   }
                 >
-                  0:27 · modèle v1
+                  0:27 · texte v1
                 </Text>
               </View>
               <View
@@ -33596,7 +33596,7 @@ exports[`thème light Planning 1`] = `
                 }
               >
                 <View
-                  accessibilityLabel="Modèle"
+                  accessibilityLabel="Texte"
                   accessibilityRole="button"
                   accessibilityState={
                     {
@@ -33737,7 +33737,7 @@ exports[`thème light Planning 1`] = `
                       ]
                     }
                   >
-                    Modèle
+                    Texte
                   </Text>
                 </View>
               </View>
@@ -33797,7 +33797,7 @@ exports[`thème light Planning 1`] = `
               ]
             }
           >
-            À quelle fréquence veux-tu réentendre et répéter ce modèle ?
+            À quelle fréquence veux-tu réentendre et répéter ce texte ?
           </Text>
         </View>
         <View
@@ -35167,7 +35167,7 @@ exports[`thème light Planning 1`] = `
               ]
             }
           >
-            Le modèle est gardé dans tes entraînements. À chaque rappel, tu l’écoutes, tu le répètes 5 répétitions, tu notes ton ressenti.
+            Ton texte est gardé dans tes entraînements. À chaque rappel, tu l’écoutes, tu le répètes 5 répétitions, tu notes ton ressenti.
           </Text>
         </View>
       </View>
@@ -40207,7 +40207,7 @@ exports[`thème light Session de pratique 1`] = `
                   ]
                 }
               >
-                Le modèle
+                Ton texte
               </Text>
             </View>
             <View
@@ -40915,7 +40915,7 @@ exports[`thème light Session de pratique 1`] = `
             }
           >
             <View
-              accessibilityLabel="Écouter le modèle"
+              accessibilityLabel="Écouter ton texte"
               accessibilityRole="button"
               accessibilityState={
                 {
