@@ -415,6 +415,7 @@ export const fr = {
     proPitch: '5 × plus de crédits IA par jour, pour t’entraîner sans compter.',
     about: 'À propos',
     privacy: 'Confidentialité',
+    replayOnboarding: 'Revoir la présentation',
     version: 'Version {{version}}',
     aiMode: 'IA et voix : mode démo (aucun réseau, lecture silencieuse)',
     voices: { female: 'Femme', male: 'Homme', custom: 'Personnalisée' },

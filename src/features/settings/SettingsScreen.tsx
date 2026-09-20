@@ -155,6 +155,11 @@ export function SettingsScreen() {
         <SectionLabel>{t('settings.about')}</SectionLabel>
         <ListCard>
           <ListRow first title={t('settings.privacy')} onPress={() => router.push('/privacy')} />
+          {/* Rejoue Bienvenue : le garde du RootLayout bascule sur l'écran dès que le réglage change. */}
+          <ListRow
+            title={t('settings.replayOnboarding')}
+            onPress={() => update({ onboardingDone: false })}
+          />
           <ListRow
             title={t('settings.storage')}
             value={`${sizeMb < 0.1 ? '< 0,1' : sizeMb.toFixed(1)} Mo`}

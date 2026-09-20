@@ -4,6 +4,7 @@ import { repos } from '@/db';
 import { testDb } from '@/test/mocks/db';
 import { fireEvent, flushLive, renderWithProviders, screen } from '@/test/render';
 
+import { SettingsScreen } from '../settings/SettingsScreen';
 import { OnboardingScreen } from './OnboardingScreen';
 
 beforeAll(() => repos.settings.ensure());
@@ -43,6 +44,18 @@ describe('Bienvenue', () => {
     fireEvent.press(screen.getByText('Passer'));
     await flushLive();
     expect(repos.settings.get()).toMatchObject({ onboardingDone: true, libraryLevel: 'A2' });
+    r.unmount();
+  });
+});
+
+describe('Réglages → Revoir la présentation', () => {
+  it('remet le parcours à zéro', async () => {
+    repos.settings.update({ onboardingDone: true });
+    await flushLive();
+    const r = renderWithProviders(<SettingsScreen />);
+    fireEvent.press(screen.getByText('Revoir la présentation'));
+    await flushLive();
+    expect(repos.settings.get().onboardingDone).toBe(false);
     r.unmount();
   });
 });

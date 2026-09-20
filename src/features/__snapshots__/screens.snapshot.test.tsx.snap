@@ -22788,6 +22788,205 @@ exports[`thème dark Réglages 1`] = `
               </RNSVGSvgView>
             </View>
             <View
+              accessibilityLabel="Revoir la présentation"
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": false,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              jestAnimatedProps={
+                {
+                  "value": {},
+                }
+              }
+              jestAnimatedStyle={
+                {
+                  "value": {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                }
+              }
+              jestInlineStyle={
+                [
+                  [
+                    {
+                      "alignItems": "center",
+                      "flexDirection": "row",
+                      "gap": 12,
+                      "paddingLeft": 16,
+                      "paddingRight": 14,
+                      "paddingVertical": 12,
+                    },
+                    {
+                      "borderTopColor": "rgba(236,233,250,0.16)",
+                      "borderTopWidth": 0.5,
+                      "minHeight": 52,
+                    },
+                  ],
+                ]
+              }
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "flexDirection": "row",
+                    "gap": 12,
+                    "paddingLeft": 16,
+                    "paddingRight": 14,
+                    "paddingVertical": 12,
+                  },
+                  {
+                    "borderTopColor": "rgba(236,233,250,0.16)",
+                    "borderTopWidth": 0.5,
+                    "minHeight": 52,
+                  },
+                  {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                ]
+              }
+            >
+              <View
+                style={
+                  {
+                    "flex": 1,
+                    "gap": 3,
+                    "minWidth": 0,
+                  }
+                }
+              >
+                <Text
+                  style={
+                    [
+                      {
+                        "fontSize": 17,
+                        "fontWeight": "400",
+                        "letterSpacing": 0,
+                        "lineHeight": 22,
+                      },
+                      {
+                        "color": "#ece9fa",
+                        "fontFamily": "PlusJakartaSans-Medium",
+                        "fontWeight": "500",
+                      },
+                      null,
+                      null,
+                      {
+                        "lineHeight": 21,
+                      },
+                    ]
+                  }
+                >
+                  Revoir la présentation
+                </Text>
+              </View>
+              <RNSVGSvgView
+                align="xMidYMid"
+                bbHeight={16}
+                bbWidth={16}
+                className="caret-right-bold__svg-icon-phosphor"
+                color="#9a7df8"
+                fill="currentColor"
+                focusable={false}
+                height={16}
+                meetOrSlice={0}
+                minX={0}
+                minY={0}
+                style={
+                  [
+                    {
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
+                    },
+                    [
+                      undefined,
+                      undefined,
+                      {},
+                    ],
+                    {
+                      "flex": 0,
+                      "height": 16,
+                      "width": 16,
+                    },
+                  ]
+                }
+                testID="phosphor-react-native-caret-right-bold"
+                vbHeight={256}
+                vbWidth={256}
+                width={16}
+              >
+                <RNSVGGroup
+                  fill={
+                    {
+                      "type": 2,
+                    }
+                  }
+                  propList={
+                    [
+                      "fill",
+                    ]
+                  }
+                >
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "payload": 4288314872,
+                        "type": 0,
+                      }
+                    }
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                  >
+                    <RNSVGPath
+                      d="m184.49 136.49-80 80a12 12 0 0 1-17-17L159 128 87.51 56.49a12 12 0 1 1 17-17l80 80a12 12 0 0 1-.02 17"
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                    />
+                  </RNSVGGroup>
+                </RNSVGGroup>
+              </RNSVGSvgView>
+            </View>
+            <View
               accessibilityLabel="Enregistrements sur ce téléphone, < 0,1 Mo"
               accessibilityState={
                 {
@@ -55872,6 +56071,205 @@ exports[`thème light Réglages 1`] = `
                   }
                 >
                   Confidentialité
+                </Text>
+              </View>
+              <RNSVGSvgView
+                align="xMidYMid"
+                bbHeight={16}
+                bbWidth={16}
+                className="caret-right-bold__svg-icon-phosphor"
+                color="#9a7df8"
+                fill="currentColor"
+                focusable={false}
+                height={16}
+                meetOrSlice={0}
+                minX={0}
+                minY={0}
+                style={
+                  [
+                    {
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
+                    },
+                    [
+                      undefined,
+                      undefined,
+                      {},
+                    ],
+                    {
+                      "flex": 0,
+                      "height": 16,
+                      "width": 16,
+                    },
+                  ]
+                }
+                testID="phosphor-react-native-caret-right-bold"
+                vbHeight={256}
+                vbWidth={256}
+                width={16}
+              >
+                <RNSVGGroup
+                  fill={
+                    {
+                      "type": 2,
+                    }
+                  }
+                  propList={
+                    [
+                      "fill",
+                    ]
+                  }
+                >
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "payload": 4288314872,
+                        "type": 0,
+                      }
+                    }
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                  >
+                    <RNSVGPath
+                      d="m184.49 136.49-80 80a12 12 0 0 1-17-17L159 128 87.51 56.49a12 12 0 1 1 17-17l80 80a12 12 0 0 1-.02 17"
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                    />
+                  </RNSVGGroup>
+                </RNSVGGroup>
+              </RNSVGSvgView>
+            </View>
+            <View
+              accessibilityLabel="Revoir la présentation"
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": false,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              jestAnimatedProps={
+                {
+                  "value": {},
+                }
+              }
+              jestAnimatedStyle={
+                {
+                  "value": {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                }
+              }
+              jestInlineStyle={
+                [
+                  [
+                    {
+                      "alignItems": "center",
+                      "flexDirection": "row",
+                      "gap": 12,
+                      "paddingLeft": 16,
+                      "paddingRight": 14,
+                      "paddingVertical": 12,
+                    },
+                    {
+                      "borderTopColor": "rgba(30,21,71,0.12)",
+                      "borderTopWidth": 0.5,
+                      "minHeight": 52,
+                    },
+                  ],
+                ]
+              }
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "flexDirection": "row",
+                    "gap": 12,
+                    "paddingLeft": 16,
+                    "paddingRight": 14,
+                    "paddingVertical": 12,
+                  },
+                  {
+                    "borderTopColor": "rgba(30,21,71,0.12)",
+                    "borderTopWidth": 0.5,
+                    "minHeight": 52,
+                  },
+                  {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                ]
+              }
+            >
+              <View
+                style={
+                  {
+                    "flex": 1,
+                    "gap": 3,
+                    "minWidth": 0,
+                  }
+                }
+              >
+                <Text
+                  style={
+                    [
+                      {
+                        "fontSize": 17,
+                        "fontWeight": "400",
+                        "letterSpacing": 0,
+                        "lineHeight": 22,
+                      },
+                      {
+                        "color": "#1e1547",
+                        "fontFamily": "PlusJakartaSans-Medium",
+                        "fontWeight": "500",
+                      },
+                      null,
+                      null,
+                      {
+                        "lineHeight": 21,
+                      },
+                    ]
+                  }
+                >
+                  Revoir la présentation
                 </Text>
               </View>
               <RNSVGSvgView
