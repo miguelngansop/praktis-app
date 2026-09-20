@@ -228,10 +228,22 @@ export function ContextScreen() {
             </View>
           )}
 
-          {/* Pied de carte : les réglages discrets du contexte — clavier à gauche, durée
-              maximale à droite. Ni l'un ni l'autre ne concurrence le texte au-dessus. */}
+          {/* Pied de carte : les réglages discrets du contexte — durée maximale à gauche, le
+              clavier à droite, sous le pouce. Ni l'un ni l'autre ne concurrence le texte. */}
           {editing || stt.isListening ? null : (
             <View style={[styles.panelFoot, { borderTopColor: palette.hairline }]}>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={`${t('create.maxDuration')} : ${flow.maxSeconds} secondes`}
+                onPress={() => setDurationOpen(true)}
+                style={styles.footLink}
+                testID="max-duration"
+              >
+                <Timer size={14} color={palette.neutral[400]} />
+                <Text variant="caption12" color="neutral400" tabular>
+                  {t('create.maxDurationChip', { seconds: flow.maxSeconds })}
+                </Text>
+              </Pressable>
               {hasText ? null : (
                 <Pressable
                   accessibilityRole="button"
@@ -240,7 +252,7 @@ export function ContextScreen() {
                     setDraft('');
                     setEditing(true);
                   }}
-                  style={styles.footLink}
+                  style={[styles.footLink, { marginLeft: 'auto' }]}
                 >
                   <Keyboard size={14} color={palette.neutral[400]} />
                   <Text variant="caption12" color="neutral400">
@@ -248,18 +260,6 @@ export function ContextScreen() {
                   </Text>
                 </Pressable>
               )}
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={`${t('create.maxDuration')} : ${flow.maxSeconds} secondes`}
-                onPress={() => setDurationOpen(true)}
-                style={[styles.footLink, { marginLeft: 'auto' }]}
-                testID="max-duration"
-              >
-                <Timer size={14} color={palette.neutral[400]} />
-                <Text variant="caption12" color="neutral400" tabular>
-                  {t('create.maxDurationChip', { seconds: flow.maxSeconds })}
-                </Text>
-              </Pressable>
             </View>
           )}
         </ListCard>
