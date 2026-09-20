@@ -8,6 +8,7 @@ import {
   takes,
   type Exercise,
   type ExerciseKind,
+  type ExerciseSource,
   type ModelOrigin,
   type ModelVersion,
 } from '../schema';
@@ -27,6 +28,9 @@ export interface CreateExerciseInput {
   repsPerSession: number;
   remindersPerDay: number;
   keepRecordings: boolean;
+  /** Origine du texte ; `library` avec l'identifiant du texte de la bibliothèque. */
+  source?: ExerciseSource;
+  libraryItemId?: string | null;
   /** Versions du modèle, dans l'ordre ; la dernière marquée `current` (ou la dernière de la liste). */
   versions: {
     text: string;
@@ -74,6 +78,8 @@ export function makeExerciseRepo(db: Db, deps: RepoDeps) {
             repsPerSession: input.repsPerSession,
             remindersPerDay: input.remindersPerDay,
             keepRecordings: input.keepRecordings,
+            source: input.source ?? 'own',
+            libraryItemId: input.libraryItemId ?? null,
             createdAt: t,
             updatedAt: t,
           })
@@ -110,6 +116,17 @@ export function makeExerciseRepo(db: Db, deps: RepoDeps) {
 
     get(id: string): ExerciseWithModel | null {
       const row = db.select().from(exercises).where(eq(exercises.id, id)).get();
+      return row ? withModel(row) : null;
+    },
+
+    /** L'entraînement (actif ou archivé) créé depuis un texte de la bibliothèque, s'il existe. */
+    getByLibraryItem(libraryItemId: string): ExerciseWithModel | null {
+      const row = db
+        .select()
+        .from(exercises)
+        .where(eq(exercises.libraryItemId, libraryItemId))
+        .orderBy(desc(exercises.createdAt))
+        .get();
       return row ? withModel(row) : null;
     },
 

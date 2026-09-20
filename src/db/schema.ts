@@ -11,16 +11,36 @@ export const EXERCISE_KINDS = [
   'pronunciation',
   'presentation',
   'other',
+  /** Situation du quotidien, venue de la bibliothèque. */
+  'daily',
 ] as const;
 export type ExerciseKind = (typeof EXERCISE_KINDS)[number];
 
 export const VOICES = ['female', 'male', 'custom'] as const;
 export type Voice = (typeof VOICES)[number];
 
-export const MODEL_ORIGINS = ['ai_initial', 'ai_modified', 'manual'] as const;
+export const MODEL_ORIGINS = ['ai_initial', 'ai_modified', 'manual', 'library'] as const;
 export type ModelOrigin = (typeof MODEL_ORIGINS)[number];
 
 export const SESSION_TRIGGERS = ['manual', 'reminder'] as const;
+
+export const EXERCISE_SOURCES = ['own', 'library'] as const;
+export type ExerciseSource = (typeof EXERCISE_SOURCES)[number];
+
+export const LIBRARY_LEVELS = ['A1', 'A2', 'B1', 'B2'] as const;
+export type LibraryLevel = (typeof LIBRARY_LEVELS)[number];
+
+export const LIBRARY_THEMES = [
+  'meet',
+  'work',
+  'out',
+  'phone',
+  'travel',
+  'health',
+  'home',
+  'studies',
+] as const;
+export type LibraryTheme = (typeof LIBRARY_THEMES)[number];
 
 export const settings = sqliteTable(
   'settings',
@@ -34,6 +54,8 @@ export const settings = sqliteTable(
       .notNull()
       .default('dark'),
     notificationsOn: integer('notifications_on', { mode: 'boolean' }).notNull().default(true),
+    /** Niveau choisi dans la bibliothèque (A1…B2). */
+    libraryLevel: text('library_level', { enum: LIBRARY_LEVELS }).notNull().default('A2'),
     deviceId: text('device_id').notNull(),
     createdAt: integer('created_at').notNull(),
     updatedAt: integer('updated_at').notNull(),
@@ -63,10 +85,16 @@ export const exercises = sqliteTable(
       .notNull()
       .default('active'),
     archivedAt: integer('archived_at'),
+    /** D'où vient le texte : écrit pour l'utilisateur, ou copié de la bibliothèque. */
+    source: text('source', { enum: EXERCISE_SOURCES }).notNull().default('own'),
+    libraryItemId: text('library_item_id'),
     createdAt: integer('created_at').notNull(),
     updatedAt: integer('updated_at').notNull(),
   },
-  (t) => [index('idx_exercises_status').on(t.status, t.updatedAt)],
+  (t) => [
+    index('idx_exercises_status').on(t.status, t.updatedAt),
+    index('idx_exercises_library_item').on(t.libraryItemId),
+  ],
 );
 
 export const modelVersions = sqliteTable(
@@ -138,7 +166,38 @@ export const takes = sqliteTable(
   (t) => [index('idx_takes_session').on(t.sessionId, t.indexInSession)],
 );
 
+/**
+ * Copie locale du catalogue de la bibliothèque (PRD-BIBLIOTHEQUE L-03) : remplacée à chaque
+ * synchronisation, lisible hors ligne. Un texte ajouté aux entraînements est copié dans
+ * `model_versions` : retirer une ligne ici ne touche jamais un entraînement.
+ */
+export const libraryItems = sqliteTable(
+  'library_items',
+  {
+    id: text('id').primaryKey(),
+    language: text('language').notNull(),
+    accent: text('accent').notNull(),
+    level: text('level', { enum: LIBRARY_LEVELS }).notNull(),
+    theme: text('theme', { enum: LIBRARY_THEMES }).notNull(),
+    title: text('title').notNull(),
+    situation: text('situation').notNull(),
+    text: text('text').notNull(),
+    translation: text('translation').notNull(),
+    keyPhrase: text('key_phrase'),
+    seconds: integer('seconds').notNull(),
+    /** Date de publication « AAAA-MM-JJ » (pastille « Nouveau »). */
+    publishedAt: text('published_at').notNull(),
+    catalogVersion: integer('catalog_version').notNull(),
+    /** Ordre éditorial dans le catalogue. */
+    position: integer('position').notNull(),
+    fetchedAt: integer('fetched_at').notNull(),
+  },
+  (t) => [index('idx_library_items_language_level').on(t.language, t.level, t.position)],
+);
+
 export type Settings = typeof settings.$inferSelect;
+export type LibraryItem = typeof libraryItems.$inferSelect;
+export type NewLibraryItem = typeof libraryItems.$inferInsert;
 export type Exercise = typeof exercises.$inferSelect;
 export type NewExercise = typeof exercises.$inferInsert;
 export type ModelVersion = typeof modelVersions.$inferSelect;

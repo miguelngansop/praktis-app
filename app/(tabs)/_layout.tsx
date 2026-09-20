@@ -12,7 +12,7 @@ export default function TabsLayout() {
     >
       <Tabs.Screen name="index" options={{ title: t('tabs.home') }} />
       <Tabs.Screen name="history" options={{ title: t('tabs.history') }} />
-      <Tabs.Screen name="archives" options={{ title: t('tabs.archives') }} />
+      <Tabs.Screen name="library" options={{ title: t('tabs.library') }} />
       <Tabs.Screen name="settings" options={{ title: t('tabs.settings') }} />
     </Tabs>
   );

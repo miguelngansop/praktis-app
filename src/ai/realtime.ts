@@ -5,7 +5,7 @@ import { AiError } from './types';
 /** Situation à jouer, envoyée au proxy qui écrit le rôle du partenaire (miroir de proxy/schemas). */
 export interface TalkSessionInput {
   title: string;
-  kind: 'pitch' | 'interview' | 'pronunciation' | 'presentation' | 'other';
+  kind: 'pitch' | 'interview' | 'pronunciation' | 'presentation' | 'other' | 'daily';
   context: string;
   modelText?: string;
   targetLanguage: string;

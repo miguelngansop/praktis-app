@@ -15,6 +15,13 @@
       "when": 1789862691833,
       "tag": "0001_target_seconds",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1789878864060,
+      "tag": "0002_library",
+      "breakpoints": true
     }
   ]
 }

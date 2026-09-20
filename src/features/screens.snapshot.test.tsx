@@ -4,6 +4,7 @@
  */
 import React from 'react';
 
+import { MOCK_LIBRARY } from '@/ai';
 import { repos } from '@/db';
 import { testDb } from '@/test/mocks/db';
 import { __setParams } from '@/test/mocks/expo-router';
@@ -15,6 +16,8 @@ import { ArchivesScreen } from './history/ArchivesScreen';
 import { ExerciseDetailScreen } from './history/ExerciseDetailScreen';
 import { HistoryScreen } from './history/HistoryScreen';
 import { HomeScreen } from './home/HomeScreen';
+import { LibraryItemScreen } from './library/LibraryItemScreen';
+import { LibraryScreen } from './library/LibraryScreen';
 import { PracticeScreen } from './practice/PracticeScreen';
 import { SettingsScreen } from './settings/SettingsScreen';
 
@@ -41,7 +44,8 @@ beforeAll(() => {
   const s = repos.sessions.start(ex.id);
   repos.sessions.addTake(s.id, { durationMs: 27_000, audioPath: null });
   repos.sessions.complete(s.id, 4);
-  __setParams({ exerciseId: ex.id });
+  repos.library.replaceAll('en', 1, MOCK_LIBRARY.items);
+  __setParams({ exerciseId: ex.id, itemId: 'en-out-decline' });
 });
 afterAll(() => {
   jest.useRealTimers();
@@ -52,6 +56,8 @@ const SCREENS: [string, React.ReactElement][] = [
   ['Accueil', <HomeScreen key="h" />],
   ['Historique', <HistoryScreen key="hi" />],
   ['Archives', <ArchivesScreen key="a" />],
+  ['Bibliothèque', <LibraryScreen key="l" />],
+  ['Situation', <LibraryItemScreen key="li" />],
   ['Réglages', <SettingsScreen key="s" />],
   ['Contexte', <ContextScreen key="c" />],
   ['Planning', <ScheduleScreen key="p" />],

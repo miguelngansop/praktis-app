@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { MagnifyingGlass, XCircle } from 'phosphor-react-native';
+import { Archive, MagnifyingGlass, XCircle } from 'phosphor-react-native';
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
@@ -14,7 +14,7 @@ export function HistoryScreen() {
   const router = useRouter();
   const { palette } = useTheme();
   const [query, setQuery] = useState('');
-  const { all, found, total } = useHistory(query);
+  const { all, found, total, archived } = useHistory(query);
 
   const header = (
     <>
@@ -76,6 +76,18 @@ export function HistoryScreen() {
           ))}
         </ListCard>
       )}
+      {all.length > 0 && !query ? (
+        <ListCard>
+          <ListRow
+            first
+            title={t('archives.open')}
+            subtitle={t('archives.openSub', { count: archived })}
+            left={<Archive size={18} color={palette.accentRamp[300]} />}
+            onPress={() => router.push('/archives')}
+            testID="history-archives"
+          />
+        </ListCard>
+      ) : null}
     </Screen>
   );
 }

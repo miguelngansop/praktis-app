@@ -17,7 +17,8 @@ export function useHistory(query: string) {
     }));
     const total = repos.sessions.totalReps();
     const found = all.filter((e) => matchesQuery(e, query));
-    return { all, found, total };
+    const archived = all.filter((e) => e.status === 'archived').length;
+    return { all, found, total, archived };
   }, [query]);
 }
 

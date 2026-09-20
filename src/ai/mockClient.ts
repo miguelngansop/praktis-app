@@ -36,6 +36,7 @@ const KIND_LABEL: Record<GenerateModelOutput['kind'], string> = {
   pitch: 'Pitch',
   interview: 'Entretien',
   pronunciation: 'Prononciation',
+  daily: 'Quotidien',
   presentation: 'Présentation',
   other: 'Oral',
 };

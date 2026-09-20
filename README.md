@@ -58,7 +58,8 @@ L'app est un flux d'écrans unique dans un cadre iPhone (402 × 874), thème som
 | **Session de pratique**              | Le cœur quotidien        | ① Écouter le modèle (surlignage mot à mot, vitesse de défilement du prompteur Lent/Normal/Rapide, masquer le texte) · ② « À toi — répétition i/N » avec micro, forme d'onde, chrono, points de progression, liste des prises · ③ Ressenti sur 5 niveaux · **Enregistrer la session** · lien « Je le répète bien — archiver »                                            |
 | **Historique**                       | Suivi de progression     | Total des répétitions · recherche (entraînement, « hier », « 18:32 ») · liste avec sparkline · accès au détail                                                                                                                                                                                                                                                          |
 | **Détail d'un entraînement**         | Analyse                  | 3 stats (répétitions, ressenti actuel, progression +N) · histogramme de ressenti première → dernière session · journal groupé par jour (heure, durée, version du modèle, points de ressenti, bouton Play sur chaque prise) · **Reprendre** / Archiver                                                                                                                   |
-| **Archives**                         | Ce qui est maîtrisé      | « Maîtrisés — plus de rappels » · date d'archivage · bouton **Réactiver**                                                                                                                                                                                                                                                                                               |
+| **Bibliothèque**                     | Situations du quotidien  | Niveau (Débutant · Intermédiaire · Avancé) · situations par thème · fiche : texte mot à mot, expression clé, écoute **sans crédit**, traduction · **Ajouter à mes entraînements** → planning → entraînement ordinaire. Catalogue servi par le proxy (`GET /library`), gardé hors ligne, enrichi sans mise à jour de l'app                                               |
+| **Archives** (depuis l'Historique)   | Ce qui est maîtrisé      | « Maîtrisés — plus de rappels » · date d'archivage · bouton **Réactiver**                                                                                                                                                                                                                                                                                               |
 | **Réglages**                         | Configuration            | Langue à apprendre (Anglais, Français, Espagnol, Allemand, Italien, Portugais, Japonais, Mandarin) · Accent selon la langue (ex. Anglais : Américain / Canadien / Britannique) · Voix (Femme / Homme / Personnalisée avec description libre) · Écouter un extrait                                                                                                       |
 
 Modales / feedback transverses : bottom sheets (pickers langue / accent / voix / répétitions / rappels), sheet « Demander une modification », toasts (« Session enregistrée · ressenti Fluide », « Archivé — les rappels sont arrêtés », « Réactivé · rappels repris »…).
@@ -231,7 +232,9 @@ app/                        Expo Router (fichiers = routes)
   _layout.tsx               providers, migrations, notifications, polices, garde de connexion
   sign-in.tsx               connexion (e-mail + code, Apple / Google en option)
   paywall.tsx               Praktis Pro (forfaits RevenueCat, achat, restauration)
-  (tabs)/                   Entraîner · Historique · Archives · Réglages
+  (tabs)/                   Entraîner · Historique · Bibliothèque · Réglages
+  library/[itemId]          fiche d'une situation de la bibliothèque
+  archives.tsx              archives (depuis l'Historique)
   create/                   context → model → schedule
   practice/[exerciseId]     session de pratique
   exercise/[exerciseId]     détail d'un entraînement

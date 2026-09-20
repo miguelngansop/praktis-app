@@ -105,6 +105,8 @@ function App() {
                   options={{ animation: 'slide_from_bottom', gestureEnabled: false }}
                 />
                 <Stack.Screen name="exercise/[exerciseId]" />
+                <Stack.Screen name="library/[itemId]" />
+                <Stack.Screen name="archives" />
                 <Stack.Screen name="paywall" options={{ animation: 'slide_from_bottom' }} />
               </Stack.Protected>
               <Stack.Protected guard={!signedIn}>

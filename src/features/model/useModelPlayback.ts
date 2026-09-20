@@ -40,9 +40,14 @@ const SIM_TICK_MS = 100;
  * play, mis en cache sur disque, puis lu avec expo-audio ; le mot courant est déduit de la
  * position. Sans audio (mode démo ou erreur), la lecture est simulée par estimation temporelle.
  */
-export function useModelPlayback(text: string, accentOverride?: string): ModelPlayback {
+export function useModelPlayback(
+  text: string,
+  accentOverride?: string,
+  languageOverride?: string,
+): ModelPlayback {
   const { settings } = useSettings();
   const accent = accentOverride ?? settings.accent;
+  const language = languageOverride ?? settings.targetLanguage;
   const [speed, setSpeed] = useState<Speed>(1);
   const [audioPath, setAudioPath] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -111,7 +116,7 @@ export function useModelPlayback(text: string, accentOverride?: string): ModelPl
   async function synthesize(): Promise<string | null> {
     const input: TtsInput = {
       text,
-      language: languageByCode(settings.targetLanguage).label.toLowerCase(),
+      language: languageByCode(language).label.toLowerCase(),
       accent,
       voice: settings.voice,
       voiceHint: settings.voice === 'custom' ? (settings.voiceCustom ?? undefined) : undefined,

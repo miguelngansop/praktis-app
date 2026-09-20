@@ -1,13 +1,15 @@
+import { useRouter } from 'expo-router';
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { MONTHS_FR, plural, repos, useLive } from '@/db';
 import { resyncNotifications } from '@/features/notifications';
 import { feelingLabel, t } from '@/i18n';
-import { ListCard, ListRow, PillButton, Screen, Text, TitleRow, useToast } from '@/ui';
+import { BackRow, ListCard, ListRow, PillButton, Screen, Text, TitleRow, useToast } from '@/ui';
 
 /** Archives (F-60). */
 export function ArchivesScreen() {
+  const router = useRouter();
   const { flash } = useToast();
   const items = useLive(() =>
     repos.exercises
@@ -23,8 +25,12 @@ export function ArchivesScreen() {
 
   return (
     <Screen
-      header={<TitleRow title={t('archives.title')} subtitle={t('archives.subtitle')} />}
-      withTabBar
+      header={
+        <>
+          <BackRow label={t('tabs.history')} onPress={() => router.back()} />
+          <TitleRow title={t('archives.title')} subtitle={t('archives.subtitle')} />
+        </>
+      }
       gap={20}
       testID="archives"
     >

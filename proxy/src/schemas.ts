@@ -37,7 +37,7 @@ export const ttsInput = z.object({
 /** Conversation en direct : de quoi écrire le rôle du partenaire et choisir la voix. */
 export const realtimeSessionInput = z.object({
   title: z.string().trim().min(1).max(120),
-  kind: z.enum(['pitch', 'interview', 'pronunciation', 'presentation', 'other']),
+  kind: z.enum(['pitch', 'interview', 'pronunciation', 'presentation', 'other', 'daily']),
   context: z.string().trim().min(1).max(4000),
   modelText: z.string().trim().max(6000).optional(),
   targetLanguage: z.string().min(2).max(10),
@@ -54,7 +54,7 @@ export const polishContextOutput = z.object({
 export const generateModelOutput = z.object({
   title: z.string().describe('Titre court, ex. « Pitch investisseurs — 30 s »'),
   kicker: z.string().describe('Catégorie · code langue, ex. « Pitch · EN »'),
-  kind: z.enum(['pitch', 'interview', 'pronunciation', 'presentation', 'other']),
+  kind: z.enum(['pitch', 'interview', 'pronunciation', 'presentation', 'other', 'daily']),
   text: z.string().describe('Le modèle à dire à voix haute, dans la langue cible.'),
   estimatedSeconds: z.number().int().describe('Durée estimée à voix haute, en secondes.'),
 });

@@ -14,6 +14,7 @@ export function bumpDb(): void {
   useDbVersion.getState().bump();
 }
 
+/** Une méthode dont le nom commence autrement est une écriture : nommer les lectures en conséquence. */
 const READ_PREFIX = /^(get|list|stats|total|ensure)/;
 
 /**

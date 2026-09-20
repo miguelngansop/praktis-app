@@ -4,8 +4,10 @@ import {
   ArrowRight,
   ArrowUpRight,
   Bell,
+  BookOpen,
   Briefcase,
   ChartLineUp,
+  ChatCircleDots,
   ChatsCircle,
   Check,
   Clock,
@@ -27,6 +29,7 @@ import Animated, { FadeInDown, useReducedMotion } from 'react-native-reanimated'
 import Svg, { Circle, Defs, LinearGradient as SvgGradient, Path, Stop } from 'react-native-svg';
 
 import { plural, type ExerciseKind } from '@/db';
+import { DailyRow } from '@/features/library/DailyRow';
 import { useModelPlayback } from '@/features/model/useModelPlayback';
 import { feelingLabel, t } from '@/i18n';
 import {
@@ -52,6 +55,7 @@ const KIND_ICONS: Record<ExerciseKind, Icon> = {
   pronunciation: WaveformIcon,
   presentation: PresentationChart,
   other: Microphone,
+  daily: ChatCircleDots,
 };
 
 const enter = (index: number) =>
@@ -224,6 +228,9 @@ export function HomeScreen() {
                 onPress={() => openPractice(exercise.id)}
               />
             ))}
+          </Animated.View>
+          <Animated.View entering={reduced ? undefined : enter(4)}>
+            <DailyRow />
           </Animated.View>
           <View style={styles.encouragement}>
             <Sparkle size={15} color={palette.accentRamp[400]} />
@@ -551,6 +558,7 @@ function QuickListen({
 }
 
 function EmptyState({ onCreate }: { onCreate: () => void }) {
+  const router = useRouter();
   const { palette } = useTheme();
   const focused = useScreenActive();
   return (
@@ -600,6 +608,13 @@ function EmptyState({ onCreate }: { onCreate: () => void }) {
         accessibilityLabel={t('home.newExercise')}
         onPress={onCreate}
         icon={<Plus size={18} weight="bold" />}
+      />
+      <PillButton
+        label={t('home.emptyLibraryCta')}
+        variant="ghost"
+        height={46}
+        onPress={() => router.push('/library')}
+        icon={<BookOpen size={17} />}
       />
       <Text variant="caption12" color="neutral500" align="center">
         {t('home.emptyReassurance')}

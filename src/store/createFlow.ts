@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 
 import type { GenerateModelOutput, ModifyModelOutput } from '@/ai/types';
-import type { ModelOrigin } from '@/db/schema';
+import type { LibraryItem, ModelOrigin } from '@/db/schema';
 
 export interface DraftVersion {
   text: string;
@@ -65,6 +65,8 @@ interface CreateFlowState {
   keep: boolean;
   /** Id de l'entraînement créé (ouvre la sheet « Entraînement créé »). */
   createdId: string | null;
+  /** Texte de la bibliothèque à l'origine du flux (langue et accent du texte, pas des réglages). */
+  library: Pick<LibraryItem, 'id' | 'language' | 'accent'> | null;
 
   setContext: (text: string) => void;
   setPolished: (text: string | null) => void;
@@ -78,6 +80,8 @@ interface CreateFlowState {
   setHour: (index: number, h: string) => void;
   setKeep: (k: boolean) => void;
   setCreatedId: (id: string | null) => void;
+  /** Démarre le flux à l'étape Planning avec un texte de la bibliothèque (1 rappel par jour). */
+  startFromLibrary: (item: LibraryItem) => void;
   reset: () => void;
 }
 
@@ -93,6 +97,7 @@ const initial = {
   hours: ['08:00', '18:30'],
   keep: true,
   createdId: null,
+  library: null,
 };
 
 /** État porté entre les trois écrans de création ; vidé à l'annulation ou après création. */
@@ -146,8 +151,27 @@ export const useCreateFlow = create<CreateFlowState>((set) => ({
     }),
   setKeep: (keep) => set({ keep }),
   setCreatedId: (createdId) => set({ createdId }),
+  startFromLibrary: (item) =>
+    set({
+      ...initial,
+      contextText: item.situation,
+      maxSeconds: 30,
+      meta: { title: item.title, kicker: kickerFor(item.language), kind: 'daily' },
+      versions: [
+        { text: item.text, origin: 'library', instruction: null, estimatedSeconds: item.seconds },
+      ],
+      currentVersion: 0,
+      perDay: 1,
+      hours: ['18:30'],
+      library: { id: item.id, language: item.language, accent: item.accent },
+    }),
   reset: () => set({ ...initial, hours: [...initial.hours] }),
 }));
+
+/** Kicker d'un texte de la bibliothèque : « Quotidien · EN ». */
+export function kickerFor(language: string): string {
+  return `Quotidien · ${language.slice(0, 2).toUpperCase()}`;
+}
 
 /** Résumé « 5 répétitions · 2 rappels par jour · 08:00, 18:30 ». */
 export function currentDraftText(

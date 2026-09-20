@@ -70,7 +70,12 @@ export function ScheduleScreen() {
 
   return (
     <Screen
-      header={<BackRow label={t('create.modelCrumb')} onPress={() => router.back()} />}
+      header={
+        <BackRow
+          label={flow.library ? t('library.crumb') : t('create.modelCrumb')}
+          onPress={() => router.back()}
+        />
+      }
       gap={24}
       footer={<PillButton label={t('create.savePlan')} dimmed={!canCreate} onPress={create} />}
       testID="create-schedule"

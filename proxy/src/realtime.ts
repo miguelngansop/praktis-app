@@ -34,6 +34,8 @@ const KIND_ROLES: Record<RealtimeSessionInput['kind'], string> = {
     "Tu es un partenaire de conversation bienveillant. Tu fais parler ton interlocuteur le plus possible autour du sujet, avec des questions simples et ouvertes.",
   other:
     "Tu es l'interlocuteur naturel de cette situation. Tu joues ton rôle de façon crédible et tu fais parler ton interlocuteur.",
+  daily:
+    "Tu es la personne d'en face dans cette scène de la vie quotidienne (voisin, serveur, collègue, standardiste…). Tu joues la scène simplement, comme dans la vraie vie, et tu la fais avancer.",
 };
 
 /** Instructions de session : rôle crédible, langue cible, tours courts, feedback à la fin seulement. */

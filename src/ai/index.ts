@@ -1,6 +1,7 @@
 import { getSessionToken } from '@/auth/token';
 
 import { createHttpAiClient } from './httpClient';
+import { createHttpLibraryClient, createMockLibraryClient, type LibraryClient } from './library';
 import { createMockAiClient } from './mockClient';
 import { createHttpTalkClient, createMockTalkClient, type TalkClient } from './realtime';
 import { createHttpTtsClient, createMockTtsClient, type TtsClient } from './tts';
@@ -9,6 +10,7 @@ import type { AiClient } from './types';
 let cached: AiClient | null = null;
 let cachedTts: TtsClient | null = null;
 let cachedTalk: TalkClient | null = null;
+let cachedLibrary: LibraryClient | null = null;
 
 interface Ctx {
   deviceId: string;
@@ -50,6 +52,16 @@ export function getTalkClient(ctx: Ctx): TalkClient {
   return cachedTalk;
 }
 
+/** Client bibliothèque : HTTP si le proxy est configuré, sinon trois situations de démo. */
+export function getLibraryClient(ctx: Ctx): LibraryClient {
+  if (cachedLibrary) return cachedLibrary;
+  const url = process.env.EXPO_PUBLIC_AI_PROXY_URL?.trim();
+  cachedLibrary = url
+    ? createHttpLibraryClient({ baseUrl: url, ...httpCtx(ctx) })
+    : createMockLibraryClient();
+  return cachedLibrary;
+}
+
 /** Pour les tests : remplace les clients. */
 export function __setAiClient(c: AiClient | null) {
   cached = c;
@@ -59,6 +71,9 @@ export function __setTtsClient(c: TtsClient | null) {
 }
 export function __setTalkClient(c: TalkClient | null) {
   cachedTalk = c;
+}
+export function __setLibraryClient(c: LibraryClient | null) {
+  cachedLibrary = c;
 }
 
 export * from './types';
@@ -80,6 +95,13 @@ export {
   type Plan,
 } from './credits';
 export { proxyHeaders, type ProxyContext } from './headers';
+export {
+  createHttpLibraryClient,
+  createMockLibraryClient,
+  MOCK_LIBRARY,
+  type LibraryCatalog,
+  type LibraryClient,
+} from './library';
 export {
   createHttpTalkClient,
   createMockTalkClient,

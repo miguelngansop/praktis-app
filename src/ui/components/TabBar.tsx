@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import type { BottomTabBarProps } from 'expo-router/build/react-navigation/bottom-tabs/types';
 import { BlurView } from 'expo-blur';
-import { Archive, ChartLineUp, GearSix, Plus, Waveform, type Icon } from 'phosphor-react-native';
+import { BookOpen, ChartLineUp, GearSix, Plus, Waveform, type Icon } from 'phosphor-react-native';
 import React, { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, {
@@ -23,7 +23,7 @@ import { Text } from './Text';
 const ICONS: Record<string, Icon> = {
   index: Waveform,
   history: ChartLineUp,
-  archives: Archive,
+  library: BookOpen,
   settings: GearSix,
 };
 

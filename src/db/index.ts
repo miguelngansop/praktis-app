@@ -19,6 +19,7 @@ export const repos = {
   modelVersions: withLive(raw.modelVersions),
   reminders: withLive(raw.reminders),
   sessions: withLive(raw.sessions),
+  library: withLive(raw.library),
 };
 
 export { db } from './client';

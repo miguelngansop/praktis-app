@@ -11,6 +11,7 @@ export const repos = {
   modelVersions: withLive(env.repos.modelVersions),
   reminders: withLive(env.repos.reminders),
   sessions: withLive(env.repos.sessions),
+  library: withLive(env.repos.library),
 };
 export const db = env.db;
 export * from '@/db/schema';

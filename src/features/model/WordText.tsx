@@ -13,7 +13,26 @@ interface Props {
   lineHeight?: number;
   /** Graisse : régulière (lecture) ou medium (prompteur). */
   weight?: 'regular' | 'medium';
+  /** Expression clé (sous-chaîne exacte du texte) : ses mots gardent un fond accent discret. */
+  emphasis?: string | null;
   style?: StyleProp<ViewStyle>;
+}
+
+/** Index des mots couverts par `phrase` dans `text` (mots séparés par des blancs). */
+export function emphasizedWords(text: string, phrase: string | null | undefined): Set<number> {
+  const out = new Set<number>();
+  if (!phrase) return out;
+  const start = text.indexOf(phrase);
+  if (start < 0) return out;
+  const end = start + phrase.length;
+  let i = 0;
+  for (const m of text.matchAll(/\S+/g)) {
+    const from = m.index;
+    const to = from + m[0].length;
+    if (to > start && from < end) out.add(i);
+    i += 1;
+  }
+  return out;
 }
 
 /** Texte du modèle mot à mot, comme la maquette (fond accent-800 sur le mot courant). */
@@ -24,10 +43,12 @@ export function WordText({
   fontSize = 18,
   lineHeight = 1.6,
   weight = 'regular',
+  emphasis,
   style,
 }: Props) {
   const { palette } = useTheme();
   const words = useMemo(() => text.split(/\s+/).filter(Boolean), [text]);
+  const emphasized = useMemo(() => emphasizedWords(text.trim(), emphasis), [text, emphasis]);
   return (
     <View style={[styles.wrap, style]} accessible accessibilityLabel={text}>
       {words.map((w, i) => (
@@ -43,8 +64,14 @@ export function WordText({
             paddingVertical: 1,
             borderRadius: 6,
             overflow: 'hidden',
-            color: allActive || i <= current ? palette.text : palette.neutral[600],
-            backgroundColor: i === current ? `${palette.accent}59` : 'transparent',
+            color:
+              allActive || i <= current || emphasized.has(i) ? palette.text : palette.neutral[600],
+            backgroundColor:
+              i === current
+                ? `${palette.accent}59`
+                : emphasized.has(i)
+                  ? `${palette.accent}26`
+                  : 'transparent',
           }}
         >
           {w}

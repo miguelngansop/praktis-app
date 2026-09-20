@@ -28,7 +28,7 @@ export interface GenerateModelOutput {
   title: string;
   /** « Pitch · EN » */
   kicker: string;
-  kind: 'pitch' | 'interview' | 'pronunciation' | 'presentation' | 'other';
+  kind: 'pitch' | 'interview' | 'pronunciation' | 'presentation' | 'other' | 'daily';
   text: string;
   estimatedSeconds: number;
 }
