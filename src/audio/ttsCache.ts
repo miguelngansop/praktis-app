@@ -5,9 +5,13 @@ import { normalizeSpeechText, type TtsClient, type TtsInput } from '@/ai/tts';
 
 const DIR = 'tts';
 
+/** À incrémenter quand le proxy change de voix ou de modèle : l'audio déjà en cache est resynthétisé. */
+const CACHE_VERSION = 2;
+
 /** Clé de cache : empreinte du texte et des paramètres de voix. */
 export async function ttsCacheKey(input: TtsInput): Promise<string> {
   const payload = JSON.stringify([
+    CACHE_VERSION,
     normalizeSpeechText(input.text),
     input.language,
     input.accent,

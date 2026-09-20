@@ -7,11 +7,14 @@ import { UpstreamError } from './textAi.js';
 /** Modèle TTS : gpt-4o-mini-tts accepte des `instructions` (ton, accent, rythme). */
 export const TTS_MODEL = 'gpt-4o-mini-tts';
 
-/** Voix OpenAI par genre demandé dans l'app. */
+/**
+ * Voix OpenAI par genre demandé dans l'app : `marin` et `cedar`, la génération récente
+ * (celle de la conversation en direct), bien plus naturelle que `nova`/`onyx`.
+ */
 export const VOICE_BY_GENDER: Record<'female' | 'male' | 'custom', string> = {
-  female: 'nova',
-  male: 'onyx',
-  custom: 'alloy',
+  female: 'marin',
+  male: 'cedar',
+  custom: 'marin',
 };
 
 const LOCALE_HINTS: Record<string, string> = {
@@ -35,7 +38,8 @@ const LOCALE_HINTS: Record<string, string> = {
 export function buildInstructions(input: TtsInput): string {
   const parts = [
     `Parle en ${input.language} avec un ${LOCALE_HINTS[input.accent] ?? `accent ${input.accent}`}.`,
-    'Articule clairement, à un rythme naturel mais posé : le texte sert de modèle à répéter par une personne qui apprend la langue.',
+    "Parle comme dans une vraie conversation, pas comme une lecture : ton chaleureux et vivant, avec les intonations et les respirations de quelqu'un qui dit ces mots pour de vrai.",
+    'Articule clairement, à un rythme naturel : le texte sert de modèle à répéter par une personne qui apprend la langue.',
     'Ne lis pas les crochets : un texte entre crochets est un espace à remplir, prononce-le comme un mot ordinaire.',
   ];
   if (input.voiceHint?.trim()) parts.push(`Voix demandée : ${input.voiceHint.trim()}.`);
