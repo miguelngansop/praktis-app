@@ -8247,7 +8247,7 @@ exports[`thème dark Bienvenue 1`] = `
                 ]
               }
             >
-              Ne pratique plus un anglais que tu n’utiliseras jamais.
+              Prépare les conversations que tu vas réellement avoir.
             </Text>
             <Text
               style={
@@ -8272,7 +8272,7 @@ exports[`thème dark Bienvenue 1`] = `
                 ]
               }
             >
-              Prépare les conversations que tu vas réellement avoir.
+              Un entretien demain ?  Une présentation au travail ?  Un rendez-vous à la banque ?  Une réunion avec un client ?
             </Text>
             <Text
               style={
@@ -8297,7 +8297,7 @@ exports[`thème dark Bienvenue 1`] = `
                 ]
               }
             >
-              Un entretien demain ?  Une présentation au travail ?  Un rendez-vous à la banque ?  Une réunion avec un client ?
+              Explique la situation à Praktis. L’IA t’aide à dire ce que tu veux vraiment dire en anglais, te le fait écouter, et tu le répètes jusqu’à ce que les mots viennent naturellement.
             </Text>
           </View>
         </View>
@@ -40879,7 +40879,7 @@ exports[`thème light Bienvenue 1`] = `
                 ]
               }
             >
-              Ne pratique plus un anglais que tu n’utiliseras jamais.
+              Prépare les conversations que tu vas réellement avoir.
             </Text>
             <Text
               style={
@@ -40904,7 +40904,7 @@ exports[`thème light Bienvenue 1`] = `
                 ]
               }
             >
-              Prépare les conversations que tu vas réellement avoir.
+              Un entretien demain ?  Une présentation au travail ?  Un rendez-vous à la banque ?  Une réunion avec un client ?
             </Text>
             <Text
               style={
@@ -40929,7 +40929,7 @@ exports[`thème light Bienvenue 1`] = `
                 ]
               }
             >
-              Un entretien demain ?  Une présentation au travail ?  Un rendez-vous à la banque ?  Une réunion avec un client ?
+              Explique la situation à Praktis. L’IA t’aide à dire ce que tu veux vraiment dire en anglais, te le fait écouter, et tu le répètes jusqu’à ce que les mots viennent naturellement.
             </Text>
           </View>
         </View>

@@ -425,14 +425,17 @@ export const fr = {
     next: 'Continuer',
     start: 'Commencer',
     // Même discours que la page d'attente (praktis-waitlist, src/i18n/fr.ts).
-    promiseTitle: 'Ne pratique plus un anglais que tu n’utiliseras jamais.',
-    promiseSubtitle: 'Prépare les conversations que tu vas réellement avoir.',
+    // Le titre de la page d'attente (« Ne pratique plus un anglais… ») est écarté : trop négatif
+    // pour un premier écran. On ouvre sur la promesse, et l'accroche de la landing devient le corps.
+    promiseTitle: 'Prépare les conversations que tu vas réellement avoir.',
     promiseSituations: [
       'Un entretien demain ?',
       'Une présentation au travail ?',
       'Un rendez-vous à la banque ?',
       'Une réunion avec un client ?',
     ],
+    promiseBody:
+      'Explique la situation à Praktis. L’IA t’aide à dire ce que tu veux vraiment dire en anglais, te le fait écouter, et tu le répètes jusqu’à ce que les mots viennent naturellement.',
     problemTitle: 'Tu sais souvent ce que tu veux dire.',
     problemSubtitle: 'Le problème, c’est de réussir à le dire en anglais au bon moment.',
     problemSymptoms: [

@@ -106,10 +106,10 @@ export function OnboardingScreen() {
               {t('onboarding.promiseTitle')}
             </Text>
             <Text variant="body17" weight="medium" style={styles.body}>
-              {t('onboarding.promiseSubtitle')}
+              {tList('onboarding.promiseSituations').join('  ')}
             </Text>
             <Text variant="body15" color="neutral400" style={styles.body}>
-              {tList('onboarding.promiseSituations').join('  ')}
+              {t('onboarding.promiseBody')}
             </Text>
           </View>
         </Page>
