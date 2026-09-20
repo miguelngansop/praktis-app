@@ -70,6 +70,14 @@ export const fr = {
     contextTitle: 'Décrire le contexte',
     maxDuration: 'Durée maximale du modèle',
     maxDurationValue: '{{seconds}} s',
+    maxDurationChip: '{{seconds}} s max',
+    maxDurationHints: {
+      15: 'Une ou deux phrases : une réponse brève, un message',
+      30: 'Un pitch court, une réponse d’entretien',
+      45: 'Une réponse développée, avec un exemple',
+      60: 'Une présentation courte, une explication',
+      90: 'Un exposé : plusieurs idées enchaînées',
+    },
     contextIntro:
       "Dis à voix haute ce que tu veux travailler. L'IA te renverra un modèle audio à répéter.",
     panelContext: 'Contexte',

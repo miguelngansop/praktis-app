@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { Check, Keyboard, PencilSimple, Sparkle } from 'phosphor-react-native';
+import { Check, Keyboard, PencilSimple, Sparkle, Timer } from 'phosphor-react-native';
 import React, { useEffect, useState } from 'react';
 import { KeyboardAvoidingView, Platform, StyleSheet, TextInput, View } from 'react-native';
 
@@ -15,8 +15,8 @@ import {
   ListCard,
   MicButton,
   PillButton,
+  PickerSheet,
   Screen,
-  SegmentedControl,
   StepTitle,
   Text,
   Waveform,
@@ -24,7 +24,7 @@ import {
   useToast,
   font,
 } from '@/ui';
-import { MAX_SECONDS_OPTIONS, useCreateFlow } from '@/store/createFlow';
+import { MAX_SECONDS_OPTIONS, useCreateFlow, type MaxSeconds } from '@/store/createFlow';
 
 const UI_LOCALE = 'fr-FR';
 
@@ -36,6 +36,7 @@ export function ContextScreen() {
   const ai = useAi();
   const { settings } = useSettings();
   const flow = useCreateFlow();
+  const [durationOpen, setDurationOpen] = useState(false);
   const stt = useStt(UI_LOCALE);
 
   const [editing, setEditing] = useState(false);
@@ -153,20 +154,17 @@ export function ContextScreen() {
       >
         <StepTitle title={t('create.contextTitle')} intro={t('create.contextIntro')} />
 
-        {/* Durée maximale : le modèle vise en dessous. Choisie avant la génération, elle suit
-            l'entraînement (reformulations comprises). */}
+        {/* Durée maximale : un réglage secondaire, donc une pastille qui dit la valeur et
+            s'ouvre au besoin — pas une rangée de chiffres qui concurrence le contexte. */}
         <View style={styles.duration}>
-          <Text variant="caption12" color="neutral500">
-            {t('create.maxDuration')}
-          </Text>
-          <SegmentedControl
-            height={32}
-            options={MAX_SECONDS_OPTIONS.map((s) => ({
-              label: t('create.maxDurationValue', { seconds: s }),
-              accessibilityLabel: `${t('create.maxDuration')} : ${s} secondes`,
-            }))}
-            selected={Math.max(0, MAX_SECONDS_OPTIONS.indexOf(flow.maxSeconds))}
-            onChange={(i) => flow.setMaxSeconds(MAX_SECONDS_OPTIONS[i] ?? 30)}
+          <PillButton
+            label={t('create.maxDurationChip', { seconds: flow.maxSeconds })}
+            variant="secondary"
+            height={30}
+            block={false}
+            onPress={() => setDurationOpen(true)}
+            accessibilityLabel={`${t('create.maxDuration')} : ${flow.maxSeconds} secondes`}
+            icon={<Timer size={13} color={palette.neutral[300]} />}
             testID="max-duration"
           />
         </View>
@@ -286,13 +284,29 @@ export function ContextScreen() {
           </>
         )}
       </KeyboardAvoidingView>
+
+      <PickerSheet
+        visible={durationOpen}
+        title={t('create.maxDuration')}
+        options={MAX_SECONDS_OPTIONS.map((sec) => ({
+          key: String(sec),
+          label: t('create.maxDurationValue', { seconds: sec }),
+          subtitle: t(`create.maxDurationHints.${sec}`),
+        }))}
+        selected={String(flow.maxSeconds)}
+        onPick={(key) => {
+          flow.setMaxSeconds((Number(key) as MaxSeconds) ?? 30);
+          setDurationOpen(false);
+        }}
+        onClose={() => setDurationOpen(false)}
+      />
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  duration: { marginTop: 18, gap: 8 },
+  duration: { marginTop: 14, flexDirection: 'row' },
   panel: { flex: 1, minHeight: 120, marginTop: 16, gap: 12 },
   panelHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   actions: { marginLeft: 'auto', flexDirection: 'row', gap: 6 },
