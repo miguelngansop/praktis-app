@@ -56,6 +56,8 @@ export const settings = sqliteTable(
     notificationsOn: integer('notifications_on', { mode: 'boolean' }).notNull().default(true),
     /** Niveau choisi dans la bibliothèque (A1…B2). */
     libraryLevel: text('library_level', { enum: LIBRARY_LEVELS }).notNull().default('A2'),
+    /** Parcours de bienvenue terminé (ou passé). */
+    onboardingDone: integer('onboarding_done', { mode: 'boolean' }).notNull().default(false),
     deviceId: text('device_id').notNull(),
     createdAt: integer('created_at').notNull(),
     updatedAt: integer('updated_at').notNull(),

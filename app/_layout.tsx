@@ -20,6 +20,7 @@ import { BillingSync } from '@/billing';
 import { bumpDb, repos } from '@/db';
 import { useDatabaseReady } from '@/db/useDatabaseReady';
 import { resyncNotifications } from '@/features/notifications';
+import { useSettings } from '@/features/settings/useSettings';
 import { configureNotifications, routeFromResponse } from '@/notifications';
 import { Splash, ThemeProvider, ToastProvider, useTheme } from '@/ui';
 
@@ -47,8 +48,10 @@ export default function RootLayout() {
 
 function App() {
   const router = useRouter();
-  const settings = repos.settings.get();
+  const { settings } = useSettings();
   const session = useSession();
+  // Premier lancement : le parcours de bienvenue, avant tout le reste.
+  const onboarded = settings.onboardingDone;
   // Sans clé Clerk : pas de compte, tout est ouvert. Avec : connexion obligatoire.
   const signedIn = !session.configured || session.signedIn;
 
@@ -94,7 +97,10 @@ function App() {
             <ThemedStatusBar />
             <BillingSync />
             <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right' }}>
-              <Stack.Protected guard={signedIn}>
+              <Stack.Protected guard={!onboarded}>
+                <Stack.Screen name="onboarding" options={{ animation: 'fade' }} />
+              </Stack.Protected>
+              <Stack.Protected guard={onboarded && signedIn}>
                 <Stack.Screen name="(tabs)" />
                 <Stack.Screen name="create/context" options={{ animation: 'slide_from_bottom' }} />
                 <Stack.Screen name="create/model" />
@@ -109,7 +115,7 @@ function App() {
                 <Stack.Screen name="archives" />
                 <Stack.Screen name="paywall" options={{ animation: 'slide_from_bottom' }} />
               </Stack.Protected>
-              <Stack.Protected guard={!signedIn}>
+              <Stack.Protected guard={onboarded && !signedIn}>
                 <Stack.Screen name="sign-in" options={{ animation: 'fade' }} />
               </Stack.Protected>
               <Stack.Screen name="privacy" />

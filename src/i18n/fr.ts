@@ -419,6 +419,27 @@ export const fr = {
     aiMode: 'IA et voix : mode démo (aucun réseau, lecture silencieuse)',
     voices: { female: 'Femme', male: 'Homme', custom: 'Personnalisée' },
   },
+  onboarding: {
+    skip: 'Passer',
+    next: 'Continuer',
+    start: 'Commencer',
+    promiseTitle: 'Parle avec assurance, dans les situations qui comptent.',
+    promiseBody:
+      'Un voisin, un appel, une réunion : Praktis te donne le texte juste, te le lit avec une voix naturelle, et tu le répètes jusqu’à ce qu’il soit à toi.',
+    howTitle: 'Un texte. Tu l’écoutes. Tu le répètes.',
+    howBody: 'Quelques minutes par jour suffisent, à l’heure que tu choisis.',
+    stepWrite: 'Décris ta situation, ou choisis-en une dans la bibliothèque',
+    stepListen: 'Écoute une voix naturelle, mot à mot',
+    stepRepeat: 'Répète, réécoute-toi, note ton ressenti',
+    stepRemind: 'Un rappel par jour pour que ça reste',
+    levelTitle: 'Ton niveau en {{language}} ?',
+    levelBody: 'On te propose des situations à ta mesure. Tu pourras changer quand tu veux.',
+    levelHints: {
+      beginner: 'Je me débrouille avec des phrases simples.',
+      intermediate: 'Je tiens une conversation courante.',
+      advanced: 'Je veux plus de nuance et d’aisance.',
+    },
+  },
   auth: {
     tagline: 'Répète à voix haute, quelques minutes par jour.',
     emailLabel: 'Ton adresse e-mail',

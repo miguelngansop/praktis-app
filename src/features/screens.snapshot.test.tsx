@@ -18,6 +18,7 @@ import { HistoryScreen } from './history/HistoryScreen';
 import { HomeScreen } from './home/HomeScreen';
 import { LibraryItemScreen } from './library/LibraryItemScreen';
 import { LibraryScreen } from './library/LibraryScreen';
+import { OnboardingScreen } from './onboarding/OnboardingScreen';
 import { PracticeScreen } from './practice/PracticeScreen';
 import { SettingsScreen } from './settings/SettingsScreen';
 
@@ -53,6 +54,7 @@ afterAll(() => {
 });
 
 const SCREENS: [string, React.ReactElement][] = [
+  ['Bienvenue', <OnboardingScreen key="o" />],
   ['Accueil', <HomeScreen key="h" />],
   ['Historique', <HistoryScreen key="hi" />],
   ['Archives', <ArchivesScreen key="a" />],

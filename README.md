@@ -120,7 +120,7 @@ La **progression** est calculée uniquement à partir des ressentis auto-déclar
 
 ### MVP
 
-- [ ] Onboarding minimal : langue, accent, voix.
+- [x] Bienvenue au premier lancement (promesse, déroulé, niveau) ; langue, accent et voix se règlent dans Réglages.
 - [ ] Création d'un entraînement : dictée (speech-to-text) ou saisie, reformulation IA du contexte.
 - [ ] Génération du modèle par l'IA (texte) + synthèse vocale (TTS) dans la langue / l'accent / la voix choisis.
 - [ ] Itération sur le modèle : chips de modification, dictée d'une demande, édition manuelle, versions comparables.

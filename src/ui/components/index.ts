@@ -16,6 +16,6 @@ export { Toggle } from './Toggle';
 export { Waveform } from './Waveform';
 export { BackRow, SectionLabel, StepTitle, TitleRow } from './Header';
 export { TabBar } from './TabBar';
-export { Splash } from './Splash';
+export { BrandMark, Splash } from './Splash';
 export { SegmentedControl } from './SegmentedControl';
 export { PickerSheet, type PickerOption } from './PickerSheet';

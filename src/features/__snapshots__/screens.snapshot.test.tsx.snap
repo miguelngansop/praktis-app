@@ -7546,6 +7546,3064 @@ exports[`thème dark Bibliothèque 1`] = `
 </RNCSafeAreaProvider>
 `;
 
+exports[`thème dark Bienvenue 1`] = `
+<RNCSafeAreaProvider
+  onInsetsChange={[Function]}
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      undefined,
+    ]
+  }
+>
+  <View
+    style={
+      [
+        {
+          "flex": 1,
+        },
+        {
+          "backgroundColor": "#151030",
+        },
+      ]
+    }
+    testID="onboarding"
+  >
+    <View
+      accessible={false}
+      pointerEvents="none"
+      style={
+        {
+          "bottom": 0,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        }
+      }
+    >
+      <View
+        collapsable={false}
+        jestAnimatedProps={
+          {
+            "value": {},
+          }
+        }
+        jestAnimatedStyle={
+          {
+            "value": {
+              "opacity": 0.55,
+              "transform": [
+                {
+                  "translateX": -300.00000000000006,
+                },
+                {
+                  "translateY": -305.7800000000001,
+                },
+                {
+                  "scale": 1,
+                },
+              ],
+            },
+          }
+        }
+        jestInlineStyle={
+          [
+            {
+              "left": 0,
+              "position": "absolute",
+              "top": 0,
+            },
+            {
+              "height": 825.0000000000001,
+              "width": 825.0000000000001,
+            },
+          ]
+        }
+        style={
+          [
+            {
+              "left": 0,
+              "position": "absolute",
+              "top": 0,
+            },
+            {
+              "height": 825.0000000000001,
+              "width": 825.0000000000001,
+            },
+            {
+              "opacity": 0.55,
+              "transform": [
+                {
+                  "translateX": -300.00000000000006,
+                },
+                {
+                  "translateY": -305.7800000000001,
+                },
+                {
+                  "scale": 1,
+                },
+              ],
+            },
+          ]
+        }
+      >
+        <RNSVGSvgView
+          align="xMidYMid"
+          bbHeight={825.0000000000001}
+          bbWidth={825.0000000000001}
+          focusable={false}
+          height={825.0000000000001}
+          meetOrSlice={0}
+          minX={0}
+          minY={0}
+          style={
+            [
+              {
+                "backgroundColor": "transparent",
+                "borderWidth": 0,
+              },
+              {
+                "flex": 0,
+                "height": 825,
+                "width": 825,
+              },
+            ]
+          }
+          vbHeight={100}
+          vbWidth={100}
+          width={825.0000000000001}
+        >
+          <RNSVGGroup
+            fill={
+              {
+                "payload": 4278190080,
+                "type": 0,
+              }
+            }
+          >
+            <RNSVGDefs>
+              <RNSVGRadialGradient
+                cx="50%"
+                cy="50%"
+                fx="50%"
+                fy="50%"
+                gradient={
+                  [
+                    0,
+                    -8626960,
+                    0.55,
+                    1501322480,
+                    1,
+                    8150256,
+                  ]
+                }
+                gradientTransform={null}
+                gradientUnits={0}
+                name="aurora-0"
+                rx="50%"
+                ry="50%"
+              />
+            </RNSVGDefs>
+            <RNSVGEllipse
+              cx="50"
+              cy="50"
+              fill={
+                {
+                  "brushRef": "aurora-0",
+                  "type": 1,
+                }
+              }
+              propList={
+                [
+                  "fill",
+                ]
+              }
+              rx="50"
+              ry="50"
+            />
+          </RNSVGGroup>
+        </RNSVGSvgView>
+      </View>
+      <View
+        collapsable={false}
+        jestAnimatedProps={
+          {
+            "value": {},
+          }
+        }
+        jestAnimatedStyle={
+          {
+            "value": {
+              "opacity": 0.4,
+              "transform": [
+                {
+                  "translateX": 337.5,
+                },
+                {
+                  "translateY": 62.69999999999999,
+                },
+                {
+                  "scale": 1,
+                },
+              ],
+            },
+          }
+        }
+        jestInlineStyle={
+          [
+            {
+              "left": 0,
+              "position": "absolute",
+              "top": 0,
+            },
+            {
+              "height": 675,
+              "width": 675,
+            },
+          ]
+        }
+        style={
+          [
+            {
+              "left": 0,
+              "position": "absolute",
+              "top": 0,
+            },
+            {
+              "height": 675,
+              "width": 675,
+            },
+            {
+              "opacity": 0.4,
+              "transform": [
+                {
+                  "translateX": 337.5,
+                },
+                {
+                  "translateY": 62.69999999999999,
+                },
+                {
+                  "scale": 1,
+                },
+              ],
+            },
+          ]
+        }
+      >
+        <RNSVGSvgView
+          align="xMidYMid"
+          bbHeight={675}
+          bbWidth={675}
+          focusable={false}
+          height={675}
+          meetOrSlice={0}
+          minX={0}
+          minY={0}
+          style={
+            [
+              {
+                "backgroundColor": "transparent",
+                "borderWidth": 0,
+              },
+              {
+                "flex": 0,
+                "height": 675,
+                "width": 675,
+              },
+            ]
+          }
+          vbHeight={100}
+          vbWidth={100}
+          width={675}
+        >
+          <RNSVGGroup
+            fill={
+              {
+                "payload": 4278190080,
+                "type": 0,
+              }
+            }
+          >
+            <RNSVGDefs>
+              <RNSVGRadialGradient
+                cx="50%"
+                cy="50%"
+                fx="50%"
+                fy="50%"
+                gradient={
+                  [
+                    0,
+                    -4875009,
+                    0.55,
+                    1505074431,
+                    1,
+                    11902207,
+                  ]
+                }
+                gradientTransform={null}
+                gradientUnits={0}
+                name="aurora-1"
+                rx="50%"
+                ry="50%"
+              />
+            </RNSVGDefs>
+            <RNSVGEllipse
+              cx="50"
+              cy="50"
+              fill={
+                {
+                  "brushRef": "aurora-1",
+                  "type": 1,
+                }
+              }
+              propList={
+                [
+                  "fill",
+                ]
+              }
+              rx="50"
+              ry="50"
+            />
+          </RNSVGGroup>
+        </RNSVGSvgView>
+      </View>
+      <View
+        collapsable={false}
+        jestAnimatedProps={
+          {
+            "value": {},
+          }
+        }
+        jestAnimatedStyle={
+          {
+            "value": {
+              "opacity": 0.35,
+              "transform": [
+                {
+                  "translateX": -75,
+                },
+                {
+                  "translateY": 892.3,
+                },
+                {
+                  "scale": 1,
+                },
+              ],
+            },
+          }
+        }
+        jestInlineStyle={
+          [
+            {
+              "left": 0,
+              "position": "absolute",
+              "top": 0,
+            },
+            {
+              "height": 750,
+              "width": 750,
+            },
+          ]
+        }
+        style={
+          [
+            {
+              "left": 0,
+              "position": "absolute",
+              "top": 0,
+            },
+            {
+              "height": 750,
+              "width": 750,
+            },
+            {
+              "opacity": 0.35,
+              "transform": [
+                {
+                  "translateX": -75,
+                },
+                {
+                  "translateY": 892.3,
+                },
+                {
+                  "scale": 1,
+                },
+              ],
+            },
+          ]
+        }
+      >
+        <RNSVGSvgView
+          align="xMidYMid"
+          bbHeight={750}
+          bbWidth={750}
+          focusable={false}
+          height={750}
+          meetOrSlice={0}
+          minX={0}
+          minY={0}
+          style={
+            [
+              {
+                "backgroundColor": "transparent",
+                "borderWidth": 0,
+              },
+              {
+                "flex": 0,
+                "height": 750,
+                "width": 750,
+              },
+            ]
+          }
+          vbHeight={100}
+          vbWidth={100}
+          width={750}
+        >
+          <RNSVGGroup
+            fill={
+              {
+                "payload": 4278190080,
+                "type": 0,
+              }
+            }
+          >
+            <RNSVGDefs>
+              <RNSVGRadialGradient
+                cx="50%"
+                cy="50%"
+                fx="50%"
+                fy="50%"
+                gradient={
+                  [
+                    0,
+                    -12768630,
+                    0.55,
+                    1497180810,
+                    1,
+                    4008586,
+                  ]
+                }
+                gradientTransform={null}
+                gradientUnits={0}
+                name="aurora-2"
+                rx="50%"
+                ry="50%"
+              />
+            </RNSVGDefs>
+            <RNSVGEllipse
+              cx="50"
+              cy="50"
+              fill={
+                {
+                  "brushRef": "aurora-2",
+                  "type": 1,
+                }
+              }
+              propList={
+                [
+                  "fill",
+                ]
+              }
+              rx="50"
+              ry="50"
+            />
+          </RNSVGGroup>
+        </RNSVGSvgView>
+      </View>
+    </View>
+    <View
+      style={
+        [
+          {
+            "flexDirection": "row",
+            "justifyContent": "flex-end",
+            "minHeight": 44,
+            "paddingHorizontal": 24,
+          },
+          {
+            "paddingTop": 67,
+          },
+        ]
+      }
+    >
+      <View
+        accessibilityLabel="Passer"
+        accessibilityRole="button"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": false,
+            "expanded": undefined,
+            "selected": false,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        jestAnimatedProps={
+          {
+            "value": {},
+          }
+        }
+        jestAnimatedStyle={
+          {
+            "value": {
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
+            },
+          }
+        }
+        jestInlineStyle={
+          [
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 999,
+                "borderWidth": 1,
+                "flexDirection": "row",
+                "gap": 8,
+                "justifyContent": "center",
+              },
+              {
+                "alignSelf": "flex-start",
+                "backgroundColor": "transparent",
+                "borderColor": "transparent",
+                "height": 36,
+                "opacity": 1,
+                "paddingHorizontal": 14,
+              },
+              null,
+              {
+                "marginRight": -10,
+              },
+            ],
+          ]
+        }
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          [
+            {
+              "alignItems": "center",
+              "borderRadius": 999,
+              "borderWidth": 1,
+              "flexDirection": "row",
+              "gap": 8,
+              "justifyContent": "center",
+            },
+            {
+              "alignSelf": "flex-start",
+              "backgroundColor": "transparent",
+              "borderColor": "transparent",
+              "height": 36,
+              "opacity": 1,
+              "paddingHorizontal": 14,
+            },
+            null,
+            {
+              "marginRight": -10,
+            },
+            {
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
+            },
+          ]
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "fontSize": 13,
+                "fontWeight": "400",
+                "letterSpacing": 0,
+                "lineHeight": 18,
+              },
+              {
+                "color": "#d2c2ff",
+                "fontFamily": "PlusJakartaSans-Medium",
+                "fontWeight": "500",
+              },
+              null,
+              null,
+              undefined,
+            ]
+          }
+        >
+          Passer
+        </Text>
+      </View>
+    </View>
+    <RCTScrollView
+      bounces={false}
+      horizontal={true}
+      onMomentumScrollEnd={[Function]}
+      pagingEnabled={true}
+      showsHorizontalScrollIndicator={false}
+      style={
+        {
+          "flex": 1,
+        }
+      }
+      testID="onboarding-pager"
+    >
+      <View>
+        <View
+          style={
+            [
+              {
+                "flex": 1,
+                "gap": 28,
+                "paddingBottom": 12,
+                "paddingHorizontal": 24,
+                "paddingTop": 8,
+              },
+              {
+                "width": 750,
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flex": 1,
+                "justifyContent": "center",
+              }
+            }
+          >
+            <View
+              style={
+                {
+                  "alignItems": "center",
+                  "height": 190,
+                  "justifyContent": "center",
+                  "width": 190,
+                }
+              }
+            >
+              <View
+                accessible={false}
+                style={
+                  {
+                    "height": 200,
+                    "transform": [
+                      {
+                        "scale": 0.95,
+                      },
+                    ],
+                    "width": 200,
+                  }
+                }
+              >
+                <View
+                  collapsable={false}
+                  jestAnimatedProps={
+                    {
+                      "value": {},
+                    }
+                  }
+                  jestAnimatedStyle={
+                    {
+                      "value": {
+                        "transform": [
+                          {
+                            "scaleY": 1,
+                          },
+                        ],
+                      },
+                    }
+                  }
+                  jestInlineStyle={
+                    [
+                      {
+                        "borderRadius": 999,
+                        "position": "absolute",
+                      },
+                      {
+                        "backgroundColor": "#d2c2ff",
+                        "height": 37.5,
+                        "left": 40.625,
+                        "top": 81.25,
+                        "width": 16.25,
+                      },
+                    ]
+                  }
+                  style={
+                    [
+                      {
+                        "borderRadius": 999,
+                        "position": "absolute",
+                      },
+                      {
+                        "backgroundColor": "#d2c2ff",
+                        "height": 37.5,
+                        "left": 40.625,
+                        "top": 81.25,
+                        "width": 16.25,
+                      },
+                      {
+                        "transform": [
+                          {
+                            "scaleY": 1,
+                          },
+                        ],
+                      },
+                    ]
+                  }
+                />
+                <View
+                  collapsable={false}
+                  jestAnimatedProps={
+                    {
+                      "value": {},
+                    }
+                  }
+                  jestAnimatedStyle={
+                    {
+                      "value": {
+                        "transform": [
+                          {
+                            "scaleY": 1,
+                          },
+                        ],
+                      },
+                    }
+                  }
+                  jestInlineStyle={
+                    [
+                      {
+                        "borderRadius": 999,
+                        "position": "absolute",
+                      },
+                      {
+                        "backgroundColor": "#d2c2ff",
+                        "height": 81.25,
+                        "left": 67.5,
+                        "top": 59.375,
+                        "width": 16.25,
+                      },
+                    ]
+                  }
+                  style={
+                    [
+                      {
+                        "borderRadius": 999,
+                        "position": "absolute",
+                      },
+                      {
+                        "backgroundColor": "#d2c2ff",
+                        "height": 81.25,
+                        "left": 67.5,
+                        "top": 59.375,
+                        "width": 16.25,
+                      },
+                      {
+                        "transform": [
+                          {
+                            "scaleY": 1,
+                          },
+                        ],
+                      },
+                    ]
+                  }
+                />
+                <View
+                  collapsable={false}
+                  jestAnimatedProps={
+                    {
+                      "value": {},
+                    }
+                  }
+                  jestAnimatedStyle={
+                    {
+                      "value": {
+                        "transform": [
+                          {
+                            "scaleY": 1,
+                          },
+                        ],
+                      },
+                    }
+                  }
+                  jestInlineStyle={
+                    [
+                      {
+                        "borderRadius": 999,
+                        "position": "absolute",
+                      },
+                      {
+                        "backgroundColor": "#d2c2ff",
+                        "height": 125,
+                        "left": 94.375,
+                        "top": 37.5,
+                        "width": 16.25,
+                      },
+                    ]
+                  }
+                  style={
+                    [
+                      {
+                        "borderRadius": 999,
+                        "position": "absolute",
+                      },
+                      {
+                        "backgroundColor": "#d2c2ff",
+                        "height": 125,
+                        "left": 94.375,
+                        "top": 37.5,
+                        "width": 16.25,
+                      },
+                      {
+                        "transform": [
+                          {
+                            "scaleY": 1,
+                          },
+                        ],
+                      },
+                    ]
+                  }
+                />
+                <View
+                  collapsable={false}
+                  jestAnimatedProps={
+                    {
+                      "value": {},
+                    }
+                  }
+                  jestAnimatedStyle={
+                    {
+                      "value": {
+                        "transform": [
+                          {
+                            "scaleY": 1,
+                          },
+                        ],
+                      },
+                    }
+                  }
+                  jestInlineStyle={
+                    [
+                      {
+                        "borderRadius": 999,
+                        "position": "absolute",
+                      },
+                      {
+                        "backgroundColor": "#d2c2ff",
+                        "height": 68.75,
+                        "left": 121.24999999999999,
+                        "top": 65.625,
+                        "width": 16.25,
+                      },
+                    ]
+                  }
+                  style={
+                    [
+                      {
+                        "borderRadius": 999,
+                        "position": "absolute",
+                      },
+                      {
+                        "backgroundColor": "#d2c2ff",
+                        "height": 68.75,
+                        "left": 121.24999999999999,
+                        "top": 65.625,
+                        "width": 16.25,
+                      },
+                      {
+                        "transform": [
+                          {
+                            "scaleY": 1,
+                          },
+                        ],
+                      },
+                    ]
+                  }
+                />
+                <View
+                  collapsable={false}
+                  jestAnimatedProps={
+                    {
+                      "value": {},
+                    }
+                  }
+                  jestAnimatedStyle={
+                    {
+                      "value": {
+                        "transform": [
+                          {
+                            "scaleY": 1,
+                          },
+                        ],
+                      },
+                    }
+                  }
+                  jestInlineStyle={
+                    [
+                      {
+                        "borderRadius": 999,
+                        "position": "absolute",
+                      },
+                      {
+                        "backgroundColor": "#d2c2ff",
+                        "height": 37.5,
+                        "left": 148.125,
+                        "top": 81.25,
+                        "width": 16.25,
+                      },
+                    ]
+                  }
+                  style={
+                    [
+                      {
+                        "borderRadius": 999,
+                        "position": "absolute",
+                      },
+                      {
+                        "backgroundColor": "#d2c2ff",
+                        "height": 37.5,
+                        "left": 148.125,
+                        "top": 81.25,
+                        "width": 16.25,
+                      },
+                      {
+                        "transform": [
+                          {
+                            "scaleY": 1,
+                          },
+                        ],
+                      },
+                    ]
+                  }
+                />
+              </View>
+            </View>
+          </View>
+          <View
+            style={
+              {
+                "gap": 12,
+                "paddingBottom": 8,
+              }
+            }
+          >
+            <Text
+              accessibilityRole="header"
+              style={
+                [
+                  {
+                    "fontSize": 34,
+                    "fontWeight": "600",
+                    "letterSpacing": -1,
+                    "lineHeight": 38,
+                  },
+                  {
+                    "color": "#ece9fa",
+                    "fontFamily": "PlusJakartaSans-SemiBold",
+                    "fontWeight": "600",
+                  },
+                  null,
+                  null,
+                  {
+                    "letterSpacing": -0.8,
+                  },
+                ]
+              }
+            >
+              Parle avec assurance, dans les situations qui comptent.
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontSize": 17,
+                    "fontWeight": "400",
+                    "letterSpacing": 0,
+                    "lineHeight": 22,
+                  },
+                  {
+                    "color": "#b2b6ca",
+                    "fontFamily": "PlusJakartaSans",
+                    "fontWeight": "400",
+                  },
+                  null,
+                  null,
+                  {
+                    "lineHeight": 25,
+                    "maxWidth": 340,
+                  },
+                ]
+              }
+            >
+              Un voisin, un appel, une réunion : Praktis te donne le texte juste, te le lit avec une voix naturelle, et tu le répètes jusqu’à ce qu’il soit à toi.
+            </Text>
+          </View>
+        </View>
+        <View
+          style={
+            [
+              {
+                "flex": 1,
+                "gap": 28,
+                "paddingBottom": 12,
+                "paddingHorizontal": 24,
+                "paddingTop": 8,
+              },
+              {
+                "width": 750,
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "flex": 1,
+                  "justifyContent": "center",
+                },
+                {
+                  "justifyContent": "flex-end",
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                [
+                  {
+                    "borderRadius": 20,
+                    "borderWidth": 1,
+                    "overflow": "hidden",
+                  },
+                  {
+                    "backgroundColor": "#151030",
+                    "borderColor": "transparent",
+                  },
+                  null,
+                  {
+                    "width": "100%",
+                  },
+                ]
+              }
+            >
+              <View
+                accessibilityLabel="Décris ta situation, ou choisis-en une dans la bibliothèque"
+                accessibilityState={
+                  {
+                    "busy": undefined,
+                    "checked": undefined,
+                    "disabled": true,
+                    "expanded": undefined,
+                    "selected": undefined,
+                  }
+                }
+                accessibilityValue={
+                  {
+                    "max": undefined,
+                    "min": undefined,
+                    "now": undefined,
+                    "text": undefined,
+                  }
+                }
+                accessible={true}
+                collapsable={false}
+                focusable={true}
+                jestAnimatedProps={
+                  {
+                    "value": {},
+                  }
+                }
+                jestAnimatedStyle={
+                  {
+                    "value": {
+                      "transform": [
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  }
+                }
+                jestInlineStyle={
+                  [
+                    [
+                      {
+                        "alignItems": "center",
+                        "flexDirection": "row",
+                        "gap": 12,
+                        "paddingLeft": 16,
+                        "paddingRight": 14,
+                        "paddingVertical": 12,
+                      },
+                      {
+                        "borderTopColor": "rgba(236,233,250,0.16)",
+                        "borderTopWidth": 0,
+                        "minHeight": 58,
+                      },
+                    ],
+                  ]
+                }
+                onBlur={[Function]}
+                onClick={[Function]}
+                onFocus={[Function]}
+                onResponderGrant={[Function]}
+                onResponderMove={[Function]}
+                onResponderRelease={[Function]}
+                onResponderTerminate={[Function]}
+                onResponderTerminationRequest={[Function]}
+                onStartShouldSetResponder={[Function]}
+                style={
+                  [
+                    {
+                      "alignItems": "center",
+                      "flexDirection": "row",
+                      "gap": 12,
+                      "paddingLeft": 16,
+                      "paddingRight": 14,
+                      "paddingVertical": 12,
+                    },
+                    {
+                      "borderTopColor": "rgba(236,233,250,0.16)",
+                      "borderTopWidth": 0,
+                      "minHeight": 58,
+                    },
+                    {
+                      "transform": [
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <View
+                  style={
+                    [
+                      {
+                        "alignItems": "center",
+                        "borderRadius": 12,
+                        "height": 36,
+                        "justifyContent": "center",
+                        "width": 36,
+                      },
+                      {
+                        "backgroundColor": "rgba(139,108,246,0.14)",
+                      },
+                    ]
+                  }
+                >
+                  <RNSVGSvgView
+                    align="xMidYMid"
+                    bbHeight={18}
+                    bbWidth={18}
+                    className="pencil-simple-duotone__svg-icon-phosphor"
+                    color="#d2c2ff"
+                    fill="currentColor"
+                    focusable={false}
+                    height={18}
+                    meetOrSlice={0}
+                    minX={0}
+                    minY={0}
+                    style={
+                      [
+                        {
+                          "backgroundColor": "transparent",
+                          "borderWidth": 0,
+                        },
+                        [
+                          undefined,
+                          undefined,
+                          {},
+                        ],
+                        {
+                          "flex": 0,
+                          "height": 18,
+                          "width": 18,
+                        },
+                      ]
+                    }
+                    testID="phosphor-react-native-pencil-simple-duotone"
+                    vbHeight={256}
+                    vbWidth={256}
+                    width={18}
+                  >
+                    <RNSVGGroup
+                      fill={
+                        {
+                          "type": 2,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                    >
+                      <RNSVGPath
+                        d="M221.66 90.34 192 120l-56-56 29.66-29.66a8 8 0 0 1 11.31 0L221.66 79a8 8 0 0 1 0 11.34"
+                        fill={
+                          {
+                            "payload": 4292002559,
+                            "type": 0,
+                          }
+                        }
+                        opacity={0.2}
+                        propList={
+                          [
+                            "fill",
+                          ]
+                        }
+                      />
+                      <RNSVGPath
+                        d="m227.31 73.37-44.68-44.69a16 16 0 0 0-22.63 0L36.69 152A15.86 15.86 0 0 0 32 163.31V208a16 16 0 0 0 16 16h44.69a15.86 15.86 0 0 0 11.31-4.69L227.31 96a16 16 0 0 0 0-22.63M92.69 208H48v-44.69l88-88L180.69 120ZM192 108.68 147.31 64l24-24L216 84.68Z"
+                        fill={
+                          {
+                            "payload": 4278190080,
+                            "type": 0,
+                          }
+                        }
+                      />
+                    </RNSVGGroup>
+                  </RNSVGSvgView>
+                </View>
+                <View
+                  style={
+                    {
+                      "flex": 1,
+                      "gap": 3,
+                      "minWidth": 0,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontSize": 17,
+                          "fontWeight": "400",
+                          "letterSpacing": 0,
+                          "lineHeight": 22,
+                        },
+                        {
+                          "color": "#ece9fa",
+                          "fontFamily": "PlusJakartaSans-Medium",
+                          "fontWeight": "500",
+                        },
+                        null,
+                        null,
+                        {
+                          "lineHeight": 21,
+                        },
+                      ]
+                    }
+                  >
+                    Décris ta situation, ou choisis-en une dans la bibliothèque
+                  </Text>
+                </View>
+              </View>
+              <View
+                accessibilityLabel="Écoute une voix naturelle, mot à mot"
+                accessibilityState={
+                  {
+                    "busy": undefined,
+                    "checked": undefined,
+                    "disabled": true,
+                    "expanded": undefined,
+                    "selected": undefined,
+                  }
+                }
+                accessibilityValue={
+                  {
+                    "max": undefined,
+                    "min": undefined,
+                    "now": undefined,
+                    "text": undefined,
+                  }
+                }
+                accessible={true}
+                collapsable={false}
+                focusable={true}
+                jestAnimatedProps={
+                  {
+                    "value": {},
+                  }
+                }
+                jestAnimatedStyle={
+                  {
+                    "value": {
+                      "transform": [
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  }
+                }
+                jestInlineStyle={
+                  [
+                    [
+                      {
+                        "alignItems": "center",
+                        "flexDirection": "row",
+                        "gap": 12,
+                        "paddingLeft": 16,
+                        "paddingRight": 14,
+                        "paddingVertical": 12,
+                      },
+                      {
+                        "borderTopColor": "rgba(236,233,250,0.16)",
+                        "borderTopWidth": 0.5,
+                        "minHeight": 58,
+                      },
+                    ],
+                  ]
+                }
+                onBlur={[Function]}
+                onClick={[Function]}
+                onFocus={[Function]}
+                onResponderGrant={[Function]}
+                onResponderMove={[Function]}
+                onResponderRelease={[Function]}
+                onResponderTerminate={[Function]}
+                onResponderTerminationRequest={[Function]}
+                onStartShouldSetResponder={[Function]}
+                style={
+                  [
+                    {
+                      "alignItems": "center",
+                      "flexDirection": "row",
+                      "gap": 12,
+                      "paddingLeft": 16,
+                      "paddingRight": 14,
+                      "paddingVertical": 12,
+                    },
+                    {
+                      "borderTopColor": "rgba(236,233,250,0.16)",
+                      "borderTopWidth": 0.5,
+                      "minHeight": 58,
+                    },
+                    {
+                      "transform": [
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <View
+                  style={
+                    [
+                      {
+                        "alignItems": "center",
+                        "borderRadius": 12,
+                        "height": 36,
+                        "justifyContent": "center",
+                        "width": 36,
+                      },
+                      {
+                        "backgroundColor": "rgba(139,108,246,0.14)",
+                      },
+                    ]
+                  }
+                >
+                  <RNSVGSvgView
+                    align="xMidYMid"
+                    bbHeight={18}
+                    bbWidth={18}
+                    className="headphones-duotone__svg-icon-phosphor"
+                    color="#d2c2ff"
+                    fill="currentColor"
+                    focusable={false}
+                    height={18}
+                    meetOrSlice={0}
+                    minX={0}
+                    minY={0}
+                    style={
+                      [
+                        {
+                          "backgroundColor": "transparent",
+                          "borderWidth": 0,
+                        },
+                        [
+                          undefined,
+                          undefined,
+                          {},
+                        ],
+                        {
+                          "flex": 0,
+                          "height": 18,
+                          "width": 18,
+                        },
+                      ]
+                    }
+                    testID="phosphor-react-native-headphones-duotone"
+                    vbHeight={256}
+                    vbWidth={256}
+                    width={18}
+                  >
+                    <RNSVGGroup
+                      fill={
+                        {
+                          "type": 2,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                    >
+                      <RNSVGPath
+                        d="M80 144v40a16 16 0 0 1-16 16H48a16 16 0 0 1-16-16v-56h32a16 16 0 0 1 16 16m112-16a16 16 0 0 0-16 16v40a16 16 0 0 0 16 16h16a16 16 0 0 0 16-16v-56Z"
+                        fill={
+                          {
+                            "payload": 4292002559,
+                            "type": 0,
+                          }
+                        }
+                        opacity={0.2}
+                        propList={
+                          [
+                            "fill",
+                          ]
+                        }
+                      />
+                      <RNSVGPath
+                        d="M201.89 54.66A104.08 104.08 0 0 0 24 128v56a24 24 0 0 0 24 24h16a24 24 0 0 0 24-24v-40a24 24 0 0 0-24-24H40.36A88 88 0 0 1 128 40h.67a87.71 87.71 0 0 1 87 80H192a24 24 0 0 0-24 24v40a24 24 0 0 0 24 24h16a24 24 0 0 0 24-24v-56a103.4 103.4 0 0 0-30.11-73.34M64 136a8 8 0 0 1 8 8v40a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8v-48Zm152 48a8 8 0 0 1-8 8h-16a8 8 0 0 1-8-8v-40a8 8 0 0 1 8-8h24Z"
+                        fill={
+                          {
+                            "payload": 4278190080,
+                            "type": 0,
+                          }
+                        }
+                      />
+                    </RNSVGGroup>
+                  </RNSVGSvgView>
+                </View>
+                <View
+                  style={
+                    {
+                      "flex": 1,
+                      "gap": 3,
+                      "minWidth": 0,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontSize": 17,
+                          "fontWeight": "400",
+                          "letterSpacing": 0,
+                          "lineHeight": 22,
+                        },
+                        {
+                          "color": "#ece9fa",
+                          "fontFamily": "PlusJakartaSans-Medium",
+                          "fontWeight": "500",
+                        },
+                        null,
+                        null,
+                        {
+                          "lineHeight": 21,
+                        },
+                      ]
+                    }
+                  >
+                    Écoute une voix naturelle, mot à mot
+                  </Text>
+                </View>
+              </View>
+              <View
+                accessibilityLabel="Répète, réécoute-toi, note ton ressenti"
+                accessibilityState={
+                  {
+                    "busy": undefined,
+                    "checked": undefined,
+                    "disabled": true,
+                    "expanded": undefined,
+                    "selected": undefined,
+                  }
+                }
+                accessibilityValue={
+                  {
+                    "max": undefined,
+                    "min": undefined,
+                    "now": undefined,
+                    "text": undefined,
+                  }
+                }
+                accessible={true}
+                collapsable={false}
+                focusable={true}
+                jestAnimatedProps={
+                  {
+                    "value": {},
+                  }
+                }
+                jestAnimatedStyle={
+                  {
+                    "value": {
+                      "transform": [
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  }
+                }
+                jestInlineStyle={
+                  [
+                    [
+                      {
+                        "alignItems": "center",
+                        "flexDirection": "row",
+                        "gap": 12,
+                        "paddingLeft": 16,
+                        "paddingRight": 14,
+                        "paddingVertical": 12,
+                      },
+                      {
+                        "borderTopColor": "rgba(236,233,250,0.16)",
+                        "borderTopWidth": 0.5,
+                        "minHeight": 58,
+                      },
+                    ],
+                  ]
+                }
+                onBlur={[Function]}
+                onClick={[Function]}
+                onFocus={[Function]}
+                onResponderGrant={[Function]}
+                onResponderMove={[Function]}
+                onResponderRelease={[Function]}
+                onResponderTerminate={[Function]}
+                onResponderTerminationRequest={[Function]}
+                onStartShouldSetResponder={[Function]}
+                style={
+                  [
+                    {
+                      "alignItems": "center",
+                      "flexDirection": "row",
+                      "gap": 12,
+                      "paddingLeft": 16,
+                      "paddingRight": 14,
+                      "paddingVertical": 12,
+                    },
+                    {
+                      "borderTopColor": "rgba(236,233,250,0.16)",
+                      "borderTopWidth": 0.5,
+                      "minHeight": 58,
+                    },
+                    {
+                      "transform": [
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <View
+                  style={
+                    [
+                      {
+                        "alignItems": "center",
+                        "borderRadius": 12,
+                        "height": 36,
+                        "justifyContent": "center",
+                        "width": 36,
+                      },
+                      {
+                        "backgroundColor": "rgba(139,108,246,0.14)",
+                      },
+                    ]
+                  }
+                >
+                  <RNSVGSvgView
+                    align="xMidYMid"
+                    bbHeight={18}
+                    bbWidth={18}
+                    className="microphone-duotone__svg-icon-phosphor"
+                    color="#d2c2ff"
+                    fill="currentColor"
+                    focusable={false}
+                    height={18}
+                    meetOrSlice={0}
+                    minX={0}
+                    minY={0}
+                    style={
+                      [
+                        {
+                          "backgroundColor": "transparent",
+                          "borderWidth": 0,
+                        },
+                        [
+                          undefined,
+                          undefined,
+                          {},
+                        ],
+                        {
+                          "flex": 0,
+                          "height": 18,
+                          "width": 18,
+                        },
+                      ]
+                    }
+                    testID="phosphor-react-native-microphone-duotone"
+                    vbHeight={256}
+                    vbWidth={256}
+                    width={18}
+                  >
+                    <RNSVGGroup
+                      fill={
+                        {
+                          "type": 2,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                    >
+                      <RNSVGPath
+                        d="M168 64v64a40 40 0 0 1-40 40 40 40 0 0 1-40-40V64a40 40 0 0 1 40-40 40 40 0 0 1 40 40"
+                        fill={
+                          {
+                            "payload": 4292002559,
+                            "type": 0,
+                          }
+                        }
+                        opacity={0.2}
+                        propList={
+                          [
+                            "fill",
+                          ]
+                        }
+                      />
+                      <RNSVGPath
+                        d="M128 176a48.05 48.05 0 0 0 48-48V64a48 48 0 0 0-96 0v64a48.05 48.05 0 0 0 48 48M96 64a32 32 0 0 1 64 0v64a32 32 0 0 1-64 0Zm40 143.6V240a8 8 0 0 1-16 0v-32.4A80.11 80.11 0 0 1 48 128a8 8 0 0 1 16 0 64 64 0 0 0 128 0 8 8 0 0 1 16 0 80.11 80.11 0 0 1-72 79.6"
+                        fill={
+                          {
+                            "payload": 4278190080,
+                            "type": 0,
+                          }
+                        }
+                      />
+                    </RNSVGGroup>
+                  </RNSVGSvgView>
+                </View>
+                <View
+                  style={
+                    {
+                      "flex": 1,
+                      "gap": 3,
+                      "minWidth": 0,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontSize": 17,
+                          "fontWeight": "400",
+                          "letterSpacing": 0,
+                          "lineHeight": 22,
+                        },
+                        {
+                          "color": "#ece9fa",
+                          "fontFamily": "PlusJakartaSans-Medium",
+                          "fontWeight": "500",
+                        },
+                        null,
+                        null,
+                        {
+                          "lineHeight": 21,
+                        },
+                      ]
+                    }
+                  >
+                    Répète, réécoute-toi, note ton ressenti
+                  </Text>
+                </View>
+              </View>
+              <View
+                accessibilityLabel="Un rappel par jour pour que ça reste"
+                accessibilityState={
+                  {
+                    "busy": undefined,
+                    "checked": undefined,
+                    "disabled": true,
+                    "expanded": undefined,
+                    "selected": undefined,
+                  }
+                }
+                accessibilityValue={
+                  {
+                    "max": undefined,
+                    "min": undefined,
+                    "now": undefined,
+                    "text": undefined,
+                  }
+                }
+                accessible={true}
+                collapsable={false}
+                focusable={true}
+                jestAnimatedProps={
+                  {
+                    "value": {},
+                  }
+                }
+                jestAnimatedStyle={
+                  {
+                    "value": {
+                      "transform": [
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  }
+                }
+                jestInlineStyle={
+                  [
+                    [
+                      {
+                        "alignItems": "center",
+                        "flexDirection": "row",
+                        "gap": 12,
+                        "paddingLeft": 16,
+                        "paddingRight": 14,
+                        "paddingVertical": 12,
+                      },
+                      {
+                        "borderTopColor": "rgba(236,233,250,0.16)",
+                        "borderTopWidth": 0.5,
+                        "minHeight": 58,
+                      },
+                    ],
+                  ]
+                }
+                onBlur={[Function]}
+                onClick={[Function]}
+                onFocus={[Function]}
+                onResponderGrant={[Function]}
+                onResponderMove={[Function]}
+                onResponderRelease={[Function]}
+                onResponderTerminate={[Function]}
+                onResponderTerminationRequest={[Function]}
+                onStartShouldSetResponder={[Function]}
+                style={
+                  [
+                    {
+                      "alignItems": "center",
+                      "flexDirection": "row",
+                      "gap": 12,
+                      "paddingLeft": 16,
+                      "paddingRight": 14,
+                      "paddingVertical": 12,
+                    },
+                    {
+                      "borderTopColor": "rgba(236,233,250,0.16)",
+                      "borderTopWidth": 0.5,
+                      "minHeight": 58,
+                    },
+                    {
+                      "transform": [
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <View
+                  style={
+                    [
+                      {
+                        "alignItems": "center",
+                        "borderRadius": 12,
+                        "height": 36,
+                        "justifyContent": "center",
+                        "width": 36,
+                      },
+                      {
+                        "backgroundColor": "rgba(139,108,246,0.14)",
+                      },
+                    ]
+                  }
+                >
+                  <RNSVGSvgView
+                    align="xMidYMid"
+                    bbHeight={18}
+                    bbWidth={18}
+                    className="bell-duotone__svg-icon-phosphor"
+                    color="#d2c2ff"
+                    fill="currentColor"
+                    focusable={false}
+                    height={18}
+                    meetOrSlice={0}
+                    minX={0}
+                    minY={0}
+                    style={
+                      [
+                        {
+                          "backgroundColor": "transparent",
+                          "borderWidth": 0,
+                        },
+                        [
+                          undefined,
+                          undefined,
+                          {},
+                        ],
+                        {
+                          "flex": 0,
+                          "height": 18,
+                          "width": 18,
+                        },
+                      ]
+                    }
+                    testID="phosphor-react-native-bell-duotone"
+                    vbHeight={256}
+                    vbWidth={256}
+                    width={18}
+                  >
+                    <RNSVGGroup
+                      fill={
+                        {
+                          "type": 2,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                    >
+                      <RNSVGPath
+                        d="M208 192H48a8 8 0 0 1-6.88-12C47.71 168.6 56 139.81 56 104a72 72 0 0 1 144 0c0 35.82 8.3 64.6 14.9 76a8 8 0 0 1-6.9 12"
+                        fill={
+                          {
+                            "payload": 4292002559,
+                            "type": 0,
+                          }
+                        }
+                        opacity={0.2}
+                        propList={
+                          [
+                            "fill",
+                          ]
+                        }
+                      />
+                      <RNSVGPath
+                        d="M221.8 175.94c-5.55-9.56-13.8-36.61-13.8-71.94a80 80 0 1 0-160 0c0 35.34-8.26 62.38-13.81 71.94A16 16 0 0 0 48 200h40.81a40 40 0 0 0 78.38 0H208a16 16 0 0 0 13.8-24.06M128 216a24 24 0 0 1-22.62-16h45.24A24 24 0 0 1 128 216m-80-32c7.7-13.24 16-43.92 16-80a64 64 0 1 1 128 0c0 36.05 8.28 66.73 16 80Z"
+                        fill={
+                          {
+                            "payload": 4278190080,
+                            "type": 0,
+                          }
+                        }
+                      />
+                    </RNSVGGroup>
+                  </RNSVGSvgView>
+                </View>
+                <View
+                  style={
+                    {
+                      "flex": 1,
+                      "gap": 3,
+                      "minWidth": 0,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontSize": 17,
+                          "fontWeight": "400",
+                          "letterSpacing": 0,
+                          "lineHeight": 22,
+                        },
+                        {
+                          "color": "#ece9fa",
+                          "fontFamily": "PlusJakartaSans-Medium",
+                          "fontWeight": "500",
+                        },
+                        null,
+                        null,
+                        {
+                          "lineHeight": 21,
+                        },
+                      ]
+                    }
+                  >
+                    Un rappel par jour pour que ça reste
+                  </Text>
+                </View>
+              </View>
+            </View>
+          </View>
+          <View
+            style={
+              {
+                "gap": 12,
+                "paddingBottom": 8,
+              }
+            }
+          >
+            <Text
+              accessibilityRole="header"
+              style={
+                [
+                  {
+                    "fontSize": 34,
+                    "fontWeight": "600",
+                    "letterSpacing": -1,
+                    "lineHeight": 38,
+                  },
+                  {
+                    "color": "#ece9fa",
+                    "fontFamily": "PlusJakartaSans-SemiBold",
+                    "fontWeight": "600",
+                  },
+                  null,
+                  null,
+                  {
+                    "letterSpacing": -0.8,
+                  },
+                ]
+              }
+            >
+              Un texte. Tu l’écoutes. Tu le répètes.
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontSize": 17,
+                    "fontWeight": "400",
+                    "letterSpacing": 0,
+                    "lineHeight": 22,
+                  },
+                  {
+                    "color": "#b2b6ca",
+                    "fontFamily": "PlusJakartaSans",
+                    "fontWeight": "400",
+                  },
+                  null,
+                  null,
+                  {
+                    "lineHeight": 25,
+                    "maxWidth": 340,
+                  },
+                ]
+              }
+            >
+              Quelques minutes par jour suffisent, à l’heure que tu choisis.
+            </Text>
+          </View>
+        </View>
+        <View
+          style={
+            [
+              {
+                "flex": 1,
+                "gap": 28,
+                "paddingBottom": 12,
+                "paddingHorizontal": 24,
+                "paddingTop": 8,
+              },
+              {
+                "width": 750,
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "flex": 1,
+                  "justifyContent": "center",
+                },
+                {
+                  "gap": 10,
+                  "justifyContent": "flex-end",
+                },
+              ]
+            }
+          >
+            <View
+              accessibilityLabel="Débutant · A1 – A2"
+              accessibilityRole="radio"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": true,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              jestAnimatedProps={
+                {
+                  "value": {},
+                }
+              }
+              jestAnimatedStyle={
+                {
+                  "value": {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                }
+              }
+              jestInlineStyle={
+                [
+                  [
+                    {
+                      "alignItems": "center",
+                      "borderRadius": 18,
+                      "borderWidth": 1,
+                      "flexDirection": "row",
+                      "gap": 12,
+                      "paddingHorizontal": 16,
+                      "paddingVertical": 14,
+                      "width": "100%",
+                    },
+                    {
+                      "backgroundColor": "rgba(139,108,246,0.24)",
+                      "borderColor": "rgba(139,108,246,0.5)",
+                    },
+                  ],
+                ]
+              }
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderRadius": 18,
+                    "borderWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 12,
+                    "paddingHorizontal": 16,
+                    "paddingVertical": 14,
+                    "width": "100%",
+                  },
+                  {
+                    "backgroundColor": "rgba(139,108,246,0.24)",
+                    "borderColor": "rgba(139,108,246,0.5)",
+                  },
+                  {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                ]
+              }
+            >
+              <View
+                style={
+                  {
+                    "flex": 1,
+                    "gap": 3,
+                  }
+                }
+              >
+                <View
+                  style={
+                    {
+                      "alignItems": "baseline",
+                      "flexDirection": "row",
+                      "gap": 8,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontSize": 17,
+                          "fontWeight": "400",
+                          "letterSpacing": 0,
+                          "lineHeight": 22,
+                        },
+                        {
+                          "color": "#ece9fa",
+                          "fontFamily": "PlusJakartaSans-SemiBold",
+                          "fontWeight": "600",
+                        },
+                        null,
+                        null,
+                        undefined,
+                      ]
+                    }
+                  >
+                    Débutant
+                  </Text>
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontSize": 12,
+                          "fontWeight": "400",
+                          "letterSpacing": 0,
+                          "lineHeight": 16,
+                        },
+                        {
+                          "color": "#d2c2ff",
+                          "fontFamily": "PlusJakartaSans",
+                          "fontWeight": "400",
+                        },
+                        null,
+                        null,
+                        undefined,
+                      ]
+                    }
+                  >
+                    A1 – A2
+                  </Text>
+                </View>
+                <Text
+                  style={
+                    [
+                      {
+                        "fontSize": 13,
+                        "fontWeight": "400",
+                        "letterSpacing": 0,
+                        "lineHeight": 18,
+                      },
+                      {
+                        "color": "#b2b6ca",
+                        "fontFamily": "PlusJakartaSans",
+                        "fontWeight": "400",
+                      },
+                      null,
+                      null,
+                      undefined,
+                    ]
+                  }
+                >
+                  Je me débrouille avec des phrases simples.
+                </Text>
+              </View>
+              <View
+                style={
+                  [
+                    {
+                      "alignItems": "center",
+                      "borderRadius": 11,
+                      "height": 22,
+                      "justifyContent": "center",
+                      "width": 22,
+                    },
+                    {
+                      "backgroundColor": "#8b6cf6",
+                    },
+                  ]
+                }
+              >
+                <RNSVGSvgView
+                  align="xMidYMid"
+                  bbHeight={12}
+                  bbWidth={12}
+                  className="check-bold__svg-icon-phosphor"
+                  color="#ffffff"
+                  fill="currentColor"
+                  focusable={false}
+                  height={12}
+                  meetOrSlice={0}
+                  minX={0}
+                  minY={0}
+                  style={
+                    [
+                      {
+                        "backgroundColor": "transparent",
+                        "borderWidth": 0,
+                      },
+                      [
+                        undefined,
+                        undefined,
+                        {},
+                      ],
+                      {
+                        "flex": 0,
+                        "height": 12,
+                        "width": 12,
+                      },
+                    ]
+                  }
+                  testID="phosphor-react-native-check-bold"
+                  vbHeight={256}
+                  vbWidth={256}
+                  width={12}
+                >
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "type": 2,
+                      }
+                    }
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                  >
+                    <RNSVGGroup
+                      fill={
+                        {
+                          "payload": 4294967295,
+                          "type": 0,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                    >
+                      <RNSVGPath
+                        d="m232.49 80.49-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183 215.51 63.51a12 12 0 0 1 17 17Z"
+                        fill={
+                          {
+                            "payload": 4278190080,
+                            "type": 0,
+                          }
+                        }
+                      />
+                    </RNSVGGroup>
+                  </RNSVGGroup>
+                </RNSVGSvgView>
+              </View>
+            </View>
+            <View
+              accessibilityLabel="Intermédiaire · B1"
+              accessibilityRole="radio"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": false,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              jestAnimatedProps={
+                {
+                  "value": {},
+                }
+              }
+              jestAnimatedStyle={
+                {
+                  "value": {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                }
+              }
+              jestInlineStyle={
+                [
+                  [
+                    {
+                      "alignItems": "center",
+                      "borderRadius": 18,
+                      "borderWidth": 1,
+                      "flexDirection": "row",
+                      "gap": 12,
+                      "paddingHorizontal": 16,
+                      "paddingVertical": 14,
+                      "width": "100%",
+                    },
+                    {
+                      "backgroundColor": "rgba(36,28,77,0.74)",
+                      "borderColor": "rgba(216,204,255,0.1)",
+                    },
+                  ],
+                ]
+              }
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderRadius": 18,
+                    "borderWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 12,
+                    "paddingHorizontal": 16,
+                    "paddingVertical": 14,
+                    "width": "100%",
+                  },
+                  {
+                    "backgroundColor": "rgba(36,28,77,0.74)",
+                    "borderColor": "rgba(216,204,255,0.1)",
+                  },
+                  {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                ]
+              }
+            >
+              <View
+                style={
+                  {
+                    "flex": 1,
+                    "gap": 3,
+                  }
+                }
+              >
+                <View
+                  style={
+                    {
+                      "alignItems": "baseline",
+                      "flexDirection": "row",
+                      "gap": 8,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontSize": 17,
+                          "fontWeight": "400",
+                          "letterSpacing": 0,
+                          "lineHeight": 22,
+                        },
+                        {
+                          "color": "#ece9fa",
+                          "fontFamily": "PlusJakartaSans-SemiBold",
+                          "fontWeight": "600",
+                        },
+                        null,
+                        null,
+                        undefined,
+                      ]
+                    }
+                  >
+                    Intermédiaire
+                  </Text>
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontSize": 12,
+                          "fontWeight": "400",
+                          "letterSpacing": 0,
+                          "lineHeight": 16,
+                        },
+                        {
+                          "color": "#9397ab",
+                          "fontFamily": "PlusJakartaSans",
+                          "fontWeight": "400",
+                        },
+                        null,
+                        null,
+                        undefined,
+                      ]
+                    }
+                  >
+                    B1
+                  </Text>
+                </View>
+                <Text
+                  style={
+                    [
+                      {
+                        "fontSize": 13,
+                        "fontWeight": "400",
+                        "letterSpacing": 0,
+                        "lineHeight": 18,
+                      },
+                      {
+                        "color": "#b2b6ca",
+                        "fontFamily": "PlusJakartaSans",
+                        "fontWeight": "400",
+                      },
+                      null,
+                      null,
+                      undefined,
+                    ]
+                  }
+                >
+                  Je tiens une conversation courante.
+                </Text>
+              </View>
+            </View>
+            <View
+              accessibilityLabel="Avancé · B2"
+              accessibilityRole="radio"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": false,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              jestAnimatedProps={
+                {
+                  "value": {},
+                }
+              }
+              jestAnimatedStyle={
+                {
+                  "value": {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                }
+              }
+              jestInlineStyle={
+                [
+                  [
+                    {
+                      "alignItems": "center",
+                      "borderRadius": 18,
+                      "borderWidth": 1,
+                      "flexDirection": "row",
+                      "gap": 12,
+                      "paddingHorizontal": 16,
+                      "paddingVertical": 14,
+                      "width": "100%",
+                    },
+                    {
+                      "backgroundColor": "rgba(36,28,77,0.74)",
+                      "borderColor": "rgba(216,204,255,0.1)",
+                    },
+                  ],
+                ]
+              }
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderRadius": 18,
+                    "borderWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 12,
+                    "paddingHorizontal": 16,
+                    "paddingVertical": 14,
+                    "width": "100%",
+                  },
+                  {
+                    "backgroundColor": "rgba(36,28,77,0.74)",
+                    "borderColor": "rgba(216,204,255,0.1)",
+                  },
+                  {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                ]
+              }
+            >
+              <View
+                style={
+                  {
+                    "flex": 1,
+                    "gap": 3,
+                  }
+                }
+              >
+                <View
+                  style={
+                    {
+                      "alignItems": "baseline",
+                      "flexDirection": "row",
+                      "gap": 8,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontSize": 17,
+                          "fontWeight": "400",
+                          "letterSpacing": 0,
+                          "lineHeight": 22,
+                        },
+                        {
+                          "color": "#ece9fa",
+                          "fontFamily": "PlusJakartaSans-SemiBold",
+                          "fontWeight": "600",
+                        },
+                        null,
+                        null,
+                        undefined,
+                      ]
+                    }
+                  >
+                    Avancé
+                  </Text>
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontSize": 12,
+                          "fontWeight": "400",
+                          "letterSpacing": 0,
+                          "lineHeight": 16,
+                        },
+                        {
+                          "color": "#9397ab",
+                          "fontFamily": "PlusJakartaSans",
+                          "fontWeight": "400",
+                        },
+                        null,
+                        null,
+                        undefined,
+                      ]
+                    }
+                  >
+                    B2
+                  </Text>
+                </View>
+                <Text
+                  style={
+                    [
+                      {
+                        "fontSize": 13,
+                        "fontWeight": "400",
+                        "letterSpacing": 0,
+                        "lineHeight": 18,
+                      },
+                      {
+                        "color": "#b2b6ca",
+                        "fontFamily": "PlusJakartaSans",
+                        "fontWeight": "400",
+                      },
+                      null,
+                      null,
+                      undefined,
+                    ]
+                  }
+                >
+                  Je veux plus de nuance et d’aisance.
+                </Text>
+              </View>
+            </View>
+          </View>
+          <View
+            style={
+              {
+                "gap": 12,
+                "paddingBottom": 8,
+              }
+            }
+          >
+            <Text
+              accessibilityRole="header"
+              style={
+                [
+                  {
+                    "fontSize": 34,
+                    "fontWeight": "600",
+                    "letterSpacing": -1,
+                    "lineHeight": 38,
+                  },
+                  {
+                    "color": "#ece9fa",
+                    "fontFamily": "PlusJakartaSans-SemiBold",
+                    "fontWeight": "600",
+                  },
+                  null,
+                  null,
+                  {
+                    "letterSpacing": -0.8,
+                  },
+                ]
+              }
+            >
+              Ton niveau en anglais ?
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontSize": 17,
+                    "fontWeight": "400",
+                    "letterSpacing": 0,
+                    "lineHeight": 22,
+                  },
+                  {
+                    "color": "#b2b6ca",
+                    "fontFamily": "PlusJakartaSans",
+                    "fontWeight": "400",
+                  },
+                  null,
+                  null,
+                  {
+                    "lineHeight": 25,
+                    "maxWidth": 340,
+                  },
+                ]
+              }
+            >
+              On te propose des situations à ta mesure. Tu pourras changer quand tu veux.
+            </Text>
+          </View>
+        </View>
+      </View>
+    </RCTScrollView>
+    <View
+      style={
+        [
+          {
+            "gap": 18,
+            "paddingHorizontal": 24,
+          },
+          {
+            "paddingBottom": 42,
+          },
+        ]
+      }
+    >
+      <View
+        accessibilityRole="progressbar"
+        accessibilityValue={
+          {
+            "max": 3,
+            "min": 1,
+            "now": 1,
+          }
+        }
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+            "gap": 6,
+            "justifyContent": "center",
+          }
+        }
+      >
+        <View
+          collapsable={false}
+          jestAnimatedProps={
+            {
+              "value": {},
+            }
+          }
+          jestAnimatedStyle={
+            {
+              "value": {
+                "opacity": 1,
+                "width": 22,
+              },
+            }
+          }
+          jestInlineStyle={
+            [
+              {
+                "borderRadius": 999,
+                "height": 7,
+              },
+              {
+                "backgroundColor": "#d2c2ff",
+              },
+            ]
+          }
+          style={
+            [
+              {
+                "borderRadius": 999,
+                "height": 7,
+              },
+              {
+                "backgroundColor": "#d2c2ff",
+              },
+              {
+                "opacity": 1,
+                "width": 22,
+              },
+            ]
+          }
+        />
+        <View
+          collapsable={false}
+          jestAnimatedProps={
+            {
+              "value": {},
+            }
+          }
+          jestAnimatedStyle={
+            {
+              "value": {
+                "opacity": 0.35,
+                "width": 7,
+              },
+            }
+          }
+          jestInlineStyle={
+            [
+              {
+                "borderRadius": 999,
+                "height": 7,
+              },
+              {
+                "backgroundColor": "#d2c2ff",
+              },
+            ]
+          }
+          style={
+            [
+              {
+                "borderRadius": 999,
+                "height": 7,
+              },
+              {
+                "backgroundColor": "#d2c2ff",
+              },
+              {
+                "opacity": 0.35,
+                "width": 7,
+              },
+            ]
+          }
+        />
+        <View
+          collapsable={false}
+          jestAnimatedProps={
+            {
+              "value": {},
+            }
+          }
+          jestAnimatedStyle={
+            {
+              "value": {
+                "opacity": 0.35,
+                "width": 7,
+              },
+            }
+          }
+          jestInlineStyle={
+            [
+              {
+                "borderRadius": 999,
+                "height": 7,
+              },
+              {
+                "backgroundColor": "#d2c2ff",
+              },
+            ]
+          }
+          style={
+            [
+              {
+                "borderRadius": 999,
+                "height": 7,
+              },
+              {
+                "backgroundColor": "#d2c2ff",
+              },
+              {
+                "opacity": 0.35,
+                "width": 7,
+              },
+            ]
+          }
+        />
+      </View>
+      <View
+        accessibilityLabel="Continuer"
+        accessibilityRole="button"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": false,
+            "expanded": undefined,
+            "selected": false,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        jestAnimatedProps={
+          {
+            "value": {},
+          }
+        }
+        jestAnimatedStyle={
+          {
+            "value": {
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
+            },
+          }
+        }
+        jestInlineStyle={
+          [
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 999,
+                "borderWidth": 1,
+                "flexDirection": "row",
+                "gap": 8,
+                "justifyContent": "center",
+              },
+              {
+                "alignSelf": "stretch",
+                "backgroundColor": "transparent",
+                "borderColor": "transparent",
+                "height": 50,
+                "opacity": 1,
+                "paddingHorizontal": 20,
+              },
+              {
+                "elevation": 8,
+                "shadowColor": "#7c5cf0",
+                "shadowOffset": {
+                  "height": 8,
+                  "width": 0,
+                },
+                "shadowOpacity": 0.55,
+                "shadowRadius": 18,
+              },
+              undefined,
+            ],
+          ]
+        }
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          [
+            {
+              "alignItems": "center",
+              "borderRadius": 999,
+              "borderWidth": 1,
+              "flexDirection": "row",
+              "gap": 8,
+              "justifyContent": "center",
+            },
+            {
+              "alignSelf": "stretch",
+              "backgroundColor": "transparent",
+              "borderColor": "transparent",
+              "height": 50,
+              "opacity": 1,
+              "paddingHorizontal": 20,
+            },
+            {
+              "elevation": 8,
+              "shadowColor": "#7c5cf0",
+              "shadowOffset": {
+                "height": 8,
+                "width": 0,
+              },
+              "shadowOpacity": 0.55,
+              "shadowRadius": 18,
+            },
+            undefined,
+            {
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
+            },
+          ]
+        }
+      >
+        <ViewManagerAdapter_ExpoLinearGradient
+          colors={
+            [
+              4288314872,
+              4286340336,
+            ]
+          }
+          endPoint={
+            [
+              1,
+              1,
+            ]
+          }
+          pointerEvents="none"
+          startPoint={
+            [
+              0,
+              0,
+            ]
+          }
+          style={
+            [
+              {
+                "bottom": 0,
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
+              },
+              {
+                "borderRadius": 999,
+              },
+            ]
+          }
+        />
+        <Text
+          style={
+            [
+              {
+                "fontSize": 15,
+                "fontWeight": "400",
+                "letterSpacing": 0,
+                "lineHeight": 21,
+              },
+              {
+                "color": "#ffffff",
+                "fontFamily": "PlusJakartaSans-SemiBold",
+                "fontWeight": "600",
+              },
+              null,
+              null,
+              undefined,
+            ]
+          }
+        >
+          Continuer
+        </Text>
+      </View>
+    </View>
+  </View>
+</RNCSafeAreaProvider>
+`;
+
 exports[`thème dark Contexte 1`] = `
 <RNCSafeAreaProvider
   onInsetsChange={[Function]}
@@ -37119,6 +40177,3064 @@ exports[`thème light Bibliothèque 1`] = `
         </View>
       </View>
     </RCTScrollView>
+  </View>
+</RNCSafeAreaProvider>
+`;
+
+exports[`thème light Bienvenue 1`] = `
+<RNCSafeAreaProvider
+  onInsetsChange={[Function]}
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      undefined,
+    ]
+  }
+>
+  <View
+    style={
+      [
+        {
+          "flex": 1,
+        },
+        {
+          "backgroundColor": "#f3f0ff",
+        },
+      ]
+    }
+    testID="onboarding"
+  >
+    <View
+      accessible={false}
+      pointerEvents="none"
+      style={
+        {
+          "bottom": 0,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        }
+      }
+    >
+      <View
+        collapsable={false}
+        jestAnimatedProps={
+          {
+            "value": {},
+          }
+        }
+        jestAnimatedStyle={
+          {
+            "value": {
+              "opacity": 0.49500000000000005,
+              "transform": [
+                {
+                  "translateX": -300.00000000000006,
+                },
+                {
+                  "translateY": -305.7800000000001,
+                },
+                {
+                  "scale": 1,
+                },
+              ],
+            },
+          }
+        }
+        jestInlineStyle={
+          [
+            {
+              "left": 0,
+              "position": "absolute",
+              "top": 0,
+            },
+            {
+              "height": 825.0000000000001,
+              "width": 825.0000000000001,
+            },
+          ]
+        }
+        style={
+          [
+            {
+              "left": 0,
+              "position": "absolute",
+              "top": 0,
+            },
+            {
+              "height": 825.0000000000001,
+              "width": 825.0000000000001,
+            },
+            {
+              "opacity": 0.49500000000000005,
+              "transform": [
+                {
+                  "translateX": -300.00000000000006,
+                },
+                {
+                  "translateY": -305.7800000000001,
+                },
+                {
+                  "scale": 1,
+                },
+              ],
+            },
+          ]
+        }
+      >
+        <RNSVGSvgView
+          align="xMidYMid"
+          bbHeight={825.0000000000001}
+          bbWidth={825.0000000000001}
+          focusable={false}
+          height={825.0000000000001}
+          meetOrSlice={0}
+          minX={0}
+          minY={0}
+          style={
+            [
+              {
+                "backgroundColor": "transparent",
+                "borderWidth": 0,
+              },
+              {
+                "flex": 0,
+                "height": 825,
+                "width": 825,
+              },
+            ]
+          }
+          vbHeight={100}
+          vbWidth={100}
+          width={825.0000000000001}
+        >
+          <RNSVGGroup
+            fill={
+              {
+                "payload": 4278190080,
+                "type": 0,
+              }
+            }
+          >
+            <RNSVGDefs>
+              <RNSVGRadialGradient
+                cx="50%"
+                cy="50%"
+                fx="50%"
+                fy="50%"
+                gradient={
+                  [
+                    0,
+                    -4875009,
+                    0.55,
+                    1505074431,
+                    1,
+                    11902207,
+                  ]
+                }
+                gradientTransform={null}
+                gradientUnits={0}
+                name="aurora-0"
+                rx="50%"
+                ry="50%"
+              />
+            </RNSVGDefs>
+            <RNSVGEllipse
+              cx="50"
+              cy="50"
+              fill={
+                {
+                  "brushRef": "aurora-0",
+                  "type": 1,
+                }
+              }
+              propList={
+                [
+                  "fill",
+                ]
+              }
+              rx="50"
+              ry="50"
+            />
+          </RNSVGGroup>
+        </RNSVGSvgView>
+      </View>
+      <View
+        collapsable={false}
+        jestAnimatedProps={
+          {
+            "value": {},
+          }
+        }
+        jestAnimatedStyle={
+          {
+            "value": {
+              "opacity": 0.36000000000000004,
+              "transform": [
+                {
+                  "translateX": 337.5,
+                },
+                {
+                  "translateY": 62.69999999999999,
+                },
+                {
+                  "scale": 1,
+                },
+              ],
+            },
+          }
+        }
+        jestInlineStyle={
+          [
+            {
+              "left": 0,
+              "position": "absolute",
+              "top": 0,
+            },
+            {
+              "height": 675,
+              "width": 675,
+            },
+          ]
+        }
+        style={
+          [
+            {
+              "left": 0,
+              "position": "absolute",
+              "top": 0,
+            },
+            {
+              "height": 675,
+              "width": 675,
+            },
+            {
+              "opacity": 0.36000000000000004,
+              "transform": [
+                {
+                  "translateX": 337.5,
+                },
+                {
+                  "translateY": 62.69999999999999,
+                },
+                {
+                  "scale": 1,
+                },
+              ],
+            },
+          ]
+        }
+      >
+        <RNSVGSvgView
+          align="xMidYMid"
+          bbHeight={675}
+          bbWidth={675}
+          focusable={false}
+          height={675}
+          meetOrSlice={0}
+          minX={0}
+          minY={0}
+          style={
+            [
+              {
+                "backgroundColor": "transparent",
+                "borderWidth": 0,
+              },
+              {
+                "flex": 0,
+                "height": 675,
+                "width": 675,
+              },
+            ]
+          }
+          vbHeight={100}
+          vbWidth={100}
+          width={675}
+        >
+          <RNSVGGroup
+            fill={
+              {
+                "payload": 4278190080,
+                "type": 0,
+              }
+            }
+          >
+            <RNSVGDefs>
+              <RNSVGRadialGradient
+                cx="50%"
+                cy="50%"
+                fx="50%"
+                fy="50%"
+                gradient={
+                  [
+                    0,
+                    -2568961,
+                    0.55,
+                    1507380479,
+                    1,
+                    14208255,
+                  ]
+                }
+                gradientTransform={null}
+                gradientUnits={0}
+                name="aurora-1"
+                rx="50%"
+                ry="50%"
+              />
+            </RNSVGDefs>
+            <RNSVGEllipse
+              cx="50"
+              cy="50"
+              fill={
+                {
+                  "brushRef": "aurora-1",
+                  "type": 1,
+                }
+              }
+              propList={
+                [
+                  "fill",
+                ]
+              }
+              rx="50"
+              ry="50"
+            />
+          </RNSVGGroup>
+        </RNSVGSvgView>
+      </View>
+      <View
+        collapsable={false}
+        jestAnimatedProps={
+          {
+            "value": {},
+          }
+        }
+        jestAnimatedStyle={
+          {
+            "value": {
+              "opacity": 0.315,
+              "transform": [
+                {
+                  "translateX": -75,
+                },
+                {
+                  "translateY": 892.3,
+                },
+                {
+                  "scale": 1,
+                },
+              ],
+            },
+          }
+        }
+        jestInlineStyle={
+          [
+            {
+              "left": 0,
+              "position": "absolute",
+              "top": 0,
+            },
+            {
+              "height": 750,
+              "width": 750,
+            },
+          ]
+        }
+        style={
+          [
+            {
+              "left": 0,
+              "position": "absolute",
+              "top": 0,
+            },
+            {
+              "height": 750,
+              "width": 750,
+            },
+            {
+              "opacity": 0.315,
+              "transform": [
+                {
+                  "translateX": -75,
+                },
+                {
+                  "translateY": 892.3,
+                },
+                {
+                  "scale": 1,
+                },
+              ],
+            },
+          ]
+        }
+      >
+        <RNSVGSvgView
+          align="xMidYMid"
+          bbHeight={750}
+          bbWidth={750}
+          focusable={false}
+          height={750}
+          meetOrSlice={0}
+          minX={0}
+          minY={0}
+          style={
+            [
+              {
+                "backgroundColor": "transparent",
+                "borderWidth": 0,
+              },
+              {
+                "flex": 0,
+                "height": 750,
+                "width": 750,
+              },
+            ]
+          }
+          vbHeight={100}
+          vbWidth={100}
+          width={750}
+        >
+          <RNSVGGroup
+            fill={
+              {
+                "payload": 4278190080,
+                "type": 0,
+              }
+            }
+          >
+            <RNSVGDefs>
+              <RNSVGRadialGradient
+                cx="50%"
+                cy="50%"
+                fx="50%"
+                fy="50%"
+                gradient={
+                  [
+                    0,
+                    -1647105,
+                    0.55,
+                    1508302335,
+                    1,
+                    15130111,
+                  ]
+                }
+                gradientTransform={null}
+                gradientUnits={0}
+                name="aurora-2"
+                rx="50%"
+                ry="50%"
+              />
+            </RNSVGDefs>
+            <RNSVGEllipse
+              cx="50"
+              cy="50"
+              fill={
+                {
+                  "brushRef": "aurora-2",
+                  "type": 1,
+                }
+              }
+              propList={
+                [
+                  "fill",
+                ]
+              }
+              rx="50"
+              ry="50"
+            />
+          </RNSVGGroup>
+        </RNSVGSvgView>
+      </View>
+    </View>
+    <View
+      style={
+        [
+          {
+            "flexDirection": "row",
+            "justifyContent": "flex-end",
+            "minHeight": 44,
+            "paddingHorizontal": 24,
+          },
+          {
+            "paddingTop": 67,
+          },
+        ]
+      }
+    >
+      <View
+        accessibilityLabel="Passer"
+        accessibilityRole="button"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": false,
+            "expanded": undefined,
+            "selected": false,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        jestAnimatedProps={
+          {
+            "value": {},
+          }
+        }
+        jestAnimatedStyle={
+          {
+            "value": {
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
+            },
+          }
+        }
+        jestInlineStyle={
+          [
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 999,
+                "borderWidth": 1,
+                "flexDirection": "row",
+                "gap": 8,
+                "justifyContent": "center",
+              },
+              {
+                "alignSelf": "flex-start",
+                "backgroundColor": "transparent",
+                "borderColor": "transparent",
+                "height": 36,
+                "opacity": 1,
+                "paddingHorizontal": 14,
+              },
+              null,
+              {
+                "marginRight": -10,
+              },
+            ],
+          ]
+        }
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          [
+            {
+              "alignItems": "center",
+              "borderRadius": 999,
+              "borderWidth": 1,
+              "flexDirection": "row",
+              "gap": 8,
+              "justifyContent": "center",
+            },
+            {
+              "alignSelf": "flex-start",
+              "backgroundColor": "transparent",
+              "borderColor": "transparent",
+              "height": 36,
+              "opacity": 1,
+              "paddingHorizontal": 14,
+            },
+            null,
+            {
+              "marginRight": -10,
+            },
+            {
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
+            },
+          ]
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "fontSize": 13,
+                "fontWeight": "400",
+                "letterSpacing": 0,
+                "lineHeight": 18,
+              },
+              {
+                "color": "#5f44c4",
+                "fontFamily": "PlusJakartaSans-Medium",
+                "fontWeight": "500",
+              },
+              null,
+              null,
+              undefined,
+            ]
+          }
+        >
+          Passer
+        </Text>
+      </View>
+    </View>
+    <RCTScrollView
+      bounces={false}
+      horizontal={true}
+      onMomentumScrollEnd={[Function]}
+      pagingEnabled={true}
+      showsHorizontalScrollIndicator={false}
+      style={
+        {
+          "flex": 1,
+        }
+      }
+      testID="onboarding-pager"
+    >
+      <View>
+        <View
+          style={
+            [
+              {
+                "flex": 1,
+                "gap": 28,
+                "paddingBottom": 12,
+                "paddingHorizontal": 24,
+                "paddingTop": 8,
+              },
+              {
+                "width": 750,
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flex": 1,
+                "justifyContent": "center",
+              }
+            }
+          >
+            <View
+              style={
+                {
+                  "alignItems": "center",
+                  "height": 190,
+                  "justifyContent": "center",
+                  "width": 190,
+                }
+              }
+            >
+              <View
+                accessible={false}
+                style={
+                  {
+                    "height": 200,
+                    "transform": [
+                      {
+                        "scale": 0.95,
+                      },
+                    ],
+                    "width": 200,
+                  }
+                }
+              >
+                <View
+                  collapsable={false}
+                  jestAnimatedProps={
+                    {
+                      "value": {},
+                    }
+                  }
+                  jestAnimatedStyle={
+                    {
+                      "value": {
+                        "transform": [
+                          {
+                            "scaleY": 1,
+                          },
+                        ],
+                      },
+                    }
+                  }
+                  jestInlineStyle={
+                    [
+                      {
+                        "borderRadius": 999,
+                        "position": "absolute",
+                      },
+                      {
+                        "backgroundColor": "#5f44c4",
+                        "height": 37.5,
+                        "left": 40.625,
+                        "top": 81.25,
+                        "width": 16.25,
+                      },
+                    ]
+                  }
+                  style={
+                    [
+                      {
+                        "borderRadius": 999,
+                        "position": "absolute",
+                      },
+                      {
+                        "backgroundColor": "#5f44c4",
+                        "height": 37.5,
+                        "left": 40.625,
+                        "top": 81.25,
+                        "width": 16.25,
+                      },
+                      {
+                        "transform": [
+                          {
+                            "scaleY": 1,
+                          },
+                        ],
+                      },
+                    ]
+                  }
+                />
+                <View
+                  collapsable={false}
+                  jestAnimatedProps={
+                    {
+                      "value": {},
+                    }
+                  }
+                  jestAnimatedStyle={
+                    {
+                      "value": {
+                        "transform": [
+                          {
+                            "scaleY": 1,
+                          },
+                        ],
+                      },
+                    }
+                  }
+                  jestInlineStyle={
+                    [
+                      {
+                        "borderRadius": 999,
+                        "position": "absolute",
+                      },
+                      {
+                        "backgroundColor": "#5f44c4",
+                        "height": 81.25,
+                        "left": 67.5,
+                        "top": 59.375,
+                        "width": 16.25,
+                      },
+                    ]
+                  }
+                  style={
+                    [
+                      {
+                        "borderRadius": 999,
+                        "position": "absolute",
+                      },
+                      {
+                        "backgroundColor": "#5f44c4",
+                        "height": 81.25,
+                        "left": 67.5,
+                        "top": 59.375,
+                        "width": 16.25,
+                      },
+                      {
+                        "transform": [
+                          {
+                            "scaleY": 1,
+                          },
+                        ],
+                      },
+                    ]
+                  }
+                />
+                <View
+                  collapsable={false}
+                  jestAnimatedProps={
+                    {
+                      "value": {},
+                    }
+                  }
+                  jestAnimatedStyle={
+                    {
+                      "value": {
+                        "transform": [
+                          {
+                            "scaleY": 1,
+                          },
+                        ],
+                      },
+                    }
+                  }
+                  jestInlineStyle={
+                    [
+                      {
+                        "borderRadius": 999,
+                        "position": "absolute",
+                      },
+                      {
+                        "backgroundColor": "#5f44c4",
+                        "height": 125,
+                        "left": 94.375,
+                        "top": 37.5,
+                        "width": 16.25,
+                      },
+                    ]
+                  }
+                  style={
+                    [
+                      {
+                        "borderRadius": 999,
+                        "position": "absolute",
+                      },
+                      {
+                        "backgroundColor": "#5f44c4",
+                        "height": 125,
+                        "left": 94.375,
+                        "top": 37.5,
+                        "width": 16.25,
+                      },
+                      {
+                        "transform": [
+                          {
+                            "scaleY": 1,
+                          },
+                        ],
+                      },
+                    ]
+                  }
+                />
+                <View
+                  collapsable={false}
+                  jestAnimatedProps={
+                    {
+                      "value": {},
+                    }
+                  }
+                  jestAnimatedStyle={
+                    {
+                      "value": {
+                        "transform": [
+                          {
+                            "scaleY": 1,
+                          },
+                        ],
+                      },
+                    }
+                  }
+                  jestInlineStyle={
+                    [
+                      {
+                        "borderRadius": 999,
+                        "position": "absolute",
+                      },
+                      {
+                        "backgroundColor": "#5f44c4",
+                        "height": 68.75,
+                        "left": 121.24999999999999,
+                        "top": 65.625,
+                        "width": 16.25,
+                      },
+                    ]
+                  }
+                  style={
+                    [
+                      {
+                        "borderRadius": 999,
+                        "position": "absolute",
+                      },
+                      {
+                        "backgroundColor": "#5f44c4",
+                        "height": 68.75,
+                        "left": 121.24999999999999,
+                        "top": 65.625,
+                        "width": 16.25,
+                      },
+                      {
+                        "transform": [
+                          {
+                            "scaleY": 1,
+                          },
+                        ],
+                      },
+                    ]
+                  }
+                />
+                <View
+                  collapsable={false}
+                  jestAnimatedProps={
+                    {
+                      "value": {},
+                    }
+                  }
+                  jestAnimatedStyle={
+                    {
+                      "value": {
+                        "transform": [
+                          {
+                            "scaleY": 1,
+                          },
+                        ],
+                      },
+                    }
+                  }
+                  jestInlineStyle={
+                    [
+                      {
+                        "borderRadius": 999,
+                        "position": "absolute",
+                      },
+                      {
+                        "backgroundColor": "#5f44c4",
+                        "height": 37.5,
+                        "left": 148.125,
+                        "top": 81.25,
+                        "width": 16.25,
+                      },
+                    ]
+                  }
+                  style={
+                    [
+                      {
+                        "borderRadius": 999,
+                        "position": "absolute",
+                      },
+                      {
+                        "backgroundColor": "#5f44c4",
+                        "height": 37.5,
+                        "left": 148.125,
+                        "top": 81.25,
+                        "width": 16.25,
+                      },
+                      {
+                        "transform": [
+                          {
+                            "scaleY": 1,
+                          },
+                        ],
+                      },
+                    ]
+                  }
+                />
+              </View>
+            </View>
+          </View>
+          <View
+            style={
+              {
+                "gap": 12,
+                "paddingBottom": 8,
+              }
+            }
+          >
+            <Text
+              accessibilityRole="header"
+              style={
+                [
+                  {
+                    "fontSize": 34,
+                    "fontWeight": "600",
+                    "letterSpacing": -1,
+                    "lineHeight": 38,
+                  },
+                  {
+                    "color": "#1e1547",
+                    "fontFamily": "PlusJakartaSans-SemiBold",
+                    "fontWeight": "600",
+                  },
+                  null,
+                  null,
+                  {
+                    "letterSpacing": -0.8,
+                  },
+                ]
+              }
+            >
+              Parle avec assurance, dans les situations qui comptent.
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontSize": 17,
+                    "fontWeight": "400",
+                    "letterSpacing": 0,
+                    "lineHeight": 22,
+                  },
+                  {
+                    "color": "#595d6c",
+                    "fontFamily": "PlusJakartaSans",
+                    "fontWeight": "400",
+                  },
+                  null,
+                  null,
+                  {
+                    "lineHeight": 25,
+                    "maxWidth": 340,
+                  },
+                ]
+              }
+            >
+              Un voisin, un appel, une réunion : Praktis te donne le texte juste, te le lit avec une voix naturelle, et tu le répètes jusqu’à ce qu’il soit à toi.
+            </Text>
+          </View>
+        </View>
+        <View
+          style={
+            [
+              {
+                "flex": 1,
+                "gap": 28,
+                "paddingBottom": 12,
+                "paddingHorizontal": 24,
+                "paddingTop": 8,
+              },
+              {
+                "width": 750,
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "flex": 1,
+                  "justifyContent": "center",
+                },
+                {
+                  "justifyContent": "flex-end",
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                [
+                  {
+                    "borderRadius": 20,
+                    "borderWidth": 1,
+                    "overflow": "hidden",
+                  },
+                  {
+                    "backgroundColor": "#f3f0ff",
+                    "borderColor": "transparent",
+                  },
+                  null,
+                  {
+                    "width": "100%",
+                  },
+                ]
+              }
+            >
+              <View
+                accessibilityLabel="Décris ta situation, ou choisis-en une dans la bibliothèque"
+                accessibilityState={
+                  {
+                    "busy": undefined,
+                    "checked": undefined,
+                    "disabled": true,
+                    "expanded": undefined,
+                    "selected": undefined,
+                  }
+                }
+                accessibilityValue={
+                  {
+                    "max": undefined,
+                    "min": undefined,
+                    "now": undefined,
+                    "text": undefined,
+                  }
+                }
+                accessible={true}
+                collapsable={false}
+                focusable={true}
+                jestAnimatedProps={
+                  {
+                    "value": {},
+                  }
+                }
+                jestAnimatedStyle={
+                  {
+                    "value": {
+                      "transform": [
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  }
+                }
+                jestInlineStyle={
+                  [
+                    [
+                      {
+                        "alignItems": "center",
+                        "flexDirection": "row",
+                        "gap": 12,
+                        "paddingLeft": 16,
+                        "paddingRight": 14,
+                        "paddingVertical": 12,
+                      },
+                      {
+                        "borderTopColor": "rgba(30,21,71,0.12)",
+                        "borderTopWidth": 0,
+                        "minHeight": 58,
+                      },
+                    ],
+                  ]
+                }
+                onBlur={[Function]}
+                onClick={[Function]}
+                onFocus={[Function]}
+                onResponderGrant={[Function]}
+                onResponderMove={[Function]}
+                onResponderRelease={[Function]}
+                onResponderTerminate={[Function]}
+                onResponderTerminationRequest={[Function]}
+                onStartShouldSetResponder={[Function]}
+                style={
+                  [
+                    {
+                      "alignItems": "center",
+                      "flexDirection": "row",
+                      "gap": 12,
+                      "paddingLeft": 16,
+                      "paddingRight": 14,
+                      "paddingVertical": 12,
+                    },
+                    {
+                      "borderTopColor": "rgba(30,21,71,0.12)",
+                      "borderTopWidth": 0,
+                      "minHeight": 58,
+                    },
+                    {
+                      "transform": [
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <View
+                  style={
+                    [
+                      {
+                        "alignItems": "center",
+                        "borderRadius": 12,
+                        "height": 36,
+                        "justifyContent": "center",
+                        "width": 36,
+                      },
+                      {
+                        "backgroundColor": "rgba(139,108,246,0.14)",
+                      },
+                    ]
+                  }
+                >
+                  <RNSVGSvgView
+                    align="xMidYMid"
+                    bbHeight={18}
+                    bbWidth={18}
+                    className="pencil-simple-duotone__svg-icon-phosphor"
+                    color="#5f44c4"
+                    fill="currentColor"
+                    focusable={false}
+                    height={18}
+                    meetOrSlice={0}
+                    minX={0}
+                    minY={0}
+                    style={
+                      [
+                        {
+                          "backgroundColor": "transparent",
+                          "borderWidth": 0,
+                        },
+                        [
+                          undefined,
+                          undefined,
+                          {},
+                        ],
+                        {
+                          "flex": 0,
+                          "height": 18,
+                          "width": 18,
+                        },
+                      ]
+                    }
+                    testID="phosphor-react-native-pencil-simple-duotone"
+                    vbHeight={256}
+                    vbWidth={256}
+                    width={18}
+                  >
+                    <RNSVGGroup
+                      fill={
+                        {
+                          "type": 2,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                    >
+                      <RNSVGPath
+                        d="M221.66 90.34 192 120l-56-56 29.66-29.66a8 8 0 0 1 11.31 0L221.66 79a8 8 0 0 1 0 11.34"
+                        fill={
+                          {
+                            "payload": 4284433604,
+                            "type": 0,
+                          }
+                        }
+                        opacity={0.2}
+                        propList={
+                          [
+                            "fill",
+                          ]
+                        }
+                      />
+                      <RNSVGPath
+                        d="m227.31 73.37-44.68-44.69a16 16 0 0 0-22.63 0L36.69 152A15.86 15.86 0 0 0 32 163.31V208a16 16 0 0 0 16 16h44.69a15.86 15.86 0 0 0 11.31-4.69L227.31 96a16 16 0 0 0 0-22.63M92.69 208H48v-44.69l88-88L180.69 120ZM192 108.68 147.31 64l24-24L216 84.68Z"
+                        fill={
+                          {
+                            "payload": 4278190080,
+                            "type": 0,
+                          }
+                        }
+                      />
+                    </RNSVGGroup>
+                  </RNSVGSvgView>
+                </View>
+                <View
+                  style={
+                    {
+                      "flex": 1,
+                      "gap": 3,
+                      "minWidth": 0,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontSize": 17,
+                          "fontWeight": "400",
+                          "letterSpacing": 0,
+                          "lineHeight": 22,
+                        },
+                        {
+                          "color": "#1e1547",
+                          "fontFamily": "PlusJakartaSans-Medium",
+                          "fontWeight": "500",
+                        },
+                        null,
+                        null,
+                        {
+                          "lineHeight": 21,
+                        },
+                      ]
+                    }
+                  >
+                    Décris ta situation, ou choisis-en une dans la bibliothèque
+                  </Text>
+                </View>
+              </View>
+              <View
+                accessibilityLabel="Écoute une voix naturelle, mot à mot"
+                accessibilityState={
+                  {
+                    "busy": undefined,
+                    "checked": undefined,
+                    "disabled": true,
+                    "expanded": undefined,
+                    "selected": undefined,
+                  }
+                }
+                accessibilityValue={
+                  {
+                    "max": undefined,
+                    "min": undefined,
+                    "now": undefined,
+                    "text": undefined,
+                  }
+                }
+                accessible={true}
+                collapsable={false}
+                focusable={true}
+                jestAnimatedProps={
+                  {
+                    "value": {},
+                  }
+                }
+                jestAnimatedStyle={
+                  {
+                    "value": {
+                      "transform": [
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  }
+                }
+                jestInlineStyle={
+                  [
+                    [
+                      {
+                        "alignItems": "center",
+                        "flexDirection": "row",
+                        "gap": 12,
+                        "paddingLeft": 16,
+                        "paddingRight": 14,
+                        "paddingVertical": 12,
+                      },
+                      {
+                        "borderTopColor": "rgba(30,21,71,0.12)",
+                        "borderTopWidth": 0.5,
+                        "minHeight": 58,
+                      },
+                    ],
+                  ]
+                }
+                onBlur={[Function]}
+                onClick={[Function]}
+                onFocus={[Function]}
+                onResponderGrant={[Function]}
+                onResponderMove={[Function]}
+                onResponderRelease={[Function]}
+                onResponderTerminate={[Function]}
+                onResponderTerminationRequest={[Function]}
+                onStartShouldSetResponder={[Function]}
+                style={
+                  [
+                    {
+                      "alignItems": "center",
+                      "flexDirection": "row",
+                      "gap": 12,
+                      "paddingLeft": 16,
+                      "paddingRight": 14,
+                      "paddingVertical": 12,
+                    },
+                    {
+                      "borderTopColor": "rgba(30,21,71,0.12)",
+                      "borderTopWidth": 0.5,
+                      "minHeight": 58,
+                    },
+                    {
+                      "transform": [
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <View
+                  style={
+                    [
+                      {
+                        "alignItems": "center",
+                        "borderRadius": 12,
+                        "height": 36,
+                        "justifyContent": "center",
+                        "width": 36,
+                      },
+                      {
+                        "backgroundColor": "rgba(139,108,246,0.14)",
+                      },
+                    ]
+                  }
+                >
+                  <RNSVGSvgView
+                    align="xMidYMid"
+                    bbHeight={18}
+                    bbWidth={18}
+                    className="headphones-duotone__svg-icon-phosphor"
+                    color="#5f44c4"
+                    fill="currentColor"
+                    focusable={false}
+                    height={18}
+                    meetOrSlice={0}
+                    minX={0}
+                    minY={0}
+                    style={
+                      [
+                        {
+                          "backgroundColor": "transparent",
+                          "borderWidth": 0,
+                        },
+                        [
+                          undefined,
+                          undefined,
+                          {},
+                        ],
+                        {
+                          "flex": 0,
+                          "height": 18,
+                          "width": 18,
+                        },
+                      ]
+                    }
+                    testID="phosphor-react-native-headphones-duotone"
+                    vbHeight={256}
+                    vbWidth={256}
+                    width={18}
+                  >
+                    <RNSVGGroup
+                      fill={
+                        {
+                          "type": 2,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                    >
+                      <RNSVGPath
+                        d="M80 144v40a16 16 0 0 1-16 16H48a16 16 0 0 1-16-16v-56h32a16 16 0 0 1 16 16m112-16a16 16 0 0 0-16 16v40a16 16 0 0 0 16 16h16a16 16 0 0 0 16-16v-56Z"
+                        fill={
+                          {
+                            "payload": 4284433604,
+                            "type": 0,
+                          }
+                        }
+                        opacity={0.2}
+                        propList={
+                          [
+                            "fill",
+                          ]
+                        }
+                      />
+                      <RNSVGPath
+                        d="M201.89 54.66A104.08 104.08 0 0 0 24 128v56a24 24 0 0 0 24 24h16a24 24 0 0 0 24-24v-40a24 24 0 0 0-24-24H40.36A88 88 0 0 1 128 40h.67a87.71 87.71 0 0 1 87 80H192a24 24 0 0 0-24 24v40a24 24 0 0 0 24 24h16a24 24 0 0 0 24-24v-56a103.4 103.4 0 0 0-30.11-73.34M64 136a8 8 0 0 1 8 8v40a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8v-48Zm152 48a8 8 0 0 1-8 8h-16a8 8 0 0 1-8-8v-40a8 8 0 0 1 8-8h24Z"
+                        fill={
+                          {
+                            "payload": 4278190080,
+                            "type": 0,
+                          }
+                        }
+                      />
+                    </RNSVGGroup>
+                  </RNSVGSvgView>
+                </View>
+                <View
+                  style={
+                    {
+                      "flex": 1,
+                      "gap": 3,
+                      "minWidth": 0,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontSize": 17,
+                          "fontWeight": "400",
+                          "letterSpacing": 0,
+                          "lineHeight": 22,
+                        },
+                        {
+                          "color": "#1e1547",
+                          "fontFamily": "PlusJakartaSans-Medium",
+                          "fontWeight": "500",
+                        },
+                        null,
+                        null,
+                        {
+                          "lineHeight": 21,
+                        },
+                      ]
+                    }
+                  >
+                    Écoute une voix naturelle, mot à mot
+                  </Text>
+                </View>
+              </View>
+              <View
+                accessibilityLabel="Répète, réécoute-toi, note ton ressenti"
+                accessibilityState={
+                  {
+                    "busy": undefined,
+                    "checked": undefined,
+                    "disabled": true,
+                    "expanded": undefined,
+                    "selected": undefined,
+                  }
+                }
+                accessibilityValue={
+                  {
+                    "max": undefined,
+                    "min": undefined,
+                    "now": undefined,
+                    "text": undefined,
+                  }
+                }
+                accessible={true}
+                collapsable={false}
+                focusable={true}
+                jestAnimatedProps={
+                  {
+                    "value": {},
+                  }
+                }
+                jestAnimatedStyle={
+                  {
+                    "value": {
+                      "transform": [
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  }
+                }
+                jestInlineStyle={
+                  [
+                    [
+                      {
+                        "alignItems": "center",
+                        "flexDirection": "row",
+                        "gap": 12,
+                        "paddingLeft": 16,
+                        "paddingRight": 14,
+                        "paddingVertical": 12,
+                      },
+                      {
+                        "borderTopColor": "rgba(30,21,71,0.12)",
+                        "borderTopWidth": 0.5,
+                        "minHeight": 58,
+                      },
+                    ],
+                  ]
+                }
+                onBlur={[Function]}
+                onClick={[Function]}
+                onFocus={[Function]}
+                onResponderGrant={[Function]}
+                onResponderMove={[Function]}
+                onResponderRelease={[Function]}
+                onResponderTerminate={[Function]}
+                onResponderTerminationRequest={[Function]}
+                onStartShouldSetResponder={[Function]}
+                style={
+                  [
+                    {
+                      "alignItems": "center",
+                      "flexDirection": "row",
+                      "gap": 12,
+                      "paddingLeft": 16,
+                      "paddingRight": 14,
+                      "paddingVertical": 12,
+                    },
+                    {
+                      "borderTopColor": "rgba(30,21,71,0.12)",
+                      "borderTopWidth": 0.5,
+                      "minHeight": 58,
+                    },
+                    {
+                      "transform": [
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <View
+                  style={
+                    [
+                      {
+                        "alignItems": "center",
+                        "borderRadius": 12,
+                        "height": 36,
+                        "justifyContent": "center",
+                        "width": 36,
+                      },
+                      {
+                        "backgroundColor": "rgba(139,108,246,0.14)",
+                      },
+                    ]
+                  }
+                >
+                  <RNSVGSvgView
+                    align="xMidYMid"
+                    bbHeight={18}
+                    bbWidth={18}
+                    className="microphone-duotone__svg-icon-phosphor"
+                    color="#5f44c4"
+                    fill="currentColor"
+                    focusable={false}
+                    height={18}
+                    meetOrSlice={0}
+                    minX={0}
+                    minY={0}
+                    style={
+                      [
+                        {
+                          "backgroundColor": "transparent",
+                          "borderWidth": 0,
+                        },
+                        [
+                          undefined,
+                          undefined,
+                          {},
+                        ],
+                        {
+                          "flex": 0,
+                          "height": 18,
+                          "width": 18,
+                        },
+                      ]
+                    }
+                    testID="phosphor-react-native-microphone-duotone"
+                    vbHeight={256}
+                    vbWidth={256}
+                    width={18}
+                  >
+                    <RNSVGGroup
+                      fill={
+                        {
+                          "type": 2,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                    >
+                      <RNSVGPath
+                        d="M168 64v64a40 40 0 0 1-40 40 40 40 0 0 1-40-40V64a40 40 0 0 1 40-40 40 40 0 0 1 40 40"
+                        fill={
+                          {
+                            "payload": 4284433604,
+                            "type": 0,
+                          }
+                        }
+                        opacity={0.2}
+                        propList={
+                          [
+                            "fill",
+                          ]
+                        }
+                      />
+                      <RNSVGPath
+                        d="M128 176a48.05 48.05 0 0 0 48-48V64a48 48 0 0 0-96 0v64a48.05 48.05 0 0 0 48 48M96 64a32 32 0 0 1 64 0v64a32 32 0 0 1-64 0Zm40 143.6V240a8 8 0 0 1-16 0v-32.4A80.11 80.11 0 0 1 48 128a8 8 0 0 1 16 0 64 64 0 0 0 128 0 8 8 0 0 1 16 0 80.11 80.11 0 0 1-72 79.6"
+                        fill={
+                          {
+                            "payload": 4278190080,
+                            "type": 0,
+                          }
+                        }
+                      />
+                    </RNSVGGroup>
+                  </RNSVGSvgView>
+                </View>
+                <View
+                  style={
+                    {
+                      "flex": 1,
+                      "gap": 3,
+                      "minWidth": 0,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontSize": 17,
+                          "fontWeight": "400",
+                          "letterSpacing": 0,
+                          "lineHeight": 22,
+                        },
+                        {
+                          "color": "#1e1547",
+                          "fontFamily": "PlusJakartaSans-Medium",
+                          "fontWeight": "500",
+                        },
+                        null,
+                        null,
+                        {
+                          "lineHeight": 21,
+                        },
+                      ]
+                    }
+                  >
+                    Répète, réécoute-toi, note ton ressenti
+                  </Text>
+                </View>
+              </View>
+              <View
+                accessibilityLabel="Un rappel par jour pour que ça reste"
+                accessibilityState={
+                  {
+                    "busy": undefined,
+                    "checked": undefined,
+                    "disabled": true,
+                    "expanded": undefined,
+                    "selected": undefined,
+                  }
+                }
+                accessibilityValue={
+                  {
+                    "max": undefined,
+                    "min": undefined,
+                    "now": undefined,
+                    "text": undefined,
+                  }
+                }
+                accessible={true}
+                collapsable={false}
+                focusable={true}
+                jestAnimatedProps={
+                  {
+                    "value": {},
+                  }
+                }
+                jestAnimatedStyle={
+                  {
+                    "value": {
+                      "transform": [
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  }
+                }
+                jestInlineStyle={
+                  [
+                    [
+                      {
+                        "alignItems": "center",
+                        "flexDirection": "row",
+                        "gap": 12,
+                        "paddingLeft": 16,
+                        "paddingRight": 14,
+                        "paddingVertical": 12,
+                      },
+                      {
+                        "borderTopColor": "rgba(30,21,71,0.12)",
+                        "borderTopWidth": 0.5,
+                        "minHeight": 58,
+                      },
+                    ],
+                  ]
+                }
+                onBlur={[Function]}
+                onClick={[Function]}
+                onFocus={[Function]}
+                onResponderGrant={[Function]}
+                onResponderMove={[Function]}
+                onResponderRelease={[Function]}
+                onResponderTerminate={[Function]}
+                onResponderTerminationRequest={[Function]}
+                onStartShouldSetResponder={[Function]}
+                style={
+                  [
+                    {
+                      "alignItems": "center",
+                      "flexDirection": "row",
+                      "gap": 12,
+                      "paddingLeft": 16,
+                      "paddingRight": 14,
+                      "paddingVertical": 12,
+                    },
+                    {
+                      "borderTopColor": "rgba(30,21,71,0.12)",
+                      "borderTopWidth": 0.5,
+                      "minHeight": 58,
+                    },
+                    {
+                      "transform": [
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <View
+                  style={
+                    [
+                      {
+                        "alignItems": "center",
+                        "borderRadius": 12,
+                        "height": 36,
+                        "justifyContent": "center",
+                        "width": 36,
+                      },
+                      {
+                        "backgroundColor": "rgba(139,108,246,0.14)",
+                      },
+                    ]
+                  }
+                >
+                  <RNSVGSvgView
+                    align="xMidYMid"
+                    bbHeight={18}
+                    bbWidth={18}
+                    className="bell-duotone__svg-icon-phosphor"
+                    color="#5f44c4"
+                    fill="currentColor"
+                    focusable={false}
+                    height={18}
+                    meetOrSlice={0}
+                    minX={0}
+                    minY={0}
+                    style={
+                      [
+                        {
+                          "backgroundColor": "transparent",
+                          "borderWidth": 0,
+                        },
+                        [
+                          undefined,
+                          undefined,
+                          {},
+                        ],
+                        {
+                          "flex": 0,
+                          "height": 18,
+                          "width": 18,
+                        },
+                      ]
+                    }
+                    testID="phosphor-react-native-bell-duotone"
+                    vbHeight={256}
+                    vbWidth={256}
+                    width={18}
+                  >
+                    <RNSVGGroup
+                      fill={
+                        {
+                          "type": 2,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                    >
+                      <RNSVGPath
+                        d="M208 192H48a8 8 0 0 1-6.88-12C47.71 168.6 56 139.81 56 104a72 72 0 0 1 144 0c0 35.82 8.3 64.6 14.9 76a8 8 0 0 1-6.9 12"
+                        fill={
+                          {
+                            "payload": 4284433604,
+                            "type": 0,
+                          }
+                        }
+                        opacity={0.2}
+                        propList={
+                          [
+                            "fill",
+                          ]
+                        }
+                      />
+                      <RNSVGPath
+                        d="M221.8 175.94c-5.55-9.56-13.8-36.61-13.8-71.94a80 80 0 1 0-160 0c0 35.34-8.26 62.38-13.81 71.94A16 16 0 0 0 48 200h40.81a40 40 0 0 0 78.38 0H208a16 16 0 0 0 13.8-24.06M128 216a24 24 0 0 1-22.62-16h45.24A24 24 0 0 1 128 216m-80-32c7.7-13.24 16-43.92 16-80a64 64 0 1 1 128 0c0 36.05 8.28 66.73 16 80Z"
+                        fill={
+                          {
+                            "payload": 4278190080,
+                            "type": 0,
+                          }
+                        }
+                      />
+                    </RNSVGGroup>
+                  </RNSVGSvgView>
+                </View>
+                <View
+                  style={
+                    {
+                      "flex": 1,
+                      "gap": 3,
+                      "minWidth": 0,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontSize": 17,
+                          "fontWeight": "400",
+                          "letterSpacing": 0,
+                          "lineHeight": 22,
+                        },
+                        {
+                          "color": "#1e1547",
+                          "fontFamily": "PlusJakartaSans-Medium",
+                          "fontWeight": "500",
+                        },
+                        null,
+                        null,
+                        {
+                          "lineHeight": 21,
+                        },
+                      ]
+                    }
+                  >
+                    Un rappel par jour pour que ça reste
+                  </Text>
+                </View>
+              </View>
+            </View>
+          </View>
+          <View
+            style={
+              {
+                "gap": 12,
+                "paddingBottom": 8,
+              }
+            }
+          >
+            <Text
+              accessibilityRole="header"
+              style={
+                [
+                  {
+                    "fontSize": 34,
+                    "fontWeight": "600",
+                    "letterSpacing": -1,
+                    "lineHeight": 38,
+                  },
+                  {
+                    "color": "#1e1547",
+                    "fontFamily": "PlusJakartaSans-SemiBold",
+                    "fontWeight": "600",
+                  },
+                  null,
+                  null,
+                  {
+                    "letterSpacing": -0.8,
+                  },
+                ]
+              }
+            >
+              Un texte. Tu l’écoutes. Tu le répètes.
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontSize": 17,
+                    "fontWeight": "400",
+                    "letterSpacing": 0,
+                    "lineHeight": 22,
+                  },
+                  {
+                    "color": "#595d6c",
+                    "fontFamily": "PlusJakartaSans",
+                    "fontWeight": "400",
+                  },
+                  null,
+                  null,
+                  {
+                    "lineHeight": 25,
+                    "maxWidth": 340,
+                  },
+                ]
+              }
+            >
+              Quelques minutes par jour suffisent, à l’heure que tu choisis.
+            </Text>
+          </View>
+        </View>
+        <View
+          style={
+            [
+              {
+                "flex": 1,
+                "gap": 28,
+                "paddingBottom": 12,
+                "paddingHorizontal": 24,
+                "paddingTop": 8,
+              },
+              {
+                "width": 750,
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "flex": 1,
+                  "justifyContent": "center",
+                },
+                {
+                  "gap": 10,
+                  "justifyContent": "flex-end",
+                },
+              ]
+            }
+          >
+            <View
+              accessibilityLabel="Débutant · A1 – A2"
+              accessibilityRole="radio"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": true,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              jestAnimatedProps={
+                {
+                  "value": {},
+                }
+              }
+              jestAnimatedStyle={
+                {
+                  "value": {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                }
+              }
+              jestInlineStyle={
+                [
+                  [
+                    {
+                      "alignItems": "center",
+                      "borderRadius": 18,
+                      "borderWidth": 1,
+                      "flexDirection": "row",
+                      "gap": 12,
+                      "paddingHorizontal": 16,
+                      "paddingVertical": 14,
+                      "width": "100%",
+                    },
+                    {
+                      "backgroundColor": "rgba(139,108,246,0.24)",
+                      "borderColor": "rgba(139,108,246,0.5)",
+                    },
+                  ],
+                ]
+              }
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderRadius": 18,
+                    "borderWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 12,
+                    "paddingHorizontal": 16,
+                    "paddingVertical": 14,
+                    "width": "100%",
+                  },
+                  {
+                    "backgroundColor": "rgba(139,108,246,0.24)",
+                    "borderColor": "rgba(139,108,246,0.5)",
+                  },
+                  {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                ]
+              }
+            >
+              <View
+                style={
+                  {
+                    "flex": 1,
+                    "gap": 3,
+                  }
+                }
+              >
+                <View
+                  style={
+                    {
+                      "alignItems": "baseline",
+                      "flexDirection": "row",
+                      "gap": 8,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontSize": 17,
+                          "fontWeight": "400",
+                          "letterSpacing": 0,
+                          "lineHeight": 22,
+                        },
+                        {
+                          "color": "#1e1547",
+                          "fontFamily": "PlusJakartaSans-SemiBold",
+                          "fontWeight": "600",
+                        },
+                        null,
+                        null,
+                        undefined,
+                      ]
+                    }
+                  >
+                    Débutant
+                  </Text>
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontSize": 12,
+                          "fontWeight": "400",
+                          "letterSpacing": 0,
+                          "lineHeight": 16,
+                        },
+                        {
+                          "color": "#5f44c4",
+                          "fontFamily": "PlusJakartaSans",
+                          "fontWeight": "400",
+                        },
+                        null,
+                        null,
+                        undefined,
+                      ]
+                    }
+                  >
+                    A1 – A2
+                  </Text>
+                </View>
+                <Text
+                  style={
+                    [
+                      {
+                        "fontSize": 13,
+                        "fontWeight": "400",
+                        "letterSpacing": 0,
+                        "lineHeight": 18,
+                      },
+                      {
+                        "color": "#595d6c",
+                        "fontFamily": "PlusJakartaSans",
+                        "fontWeight": "400",
+                      },
+                      null,
+                      null,
+                      undefined,
+                    ]
+                  }
+                >
+                  Je me débrouille avec des phrases simples.
+                </Text>
+              </View>
+              <View
+                style={
+                  [
+                    {
+                      "alignItems": "center",
+                      "borderRadius": 11,
+                      "height": 22,
+                      "justifyContent": "center",
+                      "width": 22,
+                    },
+                    {
+                      "backgroundColor": "#8b6cf6",
+                    },
+                  ]
+                }
+              >
+                <RNSVGSvgView
+                  align="xMidYMid"
+                  bbHeight={12}
+                  bbWidth={12}
+                  className="check-bold__svg-icon-phosphor"
+                  color="#ffffff"
+                  fill="currentColor"
+                  focusable={false}
+                  height={12}
+                  meetOrSlice={0}
+                  minX={0}
+                  minY={0}
+                  style={
+                    [
+                      {
+                        "backgroundColor": "transparent",
+                        "borderWidth": 0,
+                      },
+                      [
+                        undefined,
+                        undefined,
+                        {},
+                      ],
+                      {
+                        "flex": 0,
+                        "height": 12,
+                        "width": 12,
+                      },
+                    ]
+                  }
+                  testID="phosphor-react-native-check-bold"
+                  vbHeight={256}
+                  vbWidth={256}
+                  width={12}
+                >
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "type": 2,
+                      }
+                    }
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                  >
+                    <RNSVGGroup
+                      fill={
+                        {
+                          "payload": 4294967295,
+                          "type": 0,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                    >
+                      <RNSVGPath
+                        d="m232.49 80.49-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183 215.51 63.51a12 12 0 0 1 17 17Z"
+                        fill={
+                          {
+                            "payload": 4278190080,
+                            "type": 0,
+                          }
+                        }
+                      />
+                    </RNSVGGroup>
+                  </RNSVGGroup>
+                </RNSVGSvgView>
+              </View>
+            </View>
+            <View
+              accessibilityLabel="Intermédiaire · B1"
+              accessibilityRole="radio"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": false,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              jestAnimatedProps={
+                {
+                  "value": {},
+                }
+              }
+              jestAnimatedStyle={
+                {
+                  "value": {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                }
+              }
+              jestInlineStyle={
+                [
+                  [
+                    {
+                      "alignItems": "center",
+                      "borderRadius": 18,
+                      "borderWidth": 1,
+                      "flexDirection": "row",
+                      "gap": 12,
+                      "paddingHorizontal": 16,
+                      "paddingVertical": 14,
+                      "width": "100%",
+                    },
+                    {
+                      "backgroundColor": "rgba(255,255,255,0.78)",
+                      "borderColor": "rgba(124,92,240,0.1)",
+                    },
+                  ],
+                ]
+              }
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderRadius": 18,
+                    "borderWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 12,
+                    "paddingHorizontal": 16,
+                    "paddingVertical": 14,
+                    "width": "100%",
+                  },
+                  {
+                    "backgroundColor": "rgba(255,255,255,0.78)",
+                    "borderColor": "rgba(124,92,240,0.1)",
+                  },
+                  {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                ]
+              }
+            >
+              <View
+                style={
+                  {
+                    "flex": 1,
+                    "gap": 3,
+                  }
+                }
+              >
+                <View
+                  style={
+                    {
+                      "alignItems": "baseline",
+                      "flexDirection": "row",
+                      "gap": 8,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontSize": 17,
+                          "fontWeight": "400",
+                          "letterSpacing": 0,
+                          "lineHeight": 22,
+                        },
+                        {
+                          "color": "#1e1547",
+                          "fontFamily": "PlusJakartaSans-SemiBold",
+                          "fontWeight": "600",
+                        },
+                        null,
+                        null,
+                        undefined,
+                      ]
+                    }
+                  >
+                    Intermédiaire
+                  </Text>
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontSize": 12,
+                          "fontWeight": "400",
+                          "letterSpacing": 0,
+                          "lineHeight": 16,
+                        },
+                        {
+                          "color": "#6b6f82",
+                          "fontFamily": "PlusJakartaSans",
+                          "fontWeight": "400",
+                        },
+                        null,
+                        null,
+                        undefined,
+                      ]
+                    }
+                  >
+                    B1
+                  </Text>
+                </View>
+                <Text
+                  style={
+                    [
+                      {
+                        "fontSize": 13,
+                        "fontWeight": "400",
+                        "letterSpacing": 0,
+                        "lineHeight": 18,
+                      },
+                      {
+                        "color": "#595d6c",
+                        "fontFamily": "PlusJakartaSans",
+                        "fontWeight": "400",
+                      },
+                      null,
+                      null,
+                      undefined,
+                    ]
+                  }
+                >
+                  Je tiens une conversation courante.
+                </Text>
+              </View>
+            </View>
+            <View
+              accessibilityLabel="Avancé · B2"
+              accessibilityRole="radio"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": false,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              jestAnimatedProps={
+                {
+                  "value": {},
+                }
+              }
+              jestAnimatedStyle={
+                {
+                  "value": {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                }
+              }
+              jestInlineStyle={
+                [
+                  [
+                    {
+                      "alignItems": "center",
+                      "borderRadius": 18,
+                      "borderWidth": 1,
+                      "flexDirection": "row",
+                      "gap": 12,
+                      "paddingHorizontal": 16,
+                      "paddingVertical": 14,
+                      "width": "100%",
+                    },
+                    {
+                      "backgroundColor": "rgba(255,255,255,0.78)",
+                      "borderColor": "rgba(124,92,240,0.1)",
+                    },
+                  ],
+                ]
+              }
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderRadius": 18,
+                    "borderWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 12,
+                    "paddingHorizontal": 16,
+                    "paddingVertical": 14,
+                    "width": "100%",
+                  },
+                  {
+                    "backgroundColor": "rgba(255,255,255,0.78)",
+                    "borderColor": "rgba(124,92,240,0.1)",
+                  },
+                  {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                ]
+              }
+            >
+              <View
+                style={
+                  {
+                    "flex": 1,
+                    "gap": 3,
+                  }
+                }
+              >
+                <View
+                  style={
+                    {
+                      "alignItems": "baseline",
+                      "flexDirection": "row",
+                      "gap": 8,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontSize": 17,
+                          "fontWeight": "400",
+                          "letterSpacing": 0,
+                          "lineHeight": 22,
+                        },
+                        {
+                          "color": "#1e1547",
+                          "fontFamily": "PlusJakartaSans-SemiBold",
+                          "fontWeight": "600",
+                        },
+                        null,
+                        null,
+                        undefined,
+                      ]
+                    }
+                  >
+                    Avancé
+                  </Text>
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontSize": 12,
+                          "fontWeight": "400",
+                          "letterSpacing": 0,
+                          "lineHeight": 16,
+                        },
+                        {
+                          "color": "#6b6f82",
+                          "fontFamily": "PlusJakartaSans",
+                          "fontWeight": "400",
+                        },
+                        null,
+                        null,
+                        undefined,
+                      ]
+                    }
+                  >
+                    B2
+                  </Text>
+                </View>
+                <Text
+                  style={
+                    [
+                      {
+                        "fontSize": 13,
+                        "fontWeight": "400",
+                        "letterSpacing": 0,
+                        "lineHeight": 18,
+                      },
+                      {
+                        "color": "#595d6c",
+                        "fontFamily": "PlusJakartaSans",
+                        "fontWeight": "400",
+                      },
+                      null,
+                      null,
+                      undefined,
+                    ]
+                  }
+                >
+                  Je veux plus de nuance et d’aisance.
+                </Text>
+              </View>
+            </View>
+          </View>
+          <View
+            style={
+              {
+                "gap": 12,
+                "paddingBottom": 8,
+              }
+            }
+          >
+            <Text
+              accessibilityRole="header"
+              style={
+                [
+                  {
+                    "fontSize": 34,
+                    "fontWeight": "600",
+                    "letterSpacing": -1,
+                    "lineHeight": 38,
+                  },
+                  {
+                    "color": "#1e1547",
+                    "fontFamily": "PlusJakartaSans-SemiBold",
+                    "fontWeight": "600",
+                  },
+                  null,
+                  null,
+                  {
+                    "letterSpacing": -0.8,
+                  },
+                ]
+              }
+            >
+              Ton niveau en anglais ?
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontSize": 17,
+                    "fontWeight": "400",
+                    "letterSpacing": 0,
+                    "lineHeight": 22,
+                  },
+                  {
+                    "color": "#595d6c",
+                    "fontFamily": "PlusJakartaSans",
+                    "fontWeight": "400",
+                  },
+                  null,
+                  null,
+                  {
+                    "lineHeight": 25,
+                    "maxWidth": 340,
+                  },
+                ]
+              }
+            >
+              On te propose des situations à ta mesure. Tu pourras changer quand tu veux.
+            </Text>
+          </View>
+        </View>
+      </View>
+    </RCTScrollView>
+    <View
+      style={
+        [
+          {
+            "gap": 18,
+            "paddingHorizontal": 24,
+          },
+          {
+            "paddingBottom": 42,
+          },
+        ]
+      }
+    >
+      <View
+        accessibilityRole="progressbar"
+        accessibilityValue={
+          {
+            "max": 3,
+            "min": 1,
+            "now": 1,
+          }
+        }
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+            "gap": 6,
+            "justifyContent": "center",
+          }
+        }
+      >
+        <View
+          collapsable={false}
+          jestAnimatedProps={
+            {
+              "value": {},
+            }
+          }
+          jestAnimatedStyle={
+            {
+              "value": {
+                "opacity": 1,
+                "width": 22,
+              },
+            }
+          }
+          jestInlineStyle={
+            [
+              {
+                "borderRadius": 999,
+                "height": 7,
+              },
+              {
+                "backgroundColor": "#5f44c4",
+              },
+            ]
+          }
+          style={
+            [
+              {
+                "borderRadius": 999,
+                "height": 7,
+              },
+              {
+                "backgroundColor": "#5f44c4",
+              },
+              {
+                "opacity": 1,
+                "width": 22,
+              },
+            ]
+          }
+        />
+        <View
+          collapsable={false}
+          jestAnimatedProps={
+            {
+              "value": {},
+            }
+          }
+          jestAnimatedStyle={
+            {
+              "value": {
+                "opacity": 0.35,
+                "width": 7,
+              },
+            }
+          }
+          jestInlineStyle={
+            [
+              {
+                "borderRadius": 999,
+                "height": 7,
+              },
+              {
+                "backgroundColor": "#5f44c4",
+              },
+            ]
+          }
+          style={
+            [
+              {
+                "borderRadius": 999,
+                "height": 7,
+              },
+              {
+                "backgroundColor": "#5f44c4",
+              },
+              {
+                "opacity": 0.35,
+                "width": 7,
+              },
+            ]
+          }
+        />
+        <View
+          collapsable={false}
+          jestAnimatedProps={
+            {
+              "value": {},
+            }
+          }
+          jestAnimatedStyle={
+            {
+              "value": {
+                "opacity": 0.35,
+                "width": 7,
+              },
+            }
+          }
+          jestInlineStyle={
+            [
+              {
+                "borderRadius": 999,
+                "height": 7,
+              },
+              {
+                "backgroundColor": "#5f44c4",
+              },
+            ]
+          }
+          style={
+            [
+              {
+                "borderRadius": 999,
+                "height": 7,
+              },
+              {
+                "backgroundColor": "#5f44c4",
+              },
+              {
+                "opacity": 0.35,
+                "width": 7,
+              },
+            ]
+          }
+        />
+      </View>
+      <View
+        accessibilityLabel="Continuer"
+        accessibilityRole="button"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": false,
+            "expanded": undefined,
+            "selected": false,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        jestAnimatedProps={
+          {
+            "value": {},
+          }
+        }
+        jestAnimatedStyle={
+          {
+            "value": {
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
+            },
+          }
+        }
+        jestInlineStyle={
+          [
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 999,
+                "borderWidth": 1,
+                "flexDirection": "row",
+                "gap": 8,
+                "justifyContent": "center",
+              },
+              {
+                "alignSelf": "stretch",
+                "backgroundColor": "transparent",
+                "borderColor": "transparent",
+                "height": 50,
+                "opacity": 1,
+                "paddingHorizontal": 20,
+              },
+              {
+                "elevation": 8,
+                "shadowColor": "#7c5cf0",
+                "shadowOffset": {
+                  "height": 8,
+                  "width": 0,
+                },
+                "shadowOpacity": 0.35,
+                "shadowRadius": 16,
+              },
+              undefined,
+            ],
+          ]
+        }
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          [
+            {
+              "alignItems": "center",
+              "borderRadius": 999,
+              "borderWidth": 1,
+              "flexDirection": "row",
+              "gap": 8,
+              "justifyContent": "center",
+            },
+            {
+              "alignSelf": "stretch",
+              "backgroundColor": "transparent",
+              "borderColor": "transparent",
+              "height": 50,
+              "opacity": 1,
+              "paddingHorizontal": 20,
+            },
+            {
+              "elevation": 8,
+              "shadowColor": "#7c5cf0",
+              "shadowOffset": {
+                "height": 8,
+                "width": 0,
+              },
+              "shadowOpacity": 0.35,
+              "shadowRadius": 16,
+            },
+            undefined,
+            {
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
+            },
+          ]
+        }
+      >
+        <ViewManagerAdapter_ExpoLinearGradient
+          colors={
+            [
+              4288314872,
+              4286340336,
+            ]
+          }
+          endPoint={
+            [
+              1,
+              1,
+            ]
+          }
+          pointerEvents="none"
+          startPoint={
+            [
+              0,
+              0,
+            ]
+          }
+          style={
+            [
+              {
+                "bottom": 0,
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
+              },
+              {
+                "borderRadius": 999,
+              },
+            ]
+          }
+        />
+        <Text
+          style={
+            [
+              {
+                "fontSize": 15,
+                "fontWeight": "400",
+                "letterSpacing": 0,
+                "lineHeight": 21,
+              },
+              {
+                "color": "#ffffff",
+                "fontFamily": "PlusJakartaSans-SemiBold",
+                "fontWeight": "600",
+              },
+              null,
+              null,
+              undefined,
+            ]
+          }
+        >
+          Continuer
+        </Text>
+      </View>
+    </View>
   </View>
 </RNCSafeAreaProvider>
 `;
