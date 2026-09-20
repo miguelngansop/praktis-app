@@ -1,7 +1,14 @@
 import { useRouter } from 'expo-router';
 import { Check, Keyboard, PencilSimple, Sparkle, Timer } from 'phosphor-react-native';
 import React, { useEffect, useState } from 'react';
-import { KeyboardAvoidingView, Platform, StyleSheet, TextInput, View } from 'react-native';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  StyleSheet,
+  TextInput,
+  View,
+} from 'react-native';
 
 import { AiError } from '@/ai';
 import { useStt } from '@/audio';
@@ -154,21 +161,6 @@ export function ContextScreen() {
       >
         <StepTitle title={t('create.contextTitle')} intro={t('create.contextIntro')} />
 
-        {/* Durée maximale : un réglage secondaire, donc une pastille qui dit la valeur et
-            s'ouvre au besoin — pas une rangée de chiffres qui concurrence le contexte. */}
-        <View style={styles.duration}>
-          <PillButton
-            label={t('create.maxDurationChip', { seconds: flow.maxSeconds })}
-            variant="secondary"
-            height={30}
-            block={false}
-            onPress={() => setDurationOpen(true)}
-            accessibilityLabel={`${t('create.maxDuration')} : ${flow.maxSeconds} secondes`}
-            icon={<Timer size={13} color={palette.neutral[300]} />}
-            testID="max-duration"
-          />
-        </View>
-
         <ListCard padded style={styles.panel}>
           <View style={styles.panelHead}>
             <Text
@@ -233,17 +225,41 @@ export function ContextScreen() {
               <Text variant="body15" color="neutral500">
                 {t('create.emptyHint')}
               </Text>
-              <PillButton
-                label={t('create.typeContext')}
-                variant="secondary"
-                height={40}
-                block={false}
-                onPress={() => {
-                  setDraft('');
-                  setEditing(true);
-                }}
-                icon={<Keyboard size={15} color={palette.neutral[200]} />}
-              />
+            </View>
+          )}
+
+          {/* Pied de carte : les réglages discrets du contexte — clavier à gauche, durée
+              maximale à droite. Ni l'un ni l'autre ne concurrence le texte au-dessus. */}
+          {editing || stt.isListening ? null : (
+            <View style={[styles.panelFoot, { borderTopColor: palette.hairline }]}>
+              {hasText ? null : (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={t('create.typeContext')}
+                  onPress={() => {
+                    setDraft('');
+                    setEditing(true);
+                  }}
+                  style={styles.footLink}
+                >
+                  <Keyboard size={14} color={palette.neutral[400]} />
+                  <Text variant="caption12" color="neutral400">
+                    {t('create.typeContext')}
+                  </Text>
+                </Pressable>
+              )}
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={`${t('create.maxDuration')} : ${flow.maxSeconds} secondes`}
+                onPress={() => setDurationOpen(true)}
+                style={[styles.footLink, { marginLeft: 'auto' }]}
+                testID="max-duration"
+              >
+                <Timer size={14} color={palette.neutral[400]} />
+                <Text variant="caption12" color="neutral400" tabular>
+                  {t('create.maxDurationChip', { seconds: flow.maxSeconds })}
+                </Text>
+              </Pressable>
             </View>
           )}
         </ListCard>
@@ -306,8 +322,16 @@ export function ContextScreen() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  duration: { marginTop: 14, flexDirection: 'row' },
-  panel: { flex: 1, minHeight: 120, marginTop: 16, gap: 12 },
+  panel: { flex: 1, minHeight: 120, marginTop: 26, gap: 12 },
+  panelFoot: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    borderTopWidth: 1,
+    paddingTop: 10,
+    marginTop: 'auto',
+  },
+  footLink: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 4 },
   panelHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   actions: { marginLeft: 'auto', flexDirection: 'row', gap: 6 },
   input: {

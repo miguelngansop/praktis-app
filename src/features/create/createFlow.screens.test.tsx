@@ -40,7 +40,7 @@ describe('Flux de création', () => {
     fireEvent.press(screen.getByText('60 s'));
     expect(useCreateFlow.getState().maxSeconds).toBe(60);
     expect(screen.getByText('60 s max')).toBeTruthy();
-    fireEvent.press(screen.getByText('Écrire le contexte'));
+    fireEvent.press(screen.getByLabelText('Écrire le contexte'));
     fireEvent.changeText(
       screen.getByLabelText('Saisie manuelle'),
       'Un pitch de trente secondes pour un investisseur',
