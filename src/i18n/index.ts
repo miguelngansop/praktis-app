@@ -22,3 +22,9 @@ export const FEELINGS = fr.practice.feelings;
 export function feelingLabel(f: number | null | undefined): string {
   return f ? (FEELINGS[f - 1] ?? '—') : '—';
 }
+
+/** `tList('onboarding.promiseSituations')` — une liste de chaînes du dictionnaire. */
+export function tList(key: string): string[] {
+  const v = t(key, { returnObjects: true }) as unknown;
+  return Array.isArray(v) ? (v as string[]) : [];
+}

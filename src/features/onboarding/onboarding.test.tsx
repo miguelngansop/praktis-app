@@ -14,13 +14,17 @@ beforeEach(async () => {
 });
 
 describe('Bienvenue', () => {
-  it('trois pages, puis « Commencer » enregistre le niveau et termine le parcours', async () => {
+  it('quatre pages au discours de la page d’attente, puis « Commencer » enregistre le niveau', async () => {
     const r = renderWithProviders(<OnboardingScreen />);
+    // Le même discours que la page d'attente, page par page.
     expect(
-      screen.getByText('Parle avec assurance, dans les situations qui comptent.'),
+      screen.getByText('Ne pratique plus un anglais que tu n’utiliseras jamais.'),
     ).toBeTruthy();
+    expect(screen.getByText('Tu sais souvent ce que tu veux dire.')).toBeTruthy();
+    expect(screen.getByText('Dis simplement à Praktis ce que tu dois préparer.')).toBeTruthy();
     expect(screen.getByText('Passer')).toBeTruthy();
 
+    fireEvent.press(screen.getByText('Continuer'));
     fireEvent.press(screen.getByText('Continuer'));
     fireEvent.press(screen.getByText('Continuer'));
     // Dernière page : plus de « Passer », le bouton devient « Commencer ».

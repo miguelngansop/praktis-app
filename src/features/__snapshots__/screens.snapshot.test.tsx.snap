@@ -8178,7 +8178,7 @@ exports[`thème dark Bienvenue 1`] = `
             [
               {
                 "flex": 1,
-                "gap": 28,
+                "gap": 24,
                 "paddingBottom": 12,
                 "paddingHorizontal": 24,
                 "paddingTop": 8,
@@ -8198,317 +8198,265 @@ exports[`thème dark Bienvenue 1`] = `
               }
             }
           >
-            <View
+            <RNSVGSvgView
+              accessibilityLabel="Une personne qui parle avec assurance"
+              accessibilityRole="image"
+              align="xMidYMid"
+              bbHeight={240}
+              bbWidth={240}
+              focusable={false}
+              height={240}
+              meetOrSlice={0}
+              minX={0}
+              minY={0}
               style={
-                {
-                  "alignItems": "center",
-                  "height": 190,
-                  "justifyContent": "center",
-                  "width": 190,
-                }
-              }
-            >
-              <View
-                accessible={false}
-                style={
+                [
                   {
-                    "height": 200,
-                    "transform": [
-                      {
-                        "scale": 0.95,
-                      },
-                    ],
-                    "width": 200,
+                    "backgroundColor": "transparent",
+                    "borderWidth": 0,
+                  },
+                  {
+                    "flex": 0,
+                    "height": 240,
+                    "width": 240,
+                  },
+                ]
+              }
+              vbHeight={200}
+              vbWidth={200}
+              width={240}
+            >
+              <RNSVGGroup
+                fill={
+                  {
+                    "payload": 4278190080,
+                    "type": 0,
                   }
                 }
               >
-                <View
-                  collapsable={false}
-                  jestAnimatedProps={
-                    {
-                      "value": {},
-                    }
-                  }
-                  jestAnimatedStyle={
-                    {
-                      "value": {
-                        "transform": [
-                          {
-                            "scaleY": 1,
-                          },
-                        ],
-                      },
-                    }
-                  }
-                  jestInlineStyle={
+                <RNSVGGroup
+                  fill={null}
+                  propList={
                     [
-                      {
-                        "borderRadius": 999,
-                        "position": "absolute",
-                      },
-                      {
-                        "backgroundColor": "#d2c2ff",
-                        "height": 37.5,
-                        "left": 40.625,
-                        "top": 81.25,
-                        "width": 16.25,
-                      },
+                      "fill",
+                      "stroke",
+                      "strokeWidth",
+                      "strokeLinecap",
+                      "strokeLinejoin",
                     ]
                   }
-                  style={
+                  stroke={
+                    {
+                      "payload": 4294242559,
+                      "type": 0,
+                    }
+                  }
+                  strokeLinecap={1}
+                  strokeLinejoin={1}
+                  strokeWidth={3.2}
+                >
+                  <RNSVGPath
+                    d="M 46 74 C 46 40, 106 40, 106 74 C 106 98, 92 112, 76 112 C 60 112, 46 98, 46 74 Z"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  />
+                  <RNSVGPath
+                    d="M 47 70 C 54 44, 80 40, 105 66"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  />
+                  <RNSVGLine
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                    x1={64}
+                    x2={64}
+                    y1={78}
+                    y2={84}
+                  />
+                  <RNSVGLine
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                    x1={88}
+                    x2={88}
+                    y1={78}
+                    y2={84}
+                  />
+                  <RNSVGPath
+                    d="M 66 112 L 66 128"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  />
+                  <RNSVGPath
+                    d="M 86 112 L 86 128"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  />
+                  <RNSVGPath
+                    d="M 14 172 C 14 140, 42 128, 66 128 L 86 128 C 110 128, 138 140, 138 172"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  />
+                </RNSVGGroup>
+                <RNSVGPath
+                  d="M 66 96 Q 76 106 86 96 Q 76 100 66 96 Z"
+                  fill={null}
+                  propList={
                     [
-                      {
-                        "borderRadius": 999,
-                        "position": "absolute",
-                      },
-                      {
-                        "backgroundColor": "#d2c2ff",
-                        "height": 37.5,
-                        "left": 40.625,
-                        "top": 81.25,
-                        "width": 16.25,
-                      },
-                      {
-                        "transform": [
-                          {
-                            "scaleY": 1,
-                          },
-                        ],
-                      },
+                      "fill",
+                      "stroke",
+                      "strokeWidth",
+                      "strokeLinejoin",
                     ]
                   }
+                  stroke={
+                    {
+                      "payload": 4294242559,
+                      "type": 0,
+                    }
+                  }
+                  strokeLinejoin={1}
+                  strokeWidth={3.2}
                 />
-                <View
-                  collapsable={false}
-                  jestAnimatedProps={
-                    {
-                      "value": {},
-                    }
-                  }
-                  jestAnimatedStyle={
-                    {
-                      "value": {
-                        "transform": [
-                          {
-                            "scaleY": 1,
-                          },
-                        ],
-                      },
-                    }
-                  }
-                  jestInlineStyle={
+                <RNSVGGroup
+                  fill={null}
+                  propList={
                     [
-                      {
-                        "borderRadius": 999,
-                        "position": "absolute",
-                      },
-                      {
-                        "backgroundColor": "#d2c2ff",
-                        "height": 81.25,
-                        "left": 67.5,
-                        "top": 59.375,
-                        "width": 16.25,
-                      },
+                      "fill",
+                      "stroke",
+                      "strokeWidth",
+                      "strokeLinecap",
                     ]
                   }
-                  style={
-                    [
-                      {
-                        "borderRadius": 999,
-                        "position": "absolute",
-                      },
-                      {
-                        "backgroundColor": "#d2c2ff",
-                        "height": 81.25,
-                        "left": 67.5,
-                        "top": 59.375,
-                        "width": 16.25,
-                      },
-                      {
-                        "transform": [
-                          {
-                            "scaleY": 1,
-                          },
-                        ],
-                      },
-                    ]
-                  }
-                />
-                <View
-                  collapsable={false}
-                  jestAnimatedProps={
+                  stroke={
                     {
-                      "value": {},
+                      "payload": 4292002559,
+                      "type": 0,
                     }
                   }
-                  jestAnimatedStyle={
+                  strokeLinecap={1}
+                  strokeWidth={3.2}
+                >
+                  <RNSVGPath
+                    d="M 123.5 85.5 A 10 10 0 0 1 123.5 102.5"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  />
+                  <RNSVGPath
+                    d="M 130.1 75.3 A 22 22 0 0 1 130.1 112.7"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  />
+                  <RNSVGPath
+                    d="M 136.7 65.1 A 34 34 0 0 1 136.7 122.9"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  />
+                </RNSVGGroup>
+                <RNSVGGroup
+                  fill={null}
+                  propList={
+                    [
+                      "fill",
+                      "stroke",
+                      "strokeWidth",
+                      "strokeLinecap",
+                      "strokeLinejoin",
+                    ]
+                  }
+                  stroke={
                     {
-                      "value": {
-                        "transform": [
-                          {
-                            "scaleY": 1,
-                          },
-                        ],
-                      },
+                      "payload": 4294242559,
+                      "type": 0,
                     }
                   }
-                  jestInlineStyle={
-                    [
+                  strokeLinecap={1}
+                  strokeLinejoin={1}
+                  strokeWidth={3.2}
+                >
+                  <RNSVGPath
+                    d="M 150 172 C 150 150, 152 138, 156 130 L 156 118 C 156 112, 164 112, 164 118 L 164 128"
+                    fill={
                       {
-                        "borderRadius": 999,
-                        "position": "absolute",
-                      },
-                      {
-                        "backgroundColor": "#d2c2ff",
-                        "height": 125,
-                        "left": 94.375,
-                        "top": 37.5,
-                        "width": 16.25,
-                      },
-                    ]
-                  }
-                  style={
-                    [
-                      {
-                        "borderRadius": 999,
-                        "position": "absolute",
-                      },
-                      {
-                        "backgroundColor": "#d2c2ff",
-                        "height": 125,
-                        "left": 94.375,
-                        "top": 37.5,
-                        "width": 16.25,
-                      },
-                      {
-                        "transform": [
-                          {
-                            "scaleY": 1,
-                          },
-                        ],
-                      },
-                    ]
-                  }
-                />
-                <View
-                  collapsable={false}
-                  jestAnimatedProps={
-                    {
-                      "value": {},
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
                     }
-                  }
-                  jestAnimatedStyle={
-                    {
-                      "value": {
-                        "transform": [
-                          {
-                            "scaleY": 1,
-                          },
-                        ],
-                      },
+                  />
+                  <RNSVGPath
+                    d="M 164 128 L 164 112 C 164 106, 172 106, 172 112 L 172 128"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
                     }
-                  }
-                  jestInlineStyle={
-                    [
+                  />
+                  <RNSVGPath
+                    d="M 172 128 L 172 116 C 172 110, 180 110, 180 116 L 180 134"
+                    fill={
                       {
-                        "borderRadius": 999,
-                        "position": "absolute",
-                      },
-                      {
-                        "backgroundColor": "#d2c2ff",
-                        "height": 68.75,
-                        "left": 121.24999999999999,
-                        "top": 65.625,
-                        "width": 16.25,
-                      },
-                    ]
-                  }
-                  style={
-                    [
-                      {
-                        "borderRadius": 999,
-                        "position": "absolute",
-                      },
-                      {
-                        "backgroundColor": "#d2c2ff",
-                        "height": 68.75,
-                        "left": 121.24999999999999,
-                        "top": 65.625,
-                        "width": 16.25,
-                      },
-                      {
-                        "transform": [
-                          {
-                            "scaleY": 1,
-                          },
-                        ],
-                      },
-                    ]
-                  }
-                />
-                <View
-                  collapsable={false}
-                  jestAnimatedProps={
-                    {
-                      "value": {},
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
                     }
-                  }
-                  jestAnimatedStyle={
-                    {
-                      "value": {
-                        "transform": [
-                          {
-                            "scaleY": 1,
-                          },
-                        ],
-                      },
+                  />
+                  <RNSVGPath
+                    d="M 180 134 L 180 124 C 180 118, 188 118, 188 124 L 188 150 C 188 164, 178 172, 166 172"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
                     }
-                  }
-                  jestInlineStyle={
-                    [
-                      {
-                        "borderRadius": 999,
-                        "position": "absolute",
-                      },
-                      {
-                        "backgroundColor": "#d2c2ff",
-                        "height": 37.5,
-                        "left": 148.125,
-                        "top": 81.25,
-                        "width": 16.25,
-                      },
-                    ]
-                  }
-                  style={
-                    [
-                      {
-                        "borderRadius": 999,
-                        "position": "absolute",
-                      },
-                      {
-                        "backgroundColor": "#d2c2ff",
-                        "height": 37.5,
-                        "left": 148.125,
-                        "top": 81.25,
-                        "width": 16.25,
-                      },
-                      {
-                        "transform": [
-                          {
-                            "scaleY": 1,
-                          },
-                        ],
-                      },
-                    ]
-                  }
-                />
-              </View>
-            </View>
+                  />
+                </RNSVGGroup>
+              </RNSVGGroup>
+            </RNSVGSvgView>
           </View>
           <View
             style={
               {
-                "gap": 12,
+                "gap": 10,
                 "paddingBottom": 8,
               }
             }
@@ -8536,7 +8484,7 @@ exports[`thème dark Bienvenue 1`] = `
                 ]
               }
             >
-              Parle avec assurance, dans les situations qui comptent.
+              Ne pratique plus un anglais que tu n’utiliseras jamais.
             </Text>
             <Text
               style={
@@ -8548,6 +8496,31 @@ exports[`thème dark Bienvenue 1`] = `
                     "lineHeight": 22,
                   },
                   {
+                    "color": "#ece9fa",
+                    "fontFamily": "PlusJakartaSans-Medium",
+                    "fontWeight": "500",
+                  },
+                  null,
+                  null,
+                  {
+                    "lineHeight": 24,
+                    "maxWidth": 340,
+                  },
+                ]
+              }
+            >
+              Prépare les conversations que tu vas réellement avoir.
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontSize": 15,
+                    "fontWeight": "400",
+                    "letterSpacing": 0,
+                    "lineHeight": 21,
+                  },
+                  {
                     "color": "#b2b6ca",
                     "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
@@ -8555,13 +8528,13 @@ exports[`thème dark Bienvenue 1`] = `
                   null,
                   null,
                   {
-                    "lineHeight": 25,
+                    "lineHeight": 24,
                     "maxWidth": 340,
                   },
                 ]
               }
             >
-              Un voisin, un appel, une réunion : Praktis te donne le texte juste, te le lit avec une voix naturelle, et tu le répètes jusqu’à ce qu’il soit à toi.
+              Un entretien demain ?  Une présentation au travail ?  Un rendez-vous à la banque ?  Une réunion avec un client ?
             </Text>
           </View>
         </View>
@@ -8570,7 +8543,386 @@ exports[`thème dark Bienvenue 1`] = `
             [
               {
                 "flex": 1,
-                "gap": 28,
+                "gap": 24,
+                "paddingBottom": 12,
+                "paddingHorizontal": 24,
+                "paddingTop": 8,
+              },
+              {
+                "width": 750,
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flex": 1,
+                "justifyContent": "center",
+              }
+            }
+          >
+            <RNSVGSvgView
+              accessibilityLabel="Une personne qui cherche ses mots"
+              accessibilityRole="image"
+              align="xMidYMid"
+              bbHeight={240}
+              bbWidth={240}
+              focusable={false}
+              height={240}
+              meetOrSlice={0}
+              minX={0}
+              minY={0}
+              style={
+                [
+                  {
+                    "backgroundColor": "transparent",
+                    "borderWidth": 0,
+                  },
+                  {
+                    "flex": 0,
+                    "height": 240,
+                    "width": 240,
+                  },
+                ]
+              }
+              vbHeight={200}
+              vbWidth={200}
+              width={240}
+            >
+              <RNSVGGroup
+                fill={
+                  {
+                    "payload": 4278190080,
+                    "type": 0,
+                  }
+                }
+              >
+                <RNSVGGroup
+                  fill={null}
+                  propList={
+                    [
+                      "fill",
+                      "stroke",
+                      "strokeWidth",
+                      "strokeLinecap",
+                      "strokeLinejoin",
+                    ]
+                  }
+                  stroke={
+                    {
+                      "payload": 4294242559,
+                      "type": 0,
+                    }
+                  }
+                  strokeLinecap={1}
+                  strokeLinejoin={1}
+                  strokeWidth={3.2}
+                >
+                  <RNSVGPath
+                    d="M 50 74 C 50 40, 110 40, 110 74 C 110 98, 96 112, 80 112 C 64 112, 50 98, 50 74 Z"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  />
+                  <RNSVGPath
+                    d="M 51 70 C 58 44, 84 40, 109 66"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  />
+                  <RNSVGLine
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                    x1={68}
+                    x2={68}
+                    y1={78}
+                    y2={84}
+                  />
+                  <RNSVGLine
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                    x1={92}
+                    x2={92}
+                    y1={78}
+                    y2={84}
+                  />
+                  <RNSVGPath
+                    d="M 70 112 L 70 128"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  />
+                  <RNSVGPath
+                    d="M 90 112 L 90 128"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  />
+                  <RNSVGPath
+                    d="M 18 172 C 18 140, 46 128, 70 128 L 90 128 C 114 128, 142 140, 142 172"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  />
+                </RNSVGGroup>
+                <RNSVGPath
+                  d="M 70 98 Q 80 96 90 99"
+                  fill={null}
+                  propList={
+                    [
+                      "fill",
+                      "stroke",
+                      "strokeWidth",
+                      "strokeLinecap",
+                    ]
+                  }
+                  stroke={
+                    {
+                      "payload": 4294242559,
+                      "type": 0,
+                    }
+                  }
+                  strokeLinecap={1}
+                  strokeWidth={3.2}
+                />
+                <RNSVGGroup
+                  fill={null}
+                  propList={
+                    [
+                      "fill",
+                      "stroke",
+                      "strokeWidth",
+                    ]
+                  }
+                  stroke={
+                    {
+                      "payload": 4294242559,
+                      "type": 0,
+                    }
+                  }
+                  strokeWidth={3.2}
+                >
+                  <RNSVGCircle
+                    cx={114}
+                    cy={60}
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                    r={3.5}
+                  />
+                  <RNSVGCircle
+                    cx={124}
+                    cy={46}
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                    r={5}
+                  />
+                </RNSVGGroup>
+                <RNSVGPath
+                  d="M 138 40 C 134 26, 152 20, 158 30 C 164 18, 186 22, 184 36 C 196 38, 196 56, 184 58 C 186 70, 166 74, 160 64 C 154 74, 134 70, 138 58 C 126 58, 126 42, 138 40 Z"
+                  fill={null}
+                  propList={
+                    [
+                      "fill",
+                      "stroke",
+                      "strokeWidth",
+                      "strokeLinejoin",
+                    ]
+                  }
+                  stroke={
+                    {
+                      "payload": 4294242559,
+                      "type": 0,
+                    }
+                  }
+                  strokeLinejoin={1}
+                  strokeWidth={3.2}
+                />
+                <RNSVGPath
+                  d="M 146 46 C 152 36, 160 54, 166 44 C 170 38, 176 50, 172 54 C 166 60, 154 40, 150 54 C 148 60, 158 60, 164 52"
+                  fill={null}
+                  propList={
+                    [
+                      "fill",
+                      "stroke",
+                      "strokeWidth",
+                      "strokeLinecap",
+                    ]
+                  }
+                  stroke={
+                    {
+                      "payload": 4292002559,
+                      "type": 0,
+                    }
+                  }
+                  strokeLinecap={1}
+                  strokeWidth={2.6}
+                />
+                <RNSVGPath
+                  d="M 128 92 L 166 92 C 174 92, 178 96, 178 104 L 178 114 C 178 122, 174 126, 166 126 L 140 126 L 126 136 L 130 126 L 128 126 C 120 126, 116 122, 116 114 L 116 104 C 116 96, 120 92, 128 92 Z"
+                  fill={null}
+                  propList={
+                    [
+                      "fill",
+                      "stroke",
+                      "strokeWidth",
+                      "strokeLinejoin",
+                    ]
+                  }
+                  stroke={
+                    {
+                      "payload": 4294242559,
+                      "type": 0,
+                    }
+                  }
+                  strokeLinejoin={1}
+                  strokeWidth={3.2}
+                />
+                <RNSVGEllipse
+                  cx={147}
+                  cy={109}
+                  fill={
+                    {
+                      "payload": 4294242559,
+                      "type": 0,
+                    }
+                  }
+                  propList={
+                    [
+                      "fill",
+                    ]
+                  }
+                  rx={2}
+                  ry={2}
+                />
+              </RNSVGGroup>
+            </RNSVGSvgView>
+          </View>
+          <View
+            style={
+              {
+                "gap": 10,
+                "paddingBottom": 8,
+              }
+            }
+          >
+            <Text
+              accessibilityRole="header"
+              style={
+                [
+                  {
+                    "fontSize": 34,
+                    "fontWeight": "600",
+                    "letterSpacing": -1,
+                    "lineHeight": 38,
+                  },
+                  {
+                    "color": "#ece9fa",
+                    "fontFamily": "PlusJakartaSans-SemiBold",
+                    "fontWeight": "600",
+                  },
+                  null,
+                  null,
+                  {
+                    "letterSpacing": -0.8,
+                  },
+                ]
+              }
+            >
+              Tu sais souvent ce que tu veux dire.
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontSize": 17,
+                    "fontWeight": "400",
+                    "letterSpacing": 0,
+                    "lineHeight": 22,
+                  },
+                  {
+                    "color": "#ece9fa",
+                    "fontFamily": "PlusJakartaSans-Medium",
+                    "fontWeight": "500",
+                  },
+                  null,
+                  null,
+                  {
+                    "lineHeight": 24,
+                    "maxWidth": 340,
+                  },
+                ]
+              }
+            >
+              Le problème, c’est de réussir à le dire en anglais au bon moment.
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontSize": 15,
+                    "fontWeight": "400",
+                    "letterSpacing": 0,
+                    "lineHeight": 21,
+                  },
+                  {
+                    "color": "#b2b6ca",
+                    "fontFamily": "PlusJakartaSans",
+                    "fontWeight": "400",
+                  },
+                  null,
+                  null,
+                  {
+                    "lineHeight": 24,
+                    "maxWidth": 340,
+                  },
+                ]
+              }
+            >
+              Tu cherches tes mots. Tu traduis dans ta tête. Tu simplifies ce que tu voulais dire.
+               
+              Et parfois, la bonne phrase te vient seulement après la conversation.
+            </Text>
+          </View>
+        </View>
+        <View
+          style={
+            [
+              {
+                "flex": 1,
+                "gap": 24,
                 "paddingBottom": 12,
                 "paddingHorizontal": 24,
                 "paddingTop": 8,
@@ -8597,112 +8949,285 @@ exports[`thème dark Bienvenue 1`] = `
           >
             <View
               style={
-                [
-                  {
-                    "borderRadius": 20,
-                    "borderWidth": 1,
-                    "overflow": "hidden",
-                  },
-                  {
-                    "backgroundColor": "#151030",
-                    "borderColor": "transparent",
-                  },
-                  null,
-                  {
-                    "width": "100%",
-                  },
-                ]
+                {
+                  "marginBottom": 18,
+                }
               }
             >
-              <View
-                accessibilityLabel="Décris ta situation, ou choisis-en une dans la bibliothèque"
-                accessibilityState={
-                  {
-                    "busy": undefined,
-                    "checked": undefined,
-                    "disabled": true,
-                    "expanded": undefined,
-                    "selected": undefined,
-                  }
-                }
-                accessibilityValue={
-                  {
-                    "max": undefined,
-                    "min": undefined,
-                    "now": undefined,
-                    "text": undefined,
-                  }
-                }
-                accessible={true}
-                collapsable={false}
-                focusable={true}
-                jestAnimatedProps={
-                  {
-                    "value": {},
-                  }
-                }
-                jestAnimatedStyle={
-                  {
-                    "value": {
-                      "transform": [
-                        {
-                          "scale": 1,
-                        },
-                      ],
-                    },
-                  }
-                }
-                jestInlineStyle={
-                  [
-                    [
-                      {
-                        "alignItems": "center",
-                        "flexDirection": "row",
-                        "gap": 12,
-                        "paddingLeft": 16,
-                        "paddingRight": 14,
-                        "paddingVertical": 12,
-                      },
-                      {
-                        "borderTopColor": "rgba(236,233,250,0.16)",
-                        "borderTopWidth": 0,
-                        "minHeight": 58,
-                      },
-                    ],
-                  ]
-                }
-                onBlur={[Function]}
-                onClick={[Function]}
-                onFocus={[Function]}
-                onResponderGrant={[Function]}
-                onResponderMove={[Function]}
-                onResponderRelease={[Function]}
-                onResponderTerminate={[Function]}
-                onResponderTerminationRequest={[Function]}
-                onStartShouldSetResponder={[Function]}
+              <RNSVGSvgView
+                accessibilityLabel="Un téléphone qui lit un texte à voix haute"
+                accessibilityRole="image"
+                align="xMidYMid"
+                bbHeight={150}
+                bbWidth={150}
+                focusable={false}
+                height={150}
+                meetOrSlice={0}
+                minX={0}
+                minY={0}
                 style={
                   [
                     {
-                      "alignItems": "center",
-                      "flexDirection": "row",
-                      "gap": 12,
-                      "paddingLeft": 16,
-                      "paddingRight": 14,
-                      "paddingVertical": 12,
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
                     },
                     {
-                      "borderTopColor": "rgba(236,233,250,0.16)",
-                      "borderTopWidth": 0,
-                      "minHeight": 58,
-                    },
-                    {
-                      "transform": [
-                        {
-                          "scale": 1,
-                        },
-                      ],
+                      "flex": 0,
+                      "height": 150,
+                      "width": 150,
                     },
                   ]
+                }
+                vbHeight={200}
+                vbWidth={200}
+                width={150}
+              >
+                <RNSVGGroup
+                  fill={
+                    {
+                      "payload": 4278190080,
+                      "type": 0,
+                    }
+                  }
+                >
+                  <RNSVGGroup
+                    fill={null}
+                    propList={
+                      [
+                        "fill",
+                        "stroke",
+                        "strokeWidth",
+                        "strokeLinecap",
+                        "strokeLinejoin",
+                      ]
+                    }
+                    stroke={
+                      {
+                        "payload": 4294242559,
+                        "type": 0,
+                      }
+                    }
+                    strokeLinecap={1}
+                    strokeLinejoin={1}
+                    strokeWidth={3.2}
+                  >
+                    <RNSVGRect
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                      height={148}
+                      rx={16}
+                      width={82}
+                      x={62}
+                      y={30}
+                    />
+                    <RNSVGLine
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                      x1={92}
+                      x2={114}
+                      y1={44}
+                      y2={44}
+                    />
+                    <RNSVGLine
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                      x1={96}
+                      x2={110}
+                      y1={164}
+                      y2={164}
+                    />
+                    <RNSVGPath
+                      d="M 24 64 C 24 30, 74 30, 74 64"
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                    />
+                    <RNSVGRect
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                      height={22}
+                      rx={6}
+                      width={12}
+                      x={18}
+                      y={60}
+                    />
+                    <RNSVGRect
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                      height={22}
+                      rx={6}
+                      width={12}
+                      x={68}
+                      y={60}
+                    />
+                  </RNSVGGroup>
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "payload": 4292002559,
+                        "type": 0,
+                      }
+                    }
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                  >
+                    <RNSVGRect
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                      height={18}
+                      rx={3}
+                      width={6}
+                      x={77}
+                      y={95}
+                    />
+                    <RNSVGRect
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                      height={38}
+                      rx={3}
+                      width={6}
+                      x={88}
+                      y={85}
+                    />
+                    <RNSVGRect
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                      height={58}
+                      rx={3}
+                      width={6}
+                      x={99}
+                      y={75}
+                    />
+                    <RNSVGRect
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                      height={32}
+                      rx={3}
+                      width={6}
+                      x={110}
+                      y={88}
+                    />
+                    <RNSVGRect
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                      height={18}
+                      rx={3}
+                      width={6}
+                      x={121}
+                      y={95}
+                    />
+                  </RNSVGGroup>
+                  <RNSVGGroup
+                    fill={null}
+                    propList={
+                      [
+                        "fill",
+                        "stroke",
+                        "strokeWidth",
+                        "strokeLinecap",
+                      ]
+                    }
+                    stroke={
+                      {
+                        "payload": 4294242559,
+                        "type": 0,
+                      }
+                    }
+                    strokeLinecap={1}
+                    strokeWidth={3.2}
+                  >
+                    <RNSVGPath
+                      d="M 163.5 95.5 A 10 10 0 0 1 163.5 112.5"
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                    />
+                    <RNSVGPath
+                      d="M 169.55 86.15 A 21 21 0 0 1 169.55 121.85"
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                    />
+                    <RNSVGPath
+                      d="M 175.6 76.8 A 32 32 0 0 1 175.6 131.2"
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                    />
+                  </RNSVGGroup>
+                </RNSVGGroup>
+              </RNSVGSvgView>
+            </View>
+            <View
+              style={
+                {
+                  "gap": 10,
+                  "width": "100%",
+                }
+              }
+            >
+              <View
+                style={
+                  {
+                    "alignItems": "center",
+                    "flexDirection": "row",
+                    "gap": 12,
+                  }
                 }
               >
                 <View
@@ -8710,10 +9235,10 @@ exports[`thème dark Bienvenue 1`] = `
                     [
                       {
                         "alignItems": "center",
-                        "borderRadius": 12,
-                        "height": 36,
+                        "borderRadius": 10,
+                        "height": 30,
                         "justifyContent": "center",
-                        "width": 36,
+                        "width": 30,
                       },
                       {
                         "backgroundColor": "rgba(139,108,246,0.14)",
@@ -8723,13 +9248,13 @@ exports[`thème dark Bienvenue 1`] = `
                 >
                   <RNSVGSvgView
                     align="xMidYMid"
-                    bbHeight={18}
-                    bbWidth={18}
+                    bbHeight={15}
+                    bbWidth={15}
                     className="pencil-simple-duotone__svg-icon-phosphor"
                     color="#d2c2ff"
                     fill="currentColor"
                     focusable={false}
-                    height={18}
+                    height={15}
                     meetOrSlice={0}
                     minX={0}
                     minY={0}
@@ -8746,15 +9271,15 @@ exports[`thème dark Bienvenue 1`] = `
                         ],
                         {
                           "flex": 0,
-                          "height": 18,
-                          "width": 18,
+                          "height": 15,
+                          "width": 15,
                         },
                       ]
                     }
                     testID="phosphor-react-native-pencil-simple-duotone"
                     vbHeight={256}
                     vbWidth={256}
-                    width={18}
+                    width={15}
                   >
                     <RNSVGGroup
                       fill={
@@ -8795,130 +9320,62 @@ exports[`thème dark Bienvenue 1`] = `
                     </RNSVGGroup>
                   </RNSVGSvgView>
                 </View>
-                <View
+                <Text
                   style={
-                    {
-                      "flex": 1,
-                      "gap": 3,
-                      "minWidth": 0,
-                    }
+                    [
+                      {
+                        "fontSize": 14,
+                        "fontWeight": "400",
+                        "letterSpacing": 0,
+                        "lineHeight": 20,
+                      },
+                      {
+                        "color": "#ece9fa",
+                        "fontFamily": "PlusJakartaSans",
+                        "fontWeight": "400",
+                      },
+                      null,
+                      null,
+                      {
+                        "flex": 1,
+                      },
+                    ]
                   }
                 >
                   <Text
                     style={
                       [
                         {
-                          "fontSize": 17,
+                          "fontSize": 14,
                           "fontWeight": "400",
                           "letterSpacing": 0,
-                          "lineHeight": 22,
+                          "lineHeight": 20,
                         },
                         {
-                          "color": "#ece9fa",
-                          "fontFamily": "PlusJakartaSans-Medium",
-                          "fontWeight": "500",
+                          "color": "#9397ab",
+                          "fontFamily": "PlusJakartaSans",
+                          "fontWeight": "400",
                         },
                         null,
                         null,
-                        {
-                          "lineHeight": 21,
-                        },
+                        undefined,
                       ]
                     }
                   >
-                    Décris ta situation, ou choisis-en une dans la bibliothèque
+                    1
+                    .
+                     
                   </Text>
-                </View>
+                  Décris la situation
+                </Text>
               </View>
               <View
-                accessibilityLabel="Écoute une voix naturelle, mot à mot"
-                accessibilityState={
-                  {
-                    "busy": undefined,
-                    "checked": undefined,
-                    "disabled": true,
-                    "expanded": undefined,
-                    "selected": undefined,
-                  }
-                }
-                accessibilityValue={
-                  {
-                    "max": undefined,
-                    "min": undefined,
-                    "now": undefined,
-                    "text": undefined,
-                  }
-                }
-                accessible={true}
-                collapsable={false}
-                focusable={true}
-                jestAnimatedProps={
-                  {
-                    "value": {},
-                  }
-                }
-                jestAnimatedStyle={
-                  {
-                    "value": {
-                      "transform": [
-                        {
-                          "scale": 1,
-                        },
-                      ],
-                    },
-                  }
-                }
-                jestInlineStyle={
-                  [
-                    [
-                      {
-                        "alignItems": "center",
-                        "flexDirection": "row",
-                        "gap": 12,
-                        "paddingLeft": 16,
-                        "paddingRight": 14,
-                        "paddingVertical": 12,
-                      },
-                      {
-                        "borderTopColor": "rgba(236,233,250,0.16)",
-                        "borderTopWidth": 0.5,
-                        "minHeight": 58,
-                      },
-                    ],
-                  ]
-                }
-                onBlur={[Function]}
-                onClick={[Function]}
-                onFocus={[Function]}
-                onResponderGrant={[Function]}
-                onResponderMove={[Function]}
-                onResponderRelease={[Function]}
-                onResponderTerminate={[Function]}
-                onResponderTerminationRequest={[Function]}
-                onStartShouldSetResponder={[Function]}
                 style={
-                  [
-                    {
-                      "alignItems": "center",
-                      "flexDirection": "row",
-                      "gap": 12,
-                      "paddingLeft": 16,
-                      "paddingRight": 14,
-                      "paddingVertical": 12,
-                    },
-                    {
-                      "borderTopColor": "rgba(236,233,250,0.16)",
-                      "borderTopWidth": 0.5,
-                      "minHeight": 58,
-                    },
-                    {
-                      "transform": [
-                        {
-                          "scale": 1,
-                        },
-                      ],
-                    },
-                  ]
+                  {
+                    "alignItems": "center",
+                    "flexDirection": "row",
+                    "gap": 12,
+                  }
                 }
               >
                 <View
@@ -8926,10 +9383,10 @@ exports[`thème dark Bienvenue 1`] = `
                     [
                       {
                         "alignItems": "center",
-                        "borderRadius": 12,
-                        "height": 36,
+                        "borderRadius": 10,
+                        "height": 30,
                         "justifyContent": "center",
-                        "width": 36,
+                        "width": 30,
                       },
                       {
                         "backgroundColor": "rgba(139,108,246,0.14)",
@@ -8939,13 +9396,13 @@ exports[`thème dark Bienvenue 1`] = `
                 >
                   <RNSVGSvgView
                     align="xMidYMid"
-                    bbHeight={18}
-                    bbWidth={18}
-                    className="headphones-duotone__svg-icon-phosphor"
+                    bbHeight={15}
+                    bbWidth={15}
+                    className="sparkle-duotone__svg-icon-phosphor"
                     color="#d2c2ff"
                     fill="currentColor"
                     focusable={false}
-                    height={18}
+                    height={15}
                     meetOrSlice={0}
                     minX={0}
                     minY={0}
@@ -8962,15 +9419,163 @@ exports[`thème dark Bienvenue 1`] = `
                         ],
                         {
                           "flex": 0,
-                          "height": 18,
-                          "width": 18,
+                          "height": 15,
+                          "width": 15,
+                        },
+                      ]
+                    }
+                    testID="phosphor-react-native-sparkle-duotone"
+                    vbHeight={256}
+                    vbWidth={256}
+                    width={15}
+                  >
+                    <RNSVGGroup
+                      fill={
+                        {
+                          "type": 2,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                    >
+                      <RNSVGPath
+                        d="m194.82 151.43-55.09 20.3-20.3 55.09a7.92 7.92 0 0 1-14.86 0l-20.3-55.09-55.09-20.3a7.92 7.92 0 0 1 0-14.86l55.09-20.3 20.3-55.09a7.92 7.92 0 0 1 14.86 0l20.3 55.09 55.09 20.3a7.92 7.92 0 0 1 0 14.86"
+                        fill={
+                          {
+                            "payload": 4292002559,
+                            "type": 0,
+                          }
+                        }
+                        opacity={0.2}
+                        propList={
+                          [
+                            "fill",
+                          ]
+                        }
+                      />
+                      <RNSVGPath
+                        d="M197.58 129.06 146 110l-19-51.62a15.92 15.92 0 0 0-29.88 0L78 110l-51.62 19a15.92 15.92 0 0 0 0 29.88L78 178l19 51.62a15.92 15.92 0 0 0 29.88 0L146 178l51.62-19a15.92 15.92 0 0 0 0-29.88ZM137 164.22a8 8 0 0 0-4.74 4.74L112 223.85 91.78 169a8 8 0 0 0-4.78-4.78L32.15 144 87 123.78a8 8 0 0 0 4.78-4.78L112 64.15 132.22 119a8 8 0 0 0 4.74 4.74L191.85 144ZM144 40a8 8 0 0 1 8-8h16V16a8 8 0 0 1 16 0v16h16a8 8 0 0 1 0 16h-16v16a8 8 0 0 1-16 0V48h-16a8 8 0 0 1-8-8m104 48a8 8 0 0 1-8 8h-8v8a8 8 0 0 1-16 0v-8h-8a8 8 0 0 1 0-16h8v-8a8 8 0 0 1 16 0v8h8a8 8 0 0 1 8 8"
+                        fill={
+                          {
+                            "payload": 4278190080,
+                            "type": 0,
+                          }
+                        }
+                      />
+                    </RNSVGGroup>
+                  </RNSVGSvgView>
+                </View>
+                <Text
+                  style={
+                    [
+                      {
+                        "fontSize": 14,
+                        "fontWeight": "400",
+                        "letterSpacing": 0,
+                        "lineHeight": 20,
+                      },
+                      {
+                        "color": "#ece9fa",
+                        "fontFamily": "PlusJakartaSans",
+                        "fontWeight": "400",
+                      },
+                      null,
+                      null,
+                      {
+                        "flex": 1,
+                      },
+                    ]
+                  }
+                >
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontSize": 14,
+                          "fontWeight": "400",
+                          "letterSpacing": 0,
+                          "lineHeight": 20,
+                        },
+                        {
+                          "color": "#9397ab",
+                          "fontFamily": "PlusJakartaSans",
+                          "fontWeight": "400",
+                        },
+                        null,
+                        null,
+                        undefined,
+                      ]
+                    }
+                  >
+                    2
+                    .
+                     
+                  </Text>
+                  L’IA formule tes idées, pas des phrases génériques
+                </Text>
+              </View>
+              <View
+                style={
+                  {
+                    "alignItems": "center",
+                    "flexDirection": "row",
+                    "gap": 12,
+                  }
+                }
+              >
+                <View
+                  style={
+                    [
+                      {
+                        "alignItems": "center",
+                        "borderRadius": 10,
+                        "height": 30,
+                        "justifyContent": "center",
+                        "width": 30,
+                      },
+                      {
+                        "backgroundColor": "rgba(139,108,246,0.14)",
+                      },
+                    ]
+                  }
+                >
+                  <RNSVGSvgView
+                    align="xMidYMid"
+                    bbHeight={15}
+                    bbWidth={15}
+                    className="headphones-duotone__svg-icon-phosphor"
+                    color="#d2c2ff"
+                    fill="currentColor"
+                    focusable={false}
+                    height={15}
+                    meetOrSlice={0}
+                    minX={0}
+                    minY={0}
+                    style={
+                      [
+                        {
+                          "backgroundColor": "transparent",
+                          "borderWidth": 0,
+                        },
+                        [
+                          undefined,
+                          undefined,
+                          {},
+                        ],
+                        {
+                          "flex": 0,
+                          "height": 15,
+                          "width": 15,
                         },
                       ]
                     }
                     testID="phosphor-react-native-headphones-duotone"
                     vbHeight={256}
                     vbWidth={256}
-                    width={18}
+                    width={15}
                   >
                     <RNSVGGroup
                       fill={
@@ -9011,130 +9616,62 @@ exports[`thème dark Bienvenue 1`] = `
                     </RNSVGGroup>
                   </RNSVGSvgView>
                 </View>
-                <View
+                <Text
                   style={
-                    {
-                      "flex": 1,
-                      "gap": 3,
-                      "minWidth": 0,
-                    }
+                    [
+                      {
+                        "fontSize": 14,
+                        "fontWeight": "400",
+                        "letterSpacing": 0,
+                        "lineHeight": 20,
+                      },
+                      {
+                        "color": "#ece9fa",
+                        "fontFamily": "PlusJakartaSans",
+                        "fontWeight": "400",
+                      },
+                      null,
+                      null,
+                      {
+                        "flex": 1,
+                      },
+                    ]
                   }
                 >
                   <Text
                     style={
                       [
                         {
-                          "fontSize": 17,
+                          "fontSize": 14,
                           "fontWeight": "400",
                           "letterSpacing": 0,
-                          "lineHeight": 22,
+                          "lineHeight": 20,
                         },
                         {
-                          "color": "#ece9fa",
-                          "fontFamily": "PlusJakartaSans-Medium",
-                          "fontWeight": "500",
+                          "color": "#9397ab",
+                          "fontFamily": "PlusJakartaSans",
+                          "fontWeight": "400",
                         },
                         null,
                         null,
-                        {
-                          "lineHeight": 21,
-                        },
+                        undefined,
                       ]
                     }
                   >
-                    Écoute une voix naturelle, mot à mot
+                    3
+                    .
+                     
                   </Text>
-                </View>
+                  Écoute une façon naturelle de le dire
+                </Text>
               </View>
               <View
-                accessibilityLabel="Répète, réécoute-toi, note ton ressenti"
-                accessibilityState={
-                  {
-                    "busy": undefined,
-                    "checked": undefined,
-                    "disabled": true,
-                    "expanded": undefined,
-                    "selected": undefined,
-                  }
-                }
-                accessibilityValue={
-                  {
-                    "max": undefined,
-                    "min": undefined,
-                    "now": undefined,
-                    "text": undefined,
-                  }
-                }
-                accessible={true}
-                collapsable={false}
-                focusable={true}
-                jestAnimatedProps={
-                  {
-                    "value": {},
-                  }
-                }
-                jestAnimatedStyle={
-                  {
-                    "value": {
-                      "transform": [
-                        {
-                          "scale": 1,
-                        },
-                      ],
-                    },
-                  }
-                }
-                jestInlineStyle={
-                  [
-                    [
-                      {
-                        "alignItems": "center",
-                        "flexDirection": "row",
-                        "gap": 12,
-                        "paddingLeft": 16,
-                        "paddingRight": 14,
-                        "paddingVertical": 12,
-                      },
-                      {
-                        "borderTopColor": "rgba(236,233,250,0.16)",
-                        "borderTopWidth": 0.5,
-                        "minHeight": 58,
-                      },
-                    ],
-                  ]
-                }
-                onBlur={[Function]}
-                onClick={[Function]}
-                onFocus={[Function]}
-                onResponderGrant={[Function]}
-                onResponderMove={[Function]}
-                onResponderRelease={[Function]}
-                onResponderTerminate={[Function]}
-                onResponderTerminationRequest={[Function]}
-                onStartShouldSetResponder={[Function]}
                 style={
-                  [
-                    {
-                      "alignItems": "center",
-                      "flexDirection": "row",
-                      "gap": 12,
-                      "paddingLeft": 16,
-                      "paddingRight": 14,
-                      "paddingVertical": 12,
-                    },
-                    {
-                      "borderTopColor": "rgba(236,233,250,0.16)",
-                      "borderTopWidth": 0.5,
-                      "minHeight": 58,
-                    },
-                    {
-                      "transform": [
-                        {
-                          "scale": 1,
-                        },
-                      ],
-                    },
-                  ]
+                  {
+                    "alignItems": "center",
+                    "flexDirection": "row",
+                    "gap": 12,
+                  }
                 }
               >
                 <View
@@ -9142,10 +9679,10 @@ exports[`thème dark Bienvenue 1`] = `
                     [
                       {
                         "alignItems": "center",
-                        "borderRadius": 12,
-                        "height": 36,
+                        "borderRadius": 10,
+                        "height": 30,
                         "justifyContent": "center",
-                        "width": 36,
+                        "width": 30,
                       },
                       {
                         "backgroundColor": "rgba(139,108,246,0.14)",
@@ -9155,13 +9692,13 @@ exports[`thème dark Bienvenue 1`] = `
                 >
                   <RNSVGSvgView
                     align="xMidYMid"
-                    bbHeight={18}
-                    bbWidth={18}
+                    bbHeight={15}
+                    bbWidth={15}
                     className="microphone-duotone__svg-icon-phosphor"
                     color="#d2c2ff"
                     fill="currentColor"
                     focusable={false}
-                    height={18}
+                    height={15}
                     meetOrSlice={0}
                     minX={0}
                     minY={0}
@@ -9178,15 +9715,15 @@ exports[`thème dark Bienvenue 1`] = `
                         ],
                         {
                           "flex": 0,
-                          "height": 18,
-                          "width": 18,
+                          "height": 15,
+                          "width": 15,
                         },
                       ]
                     }
                     testID="phosphor-react-native-microphone-duotone"
                     vbHeight={256}
                     vbWidth={256}
-                    width={18}
+                    width={15}
                   >
                     <RNSVGGroup
                       fill={
@@ -9227,130 +9764,62 @@ exports[`thème dark Bienvenue 1`] = `
                     </RNSVGGroup>
                   </RNSVGSvgView>
                 </View>
-                <View
+                <Text
                   style={
-                    {
-                      "flex": 1,
-                      "gap": 3,
-                      "minWidth": 0,
-                    }
+                    [
+                      {
+                        "fontSize": 14,
+                        "fontWeight": "400",
+                        "letterSpacing": 0,
+                        "lineHeight": 20,
+                      },
+                      {
+                        "color": "#ece9fa",
+                        "fontFamily": "PlusJakartaSans",
+                        "fontWeight": "400",
+                      },
+                      null,
+                      null,
+                      {
+                        "flex": 1,
+                      },
+                    ]
                   }
                 >
                   <Text
                     style={
                       [
                         {
-                          "fontSize": 17,
+                          "fontSize": 14,
                           "fontWeight": "400",
                           "letterSpacing": 0,
-                          "lineHeight": 22,
+                          "lineHeight": 20,
                         },
                         {
-                          "color": "#ece9fa",
-                          "fontFamily": "PlusJakartaSans-Medium",
-                          "fontWeight": "500",
+                          "color": "#9397ab",
+                          "fontFamily": "PlusJakartaSans",
+                          "fontWeight": "400",
                         },
                         null,
                         null,
-                        {
-                          "lineHeight": 21,
-                        },
+                        undefined,
                       ]
                     }
                   >
-                    Répète, réécoute-toi, note ton ressenti
+                    4
+                    .
+                     
                   </Text>
-                </View>
+                  Répète à voix haute, morceau par morceau
+                </Text>
               </View>
               <View
-                accessibilityLabel="Un rappel par jour pour que ça reste"
-                accessibilityState={
-                  {
-                    "busy": undefined,
-                    "checked": undefined,
-                    "disabled": true,
-                    "expanded": undefined,
-                    "selected": undefined,
-                  }
-                }
-                accessibilityValue={
-                  {
-                    "max": undefined,
-                    "min": undefined,
-                    "now": undefined,
-                    "text": undefined,
-                  }
-                }
-                accessible={true}
-                collapsable={false}
-                focusable={true}
-                jestAnimatedProps={
-                  {
-                    "value": {},
-                  }
-                }
-                jestAnimatedStyle={
-                  {
-                    "value": {
-                      "transform": [
-                        {
-                          "scale": 1,
-                        },
-                      ],
-                    },
-                  }
-                }
-                jestInlineStyle={
-                  [
-                    [
-                      {
-                        "alignItems": "center",
-                        "flexDirection": "row",
-                        "gap": 12,
-                        "paddingLeft": 16,
-                        "paddingRight": 14,
-                        "paddingVertical": 12,
-                      },
-                      {
-                        "borderTopColor": "rgba(236,233,250,0.16)",
-                        "borderTopWidth": 0.5,
-                        "minHeight": 58,
-                      },
-                    ],
-                  ]
-                }
-                onBlur={[Function]}
-                onClick={[Function]}
-                onFocus={[Function]}
-                onResponderGrant={[Function]}
-                onResponderMove={[Function]}
-                onResponderRelease={[Function]}
-                onResponderTerminate={[Function]}
-                onResponderTerminationRequest={[Function]}
-                onStartShouldSetResponder={[Function]}
                 style={
-                  [
-                    {
-                      "alignItems": "center",
-                      "flexDirection": "row",
-                      "gap": 12,
-                      "paddingLeft": 16,
-                      "paddingRight": 14,
-                      "paddingVertical": 12,
-                    },
-                    {
-                      "borderTopColor": "rgba(236,233,250,0.16)",
-                      "borderTopWidth": 0.5,
-                      "minHeight": 58,
-                    },
-                    {
-                      "transform": [
-                        {
-                          "scale": 1,
-                        },
-                      ],
-                    },
-                  ]
+                  {
+                    "alignItems": "center",
+                    "flexDirection": "row",
+                    "gap": 12,
+                  }
                 }
               >
                 <View
@@ -9358,10 +9827,10 @@ exports[`thème dark Bienvenue 1`] = `
                     [
                       {
                         "alignItems": "center",
-                        "borderRadius": 12,
-                        "height": 36,
+                        "borderRadius": 10,
+                        "height": 30,
                         "justifyContent": "center",
-                        "width": 36,
+                        "width": 30,
                       },
                       {
                         "backgroundColor": "rgba(139,108,246,0.14)",
@@ -9371,13 +9840,13 @@ exports[`thème dark Bienvenue 1`] = `
                 >
                   <RNSVGSvgView
                     align="xMidYMid"
-                    bbHeight={18}
-                    bbWidth={18}
-                    className="bell-duotone__svg-icon-phosphor"
+                    bbHeight={15}
+                    bbWidth={15}
+                    className="bell-ringing-duotone__svg-icon-phosphor"
                     color="#d2c2ff"
                     fill="currentColor"
                     focusable={false}
-                    height={18}
+                    height={15}
                     meetOrSlice={0}
                     minX={0}
                     minY={0}
@@ -9394,15 +9863,15 @@ exports[`thème dark Bienvenue 1`] = `
                         ],
                         {
                           "flex": 0,
-                          "height": 18,
-                          "width": 18,
+                          "height": 15,
+                          "width": 15,
                         },
                       ]
                     }
-                    testID="phosphor-react-native-bell-duotone"
+                    testID="phosphor-react-native-bell-ringing-duotone"
                     vbHeight={256}
                     vbWidth={256}
-                    width={18}
+                    width={15}
                   >
                     <RNSVGGroup
                       fill={
@@ -9417,7 +9886,7 @@ exports[`thème dark Bienvenue 1`] = `
                       }
                     >
                       <RNSVGPath
-                        d="M208 192H48a8 8 0 0 1-6.88-12C47.71 168.6 56 139.81 56 104a72 72 0 0 1 144 0c0 35.82 8.3 64.6 14.9 76a8 8 0 0 1-6.9 12"
+                        d="M208 192H48a8 8 0 0 1-6.88-12C47.71 168.6 56 147.81 56 112a72 72 0 0 1 144 0c0 35.82 8.3 56.6 14.9 68a8 8 0 0 1-6.9 12"
                         fill={
                           {
                             "payload": 4292002559,
@@ -9432,7 +9901,7 @@ exports[`thème dark Bienvenue 1`] = `
                         }
                       />
                       <RNSVGPath
-                        d="M221.8 175.94c-5.55-9.56-13.8-36.61-13.8-71.94a80 80 0 1 0-160 0c0 35.34-8.26 62.38-13.81 71.94A16 16 0 0 0 48 200h40.81a40 40 0 0 0 78.38 0H208a16 16 0 0 0 13.8-24.06M128 216a24 24 0 0 1-22.62-16h45.24A24 24 0 0 1 128 216m-80-32c7.7-13.24 16-43.92 16-80a64 64 0 1 1 128 0c0 36.05 8.28 66.73 16 80Z"
+                        d="M224 71.1a8 8 0 0 1-10.78-3.42 94.13 94.13 0 0 0-33.46-36.91 8 8 0 1 1 8.54-13.54 111.46 111.46 0 0 1 39.12 43.09A8 8 0 0 1 224 71.1M35.71 72a8 8 0 0 0 7.1-4.32 94.13 94.13 0 0 1 33.46-36.91 8 8 0 1 0-8.54-13.54 111.46 111.46 0 0 0-39.12 43.09A8 8 0 0 0 35.71 72m186.1 103.94A16 16 0 0 1 208 200h-40.8a40 40 0 0 1-78.4 0H48a16 16 0 0 1-13.79-24.06C43.22 160.39 48 138.28 48 112a80 80 0 0 1 160 0c0 26.27 4.78 48.38 13.81 63.94M150.62 200h-45.24a24 24 0 0 0 45.24 0M208 184c-10.64-18.27-16-42.49-16-72a64 64 0 0 0-128 0c0 29.52-5.38 53.74-16 72Z"
                         fill={
                           {
                             "payload": 4278190080,
@@ -9443,47 +9912,61 @@ exports[`thème dark Bienvenue 1`] = `
                     </RNSVGGroup>
                   </RNSVGSvgView>
                 </View>
-                <View
+                <Text
                   style={
-                    {
-                      "flex": 1,
-                      "gap": 3,
-                      "minWidth": 0,
-                    }
+                    [
+                      {
+                        "fontSize": 14,
+                        "fontWeight": "400",
+                        "letterSpacing": 0,
+                        "lineHeight": 20,
+                      },
+                      {
+                        "color": "#ece9fa",
+                        "fontFamily": "PlusJakartaSans",
+                        "fontWeight": "400",
+                      },
+                      null,
+                      null,
+                      {
+                        "flex": 1,
+                      },
+                    ]
                   }
                 >
                   <Text
                     style={
                       [
                         {
-                          "fontSize": 17,
+                          "fontSize": 14,
                           "fontWeight": "400",
                           "letterSpacing": 0,
-                          "lineHeight": 22,
+                          "lineHeight": 20,
                         },
                         {
-                          "color": "#ece9fa",
-                          "fontFamily": "PlusJakartaSans-Medium",
-                          "fontWeight": "500",
+                          "color": "#9397ab",
+                          "fontFamily": "PlusJakartaSans",
+                          "fontWeight": "400",
                         },
                         null,
                         null,
-                        {
-                          "lineHeight": 21,
-                        },
+                        undefined,
                       ]
                     }
                   >
-                    Un rappel par jour pour que ça reste
+                    5
+                    .
+                     
                   </Text>
-                </View>
+                  Reviens dessus : un rappel, puis le texte s’efface
+                </Text>
               </View>
             </View>
           </View>
           <View
             style={
               {
-                "gap": 12,
+                "gap": 10,
                 "paddingBottom": 8,
               }
             }
@@ -9493,10 +9976,10 @@ exports[`thème dark Bienvenue 1`] = `
               style={
                 [
                   {
-                    "fontSize": 34,
+                    "fontSize": 28,
                     "fontWeight": "600",
-                    "letterSpacing": -1,
-                    "lineHeight": 38,
+                    "letterSpacing": -0.5,
+                    "lineHeight": 32,
                   },
                   {
                     "color": "#ece9fa",
@@ -9511,16 +9994,16 @@ exports[`thème dark Bienvenue 1`] = `
                 ]
               }
             >
-              Un texte. Tu l’écoutes. Tu le répètes.
+              Dis simplement à Praktis ce que tu dois préparer.
             </Text>
             <Text
               style={
                 [
                   {
-                    "fontSize": 17,
+                    "fontSize": 15,
                     "fontWeight": "400",
                     "letterSpacing": 0,
-                    "lineHeight": 22,
+                    "lineHeight": 21,
                   },
                   {
                     "color": "#b2b6ca",
@@ -9530,13 +10013,13 @@ exports[`thème dark Bienvenue 1`] = `
                   null,
                   null,
                   {
-                    "lineHeight": 25,
+                    "lineHeight": 24,
                     "maxWidth": 340,
                   },
                 ]
               }
             >
-              Quelques minutes par jour suffisent, à l’heure que tu choisis.
+              L’objectif n’est pas de mémoriser une phrase. C’est de pouvoir exprimer ton idée quand tu en as besoin.
             </Text>
           </View>
         </View>
@@ -9545,7 +10028,7 @@ exports[`thème dark Bienvenue 1`] = `
             [
               {
                 "flex": 1,
-                "gap": 28,
+                "gap": 24,
                 "paddingBottom": 12,
                 "paddingHorizontal": 24,
                 "paddingTop": 8,
@@ -10204,7 +10687,7 @@ exports[`thème dark Bienvenue 1`] = `
           <View
             style={
               {
-                "gap": 12,
+                "gap": 10,
                 "paddingBottom": 8,
               }
             }
@@ -10251,13 +10734,13 @@ exports[`thème dark Bienvenue 1`] = `
                   null,
                   null,
                   {
-                    "lineHeight": 25,
+                    "lineHeight": 24,
                     "maxWidth": 340,
                   },
                 ]
               }
             >
-              On te propose des situations à ta mesure. Tu pourras changer quand tu veux.
+              Pour te proposer des situations à ta mesure. Tu pourras changer quand tu veux.
             </Text>
           </View>
         </View>
@@ -10280,7 +10763,7 @@ exports[`thème dark Bienvenue 1`] = `
         accessibilityRole="progressbar"
         accessibilityValue={
           {
-            "max": 3,
+            "max": 4,
             "min": 1,
             "now": 1,
           }
@@ -10332,6 +10815,48 @@ exports[`thème dark Bienvenue 1`] = `
               {
                 "opacity": 1,
                 "width": 22,
+              },
+            ]
+          }
+        />
+        <View
+          collapsable={false}
+          jestAnimatedProps={
+            {
+              "value": {},
+            }
+          }
+          jestAnimatedStyle={
+            {
+              "value": {
+                "opacity": 0.35,
+                "width": 7,
+              },
+            }
+          }
+          jestInlineStyle={
+            [
+              {
+                "borderRadius": 999,
+                "height": 7,
+              },
+              {
+                "backgroundColor": "#d2c2ff",
+              },
+            ]
+          }
+          style={
+            [
+              {
+                "borderRadius": 999,
+                "height": 7,
+              },
+              {
+                "backgroundColor": "#d2c2ff",
+              },
+              {
+                "opacity": 0.35,
+                "width": 7,
               },
             ]
           }
@@ -40813,7 +41338,7 @@ exports[`thème light Bienvenue 1`] = `
             [
               {
                 "flex": 1,
-                "gap": 28,
+                "gap": 24,
                 "paddingBottom": 12,
                 "paddingHorizontal": 24,
                 "paddingTop": 8,
@@ -40833,317 +41358,265 @@ exports[`thème light Bienvenue 1`] = `
               }
             }
           >
-            <View
+            <RNSVGSvgView
+              accessibilityLabel="Une personne qui parle avec assurance"
+              accessibilityRole="image"
+              align="xMidYMid"
+              bbHeight={240}
+              bbWidth={240}
+              focusable={false}
+              height={240}
+              meetOrSlice={0}
+              minX={0}
+              minY={0}
               style={
-                {
-                  "alignItems": "center",
-                  "height": 190,
-                  "justifyContent": "center",
-                  "width": 190,
-                }
-              }
-            >
-              <View
-                accessible={false}
-                style={
+                [
                   {
-                    "height": 200,
-                    "transform": [
-                      {
-                        "scale": 0.95,
-                      },
-                    ],
-                    "width": 200,
+                    "backgroundColor": "transparent",
+                    "borderWidth": 0,
+                  },
+                  {
+                    "flex": 0,
+                    "height": 240,
+                    "width": 240,
+                  },
+                ]
+              }
+              vbHeight={200}
+              vbWidth={200}
+              width={240}
+            >
+              <RNSVGGroup
+                fill={
+                  {
+                    "payload": 4278190080,
+                    "type": 0,
                   }
                 }
               >
-                <View
-                  collapsable={false}
-                  jestAnimatedProps={
-                    {
-                      "value": {},
-                    }
-                  }
-                  jestAnimatedStyle={
-                    {
-                      "value": {
-                        "transform": [
-                          {
-                            "scaleY": 1,
-                          },
-                        ],
-                      },
-                    }
-                  }
-                  jestInlineStyle={
+                <RNSVGGroup
+                  fill={null}
+                  propList={
                     [
-                      {
-                        "borderRadius": 999,
-                        "position": "absolute",
-                      },
-                      {
-                        "backgroundColor": "#5f44c4",
-                        "height": 37.5,
-                        "left": 40.625,
-                        "top": 81.25,
-                        "width": 16.25,
-                      },
+                      "fill",
+                      "stroke",
+                      "strokeWidth",
+                      "strokeLinecap",
+                      "strokeLinejoin",
                     ]
                   }
-                  style={
+                  stroke={
+                    {
+                      "payload": 4280161607,
+                      "type": 0,
+                    }
+                  }
+                  strokeLinecap={1}
+                  strokeLinejoin={1}
+                  strokeWidth={3.2}
+                >
+                  <RNSVGPath
+                    d="M 46 74 C 46 40, 106 40, 106 74 C 106 98, 92 112, 76 112 C 60 112, 46 98, 46 74 Z"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  />
+                  <RNSVGPath
+                    d="M 47 70 C 54 44, 80 40, 105 66"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  />
+                  <RNSVGLine
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                    x1={64}
+                    x2={64}
+                    y1={78}
+                    y2={84}
+                  />
+                  <RNSVGLine
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                    x1={88}
+                    x2={88}
+                    y1={78}
+                    y2={84}
+                  />
+                  <RNSVGPath
+                    d="M 66 112 L 66 128"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  />
+                  <RNSVGPath
+                    d="M 86 112 L 86 128"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  />
+                  <RNSVGPath
+                    d="M 14 172 C 14 140, 42 128, 66 128 L 86 128 C 110 128, 138 140, 138 172"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  />
+                </RNSVGGroup>
+                <RNSVGPath
+                  d="M 66 96 Q 76 106 86 96 Q 76 100 66 96 Z"
+                  fill={null}
+                  propList={
                     [
-                      {
-                        "borderRadius": 999,
-                        "position": "absolute",
-                      },
-                      {
-                        "backgroundColor": "#5f44c4",
-                        "height": 37.5,
-                        "left": 40.625,
-                        "top": 81.25,
-                        "width": 16.25,
-                      },
-                      {
-                        "transform": [
-                          {
-                            "scaleY": 1,
-                          },
-                        ],
-                      },
+                      "fill",
+                      "stroke",
+                      "strokeWidth",
+                      "strokeLinejoin",
                     ]
                   }
+                  stroke={
+                    {
+                      "payload": 4280161607,
+                      "type": 0,
+                    }
+                  }
+                  strokeLinejoin={1}
+                  strokeWidth={3.2}
                 />
-                <View
-                  collapsable={false}
-                  jestAnimatedProps={
-                    {
-                      "value": {},
-                    }
-                  }
-                  jestAnimatedStyle={
-                    {
-                      "value": {
-                        "transform": [
-                          {
-                            "scaleY": 1,
-                          },
-                        ],
-                      },
-                    }
-                  }
-                  jestInlineStyle={
+                <RNSVGGroup
+                  fill={null}
+                  propList={
                     [
-                      {
-                        "borderRadius": 999,
-                        "position": "absolute",
-                      },
-                      {
-                        "backgroundColor": "#5f44c4",
-                        "height": 81.25,
-                        "left": 67.5,
-                        "top": 59.375,
-                        "width": 16.25,
-                      },
+                      "fill",
+                      "stroke",
+                      "strokeWidth",
+                      "strokeLinecap",
                     ]
                   }
-                  style={
-                    [
-                      {
-                        "borderRadius": 999,
-                        "position": "absolute",
-                      },
-                      {
-                        "backgroundColor": "#5f44c4",
-                        "height": 81.25,
-                        "left": 67.5,
-                        "top": 59.375,
-                        "width": 16.25,
-                      },
-                      {
-                        "transform": [
-                          {
-                            "scaleY": 1,
-                          },
-                        ],
-                      },
-                    ]
-                  }
-                />
-                <View
-                  collapsable={false}
-                  jestAnimatedProps={
+                  stroke={
                     {
-                      "value": {},
+                      "payload": 4288314872,
+                      "type": 0,
                     }
                   }
-                  jestAnimatedStyle={
+                  strokeLinecap={1}
+                  strokeWidth={3.2}
+                >
+                  <RNSVGPath
+                    d="M 123.5 85.5 A 10 10 0 0 1 123.5 102.5"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  />
+                  <RNSVGPath
+                    d="M 130.1 75.3 A 22 22 0 0 1 130.1 112.7"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  />
+                  <RNSVGPath
+                    d="M 136.7 65.1 A 34 34 0 0 1 136.7 122.9"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  />
+                </RNSVGGroup>
+                <RNSVGGroup
+                  fill={null}
+                  propList={
+                    [
+                      "fill",
+                      "stroke",
+                      "strokeWidth",
+                      "strokeLinecap",
+                      "strokeLinejoin",
+                    ]
+                  }
+                  stroke={
                     {
-                      "value": {
-                        "transform": [
-                          {
-                            "scaleY": 1,
-                          },
-                        ],
-                      },
+                      "payload": 4280161607,
+                      "type": 0,
                     }
                   }
-                  jestInlineStyle={
-                    [
+                  strokeLinecap={1}
+                  strokeLinejoin={1}
+                  strokeWidth={3.2}
+                >
+                  <RNSVGPath
+                    d="M 150 172 C 150 150, 152 138, 156 130 L 156 118 C 156 112, 164 112, 164 118 L 164 128"
+                    fill={
                       {
-                        "borderRadius": 999,
-                        "position": "absolute",
-                      },
-                      {
-                        "backgroundColor": "#5f44c4",
-                        "height": 125,
-                        "left": 94.375,
-                        "top": 37.5,
-                        "width": 16.25,
-                      },
-                    ]
-                  }
-                  style={
-                    [
-                      {
-                        "borderRadius": 999,
-                        "position": "absolute",
-                      },
-                      {
-                        "backgroundColor": "#5f44c4",
-                        "height": 125,
-                        "left": 94.375,
-                        "top": 37.5,
-                        "width": 16.25,
-                      },
-                      {
-                        "transform": [
-                          {
-                            "scaleY": 1,
-                          },
-                        ],
-                      },
-                    ]
-                  }
-                />
-                <View
-                  collapsable={false}
-                  jestAnimatedProps={
-                    {
-                      "value": {},
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
                     }
-                  }
-                  jestAnimatedStyle={
-                    {
-                      "value": {
-                        "transform": [
-                          {
-                            "scaleY": 1,
-                          },
-                        ],
-                      },
+                  />
+                  <RNSVGPath
+                    d="M 164 128 L 164 112 C 164 106, 172 106, 172 112 L 172 128"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
                     }
-                  }
-                  jestInlineStyle={
-                    [
+                  />
+                  <RNSVGPath
+                    d="M 172 128 L 172 116 C 172 110, 180 110, 180 116 L 180 134"
+                    fill={
                       {
-                        "borderRadius": 999,
-                        "position": "absolute",
-                      },
-                      {
-                        "backgroundColor": "#5f44c4",
-                        "height": 68.75,
-                        "left": 121.24999999999999,
-                        "top": 65.625,
-                        "width": 16.25,
-                      },
-                    ]
-                  }
-                  style={
-                    [
-                      {
-                        "borderRadius": 999,
-                        "position": "absolute",
-                      },
-                      {
-                        "backgroundColor": "#5f44c4",
-                        "height": 68.75,
-                        "left": 121.24999999999999,
-                        "top": 65.625,
-                        "width": 16.25,
-                      },
-                      {
-                        "transform": [
-                          {
-                            "scaleY": 1,
-                          },
-                        ],
-                      },
-                    ]
-                  }
-                />
-                <View
-                  collapsable={false}
-                  jestAnimatedProps={
-                    {
-                      "value": {},
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
                     }
-                  }
-                  jestAnimatedStyle={
-                    {
-                      "value": {
-                        "transform": [
-                          {
-                            "scaleY": 1,
-                          },
-                        ],
-                      },
+                  />
+                  <RNSVGPath
+                    d="M 180 134 L 180 124 C 180 118, 188 118, 188 124 L 188 150 C 188 164, 178 172, 166 172"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
                     }
-                  }
-                  jestInlineStyle={
-                    [
-                      {
-                        "borderRadius": 999,
-                        "position": "absolute",
-                      },
-                      {
-                        "backgroundColor": "#5f44c4",
-                        "height": 37.5,
-                        "left": 148.125,
-                        "top": 81.25,
-                        "width": 16.25,
-                      },
-                    ]
-                  }
-                  style={
-                    [
-                      {
-                        "borderRadius": 999,
-                        "position": "absolute",
-                      },
-                      {
-                        "backgroundColor": "#5f44c4",
-                        "height": 37.5,
-                        "left": 148.125,
-                        "top": 81.25,
-                        "width": 16.25,
-                      },
-                      {
-                        "transform": [
-                          {
-                            "scaleY": 1,
-                          },
-                        ],
-                      },
-                    ]
-                  }
-                />
-              </View>
-            </View>
+                  />
+                </RNSVGGroup>
+              </RNSVGGroup>
+            </RNSVGSvgView>
           </View>
           <View
             style={
               {
-                "gap": 12,
+                "gap": 10,
                 "paddingBottom": 8,
               }
             }
@@ -41171,7 +41644,7 @@ exports[`thème light Bienvenue 1`] = `
                 ]
               }
             >
-              Parle avec assurance, dans les situations qui comptent.
+              Ne pratique plus un anglais que tu n’utiliseras jamais.
             </Text>
             <Text
               style={
@@ -41183,6 +41656,31 @@ exports[`thème light Bienvenue 1`] = `
                     "lineHeight": 22,
                   },
                   {
+                    "color": "#1e1547",
+                    "fontFamily": "PlusJakartaSans-Medium",
+                    "fontWeight": "500",
+                  },
+                  null,
+                  null,
+                  {
+                    "lineHeight": 24,
+                    "maxWidth": 340,
+                  },
+                ]
+              }
+            >
+              Prépare les conversations que tu vas réellement avoir.
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontSize": 15,
+                    "fontWeight": "400",
+                    "letterSpacing": 0,
+                    "lineHeight": 21,
+                  },
+                  {
                     "color": "#595d6c",
                     "fontFamily": "PlusJakartaSans",
                     "fontWeight": "400",
@@ -41190,13 +41688,13 @@ exports[`thème light Bienvenue 1`] = `
                   null,
                   null,
                   {
-                    "lineHeight": 25,
+                    "lineHeight": 24,
                     "maxWidth": 340,
                   },
                 ]
               }
             >
-              Un voisin, un appel, une réunion : Praktis te donne le texte juste, te le lit avec une voix naturelle, et tu le répètes jusqu’à ce qu’il soit à toi.
+              Un entretien demain ?  Une présentation au travail ?  Un rendez-vous à la banque ?  Une réunion avec un client ?
             </Text>
           </View>
         </View>
@@ -41205,7 +41703,386 @@ exports[`thème light Bienvenue 1`] = `
             [
               {
                 "flex": 1,
-                "gap": 28,
+                "gap": 24,
+                "paddingBottom": 12,
+                "paddingHorizontal": 24,
+                "paddingTop": 8,
+              },
+              {
+                "width": 750,
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flex": 1,
+                "justifyContent": "center",
+              }
+            }
+          >
+            <RNSVGSvgView
+              accessibilityLabel="Une personne qui cherche ses mots"
+              accessibilityRole="image"
+              align="xMidYMid"
+              bbHeight={240}
+              bbWidth={240}
+              focusable={false}
+              height={240}
+              meetOrSlice={0}
+              minX={0}
+              minY={0}
+              style={
+                [
+                  {
+                    "backgroundColor": "transparent",
+                    "borderWidth": 0,
+                  },
+                  {
+                    "flex": 0,
+                    "height": 240,
+                    "width": 240,
+                  },
+                ]
+              }
+              vbHeight={200}
+              vbWidth={200}
+              width={240}
+            >
+              <RNSVGGroup
+                fill={
+                  {
+                    "payload": 4278190080,
+                    "type": 0,
+                  }
+                }
+              >
+                <RNSVGGroup
+                  fill={null}
+                  propList={
+                    [
+                      "fill",
+                      "stroke",
+                      "strokeWidth",
+                      "strokeLinecap",
+                      "strokeLinejoin",
+                    ]
+                  }
+                  stroke={
+                    {
+                      "payload": 4280161607,
+                      "type": 0,
+                    }
+                  }
+                  strokeLinecap={1}
+                  strokeLinejoin={1}
+                  strokeWidth={3.2}
+                >
+                  <RNSVGPath
+                    d="M 50 74 C 50 40, 110 40, 110 74 C 110 98, 96 112, 80 112 C 64 112, 50 98, 50 74 Z"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  />
+                  <RNSVGPath
+                    d="M 51 70 C 58 44, 84 40, 109 66"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  />
+                  <RNSVGLine
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                    x1={68}
+                    x2={68}
+                    y1={78}
+                    y2={84}
+                  />
+                  <RNSVGLine
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                    x1={92}
+                    x2={92}
+                    y1={78}
+                    y2={84}
+                  />
+                  <RNSVGPath
+                    d="M 70 112 L 70 128"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  />
+                  <RNSVGPath
+                    d="M 90 112 L 90 128"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  />
+                  <RNSVGPath
+                    d="M 18 172 C 18 140, 46 128, 70 128 L 90 128 C 114 128, 142 140, 142 172"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  />
+                </RNSVGGroup>
+                <RNSVGPath
+                  d="M 70 98 Q 80 96 90 99"
+                  fill={null}
+                  propList={
+                    [
+                      "fill",
+                      "stroke",
+                      "strokeWidth",
+                      "strokeLinecap",
+                    ]
+                  }
+                  stroke={
+                    {
+                      "payload": 4280161607,
+                      "type": 0,
+                    }
+                  }
+                  strokeLinecap={1}
+                  strokeWidth={3.2}
+                />
+                <RNSVGGroup
+                  fill={null}
+                  propList={
+                    [
+                      "fill",
+                      "stroke",
+                      "strokeWidth",
+                    ]
+                  }
+                  stroke={
+                    {
+                      "payload": 4280161607,
+                      "type": 0,
+                    }
+                  }
+                  strokeWidth={3.2}
+                >
+                  <RNSVGCircle
+                    cx={114}
+                    cy={60}
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                    r={3.5}
+                  />
+                  <RNSVGCircle
+                    cx={124}
+                    cy={46}
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                    r={5}
+                  />
+                </RNSVGGroup>
+                <RNSVGPath
+                  d="M 138 40 C 134 26, 152 20, 158 30 C 164 18, 186 22, 184 36 C 196 38, 196 56, 184 58 C 186 70, 166 74, 160 64 C 154 74, 134 70, 138 58 C 126 58, 126 42, 138 40 Z"
+                  fill={null}
+                  propList={
+                    [
+                      "fill",
+                      "stroke",
+                      "strokeWidth",
+                      "strokeLinejoin",
+                    ]
+                  }
+                  stroke={
+                    {
+                      "payload": 4280161607,
+                      "type": 0,
+                    }
+                  }
+                  strokeLinejoin={1}
+                  strokeWidth={3.2}
+                />
+                <RNSVGPath
+                  d="M 146 46 C 152 36, 160 54, 166 44 C 170 38, 176 50, 172 54 C 166 60, 154 40, 150 54 C 148 60, 158 60, 164 52"
+                  fill={null}
+                  propList={
+                    [
+                      "fill",
+                      "stroke",
+                      "strokeWidth",
+                      "strokeLinecap",
+                    ]
+                  }
+                  stroke={
+                    {
+                      "payload": 4288314872,
+                      "type": 0,
+                    }
+                  }
+                  strokeLinecap={1}
+                  strokeWidth={2.6}
+                />
+                <RNSVGPath
+                  d="M 128 92 L 166 92 C 174 92, 178 96, 178 104 L 178 114 C 178 122, 174 126, 166 126 L 140 126 L 126 136 L 130 126 L 128 126 C 120 126, 116 122, 116 114 L 116 104 C 116 96, 120 92, 128 92 Z"
+                  fill={null}
+                  propList={
+                    [
+                      "fill",
+                      "stroke",
+                      "strokeWidth",
+                      "strokeLinejoin",
+                    ]
+                  }
+                  stroke={
+                    {
+                      "payload": 4280161607,
+                      "type": 0,
+                    }
+                  }
+                  strokeLinejoin={1}
+                  strokeWidth={3.2}
+                />
+                <RNSVGEllipse
+                  cx={147}
+                  cy={109}
+                  fill={
+                    {
+                      "payload": 4280161607,
+                      "type": 0,
+                    }
+                  }
+                  propList={
+                    [
+                      "fill",
+                    ]
+                  }
+                  rx={2}
+                  ry={2}
+                />
+              </RNSVGGroup>
+            </RNSVGSvgView>
+          </View>
+          <View
+            style={
+              {
+                "gap": 10,
+                "paddingBottom": 8,
+              }
+            }
+          >
+            <Text
+              accessibilityRole="header"
+              style={
+                [
+                  {
+                    "fontSize": 34,
+                    "fontWeight": "600",
+                    "letterSpacing": -1,
+                    "lineHeight": 38,
+                  },
+                  {
+                    "color": "#1e1547",
+                    "fontFamily": "PlusJakartaSans-SemiBold",
+                    "fontWeight": "600",
+                  },
+                  null,
+                  null,
+                  {
+                    "letterSpacing": -0.8,
+                  },
+                ]
+              }
+            >
+              Tu sais souvent ce que tu veux dire.
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontSize": 17,
+                    "fontWeight": "400",
+                    "letterSpacing": 0,
+                    "lineHeight": 22,
+                  },
+                  {
+                    "color": "#1e1547",
+                    "fontFamily": "PlusJakartaSans-Medium",
+                    "fontWeight": "500",
+                  },
+                  null,
+                  null,
+                  {
+                    "lineHeight": 24,
+                    "maxWidth": 340,
+                  },
+                ]
+              }
+            >
+              Le problème, c’est de réussir à le dire en anglais au bon moment.
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontSize": 15,
+                    "fontWeight": "400",
+                    "letterSpacing": 0,
+                    "lineHeight": 21,
+                  },
+                  {
+                    "color": "#595d6c",
+                    "fontFamily": "PlusJakartaSans",
+                    "fontWeight": "400",
+                  },
+                  null,
+                  null,
+                  {
+                    "lineHeight": 24,
+                    "maxWidth": 340,
+                  },
+                ]
+              }
+            >
+              Tu cherches tes mots. Tu traduis dans ta tête. Tu simplifies ce que tu voulais dire.
+               
+              Et parfois, la bonne phrase te vient seulement après la conversation.
+            </Text>
+          </View>
+        </View>
+        <View
+          style={
+            [
+              {
+                "flex": 1,
+                "gap": 24,
                 "paddingBottom": 12,
                 "paddingHorizontal": 24,
                 "paddingTop": 8,
@@ -41232,112 +42109,285 @@ exports[`thème light Bienvenue 1`] = `
           >
             <View
               style={
-                [
-                  {
-                    "borderRadius": 20,
-                    "borderWidth": 1,
-                    "overflow": "hidden",
-                  },
-                  {
-                    "backgroundColor": "#f3f0ff",
-                    "borderColor": "transparent",
-                  },
-                  null,
-                  {
-                    "width": "100%",
-                  },
-                ]
+                {
+                  "marginBottom": 18,
+                }
               }
             >
-              <View
-                accessibilityLabel="Décris ta situation, ou choisis-en une dans la bibliothèque"
-                accessibilityState={
-                  {
-                    "busy": undefined,
-                    "checked": undefined,
-                    "disabled": true,
-                    "expanded": undefined,
-                    "selected": undefined,
-                  }
-                }
-                accessibilityValue={
-                  {
-                    "max": undefined,
-                    "min": undefined,
-                    "now": undefined,
-                    "text": undefined,
-                  }
-                }
-                accessible={true}
-                collapsable={false}
-                focusable={true}
-                jestAnimatedProps={
-                  {
-                    "value": {},
-                  }
-                }
-                jestAnimatedStyle={
-                  {
-                    "value": {
-                      "transform": [
-                        {
-                          "scale": 1,
-                        },
-                      ],
-                    },
-                  }
-                }
-                jestInlineStyle={
-                  [
-                    [
-                      {
-                        "alignItems": "center",
-                        "flexDirection": "row",
-                        "gap": 12,
-                        "paddingLeft": 16,
-                        "paddingRight": 14,
-                        "paddingVertical": 12,
-                      },
-                      {
-                        "borderTopColor": "rgba(30,21,71,0.12)",
-                        "borderTopWidth": 0,
-                        "minHeight": 58,
-                      },
-                    ],
-                  ]
-                }
-                onBlur={[Function]}
-                onClick={[Function]}
-                onFocus={[Function]}
-                onResponderGrant={[Function]}
-                onResponderMove={[Function]}
-                onResponderRelease={[Function]}
-                onResponderTerminate={[Function]}
-                onResponderTerminationRequest={[Function]}
-                onStartShouldSetResponder={[Function]}
+              <RNSVGSvgView
+                accessibilityLabel="Un téléphone qui lit un texte à voix haute"
+                accessibilityRole="image"
+                align="xMidYMid"
+                bbHeight={150}
+                bbWidth={150}
+                focusable={false}
+                height={150}
+                meetOrSlice={0}
+                minX={0}
+                minY={0}
                 style={
                   [
                     {
-                      "alignItems": "center",
-                      "flexDirection": "row",
-                      "gap": 12,
-                      "paddingLeft": 16,
-                      "paddingRight": 14,
-                      "paddingVertical": 12,
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
                     },
                     {
-                      "borderTopColor": "rgba(30,21,71,0.12)",
-                      "borderTopWidth": 0,
-                      "minHeight": 58,
-                    },
-                    {
-                      "transform": [
-                        {
-                          "scale": 1,
-                        },
-                      ],
+                      "flex": 0,
+                      "height": 150,
+                      "width": 150,
                     },
                   ]
+                }
+                vbHeight={200}
+                vbWidth={200}
+                width={150}
+              >
+                <RNSVGGroup
+                  fill={
+                    {
+                      "payload": 4278190080,
+                      "type": 0,
+                    }
+                  }
+                >
+                  <RNSVGGroup
+                    fill={null}
+                    propList={
+                      [
+                        "fill",
+                        "stroke",
+                        "strokeWidth",
+                        "strokeLinecap",
+                        "strokeLinejoin",
+                      ]
+                    }
+                    stroke={
+                      {
+                        "payload": 4280161607,
+                        "type": 0,
+                      }
+                    }
+                    strokeLinecap={1}
+                    strokeLinejoin={1}
+                    strokeWidth={3.2}
+                  >
+                    <RNSVGRect
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                      height={148}
+                      rx={16}
+                      width={82}
+                      x={62}
+                      y={30}
+                    />
+                    <RNSVGLine
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                      x1={92}
+                      x2={114}
+                      y1={44}
+                      y2={44}
+                    />
+                    <RNSVGLine
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                      x1={96}
+                      x2={110}
+                      y1={164}
+                      y2={164}
+                    />
+                    <RNSVGPath
+                      d="M 24 64 C 24 30, 74 30, 74 64"
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                    />
+                    <RNSVGRect
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                      height={22}
+                      rx={6}
+                      width={12}
+                      x={18}
+                      y={60}
+                    />
+                    <RNSVGRect
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                      height={22}
+                      rx={6}
+                      width={12}
+                      x={68}
+                      y={60}
+                    />
+                  </RNSVGGroup>
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "payload": 4288314872,
+                        "type": 0,
+                      }
+                    }
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                  >
+                    <RNSVGRect
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                      height={18}
+                      rx={3}
+                      width={6}
+                      x={77}
+                      y={95}
+                    />
+                    <RNSVGRect
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                      height={38}
+                      rx={3}
+                      width={6}
+                      x={88}
+                      y={85}
+                    />
+                    <RNSVGRect
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                      height={58}
+                      rx={3}
+                      width={6}
+                      x={99}
+                      y={75}
+                    />
+                    <RNSVGRect
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                      height={32}
+                      rx={3}
+                      width={6}
+                      x={110}
+                      y={88}
+                    />
+                    <RNSVGRect
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                      height={18}
+                      rx={3}
+                      width={6}
+                      x={121}
+                      y={95}
+                    />
+                  </RNSVGGroup>
+                  <RNSVGGroup
+                    fill={null}
+                    propList={
+                      [
+                        "fill",
+                        "stroke",
+                        "strokeWidth",
+                        "strokeLinecap",
+                      ]
+                    }
+                    stroke={
+                      {
+                        "payload": 4280161607,
+                        "type": 0,
+                      }
+                    }
+                    strokeLinecap={1}
+                    strokeWidth={3.2}
+                  >
+                    <RNSVGPath
+                      d="M 163.5 95.5 A 10 10 0 0 1 163.5 112.5"
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                    />
+                    <RNSVGPath
+                      d="M 169.55 86.15 A 21 21 0 0 1 169.55 121.85"
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                    />
+                    <RNSVGPath
+                      d="M 175.6 76.8 A 32 32 0 0 1 175.6 131.2"
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                    />
+                  </RNSVGGroup>
+                </RNSVGGroup>
+              </RNSVGSvgView>
+            </View>
+            <View
+              style={
+                {
+                  "gap": 10,
+                  "width": "100%",
+                }
+              }
+            >
+              <View
+                style={
+                  {
+                    "alignItems": "center",
+                    "flexDirection": "row",
+                    "gap": 12,
+                  }
                 }
               >
                 <View
@@ -41345,10 +42395,10 @@ exports[`thème light Bienvenue 1`] = `
                     [
                       {
                         "alignItems": "center",
-                        "borderRadius": 12,
-                        "height": 36,
+                        "borderRadius": 10,
+                        "height": 30,
                         "justifyContent": "center",
-                        "width": 36,
+                        "width": 30,
                       },
                       {
                         "backgroundColor": "rgba(139,108,246,0.14)",
@@ -41358,13 +42408,13 @@ exports[`thème light Bienvenue 1`] = `
                 >
                   <RNSVGSvgView
                     align="xMidYMid"
-                    bbHeight={18}
-                    bbWidth={18}
+                    bbHeight={15}
+                    bbWidth={15}
                     className="pencil-simple-duotone__svg-icon-phosphor"
                     color="#5f44c4"
                     fill="currentColor"
                     focusable={false}
-                    height={18}
+                    height={15}
                     meetOrSlice={0}
                     minX={0}
                     minY={0}
@@ -41381,15 +42431,15 @@ exports[`thème light Bienvenue 1`] = `
                         ],
                         {
                           "flex": 0,
-                          "height": 18,
-                          "width": 18,
+                          "height": 15,
+                          "width": 15,
                         },
                       ]
                     }
                     testID="phosphor-react-native-pencil-simple-duotone"
                     vbHeight={256}
                     vbWidth={256}
-                    width={18}
+                    width={15}
                   >
                     <RNSVGGroup
                       fill={
@@ -41430,130 +42480,62 @@ exports[`thème light Bienvenue 1`] = `
                     </RNSVGGroup>
                   </RNSVGSvgView>
                 </View>
-                <View
+                <Text
                   style={
-                    {
-                      "flex": 1,
-                      "gap": 3,
-                      "minWidth": 0,
-                    }
+                    [
+                      {
+                        "fontSize": 14,
+                        "fontWeight": "400",
+                        "letterSpacing": 0,
+                        "lineHeight": 20,
+                      },
+                      {
+                        "color": "#1e1547",
+                        "fontFamily": "PlusJakartaSans",
+                        "fontWeight": "400",
+                      },
+                      null,
+                      null,
+                      {
+                        "flex": 1,
+                      },
+                    ]
                   }
                 >
                   <Text
                     style={
                       [
                         {
-                          "fontSize": 17,
+                          "fontSize": 14,
                           "fontWeight": "400",
                           "letterSpacing": 0,
-                          "lineHeight": 22,
+                          "lineHeight": 20,
                         },
                         {
-                          "color": "#1e1547",
-                          "fontFamily": "PlusJakartaSans-Medium",
-                          "fontWeight": "500",
+                          "color": "#6b6f82",
+                          "fontFamily": "PlusJakartaSans",
+                          "fontWeight": "400",
                         },
                         null,
                         null,
-                        {
-                          "lineHeight": 21,
-                        },
+                        undefined,
                       ]
                     }
                   >
-                    Décris ta situation, ou choisis-en une dans la bibliothèque
+                    1
+                    .
+                     
                   </Text>
-                </View>
+                  Décris la situation
+                </Text>
               </View>
               <View
-                accessibilityLabel="Écoute une voix naturelle, mot à mot"
-                accessibilityState={
-                  {
-                    "busy": undefined,
-                    "checked": undefined,
-                    "disabled": true,
-                    "expanded": undefined,
-                    "selected": undefined,
-                  }
-                }
-                accessibilityValue={
-                  {
-                    "max": undefined,
-                    "min": undefined,
-                    "now": undefined,
-                    "text": undefined,
-                  }
-                }
-                accessible={true}
-                collapsable={false}
-                focusable={true}
-                jestAnimatedProps={
-                  {
-                    "value": {},
-                  }
-                }
-                jestAnimatedStyle={
-                  {
-                    "value": {
-                      "transform": [
-                        {
-                          "scale": 1,
-                        },
-                      ],
-                    },
-                  }
-                }
-                jestInlineStyle={
-                  [
-                    [
-                      {
-                        "alignItems": "center",
-                        "flexDirection": "row",
-                        "gap": 12,
-                        "paddingLeft": 16,
-                        "paddingRight": 14,
-                        "paddingVertical": 12,
-                      },
-                      {
-                        "borderTopColor": "rgba(30,21,71,0.12)",
-                        "borderTopWidth": 0.5,
-                        "minHeight": 58,
-                      },
-                    ],
-                  ]
-                }
-                onBlur={[Function]}
-                onClick={[Function]}
-                onFocus={[Function]}
-                onResponderGrant={[Function]}
-                onResponderMove={[Function]}
-                onResponderRelease={[Function]}
-                onResponderTerminate={[Function]}
-                onResponderTerminationRequest={[Function]}
-                onStartShouldSetResponder={[Function]}
                 style={
-                  [
-                    {
-                      "alignItems": "center",
-                      "flexDirection": "row",
-                      "gap": 12,
-                      "paddingLeft": 16,
-                      "paddingRight": 14,
-                      "paddingVertical": 12,
-                    },
-                    {
-                      "borderTopColor": "rgba(30,21,71,0.12)",
-                      "borderTopWidth": 0.5,
-                      "minHeight": 58,
-                    },
-                    {
-                      "transform": [
-                        {
-                          "scale": 1,
-                        },
-                      ],
-                    },
-                  ]
+                  {
+                    "alignItems": "center",
+                    "flexDirection": "row",
+                    "gap": 12,
+                  }
                 }
               >
                 <View
@@ -41561,10 +42543,10 @@ exports[`thème light Bienvenue 1`] = `
                     [
                       {
                         "alignItems": "center",
-                        "borderRadius": 12,
-                        "height": 36,
+                        "borderRadius": 10,
+                        "height": 30,
                         "justifyContent": "center",
-                        "width": 36,
+                        "width": 30,
                       },
                       {
                         "backgroundColor": "rgba(139,108,246,0.14)",
@@ -41574,13 +42556,13 @@ exports[`thème light Bienvenue 1`] = `
                 >
                   <RNSVGSvgView
                     align="xMidYMid"
-                    bbHeight={18}
-                    bbWidth={18}
-                    className="headphones-duotone__svg-icon-phosphor"
+                    bbHeight={15}
+                    bbWidth={15}
+                    className="sparkle-duotone__svg-icon-phosphor"
                     color="#5f44c4"
                     fill="currentColor"
                     focusable={false}
-                    height={18}
+                    height={15}
                     meetOrSlice={0}
                     minX={0}
                     minY={0}
@@ -41597,15 +42579,163 @@ exports[`thème light Bienvenue 1`] = `
                         ],
                         {
                           "flex": 0,
-                          "height": 18,
-                          "width": 18,
+                          "height": 15,
+                          "width": 15,
+                        },
+                      ]
+                    }
+                    testID="phosphor-react-native-sparkle-duotone"
+                    vbHeight={256}
+                    vbWidth={256}
+                    width={15}
+                  >
+                    <RNSVGGroup
+                      fill={
+                        {
+                          "type": 2,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                    >
+                      <RNSVGPath
+                        d="m194.82 151.43-55.09 20.3-20.3 55.09a7.92 7.92 0 0 1-14.86 0l-20.3-55.09-55.09-20.3a7.92 7.92 0 0 1 0-14.86l55.09-20.3 20.3-55.09a7.92 7.92 0 0 1 14.86 0l20.3 55.09 55.09 20.3a7.92 7.92 0 0 1 0 14.86"
+                        fill={
+                          {
+                            "payload": 4284433604,
+                            "type": 0,
+                          }
+                        }
+                        opacity={0.2}
+                        propList={
+                          [
+                            "fill",
+                          ]
+                        }
+                      />
+                      <RNSVGPath
+                        d="M197.58 129.06 146 110l-19-51.62a15.92 15.92 0 0 0-29.88 0L78 110l-51.62 19a15.92 15.92 0 0 0 0 29.88L78 178l19 51.62a15.92 15.92 0 0 0 29.88 0L146 178l51.62-19a15.92 15.92 0 0 0 0-29.88ZM137 164.22a8 8 0 0 0-4.74 4.74L112 223.85 91.78 169a8 8 0 0 0-4.78-4.78L32.15 144 87 123.78a8 8 0 0 0 4.78-4.78L112 64.15 132.22 119a8 8 0 0 0 4.74 4.74L191.85 144ZM144 40a8 8 0 0 1 8-8h16V16a8 8 0 0 1 16 0v16h16a8 8 0 0 1 0 16h-16v16a8 8 0 0 1-16 0V48h-16a8 8 0 0 1-8-8m104 48a8 8 0 0 1-8 8h-8v8a8 8 0 0 1-16 0v-8h-8a8 8 0 0 1 0-16h8v-8a8 8 0 0 1 16 0v8h8a8 8 0 0 1 8 8"
+                        fill={
+                          {
+                            "payload": 4278190080,
+                            "type": 0,
+                          }
+                        }
+                      />
+                    </RNSVGGroup>
+                  </RNSVGSvgView>
+                </View>
+                <Text
+                  style={
+                    [
+                      {
+                        "fontSize": 14,
+                        "fontWeight": "400",
+                        "letterSpacing": 0,
+                        "lineHeight": 20,
+                      },
+                      {
+                        "color": "#1e1547",
+                        "fontFamily": "PlusJakartaSans",
+                        "fontWeight": "400",
+                      },
+                      null,
+                      null,
+                      {
+                        "flex": 1,
+                      },
+                    ]
+                  }
+                >
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontSize": 14,
+                          "fontWeight": "400",
+                          "letterSpacing": 0,
+                          "lineHeight": 20,
+                        },
+                        {
+                          "color": "#6b6f82",
+                          "fontFamily": "PlusJakartaSans",
+                          "fontWeight": "400",
+                        },
+                        null,
+                        null,
+                        undefined,
+                      ]
+                    }
+                  >
+                    2
+                    .
+                     
+                  </Text>
+                  L’IA formule tes idées, pas des phrases génériques
+                </Text>
+              </View>
+              <View
+                style={
+                  {
+                    "alignItems": "center",
+                    "flexDirection": "row",
+                    "gap": 12,
+                  }
+                }
+              >
+                <View
+                  style={
+                    [
+                      {
+                        "alignItems": "center",
+                        "borderRadius": 10,
+                        "height": 30,
+                        "justifyContent": "center",
+                        "width": 30,
+                      },
+                      {
+                        "backgroundColor": "rgba(139,108,246,0.14)",
+                      },
+                    ]
+                  }
+                >
+                  <RNSVGSvgView
+                    align="xMidYMid"
+                    bbHeight={15}
+                    bbWidth={15}
+                    className="headphones-duotone__svg-icon-phosphor"
+                    color="#5f44c4"
+                    fill="currentColor"
+                    focusable={false}
+                    height={15}
+                    meetOrSlice={0}
+                    minX={0}
+                    minY={0}
+                    style={
+                      [
+                        {
+                          "backgroundColor": "transparent",
+                          "borderWidth": 0,
+                        },
+                        [
+                          undefined,
+                          undefined,
+                          {},
+                        ],
+                        {
+                          "flex": 0,
+                          "height": 15,
+                          "width": 15,
                         },
                       ]
                     }
                     testID="phosphor-react-native-headphones-duotone"
                     vbHeight={256}
                     vbWidth={256}
-                    width={18}
+                    width={15}
                   >
                     <RNSVGGroup
                       fill={
@@ -41646,130 +42776,62 @@ exports[`thème light Bienvenue 1`] = `
                     </RNSVGGroup>
                   </RNSVGSvgView>
                 </View>
-                <View
+                <Text
                   style={
-                    {
-                      "flex": 1,
-                      "gap": 3,
-                      "minWidth": 0,
-                    }
+                    [
+                      {
+                        "fontSize": 14,
+                        "fontWeight": "400",
+                        "letterSpacing": 0,
+                        "lineHeight": 20,
+                      },
+                      {
+                        "color": "#1e1547",
+                        "fontFamily": "PlusJakartaSans",
+                        "fontWeight": "400",
+                      },
+                      null,
+                      null,
+                      {
+                        "flex": 1,
+                      },
+                    ]
                   }
                 >
                   <Text
                     style={
                       [
                         {
-                          "fontSize": 17,
+                          "fontSize": 14,
                           "fontWeight": "400",
                           "letterSpacing": 0,
-                          "lineHeight": 22,
+                          "lineHeight": 20,
                         },
                         {
-                          "color": "#1e1547",
-                          "fontFamily": "PlusJakartaSans-Medium",
-                          "fontWeight": "500",
+                          "color": "#6b6f82",
+                          "fontFamily": "PlusJakartaSans",
+                          "fontWeight": "400",
                         },
                         null,
                         null,
-                        {
-                          "lineHeight": 21,
-                        },
+                        undefined,
                       ]
                     }
                   >
-                    Écoute une voix naturelle, mot à mot
+                    3
+                    .
+                     
                   </Text>
-                </View>
+                  Écoute une façon naturelle de le dire
+                </Text>
               </View>
               <View
-                accessibilityLabel="Répète, réécoute-toi, note ton ressenti"
-                accessibilityState={
-                  {
-                    "busy": undefined,
-                    "checked": undefined,
-                    "disabled": true,
-                    "expanded": undefined,
-                    "selected": undefined,
-                  }
-                }
-                accessibilityValue={
-                  {
-                    "max": undefined,
-                    "min": undefined,
-                    "now": undefined,
-                    "text": undefined,
-                  }
-                }
-                accessible={true}
-                collapsable={false}
-                focusable={true}
-                jestAnimatedProps={
-                  {
-                    "value": {},
-                  }
-                }
-                jestAnimatedStyle={
-                  {
-                    "value": {
-                      "transform": [
-                        {
-                          "scale": 1,
-                        },
-                      ],
-                    },
-                  }
-                }
-                jestInlineStyle={
-                  [
-                    [
-                      {
-                        "alignItems": "center",
-                        "flexDirection": "row",
-                        "gap": 12,
-                        "paddingLeft": 16,
-                        "paddingRight": 14,
-                        "paddingVertical": 12,
-                      },
-                      {
-                        "borderTopColor": "rgba(30,21,71,0.12)",
-                        "borderTopWidth": 0.5,
-                        "minHeight": 58,
-                      },
-                    ],
-                  ]
-                }
-                onBlur={[Function]}
-                onClick={[Function]}
-                onFocus={[Function]}
-                onResponderGrant={[Function]}
-                onResponderMove={[Function]}
-                onResponderRelease={[Function]}
-                onResponderTerminate={[Function]}
-                onResponderTerminationRequest={[Function]}
-                onStartShouldSetResponder={[Function]}
                 style={
-                  [
-                    {
-                      "alignItems": "center",
-                      "flexDirection": "row",
-                      "gap": 12,
-                      "paddingLeft": 16,
-                      "paddingRight": 14,
-                      "paddingVertical": 12,
-                    },
-                    {
-                      "borderTopColor": "rgba(30,21,71,0.12)",
-                      "borderTopWidth": 0.5,
-                      "minHeight": 58,
-                    },
-                    {
-                      "transform": [
-                        {
-                          "scale": 1,
-                        },
-                      ],
-                    },
-                  ]
+                  {
+                    "alignItems": "center",
+                    "flexDirection": "row",
+                    "gap": 12,
+                  }
                 }
               >
                 <View
@@ -41777,10 +42839,10 @@ exports[`thème light Bienvenue 1`] = `
                     [
                       {
                         "alignItems": "center",
-                        "borderRadius": 12,
-                        "height": 36,
+                        "borderRadius": 10,
+                        "height": 30,
                         "justifyContent": "center",
-                        "width": 36,
+                        "width": 30,
                       },
                       {
                         "backgroundColor": "rgba(139,108,246,0.14)",
@@ -41790,13 +42852,13 @@ exports[`thème light Bienvenue 1`] = `
                 >
                   <RNSVGSvgView
                     align="xMidYMid"
-                    bbHeight={18}
-                    bbWidth={18}
+                    bbHeight={15}
+                    bbWidth={15}
                     className="microphone-duotone__svg-icon-phosphor"
                     color="#5f44c4"
                     fill="currentColor"
                     focusable={false}
-                    height={18}
+                    height={15}
                     meetOrSlice={0}
                     minX={0}
                     minY={0}
@@ -41813,15 +42875,15 @@ exports[`thème light Bienvenue 1`] = `
                         ],
                         {
                           "flex": 0,
-                          "height": 18,
-                          "width": 18,
+                          "height": 15,
+                          "width": 15,
                         },
                       ]
                     }
                     testID="phosphor-react-native-microphone-duotone"
                     vbHeight={256}
                     vbWidth={256}
-                    width={18}
+                    width={15}
                   >
                     <RNSVGGroup
                       fill={
@@ -41862,130 +42924,62 @@ exports[`thème light Bienvenue 1`] = `
                     </RNSVGGroup>
                   </RNSVGSvgView>
                 </View>
-                <View
+                <Text
                   style={
-                    {
-                      "flex": 1,
-                      "gap": 3,
-                      "minWidth": 0,
-                    }
+                    [
+                      {
+                        "fontSize": 14,
+                        "fontWeight": "400",
+                        "letterSpacing": 0,
+                        "lineHeight": 20,
+                      },
+                      {
+                        "color": "#1e1547",
+                        "fontFamily": "PlusJakartaSans",
+                        "fontWeight": "400",
+                      },
+                      null,
+                      null,
+                      {
+                        "flex": 1,
+                      },
+                    ]
                   }
                 >
                   <Text
                     style={
                       [
                         {
-                          "fontSize": 17,
+                          "fontSize": 14,
                           "fontWeight": "400",
                           "letterSpacing": 0,
-                          "lineHeight": 22,
+                          "lineHeight": 20,
                         },
                         {
-                          "color": "#1e1547",
-                          "fontFamily": "PlusJakartaSans-Medium",
-                          "fontWeight": "500",
+                          "color": "#6b6f82",
+                          "fontFamily": "PlusJakartaSans",
+                          "fontWeight": "400",
                         },
                         null,
                         null,
-                        {
-                          "lineHeight": 21,
-                        },
+                        undefined,
                       ]
                     }
                   >
-                    Répète, réécoute-toi, note ton ressenti
+                    4
+                    .
+                     
                   </Text>
-                </View>
+                  Répète à voix haute, morceau par morceau
+                </Text>
               </View>
               <View
-                accessibilityLabel="Un rappel par jour pour que ça reste"
-                accessibilityState={
-                  {
-                    "busy": undefined,
-                    "checked": undefined,
-                    "disabled": true,
-                    "expanded": undefined,
-                    "selected": undefined,
-                  }
-                }
-                accessibilityValue={
-                  {
-                    "max": undefined,
-                    "min": undefined,
-                    "now": undefined,
-                    "text": undefined,
-                  }
-                }
-                accessible={true}
-                collapsable={false}
-                focusable={true}
-                jestAnimatedProps={
-                  {
-                    "value": {},
-                  }
-                }
-                jestAnimatedStyle={
-                  {
-                    "value": {
-                      "transform": [
-                        {
-                          "scale": 1,
-                        },
-                      ],
-                    },
-                  }
-                }
-                jestInlineStyle={
-                  [
-                    [
-                      {
-                        "alignItems": "center",
-                        "flexDirection": "row",
-                        "gap": 12,
-                        "paddingLeft": 16,
-                        "paddingRight": 14,
-                        "paddingVertical": 12,
-                      },
-                      {
-                        "borderTopColor": "rgba(30,21,71,0.12)",
-                        "borderTopWidth": 0.5,
-                        "minHeight": 58,
-                      },
-                    ],
-                  ]
-                }
-                onBlur={[Function]}
-                onClick={[Function]}
-                onFocus={[Function]}
-                onResponderGrant={[Function]}
-                onResponderMove={[Function]}
-                onResponderRelease={[Function]}
-                onResponderTerminate={[Function]}
-                onResponderTerminationRequest={[Function]}
-                onStartShouldSetResponder={[Function]}
                 style={
-                  [
-                    {
-                      "alignItems": "center",
-                      "flexDirection": "row",
-                      "gap": 12,
-                      "paddingLeft": 16,
-                      "paddingRight": 14,
-                      "paddingVertical": 12,
-                    },
-                    {
-                      "borderTopColor": "rgba(30,21,71,0.12)",
-                      "borderTopWidth": 0.5,
-                      "minHeight": 58,
-                    },
-                    {
-                      "transform": [
-                        {
-                          "scale": 1,
-                        },
-                      ],
-                    },
-                  ]
+                  {
+                    "alignItems": "center",
+                    "flexDirection": "row",
+                    "gap": 12,
+                  }
                 }
               >
                 <View
@@ -41993,10 +42987,10 @@ exports[`thème light Bienvenue 1`] = `
                     [
                       {
                         "alignItems": "center",
-                        "borderRadius": 12,
-                        "height": 36,
+                        "borderRadius": 10,
+                        "height": 30,
                         "justifyContent": "center",
-                        "width": 36,
+                        "width": 30,
                       },
                       {
                         "backgroundColor": "rgba(139,108,246,0.14)",
@@ -42006,13 +43000,13 @@ exports[`thème light Bienvenue 1`] = `
                 >
                   <RNSVGSvgView
                     align="xMidYMid"
-                    bbHeight={18}
-                    bbWidth={18}
-                    className="bell-duotone__svg-icon-phosphor"
+                    bbHeight={15}
+                    bbWidth={15}
+                    className="bell-ringing-duotone__svg-icon-phosphor"
                     color="#5f44c4"
                     fill="currentColor"
                     focusable={false}
-                    height={18}
+                    height={15}
                     meetOrSlice={0}
                     minX={0}
                     minY={0}
@@ -42029,15 +43023,15 @@ exports[`thème light Bienvenue 1`] = `
                         ],
                         {
                           "flex": 0,
-                          "height": 18,
-                          "width": 18,
+                          "height": 15,
+                          "width": 15,
                         },
                       ]
                     }
-                    testID="phosphor-react-native-bell-duotone"
+                    testID="phosphor-react-native-bell-ringing-duotone"
                     vbHeight={256}
                     vbWidth={256}
-                    width={18}
+                    width={15}
                   >
                     <RNSVGGroup
                       fill={
@@ -42052,7 +43046,7 @@ exports[`thème light Bienvenue 1`] = `
                       }
                     >
                       <RNSVGPath
-                        d="M208 192H48a8 8 0 0 1-6.88-12C47.71 168.6 56 139.81 56 104a72 72 0 0 1 144 0c0 35.82 8.3 64.6 14.9 76a8 8 0 0 1-6.9 12"
+                        d="M208 192H48a8 8 0 0 1-6.88-12C47.71 168.6 56 147.81 56 112a72 72 0 0 1 144 0c0 35.82 8.3 56.6 14.9 68a8 8 0 0 1-6.9 12"
                         fill={
                           {
                             "payload": 4284433604,
@@ -42067,7 +43061,7 @@ exports[`thème light Bienvenue 1`] = `
                         }
                       />
                       <RNSVGPath
-                        d="M221.8 175.94c-5.55-9.56-13.8-36.61-13.8-71.94a80 80 0 1 0-160 0c0 35.34-8.26 62.38-13.81 71.94A16 16 0 0 0 48 200h40.81a40 40 0 0 0 78.38 0H208a16 16 0 0 0 13.8-24.06M128 216a24 24 0 0 1-22.62-16h45.24A24 24 0 0 1 128 216m-80-32c7.7-13.24 16-43.92 16-80a64 64 0 1 1 128 0c0 36.05 8.28 66.73 16 80Z"
+                        d="M224 71.1a8 8 0 0 1-10.78-3.42 94.13 94.13 0 0 0-33.46-36.91 8 8 0 1 1 8.54-13.54 111.46 111.46 0 0 1 39.12 43.09A8 8 0 0 1 224 71.1M35.71 72a8 8 0 0 0 7.1-4.32 94.13 94.13 0 0 1 33.46-36.91 8 8 0 1 0-8.54-13.54 111.46 111.46 0 0 0-39.12 43.09A8 8 0 0 0 35.71 72m186.1 103.94A16 16 0 0 1 208 200h-40.8a40 40 0 0 1-78.4 0H48a16 16 0 0 1-13.79-24.06C43.22 160.39 48 138.28 48 112a80 80 0 0 1 160 0c0 26.27 4.78 48.38 13.81 63.94M150.62 200h-45.24a24 24 0 0 0 45.24 0M208 184c-10.64-18.27-16-42.49-16-72a64 64 0 0 0-128 0c0 29.52-5.38 53.74-16 72Z"
                         fill={
                           {
                             "payload": 4278190080,
@@ -42078,47 +43072,61 @@ exports[`thème light Bienvenue 1`] = `
                     </RNSVGGroup>
                   </RNSVGSvgView>
                 </View>
-                <View
+                <Text
                   style={
-                    {
-                      "flex": 1,
-                      "gap": 3,
-                      "minWidth": 0,
-                    }
+                    [
+                      {
+                        "fontSize": 14,
+                        "fontWeight": "400",
+                        "letterSpacing": 0,
+                        "lineHeight": 20,
+                      },
+                      {
+                        "color": "#1e1547",
+                        "fontFamily": "PlusJakartaSans",
+                        "fontWeight": "400",
+                      },
+                      null,
+                      null,
+                      {
+                        "flex": 1,
+                      },
+                    ]
                   }
                 >
                   <Text
                     style={
                       [
                         {
-                          "fontSize": 17,
+                          "fontSize": 14,
                           "fontWeight": "400",
                           "letterSpacing": 0,
-                          "lineHeight": 22,
+                          "lineHeight": 20,
                         },
                         {
-                          "color": "#1e1547",
-                          "fontFamily": "PlusJakartaSans-Medium",
-                          "fontWeight": "500",
+                          "color": "#6b6f82",
+                          "fontFamily": "PlusJakartaSans",
+                          "fontWeight": "400",
                         },
                         null,
                         null,
-                        {
-                          "lineHeight": 21,
-                        },
+                        undefined,
                       ]
                     }
                   >
-                    Un rappel par jour pour que ça reste
+                    5
+                    .
+                     
                   </Text>
-                </View>
+                  Reviens dessus : un rappel, puis le texte s’efface
+                </Text>
               </View>
             </View>
           </View>
           <View
             style={
               {
-                "gap": 12,
+                "gap": 10,
                 "paddingBottom": 8,
               }
             }
@@ -42128,10 +43136,10 @@ exports[`thème light Bienvenue 1`] = `
               style={
                 [
                   {
-                    "fontSize": 34,
+                    "fontSize": 28,
                     "fontWeight": "600",
-                    "letterSpacing": -1,
-                    "lineHeight": 38,
+                    "letterSpacing": -0.5,
+                    "lineHeight": 32,
                   },
                   {
                     "color": "#1e1547",
@@ -42146,16 +43154,16 @@ exports[`thème light Bienvenue 1`] = `
                 ]
               }
             >
-              Un texte. Tu l’écoutes. Tu le répètes.
+              Dis simplement à Praktis ce que tu dois préparer.
             </Text>
             <Text
               style={
                 [
                   {
-                    "fontSize": 17,
+                    "fontSize": 15,
                     "fontWeight": "400",
                     "letterSpacing": 0,
-                    "lineHeight": 22,
+                    "lineHeight": 21,
                   },
                   {
                     "color": "#595d6c",
@@ -42165,13 +43173,13 @@ exports[`thème light Bienvenue 1`] = `
                   null,
                   null,
                   {
-                    "lineHeight": 25,
+                    "lineHeight": 24,
                     "maxWidth": 340,
                   },
                 ]
               }
             >
-              Quelques minutes par jour suffisent, à l’heure que tu choisis.
+              L’objectif n’est pas de mémoriser une phrase. C’est de pouvoir exprimer ton idée quand tu en as besoin.
             </Text>
           </View>
         </View>
@@ -42180,7 +43188,7 @@ exports[`thème light Bienvenue 1`] = `
             [
               {
                 "flex": 1,
-                "gap": 28,
+                "gap": 24,
                 "paddingBottom": 12,
                 "paddingHorizontal": 24,
                 "paddingTop": 8,
@@ -42839,7 +43847,7 @@ exports[`thème light Bienvenue 1`] = `
           <View
             style={
               {
-                "gap": 12,
+                "gap": 10,
                 "paddingBottom": 8,
               }
             }
@@ -42886,13 +43894,13 @@ exports[`thème light Bienvenue 1`] = `
                   null,
                   null,
                   {
-                    "lineHeight": 25,
+                    "lineHeight": 24,
                     "maxWidth": 340,
                   },
                 ]
               }
             >
-              On te propose des situations à ta mesure. Tu pourras changer quand tu veux.
+              Pour te proposer des situations à ta mesure. Tu pourras changer quand tu veux.
             </Text>
           </View>
         </View>
@@ -42915,7 +43923,7 @@ exports[`thème light Bienvenue 1`] = `
         accessibilityRole="progressbar"
         accessibilityValue={
           {
-            "max": 3,
+            "max": 4,
             "min": 1,
             "now": 1,
           }
@@ -42967,6 +43975,48 @@ exports[`thème light Bienvenue 1`] = `
               {
                 "opacity": 1,
                 "width": 22,
+              },
+            ]
+          }
+        />
+        <View
+          collapsable={false}
+          jestAnimatedProps={
+            {
+              "value": {},
+            }
+          }
+          jestAnimatedStyle={
+            {
+              "value": {
+                "opacity": 0.35,
+                "width": 7,
+              },
+            }
+          }
+          jestInlineStyle={
+            [
+              {
+                "borderRadius": 999,
+                "height": 7,
+              },
+              {
+                "backgroundColor": "#5f44c4",
+              },
+            ]
+          }
+          style={
+            [
+              {
+                "borderRadius": 999,
+                "height": 7,
+              },
+              {
+                "backgroundColor": "#5f44c4",
+              },
+              {
+                "opacity": 0.35,
+                "width": 7,
               },
             ]
           }

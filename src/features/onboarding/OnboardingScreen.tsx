@@ -1,10 +1,11 @@
 import {
   ArrowRight,
-  Bell,
+  BellRinging,
   Check,
   Headphones,
   Microphone,
   PencilSimple,
+  Sparkle,
 } from 'phosphor-react-native';
 import React, { useRef, useState } from 'react';
 import {
@@ -21,35 +22,28 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { LibraryLevel } from '@/db';
 import { LEVEL_GROUPS, groupOf, type LevelGroupKey } from '@/features/library/useLibrary';
 import { useSettings } from '@/features/settings/useSettings';
-import { t } from '@/i18n';
+import { t, tList } from '@/i18n';
 import { languageByCode } from '@/lib/languages';
-import {
-  Aurora,
-  BrandMark,
-  ListCard,
-  ListRow,
-  motion,
-  PillButton,
-  Tappable,
-  Text,
-  alpha,
-  useTheme,
-} from '@/ui';
+import { Aurora, motion, PillButton, Tappable, Text, alpha, useTheme } from '@/ui';
 
-const PAGES = 3;
+import { HowArt, ProblemArt, PromiseArt } from './OnboardingArt';
+
+const PAGES = 4;
 const STEPS = [
-  [PencilSimple, 'onboarding.stepWrite'],
-  [Headphones, 'onboarding.stepListen'],
-  [Microphone, 'onboarding.stepRepeat'],
-  [Bell, 'onboarding.stepRemind'],
+  [PencilSimple, 'describe'],
+  [Sparkle, 'formulate'],
+  [Headphones, 'listen'],
+  [Microphone, 'repeat'],
+  [BellRinging, 'return'],
 ] as const;
 
 /**
- * Bienvenue, au premier lancement (PRD §4.2) : trois pages — la promesse, le déroulé, le niveau —
- * puis la connexion ou l'app. « Passer » à tout moment ; le niveau se rejoue dans la bibliothèque.
+ * Bienvenue, au premier lancement (PRD §4.2), avec le discours de la page d'attente : la promesse,
+ * le problème, comment ça marche, puis le niveau. « Passer » à tout moment ; le niveau se rejoue
+ * dans la bibliothèque.
  */
 export function OnboardingScreen() {
-  const { palette } = useTheme();
+  const { palette, name } = useTheme();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const { settings, update } = useSettings();
@@ -57,6 +51,11 @@ export function OnboardingScreen() {
   const [page, setPage] = useState(0);
   const [group, setGroup] = useState<LevelGroupKey>(groupOf(settings.libraryLevel).key);
   const last = page === PAGES - 1;
+  // Illustrations au trait : encre à la couleur du texte, ondes et barres à l'accent.
+  const art = {
+    ink: name === 'dark' ? palette.accentRamp[100] : palette.text,
+    accent: palette.accentRamp[name === 'dark' ? 300 : 500],
+  };
 
   const goTo = (i: number) => {
     scroll.current?.scrollTo({ x: i * width, animated: true });
@@ -98,51 +97,75 @@ export function OnboardingScreen() {
         style={styles.flex}
         testID="onboarding-pager"
       >
+        {/* 1 — la promesse */}
         <Page width={width}>
           <View style={styles.hero}>
-            <BrandMark animated width={190} color={palette.accentRamp[300]} />
+            <PromiseArt size={240} {...art} />
           </View>
           <View style={styles.copy}>
             <Text variant="title34" accessibilityRole="header" style={styles.title}>
               {t('onboarding.promiseTitle')}
             </Text>
-            <Text variant="body17" color="neutral400" style={styles.body}>
-              {t('onboarding.promiseBody')}
+            <Text variant="body17" weight="medium" style={styles.body}>
+              {t('onboarding.promiseSubtitle')}
+            </Text>
+            <Text variant="body15" color="neutral400" style={styles.body}>
+              {tList('onboarding.promiseSituations').join('  ')}
             </Text>
           </View>
         </Page>
 
+        {/* 2 — le problème */}
         <Page width={width}>
-          <View style={[styles.hero, { justifyContent: 'flex-end' }]}>
-            <ListCard tone="bg" style={{ width: '100%' }}>
-              {STEPS.map(([Icon, key], i) => (
-                <ListRow
-                  key={key}
-                  first={i === 0}
-                  minHeight={58}
-                  title={t(key)}
-                  chevron={false}
-                  left={
-                    <View
-                      style={[styles.stepIcon, { backgroundColor: alpha(palette.accent, 0.14) }]}
-                    >
-                      <Icon size={18} weight="duotone" color={palette.accentRamp[300]} />
-                    </View>
-                  }
-                />
-              ))}
-            </ListCard>
+          <View style={styles.hero}>
+            <ProblemArt size={240} {...art} />
           </View>
           <View style={styles.copy}>
             <Text variant="title34" accessibilityRole="header" style={styles.title}>
-              {t('onboarding.howTitle')}
+              {t('onboarding.problemTitle')}
             </Text>
-            <Text variant="body17" color="neutral400" style={styles.body}>
-              {t('onboarding.howBody')}
+            <Text variant="body17" weight="medium" style={styles.body}>
+              {t('onboarding.problemSubtitle')}
+            </Text>
+            <Text variant="body15" color="neutral400" style={styles.body}>
+              {tList('onboarding.problemSymptoms').join(' ')} {t('onboarding.problemClosing')}
             </Text>
           </View>
         </Page>
 
+        {/* 3 — comment ça marche */}
+        <Page width={width}>
+          <View style={[styles.hero, { justifyContent: 'flex-end' }]}>
+            <View style={{ marginBottom: 18 }}>
+              <HowArt size={150} {...art} />
+            </View>
+            <View style={styles.steps}>
+              {STEPS.map(([Icon, key], i) => (
+                <View key={key} style={styles.step}>
+                  <View style={[styles.stepIcon, { backgroundColor: alpha(palette.accent, 0.14) }]}>
+                    <Icon size={15} weight="duotone" color={palette.accentRamp[300]} />
+                  </View>
+                  <Text variant="body14" style={{ flex: 1 }}>
+                    <Text variant="body14" color="neutral500">
+                      {i + 1}.{' '}
+                    </Text>
+                    {t(`onboarding.howSteps.${key}`)}
+                  </Text>
+                </View>
+              ))}
+            </View>
+          </View>
+          <View style={styles.copy}>
+            <Text variant="title28" accessibilityRole="header" style={styles.title}>
+              {t('onboarding.howTitle')}
+            </Text>
+            <Text variant="body15" color="neutral400" style={styles.body}>
+              {t('onboarding.howGoal')}
+            </Text>
+          </View>
+        </Page>
+
+        {/* 4 — le niveau */}
         <Page width={width}>
           <View style={[styles.hero, { justifyContent: 'flex-end', gap: 10 }]}>
             {LEVEL_GROUPS.map((g) => {
@@ -241,15 +264,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     minHeight: 44,
   },
-  page: { flex: 1, paddingHorizontal: 24, paddingTop: 8, paddingBottom: 12, gap: 28 },
+  page: { flex: 1, paddingHorizontal: 24, paddingTop: 8, paddingBottom: 12, gap: 24 },
   hero: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  copy: { gap: 12, paddingBottom: 8 },
+  copy: { gap: 10, paddingBottom: 8 },
   title: { letterSpacing: -0.8 },
-  body: { lineHeight: 25, maxWidth: 340 },
+  body: { lineHeight: 24, maxWidth: 340 },
+  steps: { width: '100%', gap: 10 },
+  step: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   stepIcon: {
-    width: 36,
-    height: 36,
-    borderRadius: 12,
+    width: 30,
+    height: 30,
+    borderRadius: 10,
     alignItems: 'center',
     justifyContent: 'center',
   },
