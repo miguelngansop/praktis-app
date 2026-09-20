@@ -9,6 +9,8 @@ import {
 } from 'phosphor-react-native';
 import React, { useRef, useState } from 'react';
 import {
+  Image,
+  type ImageSourcePropType,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
   ScrollView,
@@ -26,9 +28,13 @@ import { t, tList } from '@/i18n';
 import { languageByCode } from '@/lib/languages';
 import { Aurora, motion, PillButton, Tappable, Text, alpha, useTheme } from '@/ui';
 
-import { HowArt, ProblemArt, PromiseArt } from './OnboardingArt';
-
 const PAGES = 4;
+/** Illustrations vectorielles (fond détouré, WebP) : scripts/onboarding/prepare.py. */
+const ART = {
+  promise: require('../../../assets/onboarding/promise.webp') as ImageSourcePropType,
+  problem: require('../../../assets/onboarding/problem.webp') as ImageSourcePropType,
+  how: require('../../../assets/onboarding/how.webp') as ImageSourcePropType,
+};
 const STEPS = [
   [PencilSimple, 'describe'],
   [Sparkle, 'formulate'],
@@ -43,7 +49,7 @@ const STEPS = [
  * dans la bibliothèque.
  */
 export function OnboardingScreen() {
-  const { palette, name } = useTheme();
+  const { palette } = useTheme();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const { settings, update } = useSettings();
@@ -51,11 +57,6 @@ export function OnboardingScreen() {
   const [page, setPage] = useState(0);
   const [group, setGroup] = useState<LevelGroupKey>(groupOf(settings.libraryLevel).key);
   const last = page === PAGES - 1;
-  // Illustrations au trait : encre à la couleur du texte, ondes et barres à l'accent.
-  const art = {
-    ink: name === 'dark' ? palette.accentRamp[100] : palette.text,
-    accent: palette.accentRamp[name === 'dark' ? 300 : 500],
-  };
 
   const goTo = (i: number) => {
     scroll.current?.scrollTo({ x: i * width, animated: true });
@@ -99,9 +100,7 @@ export function OnboardingScreen() {
       >
         {/* 1 — la promesse */}
         <Page width={width}>
-          <View style={styles.hero}>
-            <PromiseArt size={240} {...art} />
-          </View>
+          <Art source={ART.promise} label={t('onboarding.art.promise')} />
           <View style={styles.copy}>
             <Text variant="title34" accessibilityRole="header" style={styles.title}>
               {t('onboarding.promiseTitle')}
@@ -117,9 +116,7 @@ export function OnboardingScreen() {
 
         {/* 2 — le problème */}
         <Page width={width}>
-          <View style={styles.hero}>
-            <ProblemArt size={240} {...art} />
-          </View>
+          <Art source={ART.problem} label={t('onboarding.art.problem')} />
           <View style={styles.copy}>
             <Text variant="title34" accessibilityRole="header" style={styles.title}>
               {t('onboarding.problemTitle')}
@@ -136,9 +133,7 @@ export function OnboardingScreen() {
         {/* 3 — comment ça marche */}
         <Page width={width}>
           <View style={[styles.hero, { justifyContent: 'flex-end' }]}>
-            <View style={{ marginBottom: 18 }}>
-              <HowArt size={150} {...art} />
-            </View>
+            <Art source={ART.how} label={t('onboarding.art.how')} size={200} flex={false} />
             <View style={styles.steps}>
               {STEPS.map(([Icon, key], i) => (
                 <View key={key} style={styles.step}>
@@ -245,6 +240,31 @@ function Page({ width, children }: { width: number; children: React.ReactNode })
   return <View style={[styles.page, { width }]}>{children}</View>;
 }
 
+/** Illustration en haut de page ; `flex` la laisse occuper tout l'espace libre. */
+function Art({
+  source,
+  label,
+  size,
+  flex = true,
+}: {
+  source: ImageSourcePropType;
+  label: string;
+  size?: number;
+  flex?: boolean;
+}) {
+  return (
+    <View style={flex ? styles.hero : styles.artFixed}>
+      <Image
+        source={source}
+        accessibilityLabel={label}
+        accessibilityRole="image"
+        resizeMode="contain"
+        style={flex ? styles.artFlex : { width: size, height: size }}
+      />
+    </View>
+  );
+}
+
 function Dot({ on }: { on: boolean }) {
   const { palette } = useTheme();
   const style = useAnimatedStyle(() => ({
@@ -266,6 +286,8 @@ const styles = StyleSheet.create({
   },
   page: { flex: 1, paddingHorizontal: 24, paddingTop: 8, paddingBottom: 12, gap: 24 },
   hero: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  artFlex: { width: '100%', height: '100%', maxHeight: 340 },
+  artFixed: { alignItems: 'center', marginBottom: 14 },
   copy: { gap: 10, paddingBottom: 8 },
   title: { letterSpacing: -0.8 },
   body: { lineHeight: 24, maxWidth: 340 },

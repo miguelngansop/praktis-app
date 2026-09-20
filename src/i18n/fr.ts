@@ -453,6 +453,11 @@ export const fr = {
       'L’objectif n’est pas de mémoriser une phrase. C’est de pouvoir exprimer ton idée quand tu en as besoin.',
     levelTitle: 'Ton niveau en {{language}} ?',
     levelBody: 'Pour te proposer des situations à ta mesure. Tu pourras changer quand tu veux.',
+    art: {
+      promise: 'Une femme parle avec assurance à un recruteur, en entretien',
+      problem: 'Au café, un homme cherche ses mots face à une amie qui attend',
+      how: 'Une femme au casque répète à voix haute avec son téléphone, un ami l’écoute',
+    },
     levelHints: {
       beginner: 'Je me débrouille avec des phrases simples.',
       intermediate: 'Je tiens une conversation courante.',
