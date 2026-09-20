@@ -1,19 +1,22 @@
 import { useRouter } from 'expo-router';
-import { ArrowUpRight, BookOpen } from 'phosphor-react-native';
+import { ArrowUpRight, CheckCircle } from 'phosphor-react-native';
 import React from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 
 import { useSettings } from '@/features/settings/useSettings';
 import { t } from '@/i18n';
 import { layout, Tappable, Text, useTheme } from '@/ui';
 
 import { groupOf, useLibraryBackgroundSync, useLibraryPicks } from './useLibrary';
+import { ThemeIcon } from './LibraryCards';
 
 /** Accueil (L-05) : trois situations du quotidien, du niveau de l'utilisateur, et « Tout voir ». */
 export function DailyRow() {
   const router = useRouter();
   const { palette } = useTheme();
   const { settings } = useSettings();
+  const { width } = useWindowDimensions();
+  const cardWidth = Math.min(248, width - 84);
   useLibraryBackgroundSync(settings.targetLanguage);
   const picks = useLibraryPicks(settings.targetLanguage, settings.libraryLevel);
   if (picks.length === 0) return null;
@@ -44,6 +47,8 @@ export function DailyRow() {
       </View>
       <ScrollView
         horizontal
+        snapToInterval={cardWidth + 12}
+        decelerationRate="fast"
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.row}
         style={styles.scroll}
@@ -59,16 +64,25 @@ export function DailyRow() {
             pressScale={0.97}
             style={[
               styles.card,
+              { width: cardWidth },
               { backgroundColor: palette.glass, borderColor: palette.glassBorder },
             ]}
           >
-            <View style={[styles.icon, { backgroundColor: `${palette.accent}18` }]}>
-              <BookOpen size={16} color={palette.accentRamp[300]} />
+            <View style={styles.cardHead}>
+              <ThemeIcon theme={item.theme} size={42} />
+              {item.exerciseId ? (
+                <CheckCircle size={18} weight="fill" color={palette.accentRamp[300]} />
+              ) : (
+                <ArrowUpRight size={18} color={palette.neutral[500]} />
+              )}
             </View>
-            <Text variant="body14" weight="semibold" numberOfLines={2}>
+            <Text variant="caption11" color="accent300" weight="medium">
+              {t(`library.themes.${item.theme}`)}
+            </Text>
+            <Text variant="body15" weight="semibold" numberOfLines={2} style={{ minHeight: 42 }}>
               {item.title}
             </Text>
-            <Text variant="caption11" color="neutral500">
+            <Text variant="caption12" color="neutral400">
               {t(`library.levels.${groupOf(item.level).key}`)} ·{' '}
               {t('library.seconds', { seconds: item.seconds })}
             </Text>
@@ -90,7 +104,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4,
   },
   scroll: { marginHorizontal: -layout.screenPadding },
-  row: { paddingHorizontal: layout.screenPadding, gap: 10 },
-  card: { width: 168, borderRadius: 20, borderWidth: 1, padding: 14, gap: 8, minHeight: 118 },
-  icon: { width: 32, height: 32, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
+  row: { paddingHorizontal: layout.screenPadding, gap: 12 },
+  card: { borderRadius: 24, borderWidth: 1, padding: 18, gap: 10 },
+  cardHead: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 4,
+  },
 });

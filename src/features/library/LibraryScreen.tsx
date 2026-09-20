@@ -1,150 +1,272 @@
 import { useRouter } from 'expo-router';
-import { CheckCircle } from 'phosphor-react-native';
-import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { BookOpen, CaretDown, FadersHorizontal, MagnifyingGlass, X } from 'phosphor-react-native';
+import React, { useState } from 'react';
+import { Keyboard, StyleSheet, TextInput, View } from 'react-native';
 
-import { LIBRARY_THEMES, type LibraryLevel, type LibraryTheme } from '@/db';
-import { AiErrorCard } from '@/features/model/AiErrorCard';
+import { LIBRARY_THEMES, type LibraryTheme } from '@/db';
 import { useSettings } from '@/features/settings/useSettings';
 import { t } from '@/i18n';
-import { ListCard, PillButton, Screen, Skeleton, Tappable, Text, TitleRow, useTheme } from '@/ui';
-
+import { languageByCode } from '@/lib/languages';
 import {
-  groupOf,
-  LEVEL_GROUPS,
-  useLibraryItems,
-  useLibrarySync,
-  type LibraryEntry,
-  type LevelGroupKey,
-} from './useLibrary';
+  alpha,
+  font,
+  ListCard,
+  PillButton,
+  Screen,
+  Skeleton,
+  Tappable,
+  Text,
+  TitleRow,
+  useTheme,
+} from '@/ui';
 
-/** Bibliothèque (PRD-BIBLIOTHEQUE L-05, L-06) : niveau, puis les situations par thème. */
+import { SituationCard } from './LibraryCards';
+import { LibraryFilters, type LibraryStatus } from './LibraryFilters';
+import { groupOf, LEVEL_GROUPS, useLibraryItems, useLibrarySync } from './useLibrary';
+
+/**
+ * Bibliothèque (L-03, L-04) : recherche + filtres en feuille, puis une liste plate et compacte
+ * qui tient à l'écran sans défiler tant que le niveau compte peu de textes.
+ */
 export function LibraryScreen() {
   const router = useRouter();
+  const { palette } = useTheme();
   const { settings, update } = useSettings();
   const language = settings.targetLanguage;
   const group = groupOf(settings.libraryLevel).key;
   const { loading, error, retry } = useLibrarySync(language);
   const items = useLibraryItems(language, group);
-
-  const pick = (key: LevelGroupKey) =>
-    update({ libraryLevel: LEVEL_GROUPS.find((g) => g.key === key)!.setting as LibraryLevel });
-
-  const byTheme = LIBRARY_THEMES.map((theme) => ({
-    theme,
-    items: items.filter((i) => i.theme === theme),
-  })).filter((s) => s.items.length > 0);
+  const [query, setQuery] = useState('');
+  const [theme, setTheme] = useState<LibraryTheme | null>(null);
+  const [status, setStatus] = useState<LibraryStatus>('all');
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const themes = LIBRARY_THEMES.filter((key) => items.some((item) => item.theme === key));
+  // Un changement de langue ou de niveau ne doit jamais laisser un thème invisible actif.
+  const activeTheme = theme && themes.includes(theme) ? theme : null;
+  const terms = normalize(query).split(/\s+/).filter(Boolean);
+  const byFilters = items.filter(
+    (item) =>
+      (!activeTheme || item.theme === activeTheme) &&
+      (status === 'all' || (status === 'added') === !!item.exerciseId),
+  );
+  const filtered = byFilters.filter((item) =>
+    terms.every((term) => normalize(`${item.title} ${item.situation}`).includes(term)),
+  );
+  const activeCount = (activeTheme ? 1 : 0) + (status !== 'all' ? 1 : 0);
+  const narrowed = terms.length > 0 || activeCount > 0;
+  const reset = () => {
+    setTheme(null);
+    setStatus('all');
+  };
+  const open = (itemId: string) => {
+    Keyboard.dismiss();
+    router.push({ pathname: '/library/[itemId]', params: { itemId } });
+  };
 
   return (
     <Screen
       header={<TitleRow title={t('library.title')} subtitle={t('library.subtitle')} />}
       withTabBar
-      gap={22}
+      gap={14}
       testID="library"
     >
-      <View style={styles.levels} accessibilityRole="radiogroup">
-        {LEVEL_GROUPS.map((g) => (
-          <PillButton
-            key={g.key}
-            label={t(`library.levels.${g.key}`)}
-            variant="secondary"
-            height={40}
-            selected={group === g.key}
-            onPress={() => pick(g.key)}
-            accessibilityLabel={`${t(`library.levels.${g.key}`)} · ${t(`library.levelCodes.${g.key}`)}`}
-            style={{ flex: 1 }}
+      <View style={styles.toolbar}>
+        <View
+          style={[
+            styles.search,
+            { backgroundColor: palette.glass, borderColor: palette.glassBorder },
+          ]}
+        >
+          <MagnifyingGlass size={19} color={palette.neutral[500]} />
+          <TextInput
+            accessibilityLabel={t('library.search')}
+            placeholder={t('library.searchPlaceholder')}
+            placeholderTextColor={palette.neutral[500]}
+            value={query}
+            onChangeText={setQuery}
+            autoCorrect={false}
+            returnKeyType="search"
+            onSubmitEditing={Keyboard.dismiss}
+            selectionColor={palette.accent}
+            style={[styles.input, { color: palette.text }]}
           />
-        ))}
+          {query ? (
+            <Tappable
+              accessibilityRole="button"
+              accessibilityLabel={t('library.clearSearch')}
+              onPress={() => setQuery('')}
+              style={styles.clear}
+            >
+              <X size={17} color={palette.neutral[400]} />
+            </Tappable>
+          ) : null}
+        </View>
+        <Tappable
+          accessibilityRole="button"
+          accessibilityLabel={t('library.filters')}
+          accessibilityHint={t('library.filtersHint')}
+          onPress={() => {
+            Keyboard.dismiss();
+            setFiltersOpen(true);
+          }}
+          style={[
+            styles.filterButton,
+            {
+              backgroundColor: activeCount ? palette.primaryFill : palette.glass,
+              borderColor: activeCount ? alpha(palette.accent, 0.4) : palette.glassBorder,
+            },
+          ]}
+        >
+          <FadersHorizontal
+            size={21}
+            color={activeCount ? palette.accentRamp[200] : palette.neutral[300]}
+          />
+          {activeCount ? (
+            <View style={[styles.badge, { backgroundColor: palette.accent }]}>
+              <Text variant="caption11" weight="semibold" style={{ color: palette.onPrimary }}>
+                {activeCount}
+              </Text>
+            </View>
+          ) : null}
+        </Tappable>
+      </View>
+
+      <View style={styles.summary}>
+        <Tappable
+          accessibilityRole="button"
+          accessibilityLabel={`${t('library.yourLevel')} : ${t(`library.levels.${group}`)}`}
+          accessibilityHint={t('library.filtersHint')}
+          onPress={() => setFiltersOpen(true)}
+          pressScale={0.97}
+          style={styles.levelPill}
+        >
+          <Text variant="caption12" color="accent300" weight="semibold">
+            {t(`library.levels.${group}`)}
+          </Text>
+          <Text variant="caption12" color="neutral500">
+            {t(`library.levelCodes.${group}`)} · {languageByCode(language).label}
+          </Text>
+          <CaretDown size={12} color={palette.accentRamp[300]} />
+        </Tappable>
+        {!loading && !error ? (
+          <Text variant="caption12" color="neutral500" accessibilityLiveRegion="polite">
+            {t('library.results', { count: filtered.length })}
+          </Text>
+        ) : null}
       </View>
 
       {loading ? (
         <Skeleton label={t('library.loading')} testID="library-loading" />
       ) : error ? (
-        <AiErrorCard error={error} onRetry={retry} />
-      ) : byTheme.length === 0 ? (
-        <Text variant="body15" color="neutral500" style={{ paddingVertical: 20 }}>
-          {t('library.emptyLevel')}
-        </Text>
+        <ListCard padded style={{ gap: 12 }}>
+          <Text variant="body17" weight="semibold">
+            {t('library.errorTitle')}
+          </Text>
+          <Text variant="body14" color="neutral400">
+            {t('library.errorBody')}
+          </Text>
+          <PillButton label={t('common.retry')} variant="secondary" onPress={retry} />
+        </ListCard>
+      ) : !filtered.length ? (
+        <ListCard padded style={styles.empty}>
+          <BookOpen size={36} weight="duotone" color={palette.accentRamp[300]} />
+          <Text variant="title22" align="center">
+            {t(narrowed ? 'library.noResults' : 'library.emptyTitle')}
+          </Text>
+          <Text variant="body14" color="neutral400" align="center">
+            {t(narrowed ? 'library.noResultsHint' : 'library.emptyLevel')}
+          </Text>
+          {narrowed ? (
+            <PillButton
+              label={t('library.resetFilters')}
+              variant="secondary"
+              onPress={() => {
+                setQuery('');
+                reset();
+                Keyboard.dismiss();
+              }}
+            />
+          ) : null}
+        </ListCard>
       ) : (
-        byTheme.map((section) => (
-          <View key={section.theme} style={{ gap: 10 }}>
-            <Text variant="label13" color="neutral500" style={{ paddingLeft: 4 }}>
-              {t(`library.themes.${section.theme as LibraryTheme}`)}
-            </Text>
-            <View style={{ gap: 10 }}>
-              {section.items.map((item) => (
-                <SituationCard
-                  key={item.id}
-                  item={item}
-                  onPress={() =>
-                    router.push({ pathname: '/library/[itemId]', params: { itemId: item.id } })
-                  }
-                />
-              ))}
-            </View>
-          </View>
-        ))
+        <View style={{ gap: 10 }}>
+          {filtered.map((item) => (
+            <SituationCard key={item.id} item={item} onPress={() => open(item.id)} />
+          ))}
+        </View>
       )}
+
+      <LibraryFilters
+        visible={filtersOpen}
+        onClose={() => setFiltersOpen(false)}
+        group={group}
+        onGroup={(key) => {
+          setTheme(null);
+          update({ libraryLevel: LEVEL_GROUPS.find((g) => g.key === key)!.setting });
+        }}
+        themes={themes}
+        theme={activeTheme}
+        onTheme={setTheme}
+        status={status}
+        onStatus={setStatus}
+        count={byFilters.length}
+        onReset={reset}
+      />
     </Screen>
   );
 }
 
-function SituationCard({ item, onPress }: { item: LibraryEntry; onPress: () => void }) {
-  const { palette } = useTheme();
-  const meta = [t('library.seconds', { seconds: item.seconds }), item.level].join(' · ');
-  return (
-    <ListCard>
-      <Tappable
-        accessibilityRole="button"
-        accessibilityLabel={`${item.title}, ${meta}${item.exerciseId ? `, ${t('library.added')}` : ''}`}
-        onPress={onPress}
-        pressScale={0.985}
-        style={styles.card}
-      >
-        <View style={{ flex: 1, gap: 4 }}>
-          <View style={styles.titleRow}>
-            <Text variant="body15" weight="semibold" numberOfLines={2} style={{ flexShrink: 1 }}>
-              {item.title}
-            </Text>
-            {item.isNew && !item.exerciseId ? (
-              <View style={[styles.badge, { backgroundColor: `${palette.accent}26` }]}>
-                <Text variant="caption11" weight="semibold" color="accent200">
-                  {t('library.newBadge')}
-                </Text>
-              </View>
-            ) : null}
-          </View>
-          <Text variant="caption12" color="neutral500" numberOfLines={2}>
-            {item.situation}
-          </Text>
-          <Text variant="caption11" color="neutral600">
-            {meta}
-          </Text>
-        </View>
-        {item.exerciseId ? (
-          <View style={styles.added}>
-            <CheckCircle size={16} weight="fill" color={palette.accentRamp[300]} />
-            <Text variant="caption11" color="accent300" weight="medium">
-              {t('library.added')}
-            </Text>
-          </View>
-        ) : null}
-      </Tappable>
-    </ListCard>
-  );
+function normalize(value: string) {
+  return value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLocaleLowerCase('fr').trim();
 }
 
 const styles = StyleSheet.create({
-  levels: { flexDirection: 'row', gap: 8 },
-  card: {
+  toolbar: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  search: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
-    minHeight: 64,
-    paddingVertical: 12,
-    paddingHorizontal: 14,
+    gap: 8,
+    paddingLeft: 14,
+    paddingRight: 4,
+    borderWidth: 1,
+    borderRadius: 16,
+    minHeight: 50,
   },
-  titleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  badge: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999 },
-  added: { alignItems: 'center', gap: 2, minWidth: 44 },
+  input: {
+    flex: 1,
+    minWidth: 0,
+    paddingVertical: 13,
+    fontFamily: font.family.regular,
+    fontSize: 14,
+  },
+  clear: { minWidth: 42, minHeight: 42, alignItems: 'center', justifyContent: 'center' },
+  filterButton: {
+    width: 50,
+    height: 50,
+    borderRadius: 16,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  badge: {
+    position: 'absolute',
+    top: -5,
+    right: -5,
+    minWidth: 18,
+    height: 18,
+    borderRadius: 9,
+    paddingHorizontal: 5,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  summary: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 12,
+    paddingHorizontal: 2,
+  },
+  levelPill: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 32 },
+  empty: { paddingVertical: 32, gap: 16, alignItems: 'center' },
 });

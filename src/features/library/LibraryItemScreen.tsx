@@ -1,161 +1,244 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { ArrowRight, CaretDown, CaretUp, Plus } from 'phosphor-react-native';
+import {
+  ArrowRight,
+  CaretDown,
+  CaretUp,
+  CheckCircle,
+  Clock,
+  Plus,
+  Quotes,
+  Translate,
+} from 'phosphor-react-native';
 import React, { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { repos } from '@/db';
+import { repos, useLive } from '@/db';
+import { AiErrorCard } from '@/features/model/AiErrorCard';
 import { PlayerControls, ProgressLine } from '@/features/model/PlayerControls';
 import { WordText } from '@/features/model/WordText';
 import { useModelPlayback } from '@/features/model/useModelPlayback';
-import { t } from '@/i18n';
+import { useSettings } from '@/features/settings/useSettings';
+import { feelingLabel, t } from '@/i18n';
+import { languageByCode } from '@/lib/languages';
 import { useCreateFlow } from '@/store/createFlow';
 import { BackRow, ListCard, PillButton, Screen, Tappable, Text, useTheme } from '@/ui';
 
+import { ThemeIcon } from './LibraryCards';
 import { groupOf, useLibraryItem } from './useLibrary';
 
-/**
- * Fiche d'un texte de la bibliothèque (L-07, L-08, L-12) : situation, texte mot à mot avec
- * l'expression clé, lecteur (sans crédit), traduction, puis « Ajouter à mes entraînements ».
- */
+/** Le texte défile ; le lecteur et l'action suivante restent à portée de pouce dans le pied. */
 export function LibraryItemScreen() {
   const router = useRouter();
   const { palette } = useTheme();
+  const { settings } = useSettings();
   const { itemId } = useLocalSearchParams<{ itemId: string }>();
   const item = useLibraryItem(itemId ?? '');
   const pb = useModelPlayback(item?.text ?? '', item?.accent, item?.language);
-  // Débutant : traduction visible d'emblée ; au-delà, un appui pour l'ouvrir.
-  const [showTranslation, setShowTranslation] = useState<boolean | null>(null);
+  const lastSession = useLive(
+    () => (item?.exerciseId ? repos.sessions.statsByExercise(item.exerciseId).lastSession : null),
+    [item?.exerciseId],
+  );
+  const [translation, setTranslation] = useState<{ id: string; open: boolean } | null>(null);
   const translationOpen =
-    showTranslation ?? (item ? groupOf(item.level).key === 'beginner' : false);
+    translation?.id === item?.id
+      ? translation?.open
+      : item
+        ? groupOf(item.level).key === 'beginner'
+        : false;
 
   const leave = () => {
     pb.stop();
     router.back();
   };
-
   const add = () => {
     if (!item) return;
     pb.stop();
     useCreateFlow.getState().startFromLibrary(item);
     router.push('/create/schedule');
   };
-
   const open = () => {
     if (!item?.exerciseId) return;
     pb.stop();
     router.push({ pathname: '/exercise/[exerciseId]', params: { exerciseId: item.exerciseId } });
   };
 
-  if (!item) {
+  if (!item)
     return (
       <Screen header={<BackRow label={t('library.crumb')} onPress={leave} />} testID="library-item">
-        <Text variant="body15" color="neutral500" style={{ paddingVertical: 20 }}>
-          {t('library.notFound')}
-        </Text>
+        <ListCard padded style={{ gap: 16 }}>
+          <Text variant="body15" color="neutral400">
+            {t('library.notFound')}
+          </Text>
+          <PillButton label={t('library.backToLibrary')} variant="secondary" onPress={leave} />
+        </ListCard>
       </Screen>
     );
-  }
-
-  const meta = [
-    t(`library.themes.${item.theme}`),
-    `${t(`library.levels.${groupOf(item.level).key}`)} ${item.level}`,
-    t('library.seconds', { seconds: item.seconds }),
-  ].join(' · ');
 
   return (
     <Screen
       header={<BackRow label={t('library.crumb')} onPress={leave} />}
-      gap={18}
+      gap={16}
       footer={
-        item.exerciseId ? (
-          <PillButton
-            label={t('library.open')}
-            variant="secondary"
-            onPress={open}
-            icon={<ArrowRight size={17} weight="bold" />}
+        <View style={{ gap: 12 }}>
+          <ProgressLine
+            progress={pb.progress}
+            positionSec={pb.positionSec}
+            durationSec={pb.durationSec}
           />
-        ) : (
+          <PlayerControls pb={pb} />
+          <Text variant="caption12" color="neutral400" align="center">
+            {t(
+              item.exerciseId
+                ? 'library.savedHint'
+                : settings.voice === 'custom'
+                  ? 'library.customVoiceHint'
+                  : 'library.free',
+            )}
+          </Text>
           <PillButton
-            label={t('library.add')}
-            onPress={add}
-            icon={<Plus size={17} weight="bold" />}
+            label={t(item.exerciseId ? 'library.open' : 'library.add')}
+            onPress={item.exerciseId ? open : add}
+            icon={
+              item.exerciseId ? (
+                <ArrowRight size={17} weight="bold" />
+              ) : (
+                <Plus size={17} weight="bold" />
+              )
+            }
           />
-        )
+        </View>
       }
       testID="library-item"
     >
-      <View style={{ gap: 6 }}>
-        <Text variant="caption12" color="accent300" weight="medium">
-          {meta}
-        </Text>
-        <Text variant="title28" accessibilityRole="header">
+      <View style={{ gap: 10 }}>
+        <View style={styles.row}>
+          <ThemeIcon theme={item.theme} size={30} />
+          <Text variant="caption13" color="accent300" weight="semibold">
+            {t(`library.themes.${item.theme}`)}
+          </Text>
+          <Text variant="caption12" color="neutral400" style={{ flex: 1 }}>
+            · {languageByCode(item.language).label} · {item.level}
+          </Text>
+          <Clock size={14} color={palette.neutral[400]} />
+          <Text variant="caption12" color="neutral400">
+            {t('library.seconds', { seconds: item.seconds })}
+          </Text>
+        </View>
+        <Text variant="title26" accessibilityRole="header">
           {item.title}
         </Text>
-        <Text variant="body15" color="neutral500">
+        <Text variant="body14" color="neutral400" style={{ lineHeight: 21 }}>
           {item.situation}
         </Text>
       </View>
 
-      <ListCard padded style={{ gap: 16 }}>
-        <View style={styles.panelHead}>
-          <Text variant="caption13" color="neutral500">
-            {t('library.text')}
-          </Text>
-          {repos.settings.get().voice !== 'custom' ? (
-            <Text variant="caption11" color="accent300" style={{ marginLeft: 'auto' }}>
-              {t('library.free')}
-            </Text>
-          ) : null}
+      <ListCard style={{ borderRadius: 24 }}>
+        <View style={styles.reading}>
+          <WordText
+            text={item.text}
+            current={pb.wordIndex}
+            allActive={!pb.playing}
+            emphasis={item.keyPhrase}
+            fontSize={17}
+            lineHeight={1.5}
+          />
         </View>
-        <WordText text={item.text} current={pb.wordIndex} emphasis={item.keyPhrase} />
         {item.keyPhrase ? (
-          <Text variant="caption12" color="neutral500">
-            {t('library.keyPhrase')} ·{' '}
-            <Text variant="caption12" weight="semibold">
-              {item.keyPhrase}
+          <View style={[styles.phrase, { borderTopColor: palette.hairline }]}>
+            <Quotes size={16} weight="fill" color={palette.accentRamp[400]} />
+            <Text variant="caption12" color="neutral400" style={{ flex: 1 }}>
+              {t('library.keyPhrase')} ·{' '}
+              <Text variant="caption12" weight="semibold" color="accent300">
+                {item.keyPhrase}
+              </Text>
             </Text>
-          </Text>
+          </View>
         ) : null}
-        <ProgressLine
-          progress={pb.progress}
-          positionSec={pb.positionSec}
-          durationSec={pb.durationSec}
-        />
-        <PlayerControls pb={pb} />
       </ListCard>
+      {pb.error ? <AiErrorCard error={pb.error} onRetry={pb.retry} /> : null}
 
-      <View style={[styles.translation, { borderTopColor: palette.divider }]}>
+      <ListCard>
         <Tappable
           accessibilityRole="button"
           accessibilityLabel={
             translationOpen ? t('library.hideTranslation') : t('library.showTranslation')
           }
-          accessibilityState={{ expanded: translationOpen }}
-          onPress={() => setShowTranslation(!translationOpen)}
-          pressScale={0.98}
+          accessibilityState={{ expanded: !!translationOpen }}
+          onPress={() => setTranslation({ id: item.id, open: !translationOpen })}
+          pressScale={0.99}
           style={styles.translationHead}
         >
-          <Text variant="caption13" color="neutral500">
+          <Translate size={20} color={palette.neutral[400]} />
+          <Text variant="body14" weight="medium" style={{ flex: 1 }}>
             {t('library.translation')}
           </Text>
+          <Text variant="caption12" color="neutral500">
+            FR
+          </Text>
           {translationOpen ? (
-            <CaretUp size={14} color={palette.neutral[500]} />
+            <CaretUp size={16} color={palette.neutral[400]} />
           ) : (
-            <CaretDown size={14} color={palette.neutral[500]} />
+            <CaretDown size={16} color={palette.neutral[400]} />
           )}
         </Tappable>
         {translationOpen ? (
-          <Text variant="body15" color="neutral300" testID="library-translation">
-            {item.translation}
-          </Text>
+          <View style={[styles.translationBody, { borderTopColor: palette.hairline }]}>
+            <Text
+              variant="body15"
+              color="neutral300"
+              style={{ lineHeight: 25 }}
+              testID="library-translation"
+            >
+              {item.translation}
+            </Text>
+          </View>
         ) : null}
-      </View>
+      </ListCard>
+
+      {item.exerciseId ? (
+        <View style={styles.saved}>
+          <CheckCircle size={20} weight="fill" color={palette.accentRamp[300]} />
+          <View style={{ flex: 1, gap: 4 }}>
+            <Text variant="body14" weight="medium">
+              {t('library.alreadySaved')}
+            </Text>
+            <Text variant="caption12" color="neutral400">
+              {lastSession
+                ? t('library.lastPractice', {
+                    date: new Date(lastSession.startedAt).toLocaleDateString('fr-FR', {
+                      day: 'numeric',
+                      month: 'short',
+                    }),
+                    feeling: feelingLabel(lastSession.feeling),
+                  })
+                : t('library.readyToPractice')}
+            </Text>
+          </View>
+        </View>
+      ) : null}
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  panelHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  translation: { borderTopWidth: 1, paddingTop: 14, gap: 10 },
-  translationHead: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 32 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1 },
+  reading: { paddingHorizontal: 14, paddingVertical: 16 },
+  phrase: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderTopWidth: 1,
+  },
+  translationHead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    minHeight: 52,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+  },
+  translationBody: { padding: 16, paddingTop: 14, borderTopWidth: 1 },
+  saved: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, paddingHorizontal: 4 },
 });

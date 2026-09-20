@@ -28,13 +28,17 @@ describe('Bibliothèque', () => {
     // Niveau par défaut : Débutant (A1 – A2).
     await waitFor(() => expect(screen.getByText('Se présenter à un voisin')).toBeTruthy());
     expect(screen.queryByText('Refuser poliment une invitation')).toBeNull();
-    expect(screen.getByText('Rencontrer')).toBeTruthy();
+    expect(screen.getByText(/Rencontrer · 16 s · A1/)).toBeTruthy();
     expect(screen.getByText('Nouveau')).toBeTruthy();
 
-    fireEvent.press(screen.getByText('Intermédiaire'));
-    await waitFor(() => expect(screen.getByText('Refuser poliment une invitation')).toBeTruthy());
+    // Le niveau se change dans la feuille « Filtres ».
+    fireEvent.press(screen.getByLabelText('Filtres'));
+    fireEvent.press(screen.getByLabelText('Intermédiaire · B1'));
+    await waitFor(() => expect(screen.getByText('Voir 1 situation')).toBeTruthy());
+    fireEvent.press(screen.getByText('Voir 1 situation'));
+    expect(screen.getByText('Refuser poliment une invitation')).toBeTruthy();
     expect(repos.settings.get().libraryLevel).toBe('B1');
-    expect(screen.getByText('Sortir & manger')).toBeTruthy();
+    expect(screen.getByText('1 situation')).toBeTruthy();
 
     fireEvent.press(screen.getByLabelText(/Refuser poliment une invitation, 24 s · B1/));
     expect(router.push).toHaveBeenCalledWith({
@@ -118,7 +122,7 @@ describe('Bibliothèque', () => {
     repos.settings.update({ libraryLevel: 'B1' });
     await flushLive();
     const r2 = renderWithProviders(<LibraryScreen />);
-    await waitFor(() => expect(screen.getByText('Ajouté')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/· Ajouté$/)).toBeTruthy());
     r2.unmount();
   });
 
@@ -140,6 +144,85 @@ describe('Bibliothèque', () => {
     expect(repos.exercises.getByLibraryItem('en-out-decline')?.currentVersion?.text).toMatch(
       /I'd love to, but/,
     );
+  });
+
+  it('recherche locale sans accents, thème, état vide et remise à zéro', async () => {
+    repos.library.replaceAll('en', 3, [
+      ...MOCK_LIBRARY.items,
+      {
+        ...MOCK_LIBRARY.items[0]!,
+        id: 'en-out-coffee',
+        theme: 'out',
+        title: 'Commander au café',
+        situation: 'Tu choisis une boisson au comptoir.',
+      },
+    ]);
+    repos.settings.update({ libraryLevel: 'A1' });
+    await flushLive();
+    renderWithProviders(<LibraryScreen />);
+    await waitFor(() => expect(screen.getByText('Commander au café')).toBeTruthy());
+
+    fireEvent.changeText(screen.getByLabelText('Rechercher une situation'), 'CAFE');
+    expect(screen.getByText('Commander au café')).toBeTruthy();
+    expect(screen.queryByText('Se présenter à un voisin')).toBeNull();
+    fireEvent.changeText(screen.getByLabelText('Rechercher une situation'), 'boisson comptoir');
+    expect(screen.getByText('Commander au café')).toBeTruthy();
+
+    fireEvent.press(screen.getByLabelText('Filtres'));
+    fireEvent.press(screen.getByLabelText('Thème : Rencontrer'));
+    // Le compte du bouton ignore la recherche : 1 texte « Rencontrer » à ce niveau.
+    fireEvent.press(screen.getByText('Voir 1 situation'));
+    expect(screen.getByText('Pas encore les bons mots ?')).toBeTruthy();
+    fireEvent.press(screen.getByText('Effacer les filtres'));
+    expect(screen.getByText('Se présenter à un voisin')).toBeTruthy();
+    expect(screen.getByText('Commander au café')).toBeTruthy();
+
+    fireEvent.press(screen.getByLabelText('Filtres'));
+    fireEvent.press(screen.getByLabelText('Thème : Sortir & manger'));
+    // Un thème absent du niveau est grisé ; le statut se cumule au thème.
+    expect(screen.getByLabelText('Thème : Se déplacer')).toBeDisabled();
+    fireEvent.press(screen.getByText('Déjà ajoutées'));
+    // Le bouton de la feuille et la ligne de résumé disent la même chose.
+    expect(screen.getAllByText('Aucune situation')).toHaveLength(2);
+    fireEvent.press(screen.getByText('Toutes'));
+    fireEvent.press(screen.getByLabelText('Avancé · B2'));
+    await waitFor(() => expect(screen.getByText('Voir 1 situation')).toBeTruthy());
+    fireEvent.press(screen.getByText('Voir 1 situation'));
+    expect(screen.getByText('Exprimer un désaccord en réunion')).toBeTruthy();
+    expect(repos.settings.get().libraryLevel).toBe('B2');
+  });
+
+  it('débutant : traduction visible, repliable, et mention adaptée à la voix personnalisée', async () => {
+    repos.settings.update({ voice: 'custom' });
+    await flushLive();
+    __setParams({ itemId: 'en-meet-neighbor' });
+    const r = renderWithProviders(<LibraryItemScreen />);
+    expect(screen.getByTestId('library-translation')).toBeTruthy();
+    expect(screen.queryByText('Écoute et pratique sans crédit')).toBeNull();
+    expect(screen.getByText('La voix personnalisée peut utiliser des crédits.')).toBeTruthy();
+    fireEvent.press(screen.getByLabelText('Masquer la traduction'));
+    expect(screen.queryByTestId('library-translation')).toBeNull();
+    fireEvent.press(screen.getByLabelText('Voir la traduction'));
+    expect(screen.getByTestId('library-translation')).toBeTruthy();
+    r.unmount();
+    repos.settings.update({ voice: 'female' });
+    await flushLive();
+  });
+
+  it('affiche la dernière pratique et le ressenti d’un texte déjà ajouté', async () => {
+    const ex = repos.exercises.getByLibraryItem('en-out-decline')!;
+    const session = repos.sessions.start(ex.id);
+    repos.sessions.complete(session.id, 4);
+    await flushLive();
+    __setParams({ itemId: 'en-out-decline' });
+    renderWithProviders(<LibraryItemScreen />);
+    expect(screen.getByText('Dans tes entraînements')).toBeTruthy();
+    expect(screen.getByText(/Dernière pratique · .* ·/)).toBeTruthy();
+    fireEvent.press(screen.getByText('Ouvrir mon entraînement'));
+    expect(router.push).toHaveBeenCalledWith({
+      pathname: '/exercise/[exerciseId]',
+      params: { exerciseId: ex.id },
+    });
   });
 });
 
