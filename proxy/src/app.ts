@@ -7,6 +7,7 @@ import type { BlobStore } from './blobStore.js';
 import { ROUTE_COSTS, TTS_CHARS_PER_CREDIT, ttsCost, type Credits } from './credits.js';
 import { createStaticEntitlements, type Entitlements, type Plan } from './entitlements.js';
 import { stableHash } from './hash.js';
+import type { LibraryCatalog } from './library.js';
 import { createResponseCache, type ResponseCache } from './responseCache.js';
 import type { RealtimeService } from './realtime.js';
 import {
@@ -31,6 +32,8 @@ export interface Deps {
   entitlements?: Entitlements;
   /** Cache des audios synthétisés (mémoire en test, disque en production). */
   ttsStore: BlobStore;
+  /** Bibliothèque de situations par langue ; absente = route vide (404 pour toute langue). */
+  libraries?: Map<string, LibraryCatalog>;
   /** Cache des réponses texte ; par défaut 1 h / 500 entrées. */
   responseCache?: ResponseCache<unknown>;
   log?: (line: string) => void;
@@ -44,7 +47,7 @@ interface Caller extends Identity {
 }
 
 /**
- * Application Hono : 3 routes texte, /tts, /realtime/session, /credits, /health.
+ * Application Hono : 3 routes texte, /tts, /realtime/session, /library, /credits, /health.
  * Ordre économique de chaque route : identification → validation → cache (gratuit) →
  * réservation de crédits → appel amont (remboursé en échec). Journalise latence/erreurs,
  * jamais le contenu.
@@ -57,6 +60,7 @@ export function createApp({
   auth = createDeviceAuth(),
   entitlements = createStaticEntitlements('free'),
   ttsStore,
+  libraries = new Map(),
   responseCache,
   log,
 }: Deps) {
@@ -65,6 +69,20 @@ export function createApp({
   const cache = responseCache ?? createResponseCache<unknown>({ ttlMs: 60 * 60 * 1000, max: 500 });
 
   app.get('/health', (c) => c.json({ ok: true }));
+
+  /**
+   * Bibliothèque : catalogue d'une langue, public et gratuit (pas d'identification : rien à
+   * compter). `ETag` sur le contenu, 304 si l'app a déjà la version.
+   */
+  app.get('/library', (c) => {
+    const lang = (c.req.query('lang') ?? '').toLowerCase();
+    const catalog = libraries.get(lang);
+    if (!catalog) return c.json({ error: 'Pas de bibliothèque pour cette langue' }, 404);
+    c.header('ETag', catalog.etag);
+    c.header('Cache-Control', 'public, max-age=3600');
+    if (c.req.header('If-None-Match') === catalog.etag) return c.body(null, 304);
+    return c.json({ language: catalog.language, version: catalog.version, items: catalog.items });
+  });
 
   /** Qui appelle, et à quel plan ; sinon la réponse d'erreur (400 appareil, 401 jeton). */
   async function identify(c: Context, opts: { fresh?: boolean } = {}): Promise<Caller | Response> {

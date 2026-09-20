@@ -1,0 +1,66 @@
+{
+  "language": "en",
+  "version": 1,
+  "items": [
+    {
+      "id": "en-meet-neighbor",
+      "level": "A1",
+      "theme": "meet",
+      "accent": "en-US",
+      "title": "Se présenter à un voisin",
+      "situation": "Tu croises ton nouveau voisin dans l'escalier et tu te présentes.",
+      "text": "Hi! I don't think we've met. I just moved in upstairs, last week. It's a nice building, very quiet. Do you live here too? Great. Well, nice to meet you. If you ever need anything, just knock. See you around!",
+      "translation": "Salut ! Je crois qu'on ne s'est pas encore rencontrés. Je viens d'emménager à l'étage, la semaine dernière. C'est un bel immeuble, très calme. Vous habitez ici aussi ? Super. Eh bien, enchanté. Si jamais vous avez besoin de quoi que ce soit, frappez à ma porte. À bientôt !",
+      "keyPhrase": "I don't think we've met",
+      "publishedAt": "2026-09-20"
+    },
+    {
+      "id": "en-out-order",
+      "level": "A1",
+      "theme": "out",
+      "accent": "en-US",
+      "title": "Commander au café",
+      "situation": "Tu es au comptoir d'un café et tu commandes pour toi.",
+      "text": "Hi, can I get a large coffee, please? With a little milk, no sugar. And one of those croissants, too. Is that to go? Yes, to go, please. Do you take cards? Perfect. Thanks a lot, have a good one!",
+      "translation": "Bonjour, je peux avoir un grand café, s'il vous plaît ? Avec un peu de lait, sans sucre. Et un de ces croissants aussi. C'est à emporter ? Oui, à emporter, s'il vous plaît. Vous prenez la carte ? Parfait. Merci beaucoup, bonne journée !",
+      "keyPhrase": "can I get",
+      "publishedAt": "2026-09-20"
+    },
+    {
+      "id": "en-phone-appointment",
+      "level": "A2",
+      "theme": "phone",
+      "accent": "en-US",
+      "title": "Prendre rendez-vous par téléphone",
+      "situation": "Tu appelles un cabinet pour obtenir un rendez-vous dans la semaine.",
+      "text": "Hello, I'd like to make an appointment, please. It's not urgent, but sometime this week would be great. Mornings work best for me, before eleven. Thursday at nine? That's perfect, I'll take it. Do I need to bring anything? Okay, just my card. Thank you so much, see you Thursday.",
+      "translation": "Bonjour, je voudrais prendre rendez-vous, s'il vous plaît. Ce n'est pas urgent, mais cette semaine, ce serait bien. Le matin, c'est ce qui m'arrange le mieux, avant onze heures. Jeudi à neuf heures ? C'est parfait, je prends. Je dois apporter quelque chose ? D'accord, juste ma carte. Merci beaucoup, à jeudi.",
+      "keyPhrase": "I'd like to make an appointment",
+      "publishedAt": "2026-09-20"
+    },
+    {
+      "id": "en-out-decline",
+      "level": "B1",
+      "theme": "out",
+      "accent": "en-US",
+      "title": "Refuser poliment une invitation",
+      "situation": "Un ami te propose une soirée, tu ne peux pas venir et tu veux le dire sans froisser.",
+      "text": "Oh, that sounds really fun, thanks for thinking of me. I'd love to, but I can't make it on Friday. I've already got something I can't move. Honestly, I'm a bit disappointed. Can we do something the week after? I'm free most evenings. And please, tell me how it goes, I want all the details!",
+      "translation": "Oh, ça a l'air vraiment sympa, merci d'avoir pensé à moi. J'adorerais, mais je ne peux pas vendredi. J'ai déjà quelque chose que je ne peux pas déplacer. Franchement, ça m'embête un peu. On se fait quelque chose la semaine d'après ? Je suis libre presque tous les soirs. Et s'il te plaît, raconte-moi comment ça s'est passé, je veux tous les détails !",
+      "keyPhrase": "I'd love to, but",
+      "publishedAt": "2026-09-20"
+    },
+    {
+      "id": "en-work-disagree",
+      "level": "B2",
+      "theme": "work",
+      "accent": "en-US",
+      "title": "Exprimer un désaccord en réunion",
+      "situation": "En réunion, on propose une décision qui te semble risquée ; tu veux le dire clairement, sans braquer personne.",
+      "text": "Can I push back on that for a second? I see where you're coming from, and I agree we need to move fast. My concern is the timing. If we launch before the testing is done, we'll be fixing problems in front of customers, and that costs more than a two-week delay. So here's what I'd suggest: we keep the date for the announcement, but we ship the feature in two steps. That way we protect the launch, and we still deliver on time. What do you think?",
+      "translation": "Je peux revenir là-dessus une seconde ? Je comprends votre point de vue, et je suis d'accord qu'il faut aller vite. Ce qui m'inquiète, c'est le calendrier. Si on lance avant la fin des tests, on corrigera les problèmes devant les clients, et ça coûte plus cher que deux semaines de retard. Donc voilà ce que je proposerais : on garde la date pour l'annonce, mais on livre la fonctionnalité en deux étapes. Comme ça, on protège le lancement, et on livre quand même à temps. Qu'en pensez-vous ?",
+      "keyPhrase": "I see where you're coming from",
+      "publishedAt": "2026-09-20"
+    }
+  ]
+}

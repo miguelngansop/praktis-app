@@ -43,6 +43,10 @@ npm run dev            # http://localhost:8787
 
 Puis dans l'app : `EXPO_PUBLIC_AI_PROXY_URL=http://<ip-locale>:8787` dans `.env`.
 
+## Bibliothèque (situations du quotidien)
+
+`content/library/<lang>.json` : un catalogue par langue, versionné dans le dépôt, servi par `GET /library?lang=en` (public, gratuit, `ETag` / 304). Au démarrage, chaque texte est validé (niveau, durée, aucun trou à remplir, expression clé présente) — un fichier invalide empêche le démarrage — puis synthétisé pour les deux voix et **épinglé** dans le cache voix : l'écoute depuis l'app est servie sans crédit. Publier un texte = éditer le JSON, incrémenter `version`, déployer. `LIBRARY_DIR` change le dossier, `LIBRARY_WARM=0` désactive la pré-synthèse.
+
 ## Tests
 
 ```bash

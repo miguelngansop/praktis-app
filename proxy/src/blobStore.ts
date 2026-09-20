@@ -7,10 +7,13 @@ export interface BlobStore {
   put(key: string, bytes: Uint8Array): void;
   /** Octets occupés (supervision). */
   size(): number;
+  /** Épingle une entrée : elle n'est jamais évincée (audios de la bibliothèque). */
+  pin(key: string): void;
 }
 
 export function createMemoryBlobStore(maxBytes = 50 * 1024 * 1024): BlobStore {
   const map = new Map<string, Uint8Array>();
+  const pinned = new Set<string>();
   let total = 0;
   return {
     get(key) {
@@ -24,13 +27,17 @@ export function createMemoryBlobStore(maxBytes = 50 * 1024 * 1024): BlobStore {
       if (map.has(key)) return;
       map.set(key, bytes);
       total += bytes.byteLength;
-      while (total > maxBytes && map.size > 1) {
-        const oldest = map.keys().next().value as string;
+      for (const oldest of map.keys()) {
+        if (total <= maxBytes || map.size <= 1) break;
+        if (pinned.has(oldest)) continue;
         total -= map.get(oldest)!.byteLength;
         map.delete(oldest);
       }
     },
     size: () => total,
+    pin: (key) => {
+      if (map.has(key)) pinned.add(key);
+    },
   };
 }
 
@@ -41,6 +48,7 @@ export function createMemoryBlobStore(maxBytes = 50 * 1024 * 1024): BlobStore {
 export function createDiskBlobStore(dir: string, maxBytes = 200 * 1024 * 1024): BlobStore {
   mkdirSync(dir, { recursive: true });
   const index = new Map<string, number>(); // clé → taille, ordre = LRU
+  const pinned = new Set<string>();
   let total = 0;
   for (const name of readdirSync(dir)) {
     if (!name.endsWith('.mp3')) continue;
@@ -54,8 +62,9 @@ export function createDiskBlobStore(dir: string, maxBytes = 200 * 1024 * 1024): 
   }
 
   function evict() {
-    while (total > maxBytes && index.size > 1) {
-      const oldest = index.keys().next().value as string;
+    for (const oldest of [...index.keys()]) {
+      if (total <= maxBytes || index.size <= 1) break;
+      if (pinned.has(oldest)) continue;
       total -= index.get(oldest) ?? 0;
       index.delete(oldest);
       try {
@@ -94,5 +103,8 @@ export function createDiskBlobStore(dir: string, maxBytes = 200 * 1024 * 1024): 
       evict();
     },
     size: () => total,
+    pin: (key) => {
+      if (index.has(key)) pinned.add(key);
+    },
   };
 }

@@ -6,6 +6,7 @@ import { createClerkAuth, createDeviceAuth } from './auth.js';
 import { createDiskBlobStore } from './blobStore.js';
 import { createCredits } from './credits.js';
 import { createRevenueCatEntitlements, createStaticEntitlements } from './entitlements.js';
+import { loadLibraries, warmLibraryAudio } from './library.js';
 import { createRealtime, REALTIME_MODEL_DEFAULT } from './realtime.js';
 import { configFromEnv, createTextAi } from './textAi.js';
 import { createTts } from './tts.js';
@@ -49,9 +50,16 @@ const credits = createCredits({
   store: createFileUsageStore(join(dataDir, 'usage.json')),
 });
 
+const libraries = loadLibraries(env.LIBRARY_DIR || join(process.cwd(), 'content', 'library'));
+const tts = createTts();
+const ttsStore = createDiskBlobStore(
+  join(dataDir, 'tts'),
+  num(env.TTS_CACHE_MB, 200) * 1024 * 1024,
+);
+
 const app = createApp({
   textAi: createTextAi(undefined, configFromEnv(env)),
-  tts: createTts(),
+  tts,
   realtime:
     env.REALTIME_DISABLED === '1'
       ? undefined
@@ -59,9 +67,14 @@ const app = createApp({
   credits,
   auth,
   entitlements,
-  ttsStore: createDiskBlobStore(join(dataDir, 'tts'), num(env.TTS_CACHE_MB, 200) * 1024 * 1024),
+  ttsStore,
+  libraries,
   log: (line) => console.log(line),
 });
+
+// Voix de la bibliothèque : synthétisées une fois, épinglées, servies sans crédit (L-04).
+if (env.LIBRARY_WARM !== '0')
+  void warmLibraryAudio({ libraries, tts, store: ttsStore, log: (l) => console.log(l) });
 
 serve({ fetch: app.fetch, port }, () => {
   const u = credits.usage();
