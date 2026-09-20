@@ -5,7 +5,6 @@ import {
   ArrowCounterClockwise,
   ChatCircleDots,
   Check,
-  CheckCircle,
   DotsThree,
   Eye,
   EyeSlash,
@@ -39,7 +38,7 @@ import {
 
 import { FeelingSheet } from './FeelingSheet';
 import { Prompter, type PrompterSpeed } from './Prompter';
-import { allDone, repIndex, showRate, type TakeInfo } from './sessionMachine';
+import { canFinish } from './sessionMachine';
 import { usePracticeSession } from './usePracticeSession';
 import { VoiceOrb, type OrbMode } from './VoiceOrb';
 
@@ -74,6 +73,9 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
   const text = exercise?.currentVersion?.text ?? '';
   const pb = useModelPlayback(text, exercise?.accent);
   const { stop: stopModel, playing: modelPlaying } = pb;
+  // Ta voix : l'enregistrement de la session, réécoutable avant de terminer ou de reprendre.
+  const voice = usePlayer(state.take?.audioPath ?? null);
+  const { pause: pauseVoice, playing: voicePlaying } = voice;
   const [prompterSpeed, setPrompterSpeed] = useState<PrompterSpeed>('slow');
   const [hidden, setHidden] = useState(false);
   const [optionsOpen, setOptionsOpen] = useState(false);
@@ -90,15 +92,26 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
 
   useEffect(() => {
     if (rating && modelPlaying) stopModel();
-  }, [rating, modelPlaying, stopModel]);
+    if (rating && voicePlaying) pauseVoice();
+  }, [rating, modelPlaying, stopModel, voicePlaying, pauseVoice]);
+  // Une seule voix à la fois : le modèle ou la tienne.
+  useEffect(() => {
+    if (modelPlaying && voicePlaying) pauseVoice();
+  }, [modelPlaying, voicePlaying, pauseVoice]);
 
   const leave = () => {
     pb.stop();
+    voice.pause();
     onHome();
   };
   const finishSession = () => {
     pb.stop();
+    voice.pause();
     finish();
+  };
+  const toggleVoice = () => {
+    if (!voice.playing) pb.stop();
+    voice.toggle();
   };
 
   if (!exercise?.currentVersion) {
@@ -117,12 +130,11 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
     );
   }
 
-  const rep = repIndex(state);
-  const done = allDone(state);
-  const last = state.takes.at(-1) ?? null;
-  const mode: OrbMode = recording ? 'recording' : pb.playing ? 'listening' : 'idle';
-  const canFinish = state.takes.length > 0 && !recording && !rating && state.phase !== 'done';
-  const step = done || rating ? 2 : recording || state.takes.length > 0 ? 1 : 0;
+  const take = state.take;
+  const done = state.phase === 'done';
+  const listening = pb.playing || voice.playing;
+  const mode: OrbMode = recording ? 'recording' : listening ? 'listening' : 'idle';
+  const step = done || rating ? 2 : recording || take ? 1 : 0;
   const hint = pb.loading
     ? t('create.voiceLoading')
     : pb.simulated && pb.playing
@@ -133,22 +145,29 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
           ? t('practice.hintDone')
           : pb.playing
             ? t('practice.studioListeningHint')
-            : t('practice.studioReadyHint');
+            : take
+              ? t('practice.reviewHint')
+              : t('practice.studioReadyHint');
   const status = recording
     ? t('practice.recordingNow')
     : pb.playing
       ? t('practice.listeningNow')
-      : done
-        ? t('practice.sessionComplete')
-        : t('practice.yourVoice');
-  // Le chrono ne parle que de ce qui se passe : la prise en cours ou l'écoute du modèle.
-  // Au repos il s'efface (sans bouger la mise en page) : la somme des prises n'intéresse personne.
-  const live = recording || pb.playing;
+      : voice.playing
+        ? t('practice.yourVoiceNow')
+        : done
+          ? t('practice.sessionComplete')
+          : take
+            ? t('practice.recorded')
+            : t('practice.yourVoice');
+  // Le chrono suit ce qui se passe : la prise, le modèle, ta voix — puis la durée de l'enregistrement.
   const timer = recording
     ? durationLabel(recorder.durationMs)
     : pb.playing
       ? durationLabel(pb.positionSec * 1000)
-      : durationLabel(last?.durationMs ?? 0);
+      : voice.playing
+        ? durationLabel(voice.position * 1000)
+        : durationLabel(take?.durationMs ?? 0);
+  const showTimer = recording || listening || !!take;
   const orbSize = Math.max(132, Math.min(done ? 148 : compact ? 160 : 184, width - 188));
 
   return (
@@ -157,7 +176,7 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
       scroll={scroll}
       gap={0}
       aurora={0.65}
-      energy={recording ? recorder.level : pb.playing ? 0.25 : 0}
+      energy={recording ? recorder.level : listening ? 0.25 : 0}
       header={
         <View style={styles.topBar}>
           <IconButton
@@ -302,52 +321,19 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
       </View>
 
       <View style={styles.console}>
-        <View style={styles.sessionProgress}>
-          <View style={{ gap: 5 }}>
-            <Text variant="caption13" weight="medium" color="neutral300">
-              {t('practice.repOf', { i: rep, n: state.plannedReps })}
-            </Text>
-            <View
-              style={styles.repDots}
-              accessible
-              accessibilityLabel={t('practice.repsCompleted', {
-                count: state.takes.length,
-                total: state.plannedReps,
-              })}
-            >
-              {Array.from({ length: state.plannedReps }, (_, i) => (
-                <View
-                  key={i}
-                  style={[
-                    styles.repDot,
-                    {
-                      width: i === rep - 1 && !done ? 22 : 7,
-                      backgroundColor:
-                        i < state.takes.length
-                          ? palette.accentRamp[400]
-                          : i === rep - 1 && !done
-                            ? `${palette.accent}66`
-                            : palette.hairline,
-                    },
-                  ]}
-                />
-              ))}
-            </View>
-          </View>
-          <View style={styles.timer}>
-            {recording ? (
-              <View style={[styles.liveDot, { backgroundColor: palette.accentRamp[400] }]} />
-            ) : null}
-            <Text
-              variant="title22"
-              tabular
-              color={recording ? 'accent300' : 'neutral400'}
-              style={{ opacity: live ? 1 : 0 }}
-              accessibilityElementsHidden={!live}
-            >
-              {timer}
-            </Text>
-          </View>
+        <View style={styles.timer}>
+          {recording ? (
+            <View style={[styles.liveDot, { backgroundColor: palette.accentRamp[400] }]} />
+          ) : null}
+          <Text
+            variant="title22"
+            tabular
+            color={recording ? 'accent300' : 'neutral400'}
+            style={{ opacity: showTimer ? 1 : 0 }}
+            accessibilityElementsHidden={!showTimer}
+          >
+            {timer}
+          </Text>
         </View>
 
         <View style={styles.stage}>
@@ -355,7 +341,7 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
             label={t('practice.steps.listen')}
             accessibilityLabel={pb.playing ? t('practice.pauseModel') : t('practice.listen')}
             onPress={pb.toggle}
-            disabled={pb.loading || rating || state.phase === 'done'}
+            disabled={pb.loading || rating || done}
             active={pb.playing}
             icon={
               pb.loading ? (
@@ -370,17 +356,17 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
           <VoiceOrb
             mode={mode}
             level={recorder.level}
-            done={state.takes.length}
-            total={state.plannedReps}
+            done={take ? 1 : 0}
+            total={1}
             onPress={toggleRecording}
-            disabled={done || rating || state.phase === 'done' || pb.loading}
+            disabled={!!take || rating || done || pb.loading}
             size={orbSize}
           />
           <StageAction
             label={t('practice.finish')}
             accessibilityLabel={t('practice.finish')}
             onPress={finishSession}
-            disabled={!canFinish}
+            disabled={!canFinish(state)}
             icon={<Check size={22} weight="bold" color={palette.neutral[300]} />}
           />
         </View>
@@ -394,24 +380,44 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
           </Text>
         </View>
 
-        {/* La dernière prise, et deux gestes simples : l'écouter, ou la reprendre. */}
-        {last && !recording && state.phase !== 'done' ? (
-          <LastTake
-            take={last}
-            disabled={pb.playing || pb.loading || rating}
-            onRetake={() => void retake()}
-          />
-        ) : null}
-        {showRate(state) ? (
-          <View style={styles.rate}>
+        {/* C'est enregistré : tu t'écoutes, puis tu termines — ou tu reprends. */}
+        {take && !recording && !done ? (
+          <View style={styles.review}>
+            {take.audioPath ? (
+              <PillButton
+                label={voice.playing ? t('common.pause') : t('practice.listenVoice')}
+                variant="secondary"
+                height={40}
+                block={false}
+                disabled={rating || pb.loading}
+                onPress={toggleVoice}
+                icon={
+                  voice.playing ? (
+                    <Pause size={14} weight="fill" color={palette.neutral[200]} />
+                  ) : (
+                    <Play size={14} weight="fill" color={palette.neutral[200]} />
+                  )
+                }
+              />
+            ) : null}
             <PillButton
-              label={t('practice.rateSession')}
-              onPress={finishSession}
-              icon={<CheckCircle size={18} weight="fill" color={palette.onPrimary} />}
+              label={t('practice.retake')}
+              variant="accentOutline"
+              height={40}
+              block={false}
+              disabled={rating || pb.loading}
+              onPress={() => {
+                pb.stop();
+                voice.pause();
+                void retake();
+              }}
+              icon={
+                <ArrowCounterClockwise size={14} weight="bold" color={palette.accentRamp[200]} />
+              }
             />
           </View>
         ) : null}
-        {!showRate(state) && !recording && !isAiMocked() ? (
+        {!recording && !isAiMocked() ? (
           <View style={styles.rate}>
             <PillButton
               label={t('talk.cta')}
@@ -421,6 +427,7 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
               style={{ alignSelf: 'center' }}
               onPress={() => {
                 pb.stop();
+                voice.pause();
                 router.push({ pathname: '/talk/[exerciseId]', params: { exerciseId } });
               }}
               icon={<ChatCircleDots size={16} weight="fill" color={palette.accentRamp[200]} />}
@@ -479,8 +486,7 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
         onPick={pickFeeling}
         onSave={save}
         onClose={cancelRating}
-        takes={state.takes.length}
-        durationMs={state.takes.reduce((sum, take) => sum + take.durationMs, 0)}
+        durationMs={take?.durationMs ?? 0}
       />
     </Screen>
   );
@@ -530,65 +536,6 @@ function StageAction({
   );
 }
 
-function LastTake({
-  take,
-  disabled,
-  onRetake,
-}: {
-  take: TakeInfo;
-  disabled: boolean;
-  onRetake: () => void;
-}) {
-  const { palette } = useTheme();
-  const player = usePlayer(take.audioPath);
-  const { pause } = player;
-  useEffect(() => {
-    if (disabled) pause();
-  }, [disabled, pause]);
-  return (
-    <View style={styles.lastTake}>
-      <View style={{ flex: 1, gap: 1 }}>
-        <Text variant="body15" weight="medium">
-          {t('practice.take', { n: take.n })}
-        </Text>
-        <Text variant="caption12" color="neutral500" tabular>
-          {durationLabel(take.durationMs)}
-        </Text>
-      </View>
-      {take.audioPath ? (
-        <PillButton
-          label={player.playing ? t('common.pause') : t('practice.listenShort')}
-          variant="secondary"
-          height={36}
-          block={false}
-          disabled={disabled}
-          onPress={player.toggle}
-          accessibilityLabel={t(player.playing ? 'practice.pauseTake' : 'practice.listenTake', {
-            n: take.n,
-          })}
-          icon={
-            player.playing ? (
-              <Pause size={13} weight="fill" color={palette.neutral[200]} />
-            ) : (
-              <Play size={13} weight="fill" color={palette.neutral[200]} />
-            )
-          }
-        />
-      ) : null}
-      <PillButton
-        label={t('practice.retake')}
-        variant="accentOutline"
-        height={36}
-        block={false}
-        disabled={disabled}
-        onPress={onRetake}
-        accessibilityLabel={t('practice.retakeLabel', { n: take.n })}
-        icon={<ArrowCounterClockwise size={13} weight="bold" color={palette.accentRamp[200]} />}
-      />
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   headerCenter: { alignItems: 'center', gap: 3 },
@@ -627,10 +574,7 @@ const styles = StyleSheet.create({
   },
   audioProgress: { position: 'absolute', bottom: 0, left: 16, right: 16 },
   console: { paddingTop: 18, paddingBottom: 8 },
-  sessionProgress: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  repDots: { flexDirection: 'row', gap: 5, alignItems: 'center', height: 8 },
-  repDot: { height: 5, borderRadius: 3 },
-  timer: { flexDirection: 'row', alignItems: 'center', gap: 7 },
+  timer: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7 },
   liveDot: { width: 6, height: 6, borderRadius: 3 },
   stage: {
     flexDirection: 'row',
@@ -649,7 +593,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   status: { alignItems: 'center', gap: 5, paddingHorizontal: 8, paddingTop: 2 },
-  lastTake: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 14 },
+  review: { flexDirection: 'row', justifyContent: 'center', gap: 10, marginTop: 14 },
   rate: { marginTop: 14 },
   optionRow: {
     flexDirection: 'row',

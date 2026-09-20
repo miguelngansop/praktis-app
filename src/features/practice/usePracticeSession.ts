@@ -25,16 +25,11 @@ export function usePracticeSession(exerciseId: string) {
     exercise?.currentVersion ? repos.sessions.start(exerciseId) : null,
   );
 
-  const [state, dispatch] = useReducer(reduce, session, (s) =>
-    initialSession(
-      s?.plannedReps ?? exercise?.repsPerSession ?? 5,
-      s?.takes.map((tk) => ({
-        n: tk.indexInSession,
-        durationMs: tk.durationMs,
-        audioPath: tk.audioPath,
-      })) ?? [],
-    ),
-  );
+  // Session reprise : son dernier enregistrement est celui qu'on peut écouter, reprendre ou terminer.
+  const [state, dispatch] = useReducer(reduce, session, (s) => {
+    const last = s?.takes.at(-1);
+    return initialSession(last ? { durationMs: last.durationMs, audioPath: last.audioPath } : null);
+  });
 
   const startRecording = useCallback(async () => {
     if (!session) return;
@@ -53,7 +48,7 @@ export function usePracticeSession(exerciseId: string) {
       dispatch({ type: 'INTERRUPT' });
       return;
     }
-    const index = state.takes.length + 1;
+    const index = (repos.sessions.get(session.id)?.completedReps ?? 0) + 1;
     let audioPath: string | null = null;
     if (exercise.keepRecordings) {
       try {
@@ -65,16 +60,16 @@ export function usePracticeSession(exerciseId: string) {
     }
     repos.sessions.addTake(session.id, { durationMs: result.durationMs, audioPath });
     dispatch({ type: 'REC_STOP', durationMs: result.durationMs, audioPath });
-  }, [exercise, recorder, session, state.takes.length]);
+  }, [exercise, recorder, session]);
 
-  /** « Reprendre » : jette la dernière prise (base + fichier) et relance le micro aussitôt. */
+  /** « Reprendre » : jette l'enregistrement (base + fichier) et relance le micro aussitôt. */
   const retake = useCallback(async () => {
-    if (!session || state.phase === 'recording' || state.takes.length === 0) return;
+    if (!session || state.phase === 'recording' || !state.take) return;
     const removed = repos.sessions.removeLastTake(session.id);
     if (removed?.audioPath) await purgeAudioFiles([removed.audioPath]);
-    dispatch({ type: 'DROP_LAST_TAKE' });
+    dispatch({ type: 'RETAKE' });
     await startRecording();
-  }, [session, startRecording, state.phase, state.takes.length]);
+  }, [session, startRecording, state.phase, state.take]);
 
   const toggleRecording = useCallback(() => {
     if (state.phase === 'recording') void stopRecording();

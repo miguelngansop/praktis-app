@@ -18419,162 +18419,40 @@ exports[`thème dark Session de pratique 1`] = `
               {
                 "alignItems": "center",
                 "flexDirection": "row",
-                "justifyContent": "space-between",
+                "gap": 7,
+                "justifyContent": "center",
               }
             }
           >
-            <View
+            <Text
+              accessibilityElementsHidden={true}
               style={
-                {
-                  "gap": 5,
-                }
-              }
-            >
-              <Text
-                style={
-                  [
-                    {
-                      "fontSize": 13,
-                      "fontWeight": "400",
-                      "letterSpacing": 0,
-                      "lineHeight": 18,
-                    },
-                    {
-                      "color": "#cfd3e5",
-                      "fontFamily": "PlusJakartaSans-Medium",
-                      "fontWeight": "500",
-                    },
-                    null,
-                    null,
-                    undefined,
-                  ]
-                }
-              >
-                Répétition 1 sur 5
-              </Text>
-              <View
-                accessibilityLabel="0 répétitions terminées sur 5"
-                accessible={true}
-                style={
+                [
                   {
-                    "alignItems": "center",
-                    "flexDirection": "row",
-                    "gap": 5,
-                    "height": 8,
-                  }
-                }
-              >
-                <View
-                  style={
-                    [
-                      {
-                        "borderRadius": 3,
-                        "height": 5,
-                      },
-                      {
-                        "backgroundColor": "#8b6cf666",
-                        "width": 22,
-                      },
-                    ]
-                  }
-                />
-                <View
-                  style={
-                    [
-                      {
-                        "borderRadius": 3,
-                        "height": 5,
-                      },
-                      {
-                        "backgroundColor": "rgba(236,233,250,0.09)",
-                        "width": 7,
-                      },
-                    ]
-                  }
-                />
-                <View
-                  style={
-                    [
-                      {
-                        "borderRadius": 3,
-                        "height": 5,
-                      },
-                      {
-                        "backgroundColor": "rgba(236,233,250,0.09)",
-                        "width": 7,
-                      },
-                    ]
-                  }
-                />
-                <View
-                  style={
-                    [
-                      {
-                        "borderRadius": 3,
-                        "height": 5,
-                      },
-                      {
-                        "backgroundColor": "rgba(236,233,250,0.09)",
-                        "width": 7,
-                      },
-                    ]
-                  }
-                />
-                <View
-                  style={
-                    [
-                      {
-                        "borderRadius": 3,
-                        "height": 5,
-                      },
-                      {
-                        "backgroundColor": "rgba(236,233,250,0.09)",
-                        "width": 7,
-                      },
-                    ]
-                  }
-                />
-              </View>
-            </View>
-            <View
-              style={
-                {
-                  "alignItems": "center",
-                  "flexDirection": "row",
-                  "gap": 7,
-                }
+                    "fontSize": 22,
+                    "fontWeight": "600",
+                    "letterSpacing": -0.4,
+                    "lineHeight": 27,
+                  },
+                  {
+                    "color": "#b2b6ca",
+                    "fontFamily": "PlusJakartaSans-SemiBold",
+                    "fontWeight": "600",
+                  },
+                  {
+                    "fontVariant": [
+                      "tabular-nums",
+                    ],
+                  },
+                  null,
+                  {
+                    "opacity": 0,
+                  },
+                ]
               }
             >
-              <Text
-                accessibilityElementsHidden={true}
-                style={
-                  [
-                    {
-                      "fontSize": 22,
-                      "fontWeight": "600",
-                      "letterSpacing": -0.4,
-                      "lineHeight": 27,
-                    },
-                    {
-                      "color": "#b2b6ca",
-                      "fontFamily": "PlusJakartaSans-SemiBold",
-                      "fontWeight": "600",
-                    },
-                    {
-                      "fontVariant": [
-                        "tabular-nums",
-                      ],
-                    },
-                    null,
-                    {
-                      "opacity": 0,
-                    },
-                  ]
-                }
-              >
-                0:00
-              </Text>
-            </View>
+              0:00
+            </Text>
           </View>
           <View
             style={
@@ -18865,87 +18743,7 @@ exports[`thème dark Session de pratique 1`] = `
                   }
                 >
                   <RNSVGPath
-                    d="M 0.0 -88.3 A 88.3 88.3 0 0 1 78.0 -41.5"
-                    fill={null}
-                    propList={
-                      [
-                        "fill",
-                        "stroke",
-                        "strokeWidth",
-                        "strokeLinecap",
-                      ]
-                    }
-                    stroke={
-                      {
-                        "payload": 613117174,
-                        "type": 0,
-                      }
-                    }
-                    strokeLinecap={1}
-                    strokeWidth={2}
-                  />
-                  <RNSVGPath
-                    d="M 84.0 -27.3 A 88.3 88.3 0 0 1 63.5 61.4"
-                    fill={null}
-                    propList={
-                      [
-                        "fill",
-                        "stroke",
-                        "strokeWidth",
-                        "strokeLinecap",
-                      ]
-                    }
-                    stroke={
-                      {
-                        "payload": 613117174,
-                        "type": 0,
-                      }
-                    }
-                    strokeLinecap={1}
-                    strokeWidth={2}
-                  />
-                  <RNSVGPath
-                    d="M 51.9 71.5 A 88.3 88.3 0 0 1 -38.7 79.4"
-                    fill={null}
-                    propList={
-                      [
-                        "fill",
-                        "stroke",
-                        "strokeWidth",
-                        "strokeLinecap",
-                      ]
-                    }
-                    stroke={
-                      {
-                        "payload": 613117174,
-                        "type": 0,
-                      }
-                    }
-                    strokeLinecap={1}
-                    strokeWidth={2}
-                  />
-                  <RNSVGPath
-                    d="M -51.9 71.5 A 88.3 88.3 0 0 1 -87.5 -12.3"
-                    fill={null}
-                    propList={
-                      [
-                        "fill",
-                        "stroke",
-                        "strokeWidth",
-                        "strokeLinecap",
-                      ]
-                    }
-                    stroke={
-                      {
-                        "payload": 613117174,
-                        "type": 0,
-                      }
-                    }
-                    strokeLinecap={1}
-                    strokeWidth={2}
-                  />
-                  <RNSVGPath
-                    d="M -84.0 -27.3 A 88.3 88.3 0 0 1 -15.3 -87.0"
+                    d="M 0.0 -88.3 A 88.3 88.3 0 1 1 -15.3 -87.0"
                     fill={null}
                     propList={
                       [
@@ -41070,162 +40868,40 @@ exports[`thème light Session de pratique 1`] = `
               {
                 "alignItems": "center",
                 "flexDirection": "row",
-                "justifyContent": "space-between",
+                "gap": 7,
+                "justifyContent": "center",
               }
             }
           >
-            <View
+            <Text
+              accessibilityElementsHidden={true}
               style={
-                {
-                  "gap": 5,
-                }
-              }
-            >
-              <Text
-                style={
-                  [
-                    {
-                      "fontSize": 13,
-                      "fontWeight": "400",
-                      "letterSpacing": 0,
-                      "lineHeight": 18,
-                    },
-                    {
-                      "color": "#4a4d5a",
-                      "fontFamily": "PlusJakartaSans-Medium",
-                      "fontWeight": "500",
-                    },
-                    null,
-                    null,
-                    undefined,
-                  ]
-                }
-              >
-                Répétition 1 sur 5
-              </Text>
-              <View
-                accessibilityLabel="0 répétitions terminées sur 5"
-                accessible={true}
-                style={
+                [
                   {
-                    "alignItems": "center",
-                    "flexDirection": "row",
-                    "gap": 5,
-                    "height": 8,
-                  }
-                }
-              >
-                <View
-                  style={
-                    [
-                      {
-                        "borderRadius": 3,
-                        "height": 5,
-                      },
-                      {
-                        "backgroundColor": "#8b6cf666",
-                        "width": 22,
-                      },
-                    ]
-                  }
-                />
-                <View
-                  style={
-                    [
-                      {
-                        "borderRadius": 3,
-                        "height": 5,
-                      },
-                      {
-                        "backgroundColor": "rgba(30,21,71,0.09)",
-                        "width": 7,
-                      },
-                    ]
-                  }
-                />
-                <View
-                  style={
-                    [
-                      {
-                        "borderRadius": 3,
-                        "height": 5,
-                      },
-                      {
-                        "backgroundColor": "rgba(30,21,71,0.09)",
-                        "width": 7,
-                      },
-                    ]
-                  }
-                />
-                <View
-                  style={
-                    [
-                      {
-                        "borderRadius": 3,
-                        "height": 5,
-                      },
-                      {
-                        "backgroundColor": "rgba(30,21,71,0.09)",
-                        "width": 7,
-                      },
-                    ]
-                  }
-                />
-                <View
-                  style={
-                    [
-                      {
-                        "borderRadius": 3,
-                        "height": 5,
-                      },
-                      {
-                        "backgroundColor": "rgba(30,21,71,0.09)",
-                        "width": 7,
-                      },
-                    ]
-                  }
-                />
-              </View>
-            </View>
-            <View
-              style={
-                {
-                  "alignItems": "center",
-                  "flexDirection": "row",
-                  "gap": 7,
-                }
+                    "fontSize": 22,
+                    "fontWeight": "600",
+                    "letterSpacing": -0.4,
+                    "lineHeight": 27,
+                  },
+                  {
+                    "color": "#595d6c",
+                    "fontFamily": "PlusJakartaSans-SemiBold",
+                    "fontWeight": "600",
+                  },
+                  {
+                    "fontVariant": [
+                      "tabular-nums",
+                    ],
+                  },
+                  null,
+                  {
+                    "opacity": 0,
+                  },
+                ]
               }
             >
-              <Text
-                accessibilityElementsHidden={true}
-                style={
-                  [
-                    {
-                      "fontSize": 22,
-                      "fontWeight": "600",
-                      "letterSpacing": -0.4,
-                      "lineHeight": 27,
-                    },
-                    {
-                      "color": "#595d6c",
-                      "fontFamily": "PlusJakartaSans-SemiBold",
-                      "fontWeight": "600",
-                    },
-                    {
-                      "fontVariant": [
-                        "tabular-nums",
-                      ],
-                    },
-                    null,
-                    {
-                      "opacity": 0,
-                    },
-                  ]
-                }
-              >
-                0:00
-              </Text>
-            </View>
+              0:00
+            </Text>
           </View>
           <View
             style={
@@ -41516,87 +41192,7 @@ exports[`thème light Session de pratique 1`] = `
                   }
                 >
                   <RNSVGPath
-                    d="M 0.0 -88.3 A 88.3 88.3 0 0 1 78.0 -41.5"
-                    fill={null}
-                    propList={
-                      [
-                        "fill",
-                        "stroke",
-                        "strokeWidth",
-                        "strokeLinecap",
-                      ]
-                    }
-                    stroke={
-                      {
-                        "payload": 613117174,
-                        "type": 0,
-                      }
-                    }
-                    strokeLinecap={1}
-                    strokeWidth={2}
-                  />
-                  <RNSVGPath
-                    d="M 84.0 -27.3 A 88.3 88.3 0 0 1 63.5 61.4"
-                    fill={null}
-                    propList={
-                      [
-                        "fill",
-                        "stroke",
-                        "strokeWidth",
-                        "strokeLinecap",
-                      ]
-                    }
-                    stroke={
-                      {
-                        "payload": 613117174,
-                        "type": 0,
-                      }
-                    }
-                    strokeLinecap={1}
-                    strokeWidth={2}
-                  />
-                  <RNSVGPath
-                    d="M 51.9 71.5 A 88.3 88.3 0 0 1 -38.7 79.4"
-                    fill={null}
-                    propList={
-                      [
-                        "fill",
-                        "stroke",
-                        "strokeWidth",
-                        "strokeLinecap",
-                      ]
-                    }
-                    stroke={
-                      {
-                        "payload": 613117174,
-                        "type": 0,
-                      }
-                    }
-                    strokeLinecap={1}
-                    strokeWidth={2}
-                  />
-                  <RNSVGPath
-                    d="M -51.9 71.5 A 88.3 88.3 0 0 1 -87.5 -12.3"
-                    fill={null}
-                    propList={
-                      [
-                        "fill",
-                        "stroke",
-                        "strokeWidth",
-                        "strokeLinecap",
-                      ]
-                    }
-                    stroke={
-                      {
-                        "payload": 613117174,
-                        "type": 0,
-                      }
-                    }
-                    strokeLinecap={1}
-                    strokeWidth={2}
-                  />
-                  <RNSVGPath
-                    d="M -84.0 -27.3 A 88.3 88.3 0 0 1 -15.3 -87.0"
+                    d="M 0.0 -88.3 A 88.3 88.3 0 1 1 -15.3 -87.0"
                     fill={null}
                     propList={
                       [

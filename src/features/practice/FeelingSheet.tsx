@@ -8,7 +8,6 @@ import { BottomSheet, PillButton, Tappable, Text, useTheme } from '@/ui';
 
 interface Props {
   visible: boolean;
-  takes?: number;
   durationMs?: number;
   feeling: Feeling | null;
   onPick: (f: Feeling) => void;
@@ -23,7 +22,6 @@ export function FeelingSheet({
   onPick,
   onSave,
   onClose,
-  takes = 0,
   durationMs = 0,
 }: Props) {
   const { palette } = useTheme();
@@ -47,7 +45,7 @@ export function FeelingSheet({
             {t('practice.feelingIntro')}
           </Text>
           <Text variant="caption12" color="neutral500">
-            {t('practice.sessionRecap', { count: takes, duration: durationLabel(durationMs) })}
+            {t('practice.sessionRecap', { duration: durationLabel(durationMs) })}
           </Text>
         </View>
       </View>
