@@ -22,6 +22,8 @@ export interface CreateExerciseInput {
   voice: string;
   contextRaw: string;
   contextPolished?: string | null;
+  /** Durée maximale du modèle (s), défaut 30. */
+  targetSeconds?: number;
   repsPerSession: number;
   remindersPerDay: number;
   keepRecordings: boolean;
@@ -68,6 +70,7 @@ export function makeExerciseRepo(db: Db, deps: RepoDeps) {
             voice: input.voice,
             contextRaw: input.contextRaw,
             contextPolished: input.contextPolished ?? null,
+            targetSeconds: input.targetSeconds ?? 30,
             repsPerSession: input.repsPerSession,
             remindersPerDay: input.remindersPerDay,
             keepRecordings: input.keepRecordings,

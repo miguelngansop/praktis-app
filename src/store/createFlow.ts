@@ -10,6 +10,10 @@ export interface DraftVersion {
   estimatedSeconds: number;
 }
 
+/** Durée maximale du modèle, en secondes : le modèle vise en dessous, jamais au-dessus. */
+export const MAX_SECONDS_OPTIONS = [15, 30, 45, 60, 90] as const;
+export type MaxSeconds = (typeof MAX_SECONDS_OPTIONS)[number];
+
 export type Reps = 3 | 5 | 8;
 export type PerDay = 1 | 2 | 3;
 /** Heures proposées par défaut quand on ajoute un rappel, dans cet ordre. */
@@ -48,6 +52,7 @@ interface CreateFlowState {
   /** Étape 1 */
   contextText: string;
   contextPolished: string | null;
+  maxSeconds: MaxSeconds;
   /** Étape 2 */
   meta: Pick<GenerateModelOutput, 'title' | 'kicker' | 'kind'> | null;
   versions: DraftVersion[];
@@ -63,6 +68,7 @@ interface CreateFlowState {
 
   setContext: (text: string) => void;
   setPolished: (text: string | null) => void;
+  setMaxSeconds: (s: MaxSeconds) => void;
   setGenerated: (out: GenerateModelOutput) => void;
   addModified: (out: ModifyModelOutput, instruction: string) => void;
   addManual: (text: string, estimatedSeconds: number) => void;
@@ -78,6 +84,7 @@ interface CreateFlowState {
 const initial = {
   contextText: '',
   contextPolished: null,
+  maxSeconds: 30 as MaxSeconds,
   meta: null,
   versions: [] as DraftVersion[],
   currentVersion: 0,
@@ -93,6 +100,7 @@ export const useCreateFlow = create<CreateFlowState>((set) => ({
   ...initial,
   setContext: (contextText) => set({ contextText }),
   setPolished: (contextPolished) => set({ contextPolished }),
+  setMaxSeconds: (maxSeconds) => set({ maxSeconds }),
   setGenerated: (out) =>
     set({
       meta: { title: out.title, kicker: out.kicker, kind: out.kind },

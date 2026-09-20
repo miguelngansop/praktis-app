@@ -27,6 +27,7 @@ describe('buildExerciseInput', () => {
     });
     expect(input.title).toBe('Pitch — 30 s');
     expect(input.repsPerSession).toBe(8);
+    expect(input.targetSeconds).toBe(30);
     expect(input.reminderTimes).toEqual(['18:30', '21:00']);
     expect(input.versions.map((v) => v.current)).toEqual([true, false]);
 

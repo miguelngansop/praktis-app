@@ -34,6 +34,10 @@ describe('Accueil', () => {
 describe('Flux de création', () => {
   it('Contexte : saisie au clavier → Générer', () => {
     renderWithProviders(<ContextScreen />);
+    // Durée maximale : 30 s par défaut, choisie avant la génération.
+    expect(useCreateFlow.getState().maxSeconds).toBe(30);
+    fireEvent.press(screen.getByLabelText('Durée maximale du modèle : 60 secondes'));
+    expect(useCreateFlow.getState().maxSeconds).toBe(60);
     fireEvent.press(screen.getByText('Écrire le contexte'));
     fireEvent.changeText(
       screen.getByLabelText('Saisie manuelle'),

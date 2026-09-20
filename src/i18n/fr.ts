@@ -68,6 +68,8 @@ export const fr = {
   },
   create: {
     contextTitle: 'Décrire le contexte',
+    maxDuration: 'Durée maximale du modèle',
+    maxDurationValue: '{{seconds}} s',
     contextIntro:
       "Dis à voix haute ce que tu veux travailler. L'IA te renverra un modèle audio à répéter.",
     panelContext: 'Contexte',

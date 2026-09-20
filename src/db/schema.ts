@@ -54,6 +54,8 @@ export const exercises = sqliteTable(
     contextRaw: text('context_raw').notNull(),
     contextPolished: text('context_polished'),
     currentVersionId: text('current_version_id'),
+    /** Durée maximale demandée pour le modèle, en secondes (le modèle vise en dessous). */
+    targetSeconds: integer('target_seconds').notNull().default(30),
     repsPerSession: integer('reps_per_session').notNull().default(5),
     remindersPerDay: integer('reminders_per_day').notNull().default(2),
     keepRecordings: integer('keep_recordings', { mode: 'boolean' }).notNull().default(true),

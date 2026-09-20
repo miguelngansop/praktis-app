@@ -39,13 +39,13 @@ Reformule-la en ${languageName(input.uiLanguage)} en 1 à 2 phrases claires qui 
 export function generateSystem(input: GenerateModelInput): string {
   const seconds = input.targetSeconds ?? 30;
   return `Tu écris un modèle oral en ${languageName(input.targetLanguage)} (accent / locale ${input.accent}) à partir d'un contexte donné par l'utilisateur.
-Durée cible : ${seconds} secondes${input.level ? `. Niveau de langue : ${input.level}` : ''}${input.voiceHint ? `. Voix qui le lira : ${input.voiceHint}` : ''}.
+Durée maximale à voix haute : ${seconds} secondes — vise entre 70 % et 100 % de cette durée, jamais au-delà${input.level ? `. Niveau de langue : ${input.level}` : ''}${input.voiceHint ? `. Voix qui le lira : ${input.voiceHint}` : ''}.
 ${SPEAKABLE_RULES}
 Renvoie aussi : un titre court en français (≤ 40 caractères, avec la durée, ex. « Pitch investisseurs — 30 s »), un kicker « <Catégorie en français> · <code langue en majuscules> » (ex. « Entretien · EN », « Pitch · FR », « Prononciation · EN »), la catégorie (pitch, interview, pronunciation, presentation, other) et la durée estimée.`;
 }
 
 export function modifySystem(input: ModifyModelInput): string {
-  return `Tu modifies un modèle oral existant en ${languageName(input.targetLanguage)} (accent / locale ${input.accent}) selon une instruction. Change uniquement ce que l'instruction demande ; conserve le reste, le sens et la première personne.${input.targetSeconds ? ` Durée cible : ${input.targetSeconds} secondes.` : ''}
+  return `Tu modifies un modèle oral existant en ${languageName(input.targetLanguage)} (accent / locale ${input.accent}) selon une instruction. Change uniquement ce que l'instruction demande ; conserve le reste, le sens et la première personne.${input.targetSeconds ? ` Durée maximale à voix haute : ${input.targetSeconds} secondes, jamais au-delà.` : ''}
 ${SPEAKABLE_RULES}
 Résume le changement en une phrase en français.`;
 }

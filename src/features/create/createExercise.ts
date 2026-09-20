@@ -20,6 +20,7 @@ export function buildExerciseInput(
     voice: settings.voice,
     contextRaw: flow.contextText,
     contextPolished: flow.contextPolished,
+    targetSeconds: flow.maxSeconds,
     repsPerSession: flow.reps,
     remindersPerDay: flow.perDay,
     keepRecordings: flow.keep,

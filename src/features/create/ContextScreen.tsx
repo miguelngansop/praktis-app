@@ -16,6 +16,7 @@ import {
   MicButton,
   PillButton,
   Screen,
+  SegmentedControl,
   StepTitle,
   Text,
   Waveform,
@@ -23,7 +24,7 @@ import {
   useToast,
   font,
 } from '@/ui';
-import { useCreateFlow } from '@/store/createFlow';
+import { MAX_SECONDS_OPTIONS, useCreateFlow } from '@/store/createFlow';
 
 const UI_LOCALE = 'fr-FR';
 
@@ -152,6 +153,24 @@ export function ContextScreen() {
       >
         <StepTitle title={t('create.contextTitle')} intro={t('create.contextIntro')} />
 
+        {/* Durée maximale : le modèle vise en dessous. Choisie avant la génération, elle suit
+            l'entraînement (reformulations comprises). */}
+        <View style={styles.duration}>
+          <Text variant="caption12" color="neutral500">
+            {t('create.maxDuration')}
+          </Text>
+          <SegmentedControl
+            height={32}
+            options={MAX_SECONDS_OPTIONS.map((s) => ({
+              label: t('create.maxDurationValue', { seconds: s }),
+              accessibilityLabel: `${t('create.maxDuration')} : ${s} secondes`,
+            }))}
+            selected={Math.max(0, MAX_SECONDS_OPTIONS.indexOf(flow.maxSeconds))}
+            onChange={(i) => flow.setMaxSeconds(MAX_SECONDS_OPTIONS[i] ?? 30)}
+            testID="max-duration"
+          />
+        </View>
+
         <ListCard padded style={styles.panel}>
           <View style={styles.panelHead}>
             <Text
@@ -273,7 +292,8 @@ export function ContextScreen() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  panel: { flex: 1, minHeight: 120, marginTop: 26, gap: 12 },
+  duration: { marginTop: 18, gap: 8 },
+  panel: { flex: 1, minHeight: 120, marginTop: 16, gap: 12 },
   panelHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   actions: { marginLeft: 'auto', flexDirection: 'row', gap: 6 },
   input: {

@@ -59,6 +59,7 @@ export function ModelScreen() {
         context: flow.contextPolished ?? flow.contextText,
         targetLanguage: settings.targetLanguage,
         accent: settings.accent,
+        targetSeconds: flow.maxSeconds,
         voiceHint: settings.voice === 'custom' ? (settings.voiceCustom ?? undefined) : undefined,
       });
       setGenerated(out);
@@ -68,7 +69,7 @@ export function ModelScreen() {
       setError(e as Error);
       setPhase('error');
     }
-  }, [ai, flow.contextPolished, flow.contextText, setGenerated, settings]);
+  }, [ai, flow.contextPolished, flow.contextText, flow.maxSeconds, setGenerated, settings]);
 
   useEffect(() => {
     // Différé d'un tick : la génération démarre après le premier rendu.
@@ -91,6 +92,7 @@ export function ModelScreen() {
         instruction,
         targetLanguage: settings.targetLanguage,
         accent: settings.accent,
+        targetSeconds: flow.maxSeconds,
       });
       flow.addModified(out, instruction);
       setPhase('idle');

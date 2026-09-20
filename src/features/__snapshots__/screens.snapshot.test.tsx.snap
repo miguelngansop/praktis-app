@@ -5282,6 +5282,561 @@ exports[`thème dark Contexte 1`] = `
         </View>
         <View
           style={
+            {
+              "gap": 8,
+              "marginTop": 18,
+            }
+          }
+        >
+          <Text
+            style={
+              [
+                {
+                  "fontSize": 12,
+                  "fontWeight": "400",
+                  "letterSpacing": 0,
+                  "lineHeight": 16,
+                },
+                {
+                  "color": "#9397ab",
+                  "fontFamily": "PlusJakartaSans",
+                  "fontWeight": "400",
+                },
+                null,
+                null,
+                undefined,
+              ]
+            }
+          >
+            Durée maximale du modèle
+          </Text>
+          <View
+            accessibilityRole="tablist"
+            onLayout={[Function]}
+            style={
+              [
+                {
+                  "borderRadius": 10,
+                  "flexDirection": "row",
+                  "padding": 2,
+                },
+                {
+                  "backgroundColor": "#ece9fa14",
+                  "height": 32,
+                },
+              ]
+            }
+            testID="max-duration"
+          >
+            <View
+              accessibilityLabel="Durée maximale du modèle : 15 secondes"
+              accessibilityRole="tab"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": false,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              jestAnimatedProps={
+                {
+                  "value": {},
+                }
+              }
+              jestAnimatedStyle={
+                {
+                  "value": {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                }
+              }
+              jestInlineStyle={
+                [
+                  {
+                    "alignItems": "center",
+                    "flex": 1,
+                    "justifyContent": "center",
+                    "paddingHorizontal": 6,
+                  },
+                ]
+              }
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "flex": 1,
+                    "justifyContent": "center",
+                    "paddingHorizontal": 6,
+                  },
+                  {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                ]
+              }
+            >
+              <Text
+                adjustsFontSizeToFit={true}
+                numberOfLines={1}
+                style={
+                  [
+                    {
+                      "fontSize": 13,
+                      "fontWeight": "400",
+                      "letterSpacing": 0,
+                      "lineHeight": 18,
+                    },
+                    {
+                      "color": "#b2b6ca",
+                      "fontFamily": "PlusJakartaSans-Medium",
+                      "fontWeight": "500",
+                    },
+                    null,
+                    null,
+                    undefined,
+                  ]
+                }
+              >
+                15 s
+              </Text>
+            </View>
+            <View
+              accessibilityLabel="Durée maximale du modèle : 30 secondes"
+              accessibilityRole="tab"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": true,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              jestAnimatedProps={
+                {
+                  "value": {},
+                }
+              }
+              jestAnimatedStyle={
+                {
+                  "value": {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                }
+              }
+              jestInlineStyle={
+                [
+                  {
+                    "alignItems": "center",
+                    "flex": 1,
+                    "justifyContent": "center",
+                    "paddingHorizontal": 6,
+                  },
+                ]
+              }
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "flex": 1,
+                    "justifyContent": "center",
+                    "paddingHorizontal": 6,
+                  },
+                  {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                ]
+              }
+            >
+              <Text
+                adjustsFontSizeToFit={true}
+                numberOfLines={1}
+                style={
+                  [
+                    {
+                      "fontSize": 13,
+                      "fontWeight": "400",
+                      "letterSpacing": 0,
+                      "lineHeight": 18,
+                    },
+                    {
+                      "color": "#ece9fa",
+                      "fontFamily": "PlusJakartaSans-Medium",
+                      "fontWeight": "500",
+                    },
+                    null,
+                    null,
+                    undefined,
+                  ]
+                }
+              >
+                30 s
+              </Text>
+            </View>
+            <View
+              accessibilityLabel="Durée maximale du modèle : 45 secondes"
+              accessibilityRole="tab"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": false,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              jestAnimatedProps={
+                {
+                  "value": {},
+                }
+              }
+              jestAnimatedStyle={
+                {
+                  "value": {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                }
+              }
+              jestInlineStyle={
+                [
+                  {
+                    "alignItems": "center",
+                    "flex": 1,
+                    "justifyContent": "center",
+                    "paddingHorizontal": 6,
+                  },
+                ]
+              }
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "flex": 1,
+                    "justifyContent": "center",
+                    "paddingHorizontal": 6,
+                  },
+                  {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                ]
+              }
+            >
+              <Text
+                adjustsFontSizeToFit={true}
+                numberOfLines={1}
+                style={
+                  [
+                    {
+                      "fontSize": 13,
+                      "fontWeight": "400",
+                      "letterSpacing": 0,
+                      "lineHeight": 18,
+                    },
+                    {
+                      "color": "#b2b6ca",
+                      "fontFamily": "PlusJakartaSans-Medium",
+                      "fontWeight": "500",
+                    },
+                    null,
+                    null,
+                    undefined,
+                  ]
+                }
+              >
+                45 s
+              </Text>
+            </View>
+            <View
+              accessibilityLabel="Durée maximale du modèle : 60 secondes"
+              accessibilityRole="tab"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": false,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              jestAnimatedProps={
+                {
+                  "value": {},
+                }
+              }
+              jestAnimatedStyle={
+                {
+                  "value": {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                }
+              }
+              jestInlineStyle={
+                [
+                  {
+                    "alignItems": "center",
+                    "flex": 1,
+                    "justifyContent": "center",
+                    "paddingHorizontal": 6,
+                  },
+                ]
+              }
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "flex": 1,
+                    "justifyContent": "center",
+                    "paddingHorizontal": 6,
+                  },
+                  {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                ]
+              }
+            >
+              <Text
+                adjustsFontSizeToFit={true}
+                numberOfLines={1}
+                style={
+                  [
+                    {
+                      "fontSize": 13,
+                      "fontWeight": "400",
+                      "letterSpacing": 0,
+                      "lineHeight": 18,
+                    },
+                    {
+                      "color": "#b2b6ca",
+                      "fontFamily": "PlusJakartaSans-Medium",
+                      "fontWeight": "500",
+                    },
+                    null,
+                    null,
+                    undefined,
+                  ]
+                }
+              >
+                60 s
+              </Text>
+            </View>
+            <View
+              accessibilityLabel="Durée maximale du modèle : 90 secondes"
+              accessibilityRole="tab"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": false,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              jestAnimatedProps={
+                {
+                  "value": {},
+                }
+              }
+              jestAnimatedStyle={
+                {
+                  "value": {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                }
+              }
+              jestInlineStyle={
+                [
+                  {
+                    "alignItems": "center",
+                    "flex": 1,
+                    "justifyContent": "center",
+                    "paddingHorizontal": 6,
+                  },
+                ]
+              }
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "flex": 1,
+                    "justifyContent": "center",
+                    "paddingHorizontal": 6,
+                  },
+                  {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                ]
+              }
+            >
+              <Text
+                adjustsFontSizeToFit={true}
+                numberOfLines={1}
+                style={
+                  [
+                    {
+                      "fontSize": 13,
+                      "fontWeight": "400",
+                      "letterSpacing": 0,
+                      "lineHeight": 18,
+                    },
+                    {
+                      "color": "#b2b6ca",
+                      "fontFamily": "PlusJakartaSans-Medium",
+                      "fontWeight": "500",
+                    },
+                    null,
+                    null,
+                    undefined,
+                  ]
+                }
+              >
+                90 s
+              </Text>
+            </View>
+          </View>
+        </View>
+        <View
+          style={
             [
               {
                 "borderRadius": 20,
@@ -5298,7 +5853,7 @@ exports[`thème dark Contexte 1`] = `
               {
                 "flex": 1,
                 "gap": 12,
-                "marginTop": 26,
+                "marginTop": 16,
                 "minHeight": 120,
               },
             ]
@@ -27836,6 +28391,561 @@ exports[`thème light Contexte 1`] = `
         </View>
         <View
           style={
+            {
+              "gap": 8,
+              "marginTop": 18,
+            }
+          }
+        >
+          <Text
+            style={
+              [
+                {
+                  "fontSize": 12,
+                  "fontWeight": "400",
+                  "letterSpacing": 0,
+                  "lineHeight": 16,
+                },
+                {
+                  "color": "#6b6f82",
+                  "fontFamily": "PlusJakartaSans",
+                  "fontWeight": "400",
+                },
+                null,
+                null,
+                undefined,
+              ]
+            }
+          >
+            Durée maximale du modèle
+          </Text>
+          <View
+            accessibilityRole="tablist"
+            onLayout={[Function]}
+            style={
+              [
+                {
+                  "borderRadius": 10,
+                  "flexDirection": "row",
+                  "padding": 2,
+                },
+                {
+                  "backgroundColor": "#1e154714",
+                  "height": 32,
+                },
+              ]
+            }
+            testID="max-duration"
+          >
+            <View
+              accessibilityLabel="Durée maximale du modèle : 15 secondes"
+              accessibilityRole="tab"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": false,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              jestAnimatedProps={
+                {
+                  "value": {},
+                }
+              }
+              jestAnimatedStyle={
+                {
+                  "value": {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                }
+              }
+              jestInlineStyle={
+                [
+                  {
+                    "alignItems": "center",
+                    "flex": 1,
+                    "justifyContent": "center",
+                    "paddingHorizontal": 6,
+                  },
+                ]
+              }
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "flex": 1,
+                    "justifyContent": "center",
+                    "paddingHorizontal": 6,
+                  },
+                  {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                ]
+              }
+            >
+              <Text
+                adjustsFontSizeToFit={true}
+                numberOfLines={1}
+                style={
+                  [
+                    {
+                      "fontSize": 13,
+                      "fontWeight": "400",
+                      "letterSpacing": 0,
+                      "lineHeight": 18,
+                    },
+                    {
+                      "color": "#595d6c",
+                      "fontFamily": "PlusJakartaSans-Medium",
+                      "fontWeight": "500",
+                    },
+                    null,
+                    null,
+                    undefined,
+                  ]
+                }
+              >
+                15 s
+              </Text>
+            </View>
+            <View
+              accessibilityLabel="Durée maximale du modèle : 30 secondes"
+              accessibilityRole="tab"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": true,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              jestAnimatedProps={
+                {
+                  "value": {},
+                }
+              }
+              jestAnimatedStyle={
+                {
+                  "value": {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                }
+              }
+              jestInlineStyle={
+                [
+                  {
+                    "alignItems": "center",
+                    "flex": 1,
+                    "justifyContent": "center",
+                    "paddingHorizontal": 6,
+                  },
+                ]
+              }
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "flex": 1,
+                    "justifyContent": "center",
+                    "paddingHorizontal": 6,
+                  },
+                  {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                ]
+              }
+            >
+              <Text
+                adjustsFontSizeToFit={true}
+                numberOfLines={1}
+                style={
+                  [
+                    {
+                      "fontSize": 13,
+                      "fontWeight": "400",
+                      "letterSpacing": 0,
+                      "lineHeight": 18,
+                    },
+                    {
+                      "color": "#1e1547",
+                      "fontFamily": "PlusJakartaSans-Medium",
+                      "fontWeight": "500",
+                    },
+                    null,
+                    null,
+                    undefined,
+                  ]
+                }
+              >
+                30 s
+              </Text>
+            </View>
+            <View
+              accessibilityLabel="Durée maximale du modèle : 45 secondes"
+              accessibilityRole="tab"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": false,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              jestAnimatedProps={
+                {
+                  "value": {},
+                }
+              }
+              jestAnimatedStyle={
+                {
+                  "value": {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                }
+              }
+              jestInlineStyle={
+                [
+                  {
+                    "alignItems": "center",
+                    "flex": 1,
+                    "justifyContent": "center",
+                    "paddingHorizontal": 6,
+                  },
+                ]
+              }
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "flex": 1,
+                    "justifyContent": "center",
+                    "paddingHorizontal": 6,
+                  },
+                  {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                ]
+              }
+            >
+              <Text
+                adjustsFontSizeToFit={true}
+                numberOfLines={1}
+                style={
+                  [
+                    {
+                      "fontSize": 13,
+                      "fontWeight": "400",
+                      "letterSpacing": 0,
+                      "lineHeight": 18,
+                    },
+                    {
+                      "color": "#595d6c",
+                      "fontFamily": "PlusJakartaSans-Medium",
+                      "fontWeight": "500",
+                    },
+                    null,
+                    null,
+                    undefined,
+                  ]
+                }
+              >
+                45 s
+              </Text>
+            </View>
+            <View
+              accessibilityLabel="Durée maximale du modèle : 60 secondes"
+              accessibilityRole="tab"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": false,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              jestAnimatedProps={
+                {
+                  "value": {},
+                }
+              }
+              jestAnimatedStyle={
+                {
+                  "value": {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                }
+              }
+              jestInlineStyle={
+                [
+                  {
+                    "alignItems": "center",
+                    "flex": 1,
+                    "justifyContent": "center",
+                    "paddingHorizontal": 6,
+                  },
+                ]
+              }
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "flex": 1,
+                    "justifyContent": "center",
+                    "paddingHorizontal": 6,
+                  },
+                  {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                ]
+              }
+            >
+              <Text
+                adjustsFontSizeToFit={true}
+                numberOfLines={1}
+                style={
+                  [
+                    {
+                      "fontSize": 13,
+                      "fontWeight": "400",
+                      "letterSpacing": 0,
+                      "lineHeight": 18,
+                    },
+                    {
+                      "color": "#595d6c",
+                      "fontFamily": "PlusJakartaSans-Medium",
+                      "fontWeight": "500",
+                    },
+                    null,
+                    null,
+                    undefined,
+                  ]
+                }
+              >
+                60 s
+              </Text>
+            </View>
+            <View
+              accessibilityLabel="Durée maximale du modèle : 90 secondes"
+              accessibilityRole="tab"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": false,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              jestAnimatedProps={
+                {
+                  "value": {},
+                }
+              }
+              jestAnimatedStyle={
+                {
+                  "value": {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                }
+              }
+              jestInlineStyle={
+                [
+                  {
+                    "alignItems": "center",
+                    "flex": 1,
+                    "justifyContent": "center",
+                    "paddingHorizontal": 6,
+                  },
+                ]
+              }
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "flex": 1,
+                    "justifyContent": "center",
+                    "paddingHorizontal": 6,
+                  },
+                  {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                ]
+              }
+            >
+              <Text
+                adjustsFontSizeToFit={true}
+                numberOfLines={1}
+                style={
+                  [
+                    {
+                      "fontSize": 13,
+                      "fontWeight": "400",
+                      "letterSpacing": 0,
+                      "lineHeight": 18,
+                    },
+                    {
+                      "color": "#595d6c",
+                      "fontFamily": "PlusJakartaSans-Medium",
+                      "fontWeight": "500",
+                    },
+                    null,
+                    null,
+                    undefined,
+                  ]
+                }
+              >
+                90 s
+              </Text>
+            </View>
+          </View>
+        </View>
+        <View
+          style={
             [
               {
                 "borderRadius": 20,
@@ -27852,7 +28962,7 @@ exports[`thème light Contexte 1`] = `
               {
                 "flex": 1,
                 "gap": 12,
-                "marginTop": 26,
+                "marginTop": 16,
                 "minHeight": 120,
               },
             ]
