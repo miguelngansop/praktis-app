@@ -62,7 +62,7 @@
   "devDependencies": {
     "@testing-library/react-native": "^13.3.3",
     "@types/better-sqlite3": "^9.6.0",
-    "@types/jest": "^30.0.0",
+    "@types/jest": "^29.5.14",
     "@types/react": "~19.2.2",
     "babel-plugin-inline-import": "^3.0.0",
     "better-sqlite3": "^12.11.1",
@@ -77,11 +77,6 @@
     "typescript": "~6.0.3"
   },
   "expo": {
-    "install": {
-      "exclude": [
-        "@types/jest"
-      ]
-    },
     "doctor": {
       "reactNativeDirectoryCheck": {
         "exclude": [
