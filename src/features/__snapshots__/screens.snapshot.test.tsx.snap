@@ -9328,6 +9328,31 @@ exports[`thème dark Bienvenue 1`] = `
             }
           >
             <View
+              style={
+                {
+                  "alignItems": "center",
+                  "marginBottom": 14,
+                }
+              }
+            >
+              <Image
+                accessibilityLabel="Un homme monte des marches vers une femme qui lui tend la main, des bulles de parole grandissent à chaque pas"
+                accessibilityRole="image"
+                resizeMode="contain"
+                source={
+                  {
+                    "testUri": "../../../assets/onboarding/level.webp",
+                  }
+                }
+                style={
+                  {
+                    "height": 200,
+                    "width": 200,
+                  }
+                }
+              />
+            </View>
+            <View
               accessibilityLabel="Débutant · A1 – A2"
               accessibilityRole="radio"
               accessibilityState={
@@ -41959,6 +41984,31 @@ exports[`thème light Bienvenue 1`] = `
               ]
             }
           >
+            <View
+              style={
+                {
+                  "alignItems": "center",
+                  "marginBottom": 14,
+                }
+              }
+            >
+              <Image
+                accessibilityLabel="Un homme monte des marches vers une femme qui lui tend la main, des bulles de parole grandissent à chaque pas"
+                accessibilityRole="image"
+                resizeMode="contain"
+                source={
+                  {
+                    "testUri": "../../../assets/onboarding/level.webp",
+                  }
+                }
+                style={
+                  {
+                    "height": 200,
+                    "width": 200,
+                  }
+                }
+              />
+            </View>
             <View
               accessibilityLabel="Débutant · A1 – A2"
               accessibilityRole="radio"

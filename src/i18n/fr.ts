@@ -457,6 +457,7 @@ export const fr = {
       promise: 'Une femme parle avec assurance à un recruteur, en entretien',
       problem: 'Au café, un homme cherche ses mots face à une amie qui attend',
       how: 'Une femme au casque répète à voix haute avec son téléphone, un ami l’écoute',
+      level: 'Un homme monte des marches vers une femme qui lui tend la main, des bulles de parole grandissent à chaque pas',
     },
     levelHints: {
       beginner: 'Je me débrouille avec des phrases simples.',

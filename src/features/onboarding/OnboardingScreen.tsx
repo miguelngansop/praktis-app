@@ -34,6 +34,7 @@ const ART = {
   promise: require('../../../assets/onboarding/promise.webp') as ImageSourcePropType,
   problem: require('../../../assets/onboarding/problem.webp') as ImageSourcePropType,
   how: require('../../../assets/onboarding/how.webp') as ImageSourcePropType,
+  level: require('../../../assets/onboarding/level.webp') as ImageSourcePropType,
 };
 const STEPS = [
   [PencilSimple, 'describe'],
@@ -163,6 +164,7 @@ export function OnboardingScreen() {
         {/* 4 — le niveau */}
         <Page width={width}>
           <View style={[styles.hero, { justifyContent: 'flex-end', gap: 10 }]}>
+            <Art source={ART.level} label={t('onboarding.art.level')} size={200} flex={false} />
             {LEVEL_GROUPS.map((g) => {
               const selected = group === g.key;
               return (
