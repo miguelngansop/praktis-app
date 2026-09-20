@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useReducer, useState } from 'react';
 import { AppState } from 'react-native';
 
-import { storeTake, useRecorder } from '@/audio';
+import { purgeAudioFiles, storeTake, useRecorder } from '@/audio';
 import { repos, useLive, type Feeling } from '@/db';
 import { resyncNotifications } from '@/features/notifications';
 import { feelingLabel, t } from '@/i18n';
@@ -67,6 +67,15 @@ export function usePracticeSession(exerciseId: string) {
     dispatch({ type: 'REC_STOP', durationMs: result.durationMs, audioPath });
   }, [exercise, recorder, session, state.takes.length]);
 
+  /** « Reprendre » : jette la dernière prise (base + fichier) et relance le micro aussitôt. */
+  const retake = useCallback(async () => {
+    if (!session || state.phase === 'recording' || state.takes.length === 0) return;
+    const removed = repos.sessions.removeLastTake(session.id);
+    if (removed?.audioPath) await purgeAudioFiles([removed.audioPath]);
+    dispatch({ type: 'DROP_LAST_TAKE' });
+    await startRecording();
+  }, [session, startRecording, state.phase, state.takes.length]);
+
   const toggleRecording = useCallback(() => {
     if (state.phase === 'recording') void stopRecording();
     else void startRecording();
@@ -113,6 +122,7 @@ export function usePracticeSession(exerciseId: string) {
     state,
     recorder,
     toggleRecording,
+    retake,
     finish,
     cancelRating,
     pickFeeling,

@@ -118,6 +118,35 @@ describe('Session de pratique', () => {
     expect(repos.sessions.statsByExercise(exerciseId).feelings).toEqual([4, 2]);
   });
 
+  it('Reprendre jette la dernière prise et relance le micro', async () => {
+    renderWithProviders(<PracticeScreen />);
+    await flushLive();
+    await act(async () => {
+      fireEvent.press(screen.getByLabelText('Commencer à enregistrer'));
+    });
+    await act(async () => {
+      fireEvent.press(screen.getByLabelText("Arrêter l'enregistrement"));
+    });
+    await waitFor(() => expect(screen.getByText('Prise 1')).toBeTruthy());
+    expect(screen.getByText('Répétition 2 sur 3')).toBeTruthy();
+    // `start` renvoie la session ouverte (non notée) sans en créer une autre.
+    const open = repos.sessions.start(exerciseId);
+    expect(open.takes).toHaveLength(1);
+
+    await act(async () => {
+      fireEvent.press(screen.getByLabelText('Prise 1 — Reprendre'));
+    });
+    // La prise est retirée de la base, le micro est reparti pour la même répétition.
+    expect(repos.sessions.get(open.id)!.takes).toHaveLength(0);
+    expect(repos.sessions.get(open.id)!.completedReps).toBe(0);
+    await waitFor(() => expect(screen.getByLabelText("Arrêter l'enregistrement")).toBeTruthy());
+    await act(async () => {
+      fireEvent.press(screen.getByLabelText("Arrêter l'enregistrement"));
+    });
+    await waitFor(() => expect(screen.getByText('Prise 1')).toBeTruthy());
+    expect(repos.sessions.get(open.id)!.takes).toHaveLength(1);
+  });
+
   it('archiver stoppe les rappels', async () => {
     renderWithProviders(<PracticeScreen />);
     await flushLive();

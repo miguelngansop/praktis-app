@@ -4,6 +4,7 @@ export const fr = {
   tabs: { home: 'Entraîner', history: 'Historique', archives: 'Archives', settings: 'Réglages' },
   common: {
     cancel: 'Annuler',
+    pause: 'Pause',
     back: 'Retour',
     close: 'Fermer',
     retry: 'Réessayer',
@@ -185,6 +186,9 @@ export const fr = {
     pauseModel: 'Mettre le modèle en pause',
     listenTake: 'Prise {{n}} — Écouter',
     pauseTake: 'Prise {{n}} — Pause',
+    listenShort: 'Écouter',
+    retake: 'Reprendre',
+    retakeLabel: 'Prise {{n}} — Reprendre',
     feelingIntro: 'Chaque répétition compte.',
     feelingHint: 'Pas de bonne réponse. Juste ton ressenti, ici et maintenant.',
     sessionRecap_one: '{{count}} prise · {{duration}} de pratique',

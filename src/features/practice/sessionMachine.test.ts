@@ -86,3 +86,35 @@ describe('sessionMachine', () => {
     expect(reduce(s, { type: 'REC_START' }).phase).toBe('rating');
   });
 });
+
+describe('Reprendre (DROP_LAST_TAKE)', () => {
+  it('jette la dernière prise et remet la répétition à faire', () => {
+    let s = initialSession(3);
+    s = reduce(s, { type: 'REC_START' });
+    s = reduce(s, { type: 'REC_STOP', durationMs: 1000, audioPath: 'a' });
+    s = reduce(s, { type: 'REC_START' });
+    s = reduce(s, { type: 'REC_STOP', durationMs: 2000, audioPath: 'b' });
+    expect(repIndex(s)).toBe(3);
+    s = reduce(s, { type: 'DROP_LAST_TAKE' });
+    expect(s.takes.map((t) => t.audioPath)).toEqual(['a']);
+    expect(s.phase).toBe('idle');
+    expect(repIndex(s)).toBe(2);
+  });
+
+  it('après la dernière prise (ressenti ouvert), reprendre rouvre la session', () => {
+    let s = initialSession(1);
+    s = reduce(s, { type: 'REC_START' });
+    s = reduce(s, { type: 'REC_STOP', durationMs: 1000, audioPath: 'a' });
+    expect(s.phase).toBe('rating');
+    s = reduce(s, { type: 'DROP_LAST_TAKE' });
+    expect(s.phase).toBe('idle');
+    expect(s.takes).toHaveLength(0);
+  });
+
+  it('ne fait rien pendant une prise, sans prise, ou une fois la session enregistrée', () => {
+    const empty = initialSession(2);
+    expect(reduce(empty, { type: 'DROP_LAST_TAKE' })).toBe(empty);
+    const rec = reduce(empty, { type: 'REC_START' });
+    expect(reduce(rec, { type: 'DROP_LAST_TAKE' })).toBe(rec);
+  });
+});

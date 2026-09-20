@@ -18546,6 +18546,7 @@ exports[`thème dark Session de pratique 1`] = `
               }
             >
               <Text
+                accessibilityElementsHidden={true}
                 style={
                   [
                     {
@@ -18565,7 +18566,9 @@ exports[`thème dark Session de pratique 1`] = `
                       ],
                     },
                     null,
-                    undefined,
+                    {
+                      "opacity": 0,
+                    },
                   ]
                 }
               >
@@ -41194,6 +41197,7 @@ exports[`thème light Session de pratique 1`] = `
               }
             >
               <Text
+                accessibilityElementsHidden={true}
                 style={
                   [
                     {
@@ -41213,7 +41217,9 @@ exports[`thème light Session de pratique 1`] = `
                       ],
                     },
                     null,
-                    undefined,
+                    {
+                      "opacity": 0,
+                    },
                   ]
                 }
               >

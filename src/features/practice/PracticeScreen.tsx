@@ -2,6 +2,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import {
   Archive,
+  ArrowCounterClockwise,
   ChatCircleDots,
   Check,
   CheckCircle,
@@ -17,7 +18,7 @@ import {
   X,
 } from 'phosphor-react-native';
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { ActivityIndicator, StyleSheet, View, useWindowDimensions } from 'react-native';
 
 import { isAiMocked } from '@/ai';
 import { usePlayer } from '@/audio';
@@ -38,7 +39,7 @@ import {
 
 import { FeelingSheet } from './FeelingSheet';
 import { Prompter, type PrompterSpeed } from './Prompter';
-import { allDone, repIndex, showRate } from './sessionMachine';
+import { allDone, repIndex, showRate, type TakeInfo } from './sessionMachine';
 import { usePracticeSession } from './usePracticeSession';
 import { VoiceOrb, type OrbMode } from './VoiceOrb';
 
@@ -62,6 +63,7 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
     state,
     recorder,
     toggleRecording,
+    retake,
     finish,
     cancelRating,
     pickFeeling,
@@ -75,7 +77,6 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
   const [prompterSpeed, setPrompterSpeed] = useState<PrompterSpeed>('slow');
   const [hidden, setHidden] = useState(false);
   const [optionsOpen, setOptionsOpen] = useState(false);
-  const [activeTake, setActiveTake] = useState<number | null>(null);
   const { height, width, fontScale } = useWindowDimensions();
   const compact = height < 760;
   // Le contenu reste accessible avec une grande police ou un petit écran.
@@ -118,6 +119,7 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
 
   const rep = repIndex(state);
   const done = allDone(state);
+  const last = state.takes.at(-1) ?? null;
   const mode: OrbMode = recording ? 'recording' : pb.playing ? 'listening' : 'idle';
   const canFinish = state.takes.length > 0 && !recording && !rating && state.phase !== 'done';
   const step = done || rating ? 2 : recording || state.takes.length > 0 ? 1 : 0;
@@ -139,11 +141,14 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
       : done
         ? t('practice.sessionComplete')
         : t('practice.yourVoice');
+  // Le chrono ne parle que de ce qui se passe : la prise en cours ou l'écoute du modèle.
+  // Au repos il s'efface (sans bouger la mise en page) : la somme des prises n'intéresse personne.
+  const live = recording || pb.playing;
   const timer = recording
     ? durationLabel(recorder.durationMs)
     : pb.playing
       ? durationLabel(pb.positionSec * 1000)
-      : durationLabel(state.takes.reduce((sum, take) => sum + take.durationMs, 0));
+      : durationLabel(last?.durationMs ?? 0);
   const orbSize = Math.max(132, Math.min(done ? 148 : compact ? 160 : 184, width - 188));
 
   return (
@@ -333,7 +338,13 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
             {recording ? (
               <View style={[styles.liveDot, { backgroundColor: palette.accentRamp[400] }]} />
             ) : null}
-            <Text variant="title22" tabular color={recording ? 'accent300' : 'neutral400'}>
+            <Text
+              variant="title22"
+              tabular
+              color={recording ? 'accent300' : 'neutral400'}
+              style={{ opacity: live ? 1 : 0 }}
+              accessibilityElementsHidden={!live}
+            >
               {timer}
             </Text>
           </View>
@@ -383,23 +394,13 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
           </Text>
         </View>
 
-        {state.takes.length > 0 ? (
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            style={styles.takesStrip}
-            contentContainerStyle={styles.takes}
-          >
-            {state.takes.map((take) => (
-              <TakeChip
-                key={take.n}
-                {...take}
-                disabled={recording || pb.playing || pb.loading || rating}
-                selected={activeTake === take.n}
-                onSelect={() => setActiveTake(take.n)}
-              />
-            ))}
-          </ScrollView>
+        {/* La dernière prise, et deux gestes simples : l'écouter, ou la reprendre. */}
+        {last && !recording && state.phase !== 'done' ? (
+          <LastTake
+            take={last}
+            disabled={pb.playing || pb.loading || rating}
+            onRetake={() => void retake()}
+          />
         ) : null}
         {showRate(state) ? (
           <View style={styles.rate}>
@@ -529,60 +530,62 @@ function StageAction({
   );
 }
 
-function TakeChip({
-  n,
-  durationMs,
-  audioPath,
+function LastTake({
+  take,
   disabled,
-  selected,
-  onSelect,
+  onRetake,
 }: {
-  n: number;
-  durationMs: number;
-  audioPath: string | null;
+  take: TakeInfo;
   disabled: boolean;
-  selected: boolean;
-  onSelect: () => void;
+  onRetake: () => void;
 }) {
   const { palette } = useTheme();
-  const player = usePlayer(audioPath);
+  const player = usePlayer(take.audioPath);
   const { pause } = player;
   useEffect(() => {
-    if (disabled || !selected) pause();
-  }, [disabled, selected, pause]);
+    if (disabled) pause();
+  }, [disabled, pause]);
   return (
-    <Tappable
-      accessibilityRole="button"
-      accessibilityLabel={t(player.playing ? 'practice.pauseTake' : 'practice.listenTake', { n })}
-      accessibilityState={{ disabled: disabled || !audioPath }}
-      onPress={() => {
-        onSelect();
-        player.toggle();
-      }}
-      disabled={disabled || !audioPath}
-      pressScale={0.96}
-      style={[
-        styles.chip,
-        {
-          backgroundColor: player.playing ? palette.primaryFill : palette.glass,
-          borderColor: player.playing ? `${palette.accent}8c` : palette.glassBorder,
-        },
-      ]}
-    >
-      {player.playing ? (
-        <Pause size={12} weight="fill" color={palette.accentRamp[300]} />
-      ) : audioPath ? (
-        <Play size={12} weight="fill" color={palette.accentRamp[300]} />
-      ) : (
-        <Check size={14} color={palette.accentRamp[300]} />
-      )}
-      <Text variant="caption12" weight="medium" color="neutral300">
-        {t('practice.take', { n })}
-      </Text>
-      <Text variant="caption12" color="neutral500" tabular>
-        {durationLabel(durationMs)}
-      </Text>
-    </Tappable>
+    <View style={styles.lastTake}>
+      <View style={{ flex: 1, gap: 1 }}>
+        <Text variant="body15" weight="medium">
+          {t('practice.take', { n: take.n })}
+        </Text>
+        <Text variant="caption12" color="neutral500" tabular>
+          {durationLabel(take.durationMs)}
+        </Text>
+      </View>
+      {take.audioPath ? (
+        <PillButton
+          label={player.playing ? t('common.pause') : t('practice.listenShort')}
+          variant="secondary"
+          height={36}
+          block={false}
+          disabled={disabled}
+          onPress={player.toggle}
+          accessibilityLabel={t(player.playing ? 'practice.pauseTake' : 'practice.listenTake', {
+            n: take.n,
+          })}
+          icon={
+            player.playing ? (
+              <Pause size={13} weight="fill" color={palette.neutral[200]} />
+            ) : (
+              <Play size={13} weight="fill" color={palette.neutral[200]} />
+            )
+          }
+        />
+      ) : null}
+      <PillButton
+        label={t('practice.retake')}
+        variant="accentOutline"
+        height={36}
+        block={false}
+        disabled={disabled}
+        onPress={onRetake}
+        accessibilityLabel={t('practice.retakeLabel', { n: take.n })}
+        icon={<ArrowCounterClockwise size={13} weight="bold" color={palette.accentRamp[200]} />}
+      />
+    </View>
   );
 }
 
@@ -646,17 +649,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   status: { alignItems: 'center', gap: 5, paddingHorizontal: 8, paddingTop: 2 },
-  takesStrip: { flexGrow: 0, marginTop: 14, marginHorizontal: -20 },
-  takes: { gap: 8, paddingHorizontal: 20 },
-  chip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    minHeight: 44,
-    paddingHorizontal: 14,
-    borderRadius: 14,
-    borderWidth: 1,
-  },
+  lastTake: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 14 },
   rate: { marginTop: 14 },
   optionRow: {
     flexDirection: 'row',

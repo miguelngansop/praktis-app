@@ -81,6 +81,25 @@ export function makeSessionRepo(db: Db, deps: RepoDeps) {
       });
     },
 
+    /** Retire la dernière prise d'une session (« Reprendre ») ; renvoie-la pour purger son audio. */
+    removeLastTake(sessionId: string): Take | null {
+      return db.transaction((tx) => {
+        const last = tx
+          .select()
+          .from(takes)
+          .where(eq(takes.sessionId, sessionId))
+          .orderBy(desc(takes.indexInSession))
+          .get();
+        if (!last) return null;
+        tx.delete(takes).where(eq(takes.id, last.id)).run();
+        tx.update(sessions)
+          .set({ completedReps: sql`max(0, ${sessions.completedReps} - 1)` })
+          .where(eq(sessions.id, sessionId))
+          .run();
+        return last;
+      });
+    },
+
     complete(sessionId: string, feeling: Feeling): Session {
       const t = deps.now();
       db.transaction((tx) => {

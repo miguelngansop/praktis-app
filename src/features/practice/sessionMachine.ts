@@ -22,6 +22,8 @@ export type SessionEvent =
   | { type: 'REC_START' }
   | { type: 'REC_STOP'; durationMs: number; audioPath: string | null }
   | { type: 'INTERRUPT' }
+  /** « Reprendre » : la dernière prise est jetée, la répétition reste à faire. */
+  | { type: 'DROP_LAST_TAKE' }
   | { type: 'FINISH' }
   | { type: 'RATE_CANCEL' }
   | { type: 'PICK_FEELING'; feeling: Feeling }
@@ -79,6 +81,9 @@ export function reduce(s: SessionState, e: SessionEvent): SessionState {
       const next = { ...s, takes };
       return { ...next, phase: allDone(next) ? 'rating' : 'idle' };
     }
+    case 'DROP_LAST_TAKE':
+      if (s.phase === 'recording' || s.phase === 'done' || s.takes.length === 0) return s;
+      return { ...s, takes: s.takes.slice(0, -1), phase: 'idle' };
     case 'INTERRUPT':
       // La prise en cours est perdue ; la session reste reprenable.
       return s.phase === 'recording' || s.phase === 'listening' ? { ...s, phase: 'idle' } : s;
