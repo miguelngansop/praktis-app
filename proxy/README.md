@@ -4,15 +4,15 @@ Mini-proxy IA de Praktis : relaie trois appels texte et la synthèse vocale vers
 
 ## Routes
 
-| Route | Modèle | Crédits | Rôle |
-| --- | --- | --- | --- |
-| `POST /polish-context` | gpt-5.4-mini (effort bas) | 1 | Reformule le contexte dicté |
-| `POST /generate-model` | gpt-5.4 (effort moyen) | 6 | Génère le modèle oral (titre, kicker, texte, durée) |
-| `POST /modify-model` | gpt-5.4-mini (effort bas) | 2 | Applique une instruction de modification |
-| `POST /tts` | gpt-4o-mini-tts | 1 + 1 / 400 car. | Synthèse vocale du modèle → MP3 (`audio/mpeg`) |
-| `POST /realtime/session` | gpt-realtime-2.1 | 20 (forfait) | Signe une clé éphémère pour une conversation en direct (WebRTC), 4 min max |
-| `GET /credits` | — | 0 | Solde de l'appareil, barème, heure de remise à zéro |
-| `GET /health` | — | 0 | Sonde |
+| Route                    | Modèle                    | Crédits          | Rôle                                                                       |
+| ------------------------ | ------------------------- | ---------------- | -------------------------------------------------------------------------- |
+| `POST /polish-context`   | gpt-5.4-mini (effort bas) | 1                | Reformule le contexte dicté                                                |
+| `POST /generate-model`   | gpt-5.4 (effort moyen)    | 6                | Génère le modèle oral (titre, kicker, texte, durée)                        |
+| `POST /modify-model`     | gpt-5.4-mini (effort bas) | 2                | Applique une instruction de modification                                   |
+| `POST /tts`              | gpt-4o-mini-tts           | 1 + 1 / 400 car. | Synthèse vocale du modèle → MP3 (`audio/mpeg`)                             |
+| `POST /realtime/session` | gpt-realtime-2.1          | 20 (forfait)     | Signe une clé éphémère pour une conversation en direct (WebRTC), 4 min max |
+| `GET /credits`           | —                         | 0                | Solde de l'appareil, barème, heure de remise à zéro                        |
+| `GET /health`            | —                         | 0                | Sonde                                                                      |
 
 En-têtes requis : `X-Device-Id` (uuid anonyme, 8–64 caractères), `X-App-Version`.
 
@@ -23,7 +23,7 @@ Chaque route coûte un nombre de crédits proportionnel à ce qu'elle facture r�
 - **Cache d'abord, gratuit.** Les réponses texte sont gardées 1 h (clé = route + entrée) et les audios sont adressés par contenu sur disque (`data/tts`, LRU `TTS_CACHE_MB`). Un résultat resservi ne coûte rien — y compris pour un autre appareil (l'extrait des Réglages n'est synthétisé qu'une fois pour tout le monde).
 - **Une entrée identique en vol = un seul appel amont.** Le retry du client après timeout ou « Réessayer » rejoint la requête en cours au lieu de refacturer.
 - **Réservation puis remboursement.** Les crédits sont réservés avant l'appel et rendus si OpenAI échoue.
-- **Trois plafonds.** Par appareil et par jour (`DAILY_CREDITS`, → `429` `code: credits`), global par jour et par mois (`DAILY_BUDGET_CREDITS`, `MONTHLY_BUDGET_CREDITS`, → `503` `code: budget`). Les compteurs sont persistés dans `data/usage.json` (un redémarrage ne les remet pas à zéro).
+- **Trois plafonds.** Par appareil et par jour (`DAILY_CREDITS`, → `429` `code: credits`), global par jour et par mois (`DAILY_BUDGET_CREDITS`, `MONTHLY_BUDGET_CREDITS`, → `503` `code: budget`). Les compteurs sont persistés dans Postgres quand `DATABASE_URL` est défini (table `usage_counters`, écriture différée d'une seconde, vidée à l'arrêt), sinon dans `data/usage.json` — un redémarrage ne les remet pas à zéro. Au premier démarrage avec une base vide, l'ancien `usage.json` est importé.
 - Chaque réponse porte `X-Credits-Remaining`, `X-Credits-Total`, `X-Credits-Reset` et `X-Cache` (`hit` / `join` / `miss`) ; l'app affiche le solde dans Réglages.
 
 Modèles et efforts de raisonnement sont réglables par variables d'env (`TEXT_MODEL_*`, `TEXT_EFFORT_*`) ; les sorties sont plafonnées (`max_output_tokens`).
@@ -45,10 +45,32 @@ Puis dans l'app : `EXPO_PUBLIC_AI_PROXY_URL=http://<ip-locale>:8787` dans `.env`
 
 ## Bibliothèque (situations du quotidien)
 
-`content/library/<lang>.json` : un catalogue par langue, versionné dans le dépôt, servi par `GET /library?lang=en` (public, gratuit, `ETag` / 304). Au démarrage, chaque texte est validé (niveau, durée, aucun trou à remplir, expression clé présente) — un fichier invalide empêche le démarrage — puis synthétisé pour les deux voix et **épinglé** dans le cache voix : l'écoute depuis l'app est servie sans crédit. Publier un texte = éditer le JSON, incrémenter `version`, déployer. `LIBRARY_DIR` change le dossier, `LIBRARY_WARM=0` désactive la pré-synthèse.
+Servie par `GET /library?lang=en` (public, gratuit, `ETag` / 304). Chaque texte est validé (niveau, durée, aucun trou à remplir, expression clé présente), puis synthétisé pour les deux voix et **épinglé** dans le cache voix : l'écoute depuis l'app est servie sans crédit. `LIBRARY_WARM=0` désactive la pré-synthèse au démarrage.
+
+**Deux sources, choisies au démarrage :**
+
+- **Postgres** (`DATABASE_URL` défini — la production). La bibliothèque s'édite **sans redéployer** via `/admin/library` (jeton `ADMIN_TOKEN`, 32 caractères au moins) ou le serveur MCP du dépôt (`mcp/`). Chaque écriture est validée texte par texte puis sur le catalogue entier, dans une transaction : une écriture qui le rendrait invalide est annulée. Chaque écriture incrémente la version (donc l'ETag) et garde une révision (état avant / après) ; toute révision peut être annulée. Un nouveau texte peut rester en **brouillon**, invisible des apps. Si la base ne répond plus, `/library` sert le dernier catalogue en mémoire.
+- **Fichiers** (sans `DATABASE_URL` — développement, tests). `content/library/<lang>.json`, validés au démarrage : un fichier invalide empêche le démarrage. `LIBRARY_DIR` change le dossier.
+
+Les fichiers servent aussi de **semence** : une langue absente de la base y est importée au démarrage, une langue présente n'est jamais écrasée. Même contenu = même ETag, donc les apps déjà synchronisées ne retéléchargent rien après la migration. Chaque nuit, le workflow `library-backup` réécrit ces fichiers depuis la production, sur `dev` : l'historique git garde une copie de chaque version.
+
+| Route (`Authorization: Bearer $ADMIN_TOKEN`)       | Rôle                                                                               |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `GET /admin/library`                               | langues présentes, version, nombre de textes                                       |
+| `GET /admin/library/:lang`                         | tous les textes, brouillons compris, avec statut et position                       |
+| `PUT /admin/library/:lang/items/:id` (`?dryRun=1`) | crée ou met à jour ; `status`, `position` facultatifs ; 422 + `issues` si invalide |
+| `DELETE /admin/library/:lang/items/:id`            | retire un texte (les entraînements déjà créés ne sont pas touchés)                 |
+| `PUT /admin/library/:lang/order`                   | `{ ids }` : ces textes en tête, dans cet ordre                                     |
+| `GET /admin/library/:lang/revisions` (`?item=`)    | historique des écritures                                                           |
+| `POST /admin/library/revisions/:id/revert`         | rétablit l'état d'avant une révision                                               |
+| `GET /admin/library/:lang/export`                  | le catalogue publié au format du fichier                                           |
+
+Schéma dans `src/db/schema.ts`, migrations générées dans `drizzle/` (`npx drizzle-kit generate`) et appliquées au démarrage.
 
 ## Tests
 
 ```bash
 npm run typecheck && npm test
 ```
+
+Les tests de la base tournent sur PGlite (Postgres en processus) : mêmes migrations, vraies transactions, sans serveur.

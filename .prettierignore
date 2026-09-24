@@ -4,4 +4,6 @@ design
 .expo
 proxy/node_modules
 proxy/dist
+proxy/drizzle
+mcp/node_modules
 src/db/migrations

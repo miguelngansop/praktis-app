@@ -8,5 +8,5 @@
     "types": ["jest"]
   },
   "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"],
-  "exclude": ["node_modules", "dist", "proxy", "design"]
+  "exclude": ["node_modules", "dist", "proxy", "mcp", "design"]
 }

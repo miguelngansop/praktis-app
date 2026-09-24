@@ -26,6 +26,7 @@ module.exports = {
   testPathIgnorePatterns: [
     '/node_modules/',
     '/proxy/',
+    '/mcp/',
     '/dist/',
     '/design/',
     '/.agents/',
