@@ -52,8 +52,7 @@ if (clerkConfigured && !env.REVENUECAT_SECRET_KEY)
 
 const dataDir = env.DATA_DIR || join(process.cwd(), 'data');
 const usageFile = join(dataDir, 'usage.json');
-// Les fichiers du dépôt : source directe sans base, semence de la base sinon.
-const fileCatalogs = loadLibraries(env.LIBRARY_DIR || join(process.cwd(), 'content', 'library'));
+const libraryDir = env.LIBRARY_DIR || join(process.cwd(), 'content', 'library');
 
 // Avec DATABASE_URL : bibliothèque éditable et compteurs en Postgres. Sans : fichiers.
 let connection: Connection | undefined;
@@ -62,7 +61,12 @@ let libraryAdmin: LibraryAdmin | undefined;
 let usageStore: UsageStore;
 if (env.DATABASE_URL) {
   connection = await connect(env.DATABASE_URL, { log: (l) => console.warn(l) });
-  const seeded = await seedLibrary(connection.db, [...fileCatalogs.values()]);
+  // Les fichiers ne sont plus qu'une semence : un fichier cassé est signalé et ignoré, il ne
+  // doit pas empêcher le proxy de démarrer alors que la base sert déjà le catalogue.
+  const seeds = loadLibraries(libraryDir, {
+    onError: (name, e) => console.warn(`bibliothèque : ${name} ignoré (${e.message})`),
+  });
+  const seeded = await seedLibrary(connection.db, [...seeds.values()]);
   if (seeded.length) console.log(`bibliothèque : ${seeded.join(', ')} importé depuis les fichiers`);
   const dbLibrary = createDbLibrary(connection.db, { log: (l) => console.warn(l) });
   libraries = dbLibrary;
@@ -72,7 +76,8 @@ if (env.DATABASE_URL) {
     log: (l) => console.warn(l),
   });
 } else {
-  libraries = createStaticLibrary(fileCatalogs);
+  // Sans base, ces fichiers sont ce qui est servi : un fichier invalide doit tout arrêter.
+  libraries = createStaticLibrary(loadLibraries(libraryDir));
   usageStore = createFileUsageStore(usageFile);
 }
 
