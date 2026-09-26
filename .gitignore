@@ -17,6 +17,8 @@ android/
 # Env
 .env
 .env.*
+# Toute variante nommée autrement (.prod.env, staging.env…) : secrets aussi.
+*.env
 !.env.example
 
 # Tooling
