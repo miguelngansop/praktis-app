@@ -2,12 +2,14 @@ import { Hono, type Context } from 'hono';
 import { logger } from 'hono/logger';
 import type { z } from 'zod';
 
+import { mountLibraryAdmin } from './admin.js';
 import { createDeviceAuth, type Authenticator, type Identity } from './auth.js';
 import type { BlobStore } from './blobStore.js';
 import { ROUTE_COSTS, TTS_CHARS_PER_CREDIT, ttsCost, type Credits } from './credits.js';
 import { createStaticEntitlements, type Entitlements, type Plan } from './entitlements.js';
 import { stableHash } from './hash.js';
-import type { LibraryCatalog } from './library.js';
+import type { LibraryAdmin } from './db/library.js';
+import { createStaticLibrary, type LibrarySource } from './library.js';
 import { createResponseCache, type ResponseCache } from './responseCache.js';
 import type { RealtimeService } from './realtime.js';
 import {
@@ -32,8 +34,10 @@ export interface Deps {
   entitlements?: Entitlements;
   /** Cache des audios synthétisés (mémoire en test, disque en production). */
   ttsStore: BlobStore;
-  /** Bibliothèque de situations par langue ; absente = route vide (404 pour toute langue). */
-  libraries?: Map<string, LibraryCatalog>;
+  /** Bibliothèque de situations (fichiers ou Postgres) ; absente = 404 pour toute langue. */
+  libraries?: LibrarySource;
+  /** Édition de la bibliothèque (`/admin/library`) ; absente = routes inexistantes (404). */
+  admin?: { library: LibraryAdmin; token: string };
   /** Cache des réponses texte ; par défaut 1 h / 500 entrées. */
   responseCache?: ResponseCache<unknown>;
   log?: (line: string) => void;
@@ -47,7 +51,8 @@ interface Caller extends Identity {
 }
 
 /**
- * Application Hono : 3 routes texte, /tts, /realtime/session, /library, /credits, /health.
+ * Application Hono : 3 routes texte, /tts, /realtime/session, /library, /credits, /health, et
+ * `/admin/library` quand l'édition est configurée.
  * Ordre économique de chaque route : identification → validation → cache (gratuit) →
  * réservation de crédits → appel amont (remboursé en échec). Journalise latence/erreurs,
  * jamais le contenu.
@@ -60,7 +65,8 @@ export function createApp({
   auth = createDeviceAuth(),
   entitlements = createStaticEntitlements('free'),
   ttsStore,
-  libraries = new Map(),
+  libraries = createStaticLibrary(new Map()),
+  admin,
   responseCache,
   log,
 }: Deps) {
@@ -74,15 +80,23 @@ export function createApp({
    * Bibliothèque : catalogue d'une langue, public et gratuit (pas d'identification : rien à
    * compter). `ETag` sur le contenu, 304 si l'app a déjà la version.
    */
-  app.get('/library', (c) => {
+  app.get('/library', async (c) => {
     const lang = (c.req.query('lang') ?? '').toLowerCase();
-    const catalog = libraries.get(lang);
+    let catalog;
+    try {
+      catalog = await libraries.get(lang);
+    } catch {
+      // Base injoignable et rien en cache : l'app garde son propre catalogue local.
+      return c.json({ error: 'Bibliothèque momentanément indisponible' }, 503);
+    }
     if (!catalog) return c.json({ error: 'Pas de bibliothèque pour cette langue' }, 404);
     c.header('ETag', catalog.etag);
     c.header('Cache-Control', 'public, max-age=3600');
     if (c.req.header('If-None-Match') === catalog.etag) return c.body(null, 304);
     return c.json({ language: catalog.language, version: catalog.version, items: catalog.items });
   });
+
+  if (admin) mountLibraryAdmin(app, { ...admin, tts, ttsStore, log });
 
   /** Qui appelle, et à quel plan ; sinon la réponse d'erreur (400 appareil, 401 jeton). */
   async function identify(c: Context, opts: { fresh?: boolean } = {}): Promise<Caller | Response> {

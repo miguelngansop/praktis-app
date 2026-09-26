@@ -8,9 +8,13 @@ import { estimateSeconds, languageName } from './prompts/index.js';
 import { ttsCacheKey, type TtsService } from './tts.js';
 
 /**
- * Bibliothèque de situations du quotidien (PRD-BIBLIOTHEQUE) : un fichier JSON par langue,
- * versionné dans le dépôt, servi sans authentification ni crédit. Un texte = la personne qui
- * apprend parle, à la première personne, prêt à écouter et à répéter tel quel.
+ * Bibliothèque de situations du quotidien (PRD-BIBLIOTHEQUE), servie sans authentification ni
+ * crédit. Un texte = la personne qui apprend parle, à la première personne, prêt à écouter et à
+ * répéter tel quel.
+ *
+ * Deux sources : Postgres en production (édition sans redéploiement, voir db/library.ts), les
+ * fichiers `content/library/<lang>.json` sinon — ils servent aussi de semence à la base.
+ * Les règles de contenu ci-dessous s'appliquent aux deux, à chaque écriture.
  */
 
 export const LIBRARY_LEVELS = ['A1', 'A2', 'B1', 'B2'] as const;
@@ -81,7 +85,8 @@ export const libraryFileSchema = z
     });
   });
 
-export type LibraryItem = z.infer<typeof libraryItemSchema> & { seconds: number };
+export type LibraryItemInput = z.infer<typeof libraryItemSchema>;
+export type LibraryItem = LibraryItemInput & { seconds: number };
 
 export interface LibraryCatalog {
   language: string;
@@ -91,20 +96,57 @@ export interface LibraryCatalog {
   etag: string;
 }
 
-/** Charge et valide un fichier de bibliothèque ; lève avec le détail des problèmes. */
-export function parseLibrary(raw: unknown, name = 'bibliothèque'): LibraryCatalog {
-  const parsed = libraryFileSchema.safeParse(raw);
-  if (!parsed.success) {
-    const issues = parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`);
-    throw new Error(`${name} invalide :\n  ${issues.join('\n  ')}`);
+/** Erreur de contenu : la liste des problèmes, un par ligne (`chemin: message`). */
+export class LibraryValidationError extends Error {
+  constructor(
+    name: string,
+    public readonly issues: string[],
+  ) {
+    super(`${name} invalide :\n  ${issues.join('\n  ')}`);
   }
-  const { language, version, items } = parsed.data;
+}
+
+/** Catalogue servi à partir de textes déjà validés : durée estimée et empreinte. */
+export function buildCatalog(
+  language: string,
+  version: number,
+  items: LibraryItemInput[],
+): LibraryCatalog {
   const withSeconds = items.map((i) => ({ ...i, seconds: estimateSeconds(i.text) }));
   return {
     language,
     version,
     items: withSeconds,
     etag: `"${stableHash([version, withSeconds]).slice(0, 32)}"`,
+  };
+}
+
+/** Charge et valide un fichier de bibliothèque ; lève avec le détail des problèmes. */
+export function parseLibrary(raw: unknown, name = 'bibliothèque'): LibraryCatalog {
+  const parsed = libraryFileSchema.safeParse(raw);
+  if (!parsed.success)
+    throw new LibraryValidationError(
+      name,
+      parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`),
+    );
+  const { language, version, items } = parsed.data;
+  return buildCatalog(language, version, items);
+}
+
+/**
+ * D'où viennent les catalogues servis par `GET /library` : fichiers du dépôt (développement,
+ * tests) ou Postgres (production). `undefined` = pas de bibliothèque pour cette langue.
+ */
+export interface LibrarySource {
+  get(language: string): Promise<LibraryCatalog | undefined>;
+  all(): Promise<LibraryCatalog[]>;
+}
+
+/** Catalogues figés en mémoire (lus depuis les fichiers au démarrage). */
+export function createStaticLibrary(catalogs: Map<string, LibraryCatalog>): LibrarySource {
+  return {
+    get: async (language) => catalogs.get(language),
+    all: async () => [...catalogs.values()],
   };
 }
 
@@ -128,8 +170,50 @@ export function loadLibraries(dir: string): Map<string, LibraryCatalog> {
 }
 
 /** Entrée TTS telle que l'app la construit pour un texte de la bibliothèque (voix femme / homme). */
-export function libraryTtsInput(item: LibraryItem, voice: 'female' | 'male', language: string) {
+export function libraryTtsInput(
+  item: Pick<LibraryItemInput, 'text' | 'accent'>,
+  voice: LibraryVoice,
+  language: string,
+) {
   return { text: item.text, language: languageName(language), accent: item.accent, voice };
+}
+
+export const LIBRARY_VOICES = ['female', 'male'] as const;
+export type LibraryVoice = (typeof LIBRARY_VOICES)[number];
+export type AudioStatus = 'cached' | 'synthesized' | 'failed';
+
+/**
+ * Voix d'un texte : synthétisées si absentes du cache, puis épinglées (jamais évincées). Une voix
+ * en échec n'empêche pas l'autre ; le texte reste servi, l'app synthétisera à la demande.
+ */
+export async function warmItemAudio(opts: {
+  item: Pick<LibraryItemInput, 'id' | 'text' | 'accent'>;
+  language: string;
+  tts: TtsService;
+  store: BlobStore;
+  log?: (line: string) => void;
+}): Promise<Record<LibraryVoice, AudioStatus>> {
+  const out = {} as Record<LibraryVoice, AudioStatus>;
+  for (const voice of LIBRARY_VOICES) {
+    const key = ttsCacheKey(libraryTtsInput(opts.item, voice, opts.language));
+    if (opts.store.get(key)) {
+      out[voice] = 'cached';
+    } else {
+      try {
+        const input = libraryTtsInput(opts.item, voice, opts.language);
+        opts.store.put(key, new Uint8Array(await opts.tts.synthesize(input)));
+        out[voice] = 'synthesized';
+      } catch (e) {
+        opts.log?.(
+          `bibliothèque : voix ${voice} de ${opts.item.id} impossible (${(e as Error).message})`,
+        );
+        out[voice] = 'failed';
+        continue;
+      }
+    }
+    opts.store.pin(key);
+  }
+  return out;
 }
 
 /**
@@ -137,30 +221,19 @@ export function libraryTtsInput(item: LibraryItem, voice: 'female' | 'male', lan
  * bloquer le démarrage : l'écoute depuis l'app est alors servie du cache, sans crédit (L-04).
  */
 export async function warmLibraryAudio(opts: {
-  libraries: Map<string, LibraryCatalog>;
+  catalogs: LibraryCatalog[];
   tts: TtsService;
   store: BlobStore;
   log?: (line: string) => void;
 }): Promise<{ synthesized: number; pinned: number }> {
   let synthesized = 0;
   let pinned = 0;
-  for (const catalog of opts.libraries.values()) {
+  for (const catalog of opts.catalogs) {
     for (const item of catalog.items) {
-      for (const voice of ['female', 'male'] as const) {
-        const input = libraryTtsInput(item, voice, catalog.language);
-        const key = ttsCacheKey(input);
-        if (!opts.store.get(key)) {
-          try {
-            const bytes = new Uint8Array(await opts.tts.synthesize(input));
-            opts.store.put(key, bytes);
-            synthesized += 1;
-          } catch (e) {
-            opts.log?.(`bibliothèque : voix ${voice} de ${item.id} impossible (${(e as Error).message})`);
-            continue;
-          }
-        }
-        opts.store.pin(key);
-        pinned += 1;
+      const r = await warmItemAudio({ ...opts, item, language: catalog.language });
+      for (const status of Object.values(r)) {
+        if (status === 'synthesized') synthesized += 1;
+        if (status !== 'failed') pinned += 1;
       }
     }
   }

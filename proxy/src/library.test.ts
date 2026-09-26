@@ -4,7 +4,13 @@ import { describe, expect, it } from 'vitest';
 import { createApp } from './app.js';
 import { createMemoryBlobStore } from './blobStore.js';
 import { createCredits } from './credits.js';
-import { libraryTtsInput, loadLibraries, parseLibrary, warmLibraryAudio } from './library.js';
+import {
+  createStaticLibrary,
+  libraryTtsInput,
+  loadLibraries,
+  parseLibrary,
+  warmLibraryAudio,
+} from './library.js';
 import { UpstreamError, type TextAiService } from './textAi.js';
 import { ttsCacheKey, type TtsService } from './tts.js';
 
@@ -72,9 +78,10 @@ describe('bibliothèque : contenu', () => {
 });
 
 describe('bibliothèque : route et voix', () => {
-  function app(libraries = new Map([['en', parseLibrary(file)]])) {
+  function app(catalogs = new Map([['en', parseLibrary(file)]])) {
     const credits = createCredits({ dailyPerDevice: 10, dailyBudget: 100, monthlyBudget: 100 });
     const store = createMemoryBlobStore();
+    const libraries = createStaticLibrary(catalogs);
     return {
       app: createApp({ textAi: noTextAi, tts: fakeTts, credits, ttsStore: store, libraries }),
       store,
@@ -100,10 +107,11 @@ describe('bibliothèque : route et voix', () => {
   it('pré-synthétise les deux voix, les épingle, et /tts les sert sans crédit', async () => {
     const libraries = new Map([['en', parseLibrary(file)]]);
     const { app: a, store, credits } = app(libraries);
-    const r = await warmLibraryAudio({ libraries, tts: fakeTts, store });
+    const catalogs = [...libraries.values()];
+    const r = await warmLibraryAudio({ catalogs, tts: fakeTts, store });
     expect(r).toEqual({ synthesized: 2, pinned: 2 });
     // Un second passage ne resynthétise rien.
-    expect(await warmLibraryAudio({ libraries, tts: fakeTts, store })).toEqual({
+    expect(await warmLibraryAudio({ catalogs, tts: fakeTts, store })).toEqual({
       synthesized: 0,
       pinned: 2,
     });

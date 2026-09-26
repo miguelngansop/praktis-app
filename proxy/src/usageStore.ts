@@ -7,6 +7,8 @@ export interface UsageStore {
   add(key: string, delta: number): number;
   /** Supprime les clés qui ne satisfont pas `keep` (nettoyage des jours passés). */
   prune(keep: (key: string) => boolean): void;
+  /** Écrit tout de suite ce qui attend (à l'arrêt du process). */
+  flush?(): Promise<void>;
 }
 
 export function createMemoryUsageStore(): UsageStore {
@@ -41,17 +43,22 @@ export function createFileUsageStore(path: string, flushDelayMs = 1000): UsageSt
   let timer: ReturnType<typeof setTimeout> | null = null;
   const snapshot = new Map<string, number>(Object.entries(data));
 
+  function writeNow() {
+    if (timer) {
+      clearTimeout(timer);
+      timer = null;
+    }
+    try {
+      mkdirSync(dirname(path), { recursive: true });
+      writeFileSync(path, JSON.stringify(Object.fromEntries(snapshot)));
+    } catch (e) {
+      console.warn('usage store: écriture impossible', (e as Error).message);
+    }
+  }
+
   function scheduleFlush() {
     if (timer) return;
-    timer = setTimeout(() => {
-      timer = null;
-      try {
-        mkdirSync(dirname(path), { recursive: true });
-        writeFileSync(path, JSON.stringify(Object.fromEntries(snapshot)));
-      } catch (e) {
-        console.warn('usage store: écriture impossible', (e as Error).message);
-      }
-    }, flushDelayMs);
+    timer = setTimeout(writeNow, flushDelayMs);
     // Ne retient pas le process à l'arrêt.
     timer.unref?.();
   }
@@ -69,5 +76,16 @@ export function createFileUsageStore(path: string, flushDelayMs = 1000): UsageSt
       for (const k of [...snapshot.keys()]) if (!keep(k)) snapshot.delete(k);
       scheduleFlush();
     },
+    flush: async () => writeNow(),
   };
+}
+
+/** Compteurs d'un fichier `usage.json` (import vers Postgres), ou `null` s'il est absent. */
+export function readUsageFile(path: string): Record<string, number> | null {
+  try {
+    const data = JSON.parse(readFileSync(path, 'utf8')) as unknown;
+    return data && typeof data === 'object' ? (data as Record<string, number>) : null;
+  } catch {
+    return null;
+  }
 }

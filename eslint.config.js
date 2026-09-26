@@ -11,6 +11,7 @@ module.exports = defineConfig([
       'dist/*',
       'design/*',
       'proxy/*',
+      'mcp/*',
       'src/db/migrations/*',
       '.expo/*',
       'coverage/*',
