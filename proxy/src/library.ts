@@ -150,8 +150,18 @@ export function createStaticLibrary(catalogs: Map<string, LibraryCatalog>): Libr
   };
 }
 
-/** Lit tous les `<lang>.json` d'un dossier ; un fichier invalide fait échouer le démarrage. */
-export function loadLibraries(dir: string): Map<string, LibraryCatalog> {
+/**
+ * Lit tous les `<lang>.json` d'un dossier.
+ *
+ * Par défaut, un fichier invalide lève : c'est ce qu'on veut quand ces fichiers sont ce qui est
+ * servi (développement sans base, tests). Avec `onError`, le fichier fautif est signalé puis
+ * ignoré — en production, ils ne sont plus qu'une semence, et un fichier cassé ne doit pas
+ * empêcher le proxy de démarrer. Dans les deux cas, un catalogue invalide n'est jamais servi.
+ */
+export function loadLibraries(
+  dir: string,
+  opts: { onError?: (name: string, error: Error) => void } = {},
+): Map<string, LibraryCatalog> {
   const out = new Map<string, LibraryCatalog>();
   let names: string[];
   try {
@@ -160,11 +170,16 @@ export function loadLibraries(dir: string): Map<string, LibraryCatalog> {
     return out;
   }
   for (const name of names) {
-    const raw = JSON.parse(readFileSync(join(dir, name), 'utf8')) as unknown;
-    const catalog = parseLibrary(raw, name);
-    if (`${catalog.language}.json` !== name)
-      throw new Error(`${name} : la langue du fichier est ${catalog.language}`);
-    out.set(catalog.language, catalog);
+    try {
+      const raw = JSON.parse(readFileSync(join(dir, name), 'utf8')) as unknown;
+      const catalog = parseLibrary(raw, name);
+      if (`${catalog.language}.json` !== name)
+        throw new Error(`${name} : la langue du fichier est ${catalog.language}`);
+      out.set(catalog.language, catalog);
+    } catch (e) {
+      if (!opts.onError) throw e;
+      opts.onError(name, e as Error);
+    }
   }
   return out;
 }

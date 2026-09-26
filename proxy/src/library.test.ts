@@ -1,3 +1,5 @@
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -53,6 +55,20 @@ describe('bibliothèque : contenu', () => {
     expect(en).toBeDefined();
     expect(en!.items.length).toBeGreaterThanOrEqual(5);
     for (const i of en!.items) expect(i.seconds).toBeGreaterThan(0);
+  });
+
+  it('un fichier cassé arrête le démarrage, sauf si on le tolère', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'praktis-lib-'));
+    writeFileSync(join(dir, 'en.json'), JSON.stringify(file));
+    writeFileSync(join(dir, 'fr.json'), '{ pas du json');
+    // Par défaut (sans base) : ces fichiers sont ce qui est servi, une erreur doit tout arrêter.
+    expect(() => loadLibraries(dir)).toThrow();
+    // Avec la base : le fichier fautif est signalé et ignoré, le reste est chargé.
+    const seen: string[] = [];
+    const out = loadLibraries(dir, { onError: (name) => seen.push(name) });
+    expect(seen).toEqual(['fr.json']);
+    expect([...out.keys()]).toEqual(['en']);
+    rmSync(dir, { recursive: true, force: true });
   });
 
   it('calcule la durée et une empreinte stable', () => {
