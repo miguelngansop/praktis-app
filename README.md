@@ -225,7 +225,20 @@ Réglage RevenueCat (projet Praktis) : un droit (**entitlement**) `praktis_pro`,
 | `TEXT_MODEL_*`, `TEXT_EFFORT_*`                   | proxy | Modèles et effort de raisonnement par route                                                                                                                   |
 | `REALTIME_MODEL`, `REALTIME_DISABLED`             | proxy | Modèle de la conversation en direct (défaut `gpt-realtime-2.1`) ; `1` pour couper la route                                                                    |
 
-## 8. Structure du code
+## 8. Architecture
+
+![Architecture technique de Praktis : ce qui tourne sur le téléphone, ce que fait le proxy, les services tiers, puis les contrôles du proxy à chaque appel payant](docs/architecture/architecture-technique.gif)
+
+Une ligne par fonctionnalité, une couleur par ligne ; les points rouges suivent le sens des requêtes.
+
+- **Texte IA, voix, conversation** : l'app n'appelle jamais OpenAI avec une clé. Elle passe par le proxy, qui garde la clé et facture des crédits. Seule exception : une fois la clé éphémère signée (`/realtime/session`), l'audio de la conversation passe en WebRTC directement entre l'app et OpenAI.
+- **Compte et plan** : le jeton Clerk accompagne chaque appel ; le proxy le vérifie et lit le plan chez RevenueCat (60 crédits / jour en Free, 300 en Pro).
+- **Bibliothèque** : servie depuis Postgres (`GET /library`, ETag, sans crédit), copiée dans SQLite sur le téléphone, éditée sans redéploiement via `/admin/library` ou le serveur MCP (`mcp/`).
+- **Rappels, entraînements, prises** : 100 % locaux (SQLite + fichiers audio).
+
+Source : [`docs/architecture/architecture-technique.html`](docs/architecture/architecture-technique.html), un SVG animé qui s'ouvre dans un navigateur. Après une modification, régénérer le GIF avec les commandes en tête de [`docs/architecture/capture.py`](docs/architecture/capture.py) (échelle `2` pour un rendu net).
+
+## 9. Structure du code
 
 ```
 app/                        Expo Router (fichiers = routes)
@@ -254,12 +267,13 @@ src/
   test/                     helpers de test, mocks des modules natifs
 proxy/                      service Hono (API OpenAI) — déployable sur Railway
 docs/                       PRD.md · PLAN.md · BACKLOG.md · PRIVACY.md · CHANGES.md
+  architecture/             schéma d'architecture animé (HTML source, GIF, script de capture)
 design/                     maquette Claude Design (source de vérité UI)
 ```
 
 Principes : toute écriture BD passe par `src/db/repos` ; toute chaîne visible par `src/i18n/fr.ts` ; les modules natifs sont derrière une interface (`Recorder`, `Player`, `Tts`, `Stt`, `AiClient`, `NotificationPort`) et mockés dans `src/test/mocks`.
 
-## 9. Décisions techniques
+## 10. Décisions techniques
 
 Détail dans [docs/PRD.md](docs/PRD.md) §7–8 ; écarts d'implémentation dans [docs/CHANGES.md](docs/CHANGES.md).
 
