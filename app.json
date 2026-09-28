@@ -17,7 +17,13 @@
         "NSCameraUsageDescription": "Praktis n’utilise pas la caméra ; aucune fonctionnalité ne la demande.",
         "UIBackgroundModes": [
           "audio"
-        ]
+        ],
+        "NSPhotoLibraryUsageDescription": "Praktis n’accède pas à tes photos ; aucune fonctionnalité ne les demande.",
+        "NSContactsUsageDescription": "Praktis n’accède pas à tes contacts ; aucune fonctionnalité ne les demande.",
+        "NSLocationWhenInUseUsageDescription": "Praktis n’utilise pas ta position ; aucune fonctionnalité ne la demande.",
+        "NSMotionUsageDescription": "Praktis n’utilise pas les capteurs de mouvement ; aucune fonctionnalité ne les demande.",
+        "NSAppleMusicUsageDescription": "Praktis n’accède pas à ta bibliothèque musicale ; aucune fonctionnalité ne la demande.",
+        "NSFaceIDUsageDescription": "Praktis utilise Face ID pour te reconnecter à ton compte sans retaper ton code."
       },
       "bitcode": false
     },
