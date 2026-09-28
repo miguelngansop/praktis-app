@@ -33,7 +33,9 @@ Pour lire ton texte à voix haute, **ce texte** est envoyé, par le même relais
 
 ## Suppression
 
-Supprimer un entraînement efface son texte, ses sessions et ses enregistrements. Désinstaller l'app supprime toutes les données locales. Pour supprimer ton compte, écris à l'adresse ci-dessous.
+Supprimer un entraînement efface son texte, ses sessions et ses enregistrements. Désinstaller l'app supprime toutes les données locales.
+
+**Ton compte se supprime depuis l'app** : Réglages → Supprimer mon compte. Ton compte et ton solde de crédits sont alors effacés définitivement, sans passer par nous. Tes entraînements et tes prises restent sur ce téléphone ; un abonnement en cours se gère depuis l'App Store ou Google Play. Le même écran permet simplement de te déconnecter.
 
 ## Contact
 

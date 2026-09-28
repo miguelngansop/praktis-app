@@ -18,7 +18,7 @@ export const PRIVACY_SECTIONS: { title: string; body: string }[] = [
   },
   {
     title: 'Suppression',
-    body: "Supprimer un entraînement efface son texte, ses sessions et ses enregistrements. Désinstaller l'app supprime toutes les données locales. Pour supprimer ton compte, écris à l'adresse ci-dessous.",
+    body: "Supprimer un entraînement efface son texte, ses sessions et ses enregistrements. Désinstaller l'app supprime toutes les données locales.\n\nTon compte se supprime depuis cette app : Réglages → Supprimer mon compte. Ton compte et ton solde de crédits sont alors effacés définitivement. Tes entraînements et tes prises restent sur ce téléphone ; un abonnement en cours se gère depuis l'App Store ou Google Play.",
   },
   { title: 'Contact', body: 'contact@softlydesign.com' },
 ];
