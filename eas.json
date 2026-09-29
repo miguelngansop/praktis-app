@@ -28,7 +28,6 @@
       "env": {
         "EXPO_PUBLIC_AI_PROXY_URL": "https://your-proxy.example.com",
         "EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY": "pk_live_REPLACE_ME",
-        "EXPO_PUBLIC_REVENUECAT_IOS_KEY": "appl_REPLACE_ME",
         "EXPO_PUBLIC_CLERK_SSO": "apple,google"
       }
     }
