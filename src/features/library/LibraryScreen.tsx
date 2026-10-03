@@ -123,7 +123,13 @@ export function LibraryScreen() {
           />
           {activeCount ? (
             <View style={[styles.badge, { backgroundColor: palette.accent }]}>
-              <Text variant="caption11" weight="semibold" style={{ color: palette.onPrimary }}>
+              <Text
+                variant="caption11"
+                weight="semibold"
+                style={{ color: palette.onPrimary }}
+                // Pastille de 18 pt : le chiffre grandit à peine.
+                maxFontSizeMultiplier={1.2}
+              >
                 {activeCount}
               </Text>
             </View>
@@ -138,6 +144,8 @@ export function LibraryScreen() {
           accessibilityHint={t('library.filtersHint')}
           onPress={() => setFiltersOpen(true)}
           pressScale={0.97}
+          // 32 pt visibles, 44 pt touchables : la liste reste compacte, la cible reste confortable.
+          hitSlop={{ top: 6, bottom: 6, left: 4, right: 4 }}
           style={styles.levelPill}
         >
           <Text variant="caption12" color="accent300" weight="semibold">

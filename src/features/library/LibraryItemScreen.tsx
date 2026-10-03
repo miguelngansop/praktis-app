@@ -1,4 +1,4 @@
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import {
   ArrowRight,
   CaretDown,
@@ -10,10 +10,12 @@ import {
   Quotes,
   Translate,
 } from 'phosphor-react-native';
-import React, { useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
+import type Animated from 'react-native-reanimated';
 import { StyleSheet, View } from 'react-native';
 
 import { repos, useLive } from '@/db';
+import { useNavigationLock } from '@/features/create/flowActions';
 import { AiErrorCard } from '@/features/model/AiErrorCard';
 import { PlayerControls, ProgressLine } from '@/features/model/PlayerControls';
 import { WordText } from '@/features/model/WordText';
@@ -40,6 +42,23 @@ export function LibraryItemScreen() {
     [item?.exerciseId],
   );
   const [translation, setTranslation] = useState<{ id: string; open: boolean } | null>(null);
+  const scrollRef = useRef<Animated.ScrollView | null>(null);
+  // Référence-fonction : un objet ref passé en prop se retrouvait sérialisé (circulaire) par
+  // les instantanés de test.
+  const setScrollRef = useCallback((view: Animated.ScrollView | null) => {
+    scrollRef.current = view;
+  }, []);
+  const navigate = useNavigationLock();
+
+  // Retour sur la fiche sans avoir fini l'ajout (retour depuis le planning) : le flux lancé
+  // par `startFromLibrary` est abandonné. Le garder pré-remplissait le « + » suivant et liait
+  // le prochain entraînement créé à ce texte de la bibliothèque.
+  useFocusEffect(
+    useCallback(() => {
+      const flow = useCreateFlow.getState();
+      if (flow.library && !flow.createdId) flow.reset();
+    }, []),
+  );
   const translationOpen =
     translation?.id === item?.id
       ? translation?.open
@@ -53,18 +72,24 @@ export function LibraryItemScreen() {
   };
   const add = () => {
     if (!item) return;
-    pb.stop();
-    useCreateFlow.getState().startFromLibrary(item);
-    router.push('/create/schedule');
+    navigate(() => {
+      pb.stop();
+      useCreateFlow.getState().startFromLibrary(item);
+      router.push('/create/schedule');
+    });
   };
   // Un entraînement actif s'ouvre directement en session, comme depuis l'accueil ; archivé,
   // on passe par sa fiche pour le restaurer.
   const open = () => {
     if (!item?.exerciseId) return;
-    pb.stop();
-    router.push({
-      pathname: item.exerciseArchived ? '/exercise/[exerciseId]' : '/practice/[exerciseId]',
-      params: { exerciseId: item.exerciseId },
+    const exerciseId = item.exerciseId;
+    const archived = item.exerciseArchived;
+    navigate(() => {
+      pb.stop();
+      router.push({
+        pathname: archived ? '/exercise/[exerciseId]' : '/practice/[exerciseId]',
+        params: { exerciseId },
+      });
     });
   };
 
@@ -84,6 +109,7 @@ export function LibraryItemScreen() {
     <Screen
       header={<BackRow label={t('library.crumb')} onPress={leave} />}
       gap={16}
+      scrollRef={setScrollRef}
       footer={
         <View style={{ gap: 12 }}>
           <ProgressLine
@@ -108,18 +134,21 @@ export function LibraryItemScreen() {
               label={t('library.open')}
               onPress={open}
               icon={<ArrowRight size={17} weight="bold" />}
+              testID="library-open"
             />
           ) : item.exerciseId ? (
             <PillButton
               label={t('home.startSession')}
               onPress={open}
               icon={<Play size={15} weight="fill" />}
+              testID="library-start"
             />
           ) : (
             <PillButton
               label={t('library.add')}
               onPress={add}
               icon={<Plus size={17} weight="bold" />}
+              testID="library-add"
             />
           )}
         </View>
@@ -180,7 +209,13 @@ export function LibraryItemScreen() {
             translationOpen ? t('library.hideTranslation') : t('library.showTranslation')
           }
           accessibilityState={{ expanded: !!translationOpen }}
-          onPress={() => setTranslation({ id: item.id, open: !translationOpen })}
+          onPress={() => {
+            const opening = !translationOpen;
+            setTranslation({ id: item.id, open: opening });
+            // Le pied collant (lecteur + bouton) est haut : la traduction dépliée tombait
+            // dessous. On fait défiler jusqu'à elle une fois qu'elle est posée.
+            if (opening) setTimeout(() => scrollRef.current?.scrollToEnd({ animated: true }), 80);
+          }}
           pressScale={0.99}
           style={styles.translationHead}
         >

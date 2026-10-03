@@ -1,6 +1,7 @@
 import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import { useCallback } from 'react';
 
+import { preparePlayback } from './session';
 import { fileFor } from './storage';
 
 export interface Player {
@@ -26,13 +27,14 @@ export function usePlayer(relativePathOrUri: string | null): Player {
   const status = useAudioPlayerStatus(player);
 
   const play = useCallback(() => {
-    if (
-      status.didJustFinish ||
-      (status.duration > 0 && status.currentTime >= status.duration - 0.05)
-    ) {
-      void player.seekTo(0);
-    }
-    player.play();
+    const atEnd =
+      status.didJustFinish || (status.duration > 0 && status.currentTime >= status.duration - 0.05);
+    // Session en lecture d'abord : après un enregistrement ou une dictée, la prise partait
+    // sinon au volume réduit du mode « mesure ».
+    void preparePlayback().then(async () => {
+      if (atEnd) await player.seekTo(0);
+      player.play();
+    });
   }, [player, status.currentTime, status.didJustFinish, status.duration]);
   const pause = useCallback(() => player.pause(), [player]);
   const toggle = useCallback(
@@ -41,8 +43,10 @@ export function usePlayer(relativePathOrUri: string | null): Player {
   );
   const seekTo = useCallback((s: number) => player.seekTo(s), [player]);
   const restart = useCallback(() => {
-    void player.seekTo(0);
-    player.play();
+    void preparePlayback().then(async () => {
+      await player.seekTo(0);
+      player.play();
+    });
   }, [player]);
 
   return {

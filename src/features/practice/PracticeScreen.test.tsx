@@ -1,3 +1,4 @@
+import { useAudioRecorder as useAudioRecorderMock } from 'expo-audio';
 import { router } from 'expo-router';
 import React from 'react';
 
@@ -17,6 +18,10 @@ import {
 import { PracticeScreen } from './PracticeScreen';
 
 let exerciseId = '';
+/** L'enregistreur du mock (le même objet à chaque appel), pour simuler un micro occupé. */
+const useAudioRecorder = useAudioRecorderMock as unknown as () => {
+  prepareToRecordAsync: jest.Mock;
+};
 
 beforeAll(() => {
   repos.settings.ensure();
@@ -71,15 +76,15 @@ describe('Session de pratique', () => {
 
     // Rien ne s'ouvre tout seul : on peut s'écouter, puis terminer ou reprendre.
     await waitFor(() => expect(screen.getByText('C’est enregistré')).toBeTruthy());
-    expect(screen.queryByText("Comment tu t'es senti ?")).toBeNull();
+    expect(screen.queryByText('Comment ça s’est passé ?')).toBeNull();
     expect(screen.getByText('Réécouter')).toBeTruthy();
     expect(screen.getByText('Reprendre')).toBeTruthy();
 
     fireEvent.press(screen.getByLabelText('Terminer'));
-    expect(screen.getByText("Comment tu t'es senti ?")).toBeTruthy();
-    // Fermer le ressenti ne perd rien : on peut encore terminer.
+    expect(screen.getByText('Comment ça s’est passé ?')).toBeTruthy();
+    // Fermer le ressenti ne perd rien : on peut encore terminer. (Le fond et la croix ferment tous deux.)
     fireEvent.press(
-      within(screen.getByTestId('practice-feeling')).getByRole('button', { name: 'Fermer' }),
+      within(screen.getByTestId('practice-feeling')).getAllByRole('button', { name: 'Fermer' })[0]!,
     );
     expect(screen.getByText('Reprendre')).toBeTruthy();
     fireEvent.press(screen.getByLabelText('Terminer'));
@@ -128,9 +133,7 @@ describe('Session de pratique', () => {
     });
     await waitFor(() => expect(screen.getByText('Reprendre')).toBeTruthy());
     expect(repos.sessions.get(open.id)!.takes).toHaveLength(1);
-    expect(repos.sessions.get(open.id)!.takes[0]!.audioPath).toBe(
-      `recordings/${open.id}/1.m4a`,
-    );
+    expect(repos.sessions.get(open.id)!.takes[0]!.audioPath).toBe(`recordings/${open.id}/1.m4a`);
 
     fireEvent.press(screen.getByLabelText('Terminer'));
     fireEvent.press(screen.getByLabelText('Hésitant'));
@@ -138,6 +141,72 @@ describe('Session de pratique', () => {
       fireEvent.press(screen.getByText('Enregistrer la session'));
     });
     expect(repos.sessions.statsByExercise(exerciseId).feelings).toEqual([4, 2]);
+  });
+
+  it('micro pris par un appel : un toast, et rien ne bascule en prise', async () => {
+    useAudioRecorder().prepareToRecordAsync.mockRejectedValueOnce(new Error('session busy'));
+    renderWithProviders(<PracticeScreen />);
+    await flushLive();
+    await act(async () => {
+      fireEvent.press(screen.getByLabelText('Commencer à enregistrer'));
+    });
+    expect(screen.getByText(/Le micro est déjà pris/)).toBeTruthy();
+    expect(screen.getByLabelText('Commencer à enregistrer')).toBeTruthy();
+    expect(screen.queryByText('Enregistrement en cours')).toBeNull();
+  });
+
+  it('double appui sur stop puis sur « Enregistrer » : une prise, une session, une navigation', async () => {
+    renderWithProviders(<PracticeScreen />);
+    await flushLive();
+    await act(async () => {
+      fireEvent.press(screen.getByLabelText('Commencer à enregistrer'));
+    });
+    await waitFor(() => expect(screen.getByLabelText("Arrêter l'enregistrement")).toBeTruthy());
+    const stop = screen.getByLabelText("Arrêter l'enregistrement");
+    await act(async () => {
+      fireEvent.press(stop);
+      fireEvent.press(stop);
+    });
+    await waitFor(() => expect(screen.getByText('C’est enregistré')).toBeTruthy());
+    // L'orbe annonce la prise faite, pas « Bien joué ! » : rien n'est encore gardé.
+    expect(screen.getByTestId('practice-record').props.accessibilityLabel).toBe('C’est enregistré');
+    expect(screen.queryByText(/interrompu/)).toBeNull();
+    const open = repos.sessions.start(exerciseId);
+    expect(open.takes).toHaveLength(1);
+
+    fireEvent.press(screen.getByLabelText('Terminer'));
+    fireEvent.press(screen.getByLabelText('Correct'));
+    const save = screen.getByTestId('practice-save');
+    await act(async () => {
+      fireEvent.press(save);
+      fireEvent.press(save);
+    });
+    expect(repos.sessions.statsByExercise(exerciseId).feelings).toEqual([4, 2, 3]);
+    expect(router.replace).toHaveBeenCalledTimes(1);
+  });
+
+  it('Fermer revient à l’écran d’origine (détail, bibliothèque) au lieu de vider la pile', async () => {
+    renderWithProviders(<PracticeScreen />);
+    await flushLive();
+    (router.canGoBack as jest.Mock).mockReturnValueOnce(true);
+    fireEvent.press(screen.getAllByLabelText('Fermer')[0]!);
+    expect(router.back).toHaveBeenCalled();
+    expect(router.dismissAll).not.toHaveBeenCalled();
+  });
+
+  it('entraînement introuvable : on le dit, avec un retour', async () => {
+    __setParams({ exerciseId: 'disparu' });
+    try {
+      renderWithProviders(<PracticeScreen />);
+      await flushLive();
+      expect(screen.getByText('Entraînement introuvable')).toBeTruthy();
+      expect(screen.queryByText('Aucune session terminée pour l’instant.')).toBeNull();
+      fireEvent.press(screen.getByText('Retour'));
+      // Rien derrière (lien profond) : retour à l'accueil plutôt qu'un écran vide.
+      expect(router.replace).toHaveBeenCalledWith('/');
+    } finally {
+      __setParams({ exerciseId });
+    }
   });
 
   it('archiver stoppe les rappels', async () => {

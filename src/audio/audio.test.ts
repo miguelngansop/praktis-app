@@ -11,7 +11,7 @@ describe('text helpers', () => {
     expect(estimateDurationSec(text, 1.25)).toBe(24);
     expect(estimateDurationSec('', 1)).toBe(1);
   });
-  it('wordIndexAtTime répartit les mots sur la durée', () => {
+  it('wordIndexAtTime estime le mot courant sur la durée', () => {
     const t = 'un deux trois quatre';
     expect(wordIndexAtTime(t, 0, 4)).toBe(-1);
     expect(wordIndexAtTime(t, 1, 4)).toBe(1);

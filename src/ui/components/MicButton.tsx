@@ -12,6 +12,8 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import { t } from '@/i18n';
+
 import { useTheme } from '../ThemeProvider';
 import { radius } from '../tokens';
 import { Tappable } from './Tappable';
@@ -66,7 +68,7 @@ export function MicButton({ recording, onPress, size = 78, disabled, testID }: P
     <Tappable
       testID={testID}
       accessibilityRole="button"
-      accessibilityLabel={recording ? "Arrêter l'enregistrement" : 'Commencer à enregistrer'}
+      accessibilityLabel={recording ? t('practice.stopRecording') : t('practice.startRecording')}
       accessibilityState={{ disabled: !!disabled }}
       disabled={disabled}
       onPress={onPress}

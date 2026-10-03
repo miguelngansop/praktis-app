@@ -1,12 +1,15 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { Bell, ChartLineUp, Check, Microphone, Play } from 'phosphor-react-native';
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { ZoomIn } from 'react-native-reanimated';
 
-import { plural } from '@/db';
+import { plural, repos } from '@/db';
+import { modelTtsInput, prefetchModelVoice } from '@/features/model/useModelPlayback';
+import { resyncNotifications } from '@/features/notifications';
 import { t } from '@/i18n';
+import { log } from '@/lib/log';
 import { requestPermission } from '@/notifications';
 import { HOUR_OPTIONS, slotOf, useCreateFlow, type PerDay, type Reps } from '@/store/createFlow';
 import {
@@ -40,19 +43,45 @@ export function ScheduleScreen() {
   /** Index du rappel dont on choisit l'heure. */
   const [hourPicker, setHourPicker] = useState<number | null>(null);
   const [saving, setSaving] = useState(false);
+  /** Verrou synchrone : deux appuis dans le même instant passaient tous deux `!saving`. */
+  const submitting = useRef(false);
 
   const repsLabel = plural(flow.reps, t('common.rep'));
-  const canCreate = !saving;
+  const canCreate = !saving && !flow.createdId;
 
   const create = async () => {
-    if (!canCreate) return;
+    if (submitting.current || useCreateFlow.getState().createdId) return;
+    submitting.current = true;
     setSaving(true);
     try {
-      const granted = await requestPermission();
+      // La permission ne conditionne pas la création : refus ou échec, on crée quand même.
+      const granted = await requestPermission().catch((e: unknown) => {
+        log.error(e, { where: 'requestPermission' });
+        return false;
+      });
       if (!granted) flash(t('create.notifDenied'));
-      const ex = await createExerciseFromFlow();
+      const ex = createExerciseFromFlow();
+      // Créé : la sheet s'ouvre tout de suite, avant la replanification qui peut échouer.
       flow.setCreatedId(ex.id);
+      // La voix se prépare pendant que la sheet s'affiche : la première écoute de la séance
+      // part aussitôt au lieu d'attendre la synthèse.
+      if (ex.currentVersion && !ex.libraryItemId) {
+        const s = repos.settings.get();
+        void prefetchModelVoice(modelTtsInput(ex.currentVersion.text, s, ex.accent), {
+          deviceId: s.deviceId,
+        });
+      }
+      try {
+        await resyncNotifications();
+      } catch (e) {
+        log.error(e, { where: 'resyncNotifications' });
+      }
+    } catch (e) {
+      // « Modèle manquant », écriture BD… : on le dit au lieu de laisser le bouton muet.
+      log.error(e, { where: 'createExercise' });
+      flash(t('create.createError'));
     } finally {
+      submitting.current = false;
       setSaving(false);
     }
   };
@@ -60,12 +89,12 @@ export function ScheduleScreen() {
   const finish = (target: 'practice' | 'home') => {
     const id = flow.createdId;
     flow.reset();
+    // Les écrans de création quittent la pile : sinon, après la séance, « Retour »
+    // retombait sur un écran « Ton texte » vidé par reset(), sans aucune action.
+    router.dismissAll();
     if (target === 'practice' && id)
-      router.replace({ pathname: '/practice/[exerciseId]', params: { exerciseId: id } });
-    else {
-      router.dismissAll();
-      flash(t('create.addedToast'));
-    }
+      router.push({ pathname: '/practice/[exerciseId]', params: { exerciseId: id } });
+    else flash(t('create.addedToast'));
   };
 
   return (
@@ -77,7 +106,14 @@ export function ScheduleScreen() {
         />
       }
       gap={24}
-      footer={<PillButton label={t('create.savePlan')} dimmed={!canCreate} onPress={create} />}
+      footer={
+        <PillButton
+          label={t('create.savePlan')}
+          dimmed={!canCreate}
+          onPress={create}
+          testID="schedule-save"
+        />
+      }
       testID="create-schedule"
     >
       <StepTitle title={t('create.scheduleTitle')} intro={t('create.scheduleIntro')} />
@@ -137,7 +173,7 @@ export function ScheduleScreen() {
           {t('create.whatHappens')}
         </Text>
         <Text variant="caption13" color="neutral500">
-          {t('create.whatHappensBody', { reps: repsLabel })}
+          {t('create.whatHappensBody', { count: flow.reps })}
         </Text>
       </View>
 
@@ -231,12 +267,14 @@ export function ScheduleScreen() {
           label={t('create.startFirst')}
           onPress={() => finish('practice')}
           icon={<Play size={15} weight="fill" />}
+          testID="schedule-start-first"
         />
         <PillButton
           label={t('create.laterReminder')}
           variant="ghost"
           height={46}
           onPress={() => finish('home')}
+          testID="schedule-later"
         />
       </BottomSheet>
     </Screen>

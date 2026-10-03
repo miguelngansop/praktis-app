@@ -47,12 +47,22 @@ export interface ModifyModelOutput {
 }
 
 export type AiErrorCode =
-  'network' | 'timeout' | 'quota' | 'budget' | 'server' | 'invalid' | 'auth';
+  | 'network'
+  | 'timeout'
+  | 'quota'
+  | 'budget'
+  | 'server'
+  | 'invalid'
+  | 'auth'
+  /** Compte de test Clerk (`+clerk_test`) hors liste blanche de revue : l'IA lui est fermée. */
+  | 'account';
 
 export class AiError extends Error {
   constructor(
     public readonly code: AiErrorCode,
     message?: string,
+    /** Statut HTTP de la réponse du proxy, quand l'erreur en vient (décide du nouvel essai). */
+    public readonly status?: number,
   ) {
     super(message ?? code);
     this.name = 'AiError';

@@ -3,6 +3,7 @@ import React from 'react';
 import { Alert } from 'react-native';
 
 import { repos } from '@/db';
+import { t } from '@/i18n';
 import { testDb } from '@/test/mocks/db';
 import { __setParams } from '@/test/mocks/expo-router';
 import { act, fireEvent, renderWithProviders, screen } from '@/test/render';
@@ -42,6 +43,12 @@ afterAll(() => testDb.close());
 beforeEach(() => jest.clearAllMocks());
 
 describe('Historique', () => {
+  it('accorde « répétition enregistrée » : 0 et 1 au singulier', () => {
+    expect(t('history.totalReps', { count: 0 })).toBe('Aucune répétition enregistrée');
+    expect(t('history.totalReps', { count: 1 })).toBe('1 répétition enregistrée');
+    expect(t('history.totalReps', { count: 2 })).toBe('2 répétitions enregistrées');
+  });
+
   it('liste, recherche et ouvre le détail', () => {
     renderWithProviders(<HistoryScreen />);
     expect(screen.getByText('3 répétitions enregistrées')).toBeTruthy();

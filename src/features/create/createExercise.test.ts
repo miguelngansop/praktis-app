@@ -1,7 +1,7 @@
 import { useCreateFlow } from '@/store/createFlow';
 import { createTestDb } from '@/test/db';
 
-import { buildExerciseInput } from './createExercise';
+import { buildExerciseInput, titleForVersion } from './createExercise';
 
 describe('buildExerciseInput', () => {
   beforeEach(() => useCreateFlow.getState().reset());
@@ -25,7 +25,8 @@ describe('buildExerciseInput', () => {
       accent: 'en-US',
       voice: 'female',
     });
-    expect(input.title).toBe('Pitch — 30 s');
+    // Le titre prend la durée de la version gardée (12 s), pas celle annoncée par l'IA.
+    expect(input.title).toBe('Pitch — 12 s');
     expect(input.repsPerSession).toBe(8);
     expect(input.targetSeconds).toBe(30);
     expect(input.reminderTimes).toEqual(['18:30', '21:00']);
@@ -46,5 +47,15 @@ describe('buildExerciseInput', () => {
         voice: 'female',
       }),
     ).toThrow();
+  });
+});
+
+describe('titleForVersion', () => {
+  it('remplace la durée de la V1 par celle de la version gardée', () => {
+    expect(titleForVersion('Pitch investisseurs — 30 s', 22)).toBe('Pitch investisseurs — 22 s');
+    expect(titleForVersion('Entretien - 45s', 38)).toBe('Entretien — 38 s');
+  });
+  it('laisse un titre sans durée tel quel', () => {
+    expect(titleForVersion('Small talk au café', 20)).toBe('Small talk au café');
   });
 });

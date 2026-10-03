@@ -61,6 +61,7 @@ export function SituationCard({ item, onPress }: { item: LibraryEntry; onPress: 
       accessibilityLabel={`${item.title}, ${meta}${item.exerciseId ? `, ${t('library.added')}` : ''}`}
       accessibilityHint={t('library.previewHint')}
       onPress={onPress}
+      testID={`library-card-${item.id}`}
       pressScale={0.985}
       style={[styles.card, { backgroundColor: palette.glass, borderColor: palette.glassBorder }]}
     >

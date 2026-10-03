@@ -37,6 +37,13 @@ export function AccountSection({ proxyUrl, deviceId }: { proxyUrl?: string; devi
   const initial = (email[0] ?? '?').toUpperCase();
   const plan = billing.pro || credits?.plan === 'pro' ? 'pro' : 'free';
   const until = billing.expiresAt ? formatDate(billing.expiresAt) : null;
+  const planName = plan === 'pro' ? t('settings.accountPro') : t('settings.accountFree');
+  // Le quota affiché est celui que le proxy applique (dernier solde connu), jamais un chiffre
+  // figé dans l'app qui pourrait ne plus correspondre au serveur.
+  const planLine =
+    credits && credits.plan === plan
+      ? t('settings.accountPlanDaily', { plan: planName, count: credits.total })
+      : planName;
 
   return (
     <View style={styles.section}>
@@ -62,7 +69,7 @@ export function AccountSection({ proxyUrl, deviceId }: { proxyUrl?: string; devi
             color={plan === 'pro' ? 'accent300' : 'neutral500'}
             numberOfLines={1}
           >
-            {plan === 'pro' ? t('settings.accountPro') : t('settings.accountFree')}
+            {planLine}
           </Text>
         </View>
       </ListCard>

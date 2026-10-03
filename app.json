@@ -15,15 +15,12 @@
         "NSMicrophoneUsageDescription": "Praktis enregistre ta voix pour que tu puisses répéter le modèle et te réécouter.",
         "NSSpeechRecognitionUsageDescription": "Praktis transcrit ce que tu dis pour décrire le contexte de ton entraînement.",
         "NSCameraUsageDescription": "Praktis n’utilise pas la caméra ; aucune fonctionnalité ne la demande.",
-        "UIBackgroundModes": [
-          "audio"
-        ],
         "NSPhotoLibraryUsageDescription": "Praktis n’accède pas à tes photos ; aucune fonctionnalité ne les demande.",
         "NSContactsUsageDescription": "Praktis n’accède pas à tes contacts ; aucune fonctionnalité ne les demande.",
         "NSLocationWhenInUseUsageDescription": "Praktis n’utilise pas ta position ; aucune fonctionnalité ne la demande.",
         "NSMotionUsageDescription": "Praktis n’utilise pas les capteurs de mouvement ; aucune fonctionnalité ne les demande.",
         "NSAppleMusicUsageDescription": "Praktis n’accède pas à ta bibliothèque musicale ; aucune fonctionnalité ne la demande.",
-        "NSFaceIDUsageDescription": "Praktis utilise Face ID pour te reconnecter à ton compte sans retaper ton code."
+        "NSFaceIDUsageDescription": "Praktis n’utilise pas Face ID ; aucune fonctionnalité ne le demande."
       },
       "bitcode": false
     },
@@ -35,10 +32,7 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "blockedPermissions": [
-        "android.permission.CAMERA",
-        "android.permission.SYSTEM_ALERT_WINDOW"
-      ],
+      "blockedPermissions": ["android.permission.CAMERA", "android.permission.SYSTEM_ALERT_WINDOW"],
       "predictiveBackGestureEnabled": false
     },
     "web": {
@@ -47,7 +41,12 @@
     "plugins": [
       "expo-router",
       "expo-sqlite",
-      "expo-audio",
+      [
+        "expo-audio",
+        {
+          "enableBackgroundPlayback": false
+        }
+      ],
       [
         "expo-speech-recognition",
         {
@@ -91,7 +90,7 @@
     },
     "owner": "your-expo-account",
     "runtimeVersion": {
-      "policy": "appVersion"
+      "policy": "fingerprint"
     },
     "updates": {
       "url": "https://u.expo.dev/00000000-0000-0000-0000-000000000000"

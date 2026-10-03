@@ -1,5 +1,6 @@
 /** Logique pure de planification des rappels (testable sans expo-notifications). */
 import { parseTime, plural } from '@/db/selectors';
+import { t } from '@/i18n';
 
 export interface ReminderSource {
   exerciseId: string;
@@ -36,10 +37,13 @@ export function planNotifications(sources: ReminderSource[]): PlannedNotificatio
         timeOfDay,
         hour: h,
         minute: m,
-        title: `Praktis · ${timeOfDay}`,
+        title: t('notifications.title', { time: timeOfDay }),
         body: single
-          ? `${single.exerciseTitle} — ${plural(single.repsPerSession, 'répétition')}`
-          : `${list.length} entraînements à répéter`,
+          ? t('notifications.single', {
+              title: single.exerciseTitle,
+              reps: plural(single.repsPerSession, t('common.rep'), t('common.reps')),
+            })
+          : t('notifications.many', { n: list.length }),
         data: single
           ? { exerciseId: single.exerciseId, route: `/practice/${single.exerciseId}` }
           : { route: '/' },

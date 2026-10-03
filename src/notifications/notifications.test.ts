@@ -73,6 +73,69 @@ describe('syncAll', () => {
     expect(f.scheduled.map((s) => `${s.hour}:${s.minute}`)).toEqual(['8:0', '18:30']);
   });
 
+  it('sérialise les appels concurrents : la dernière demande gagne, sans doublon', async () => {
+    // Port lent : chaque appel natif rend la main, pour que des synchros naïves s'entrelacent.
+    const scheduled: string[] = [];
+    let inFlight = 0;
+    let maxInFlight = 0;
+    const tick = () => new Promise((r) => setTimeout(r, 1));
+    const port: NotificationPort = {
+      requestPermission: async () => true,
+      cancelAll: async () => {
+        inFlight += 1;
+        maxInFlight = Math.max(maxInFlight, inFlight);
+        await tick();
+        scheduled.length = 0;
+        inFlight -= 1;
+      },
+      scheduleDaily: async (n) => {
+        await tick();
+        scheduled.push(`${n.hour}:${n.minute}`);
+        return 'id';
+      },
+    };
+    // Trois appels dans le même tour fusionnent avant même de démarrer.
+    expect(
+      await Promise.all([
+        syncAll(reminders, { enabled: true, port }),
+        syncAll([], { enabled: true, port }),
+        syncAll(reminders, { enabled: true, port }),
+      ]),
+    ).toEqual([2, 2, 2]);
+    expect(scheduled).toEqual(['8:0', '18:30']);
+
+    const a = syncAll(reminders, { enabled: true, port });
+    await tick(); // a est en cours (dans cancelAll)
+    const b = syncAll(reminders, { enabled: true, port });
+    // Désactivées juste après : aucun rappel ne doit survivre.
+    const c = syncAll(reminders, { enabled: false, port });
+    const [ra, rb, rc] = await Promise.all([a, b, c]);
+    expect(ra).toBe(2);
+    // b et c fusionnent en une seule synchro, qui applique la plus récente (désactivé).
+    expect(rb).toBe(0);
+    expect(rc).toBe(0);
+    expect(scheduled).toEqual([]);
+    expect(maxInFlight).toBe(1);
+
+    await Promise.all([
+      syncAll([], { enabled: true, port }),
+      syncAll(reminders, { enabled: true, port }),
+    ]);
+    expect(scheduled).toEqual(['8:0', '18:30']);
+  });
+
+  it('un échec ne bloque pas les synchros suivantes', async () => {
+    const f = fakePort();
+    const broken: NotificationPort = {
+      ...f.port,
+      cancelAll: async () => {
+        throw new Error('permission révoquée');
+      },
+    };
+    await expect(syncAll(reminders, { enabled: true, port: broken })).rejects.toThrow(/révoquée/);
+    expect(await syncAll(reminders, { enabled: true, port: f.port })).toBe(2);
+  });
+
   it('ne planifie rien si désactivé ou vide, mais annule quand même', async () => {
     const f = fakePort();
     expect(await syncAll(reminders, { enabled: false, port: f.port })).toBe(0);

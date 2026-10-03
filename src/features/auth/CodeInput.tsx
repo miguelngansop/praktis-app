@@ -115,6 +115,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   caret: { width: 2, height: 24, borderRadius: 1 },
-  // Présent pour le clavier et le remplissage automatique, mais hors de vue.
-  hidden: { position: 'absolute', opacity: 0, width: 1, height: 1, left: 0, top: 0 },
+  // Posé sur les cases, presque transparent : iOS retire de l'accessibilité les vues à
+  // opacité nulle, et VoiceOver (comme les tests d'interface) ne trouverait plus le champ.
+  hidden: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    opacity: 0.02,
+    color: 'transparent',
+  },
 });

@@ -3,6 +3,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import {
   Archive,
   ArrowCounterClockwise,
+  ArrowLeft,
   ChatCircleDots,
   Check,
   DotsThree,
@@ -48,7 +49,13 @@ export function PracticeScreen() {
   const router = useRouter();
   const { exerciseId } = useLocalSearchParams<{ exerciseId: string }>();
   return (
-    <PracticeBody key={exerciseId} exerciseId={exerciseId} onHome={() => router.dismissAll()} />
+    <PracticeBody
+      key={exerciseId}
+      exerciseId={exerciseId}
+      // Retour à l'écran d'origine (détail, fiche de la bibliothèque, accueil) : vider toute la
+      // pile renvoyait aux onglets et sautait le détail d'où la séance avait été lancée.
+      onHome={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+    />
   );
 }
 
@@ -61,6 +68,7 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
     stats,
     state,
     recorder,
+    busy,
     toggleRecording,
     retake,
     finish,
@@ -114,9 +122,11 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
     voice.toggle();
   };
 
+  // Lien périmé (entraînement supprimé) : on le dit, avec une sortie — pas un studio vide.
   if (!exercise?.currentVersion) {
     return (
       <Screen
+        testID="practice"
         header={
           <IconButton
             accessibilityLabel={t('common.close')}
@@ -125,7 +135,20 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
           />
         }
       >
-        <Text color="neutral500">{t('detail.noSessions')}</Text>
+        <View style={styles.notFound}>
+          <Text variant="title22" accessibilityRole="header" align="center">
+            {t('common.exerciseNotFound')}
+          </Text>
+          <Text variant="body15" color="neutral500" align="center">
+            {t('common.exerciseNotFoundBody')}
+          </Text>
+          <PillButton
+            label={t('common.back')}
+            block={false}
+            onPress={onHome}
+            icon={<ArrowLeft size={18} weight="bold" />}
+          />
+        </View>
       </Screen>
     );
   }
@@ -343,6 +366,7 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
             onPress={pb.toggle}
             disabled={pb.loading || rating || done}
             active={pb.playing}
+            testID="practice-listen"
             icon={
               pb.loading ? (
                 <ActivityIndicator size="small" color={palette.accentRamp[300]} />
@@ -360,7 +384,9 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
             total={1}
             onPress={toggleRecording}
             disabled={!!take || rating || done || pb.loading}
+            busy={busy}
             size={orbSize}
+            testID="practice-record"
           />
           <StageAction
             label={t('practice.finish')}
@@ -368,6 +394,7 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
             onPress={finishSession}
             disabled={!canFinish(state)}
             icon={<Check size={22} weight="bold" color={palette.neutral[300]} />}
+            testID="practice-finish"
           />
         </View>
 
@@ -405,15 +432,14 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
               variant="accentOutline"
               height={40}
               block={false}
-              disabled={rating || pb.loading}
+              disabled={rating || pb.loading || busy}
               onPress={() => {
                 pb.stop();
                 voice.pause();
                 void retake();
               }}
-              icon={
-                <ArrowCounterClockwise size={14} weight="bold" />
-              }
+              icon={<ArrowCounterClockwise size={14} weight="bold" />}
+              testID="practice-retake"
             />
           </View>
         ) : null}
@@ -431,6 +457,7 @@ function PracticeBody({ exerciseId, onHome }: { exerciseId: string; onHome: () =
                 router.push({ pathname: '/talk/[exerciseId]', params: { exerciseId } });
               }}
               icon={<ChatCircleDots size={16} weight="fill" />}
+              testID="practice-talk"
             />
           </View>
         ) : null}
@@ -499,6 +526,7 @@ function StageAction({
   onPress,
   disabled,
   active,
+  testID,
 }: {
   label: string;
   accessibilityLabel: string;
@@ -506,6 +534,7 @@ function StageAction({
   onPress: () => void;
   disabled?: boolean;
   active?: boolean;
+  testID?: string;
 }) {
   const { palette } = useTheme();
   return (
@@ -517,6 +546,7 @@ function StageAction({
       disabled={disabled}
       pressScale={0.94}
       style={[styles.action, { opacity: disabled ? 0.38 : 1 }]}
+      testID={testID}
     >
       <View
         style={[
@@ -604,4 +634,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   archive: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52 },
+  notFound: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 14, paddingBottom: 48 },
 });

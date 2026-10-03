@@ -26,6 +26,21 @@ export const fr = {
     times_one: '1 fois',
     times_other: '{{count}} fois',
     perDay: 'par jour',
+    listen: 'Écouter',
+    actionFailed: 'Ça n’a pas marché. Réessaie dans un instant.',
+    exerciseNotFound: 'Entraînement introuvable',
+    exerciseNotFoundBody:
+      'Il a peut-être été supprimé. Reviens en arrière pour retrouver les autres.',
+    dbError: 'Impossible d’ouvrir tes données sur cet appareil.',
+    dbErrorHint: 'Réessaie. Si ça continue, ferme complètement l’app puis rouvre-la.',
+    crashTitle: 'Oups, quelque chose s’est mal passé.',
+    crashBody: 'Tes entraînements sont en sécurité. Réessaie ; si ça recommence, redémarre l’app.',
+  },
+  notifications: {
+    channelName: 'Rappels de répétition',
+    title: 'Praktis · {{time}}',
+    single: '{{title}} — {{reps}}',
+    many: '{{n}} entraînements à répéter',
   },
   home: {
     welcome: 'Ton rendez-vous avec toi-même.',
@@ -38,7 +53,7 @@ export const fr = {
     atYourPace: 'Quelques minutes, à ton rythme',
     library: 'Tes entraînements',
     newBadge: 'Nouveau',
-    readyToBegin: 'Prêt pour ta première session',
+    readyToBegin: 'Ta première session t’attend',
     progressCount_zero: 'Ta progression commence ici',
     progressCount_one: '{{count}} répétition à ton actif',
     progressCount_other: '{{count}} répétitions à ton actif',
@@ -81,6 +96,7 @@ export const fr = {
     maxDuration: 'Durée maximale du texte',
     maxDurationValue: '{{seconds}} s',
     maxDurationChip: '{{seconds}} s max',
+    maxDurationA11y: 'Durée maximale du texte : {{seconds}} secondes',
     maxDurationHints: {
       15: 'Une ou deux phrases : une réponse brève, un message',
       30: 'Un pitch court, une réponse d’entretien',
@@ -92,7 +108,10 @@ export const fr = {
       "Dis à voix haute ce que tu veux travailler. L'IA t'écrit un texte à écouter, puis à répéter.",
     panelContext: 'Contexte',
     panelLive: 'Transcription en direct',
-    panelEditable: 'Transcription',
+    panelEditable: 'Ton contexte',
+    panelPolished: 'Reformulé par l’IA',
+    revertPolish: 'Revenir à mon texte',
+    tapToEdit: 'Touche le texte pour le modifier.',
     panelManual: 'Saisie manuelle',
     panelPolishing: "L'IA reformule",
     polishing: 'Reformulation en cours…',
@@ -101,7 +120,7 @@ export const fr = {
     polish: 'Reformuler',
     micTap: 'Appuie et parle',
     micStop: 'Appuie pour arrêter',
-    micResume: 'Reprendre la dictée',
+    micResume: 'Dicter la suite',
     generate: 'Écrire mon texte',
     sttUnavailable: 'La dictée n’est pas disponible sur cet appareil : écris ton contexte.',
     micDenied: 'Autorise le micro dans Réglages pour dicter ton contexte.',
@@ -111,6 +130,10 @@ export const fr = {
     generating: "L'IA écrit ton texte…",
     voiceLoading: 'Synthèse de la voix…',
     voiceUnavailable: 'Voix indisponible — lecture simulée',
+    voiceCustomShort: 'voix perso',
+    voiceNamed: 'voix {{name}}',
+    dictateRequest: 'Dicter la demande',
+    dictateStop: 'Arrêter la dictée',
     versionInitial: 'V{{n}} · initiale',
     versionModified: 'V{{n}} · modifiée',
     versionManual: 'V{{n}} · manuelle',
@@ -130,6 +153,8 @@ export const fr = {
     aiError_server: "Le service IA est indisponible pour l'instant.",
     aiError_invalid: 'Le contexte n’a pas pu être traité. Reformule-le.',
     aiError_auth: 'Ta session a expiré. Reconnecte-toi pour utiliser l’IA.',
+    aiError_account:
+      'Ce compte de test ne peut pas utiliser l’IA. Connecte-toi avec ton adresse e-mail.',
     aiErrorUpgrade: 'Passer à Praktis Pro',
     contextCrumb: 'Contexte',
     modelCrumb: 'Texte',
@@ -152,8 +177,10 @@ export const fr = {
     keepTitle: "M'enregistrer à chaque session",
     keepSub: "Garde l'historique pour suivre les progrès",
     whatHappens: 'Ce qui va se passer',
-    whatHappensBody:
-      'Ton texte est gardé dans tes entraînements. À chaque rappel, tu l’écoutes, tu le répètes {{reps}}, tu notes ton ressenti.',
+    whatHappensBody_one:
+      'Ton texte est gardé dans tes entraînements. À chaque rappel, tu l’écoutes, tu le répètes une fois, tu notes ton ressenti.',
+    whatHappensBody_other:
+      'Ton texte est gardé dans tes entraînements. À chaque rappel, tu l’écoutes, tu le répètes {{count}} fois, tu notes ton ressenti.',
     savePlan: 'Enregistrer et planifier',
     createdTitle: 'Entraînement créé',
     createdSummary: '{{reps}} · {{reminders}} par jour · {{hours}}',
@@ -166,6 +193,7 @@ export const fr = {
     laterReminder: 'Plus tard, au prochain rappel',
     addedToast: 'Ajouté à tes entraînements',
     notifDenied: 'Sans notifications, tu devras ouvrir l’app toi-même à chaque rappel.',
+    createError: 'L’entraînement n’a pas pu être enregistré. Réessaie.',
   },
   practice: {
     studio: 'Studio de voix',
@@ -213,11 +241,15 @@ export const fr = {
     show: 'Afficher',
     hintDone: 'La session est enregistrée',
     finish: 'Terminer',
-    feelingQ: "Comment tu t'es senti ?",
+    feelingQ: 'Comment ça s’est passé ?',
     saveSession: 'Enregistrer la session',
     savedToast: 'Session enregistrée · ressenti {{feeling}}',
     archiveLink: 'Je le répète bien — archiver',
     archivedToast: 'Archivé — les rappels sont arrêtés',
+    micDenied: 'Autorise le micro dans Réglages pour t’enregistrer.',
+    micBusy: 'Le micro est déjà pris (appel, autre app). Libère-le, puis réessaie.',
+    takeLost: 'L’enregistrement a été interrompu. Recommence quand tu veux.',
+    saveError: 'La session n’a pas pu être enregistrée. Réessaie.',
     feelings: ['Laborieux', 'Hésitant', 'Correct', 'Fluide', 'Naturel'],
   },
   talk: {
@@ -245,11 +277,22 @@ export const fr = {
     back: 'Retour à la session',
     errorTitle: 'La conversation n’a pas pu démarrer.',
     errorGeneric: 'La conversation a été interrompue.',
+    errorTimeout: 'Le partenaire tarde à répondre. Vérifie ta connexion, puis réessaie.',
+    errorExpired: 'Le temps de la conversation est écoulé.',
+    micDenied: 'Autorise le micro dans Réglages pour parler avec ton partenaire.',
+    micBusy: 'Le micro est déjà pris (appel, autre app). Libère-le, puis réessaie.',
   },
   history: {
     title: 'Historique',
-    totalReps: '{{reps}} enregistrées',
+    // En français, 0 et 1 restent au singulier (« 1 répétition enregistrée »).
+    totalReps_zero: 'Aucune répétition enregistrée',
+    totalReps_one: '{{count}} répétition enregistrée',
+    totalReps_other: '{{count}} répétitions enregistrées',
     searchPlaceholder: 'Entraînement, date, heure…',
+    clearSearch: 'Effacer la recherche',
+    // Lu par VoiceOver sur les mini-courbes : les mots du ressenti, pas des chiffres.
+    feelingsA11y: 'Ressentis : {{list}}',
+    feelingsNone: 'Aucun ressenti pour l’instant',
     noResults: 'Aucun résultat',
     noResultsHint: 'Essaie un autre mot, une date (« hier ») ou une heure (« 18:32 »).',
     empty: 'Tes sessions apparaîtront ici après ta première répétition.',
@@ -370,9 +413,11 @@ export const fr = {
     voiceCustomPlaceholder: 'ex. voix grave, posée, légèrement chaleureuse',
     voiceCustomDefault: 'Voix personnalisée',
     listenSample: 'Écouter un extrait',
-    sampleText: 'Bonjour ! Voici un extrait de ma voix. Prêt à répéter ?',
+    sampleText: 'Bonjour ! Voici un extrait de ma voix. On répète ensemble ?',
+    stopSample: 'Arrêter l’extrait',
     sampleLoading: 'Synthèse de la voix…',
     voiceSummary: '{{voice}} · {{language}} · {{accent}}',
+    voiceNamed: 'Voix {{name}}',
     notifications: 'Notifications',
     notificationsOn: 'Rappels activés',
     notificationsHint: 'Une notification à chaque heure choisie, pour chaque entraînement actif.',
@@ -380,6 +425,8 @@ export const fr = {
     themes: { dark: 'Sombre', light: 'Clair', system: 'Système' },
     data: 'Données',
     storage: 'Enregistrements sur ce téléphone',
+    storageSize: '{{size}} Mo',
+    storageTiny: '< 0,1 Mo',
     credits: 'Crédits IA',
     creditsLine: "{{remaining}} / {{total}} crédits aujourd'hui",
     creditsPlanPro: 'Plan Pro',
@@ -390,13 +437,15 @@ export const fr = {
     account: 'Compte',
     accountEmail: 'Adresse e-mail',
     accountNoEmail: 'Compte connecté',
-    accountFree: 'Plan gratuit · 60 crédits IA par jour',
-    accountPro: 'Praktis Pro · 300 crédits IA par jour',
+    // Le quota du jour vient du proxy (en-têtes de crédits) : rien de codé en dur qui puisse dériver.
+    accountFree: 'Plan gratuit',
+    accountPro: 'Praktis Pro',
+    accountPlanDaily: '{{plan}} · {{count}} crédits IA par jour',
     signOut: 'Se déconnecter',
     signOutConfirmTitle: 'Se déconnecter ?',
     signOutConfirmBody:
       'Tes entraînements et tes prises restent sur ce téléphone. Tu retrouveras ton solde et ton abonnement en te reconnectant.',
-    signedOut: 'Déconnecté',
+    signedOut: 'Déconnexion effectuée',
     deleteAccount: 'Supprimer mon compte',
     deleting: 'Suppression…',
     deleteConfirmTitle: 'Supprimer ton compte ?',
@@ -420,10 +469,17 @@ export const fr = {
     aiMode: 'IA et voix : mode démo (aucun réseau, lecture silencieuse)',
     voices: { female: 'Femme', male: 'Homme', custom: 'Personnalisée' },
   },
+  player: {
+    play: 'Écouter',
+    pause: 'Mettre en pause',
+    restart: 'Recommencer',
+    speed: 'Vitesse de lecture : {{speed}}×',
+  },
   onboarding: {
     skip: 'Passer',
     next: 'Continuer',
-    start: 'Commencer',
+    // Le dernier bouton vaut consentement (App Store 5.1.2(i)) : il le dit en toutes lettres.
+    accept: 'J’accepte et je commence',
     // Même discours que la page d'attente (praktis-waitlist, src/i18n/fr.ts).
     // Le titre de la page d'attente (« Ne pratique plus un anglais… ») est écarté : trop négatif
     // pour un premier écran. On ouvre sur la promesse, et l'accroche de la landing devient le corps.
@@ -435,7 +491,7 @@ export const fr = {
       'Une réunion avec un client ?',
     ],
     promiseBody:
-      'Explique la situation à Praktis. L’IA t’aide à dire ce que tu veux vraiment dire en anglais, te le fait écouter, et tu le répètes jusqu’à ce que les mots viennent naturellement.',
+      'Explique la situation à Praktis. L’IA t’aide à dire ce que tu veux vraiment dire en {{language}}, te le fait écouter, et tu le répètes jusqu’à ce que les mots viennent naturellement.',
     problemTitle: 'Tu sais souvent ce que tu veux dire.',
     problemSubtitle:
       'Le problème, c’est de réussir à le dire clairement, sans hésiter ni chercher tes mots.',
@@ -453,11 +509,16 @@ export const fr = {
       'L’objectif n’est pas de mémoriser une phrase. C’est de pouvoir exprimer ton idée quand tu en as besoin.',
     levelTitle: 'Ton niveau en {{language}} ?',
     levelBody: 'Pour te proposer des situations à ta mesure. Tu pourras changer quand tu veux.',
+    consentTitle: 'Ce qui part chez OpenAI',
+    consentBody:
+      'Pour écrire tes textes et leur donner une voix, Praktis envoie à OpenAI (via son relais) ce que tu décris et tes textes. En conversation en direct, ta voix va directement à OpenAI. Rien n’est utilisé pour de la publicité.',
+    consentPrivacy: 'Lire la politique de confidentialité',
     art: {
       promise: 'Une femme parle avec assurance à un recruteur, en entretien',
       problem: 'Au café, un homme cherche ses mots face à une amie qui attend',
       how: 'Une femme au casque répète à voix haute avec son téléphone, un ami l’écoute',
-      level: 'Un homme monte des marches vers une femme qui lui tend la main, des bulles de parole grandissent à chaque pas',
+      level:
+        'Un homme monte des marches vers une femme qui lui tend la main, des bulles de parole grandissent à chaque pas',
     },
     levelHints: {
       beginner: 'Je me débrouille avec des phrases simples.',
@@ -493,7 +554,7 @@ export const fr = {
       wrongCode: 'Code incorrect. Vérifie et réessaie.',
       expiredCode: 'Ce code a expiré. Demande-en un nouveau.',
       tooMany: 'Trop de tentatives. Patiente une minute.',
-      sessionExists: 'Tu es déjà connecté.',
+      sessionExists: 'Ta session est déjà ouverte.',
       signUpBlocked:
         'Ton adresse est vérifiée, mais la création de compte est momentanément indisponible. Réessaie un peu plus tard.',
       exists: 'Un compte existe déjà avec cette adresse.',
@@ -548,5 +609,8 @@ export const fr = {
       purchase: 'L’achat n’a pas abouti. Aucun montant n’a été prélevé.',
       restore: 'La restauration a échoué. Réessaie dans un instant.',
     },
+    // App Review 3.1.2 : liens vers les conditions d’utilisation et la confidentialité.
+    terms: 'Conditions d’utilisation (CLUF)',
+    privacy: 'Politique de confidentialité',
   },
 } as const;

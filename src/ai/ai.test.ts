@@ -2,6 +2,7 @@ import { createHttpAiClient } from './httpClient';
 import { createMockAiClient, estimateSeconds } from './mockClient';
 import { refreshCredits, resetTimeLabel, useCredits } from './credits';
 import { AiError } from './types';
+import { t } from '@/i18n';
 
 describe('mock client', () => {
   it('génère puis modifie un modèle de façon déterministe', async () => {
@@ -66,6 +67,68 @@ describe('http client', () => {
       ai.modifyModel({ text: 'a', instruction: 'b', targetLanguage: 'en', accent: 'en-US' }),
     ).resolves.toMatchObject({ text: 't' });
     expect(fetchFn).toHaveBeenCalledTimes(2);
+  });
+
+  it('ne retente pas un 403/404 (même réponse assurée)', async () => {
+    const fetchFn = jest
+      .fn()
+      .mockImplementation(() => Promise.resolve(new Response('{}', { status: 403 })));
+    const ai = createHttpAiClient({
+      baseUrl: 'https://p.test',
+      deviceId: 'd',
+      appVersion: '1',
+      fetchFn,
+    });
+    await expect(
+      ai.generateModel({ context: 'c', targetLanguage: 'en', accent: 'en-US' }),
+    ).rejects.toMatchObject({ code: 'server', status: 403 });
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+  });
+
+  it('compte de test refusé (403 test_account) → code « account », sans retry', async () => {
+    const fetchFn = jest.fn().mockImplementation(() =>
+      Promise.resolve(
+        new Response(JSON.stringify({ error: 'compte de test', code: 'test_account' }), {
+          status: 403,
+        }),
+      ),
+    );
+    const ai = createHttpAiClient({
+      baseUrl: 'https://p.test',
+      deviceId: 'd',
+      appVersion: '1',
+      getToken: async () => 'jwt',
+      fetchFn,
+    });
+    await expect(
+      ai.generateModel({ context: 'c', targetLanguage: 'en', accent: 'en-US' }),
+    ).rejects.toMatchObject({ code: 'account', status: 403 });
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+    expect(t('create.aiError_account')).toMatch(/compte de test/);
+  });
+
+  it('retente une erreur réseau après une pause de 500 à 1000 ms', async () => {
+    jest.useFakeTimers();
+    try {
+      const fetchFn = jest
+        .fn()
+        .mockImplementationOnce(() => Promise.reject(new TypeError('Network request failed')))
+        .mockImplementationOnce(() => ok({ context: 'ok' }));
+      const ai = createHttpAiClient({
+        baseUrl: 'https://p.test',
+        deviceId: 'd',
+        appVersion: '1',
+        fetchFn,
+      });
+      const p = ai.polishContext({ text: 'x', uiLanguage: 'fr', targetLanguage: 'en' });
+      await jest.advanceTimersByTimeAsync(499);
+      expect(fetchFn).toHaveBeenCalledTimes(1);
+      await jest.advanceTimersByTimeAsync(501);
+      await expect(p).resolves.toEqual({ context: 'ok' });
+      expect(fetchFn).toHaveBeenCalledTimes(2);
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   it('mappe 429 en quota sans retry', async () => {
@@ -148,24 +211,28 @@ describe('http client', () => {
 });
 
 describe('http client avec compte', () => {
-  it('joint le jeton de session, et 401 → erreur « auth » sans retry', async () => {
+  it('joint le jeton de session ; 401 → un essai avec un jeton frais, puis erreur « auth »', async () => {
+    const unauthorized = () =>
+      Promise.resolve(
+        new Response(JSON.stringify({ error: 'Connexion requise', code: 'auth' }), {
+          status: 401,
+        }),
+      );
     const fetchFn = jest
       .fn()
       .mockImplementationOnce(() =>
         Promise.resolve(new Response(JSON.stringify({ context: 'ok' }), { status: 200 })),
       )
-      .mockImplementationOnce(() =>
-        Promise.resolve(
-          new Response(JSON.stringify({ error: 'Connexion requise', code: 'auth' }), {
-            status: 401,
-          }),
-        ),
-      );
+      .mockImplementationOnce(unauthorized)
+      .mockImplementationOnce(unauthorized);
+    const getToken = jest.fn(async (o?: { skipCache?: boolean }) =>
+      o?.skipCache ? 'jwt-2' : 'jwt-1',
+    );
     const ai = createHttpAiClient({
       baseUrl: 'https://p.test',
       deviceId: 'd',
       appVersion: '1',
-      getToken: async () => 'jwt-1',
+      getToken,
       fetchFn,
     });
     await ai.polishContext({ text: 'x', uiLanguage: 'fr', targetLanguage: 'en' });
@@ -174,7 +241,49 @@ describe('http client avec compte', () => {
     await expect(
       ai.polishContext({ text: 'y', uiLanguage: 'fr', targetLanguage: 'en' }),
     ).rejects.toMatchObject({ code: 'auth' });
+    expect(fetchFn).toHaveBeenCalledTimes(3);
+    const [, retry] = fetchFn.mock.calls[2] as [string, RequestInit];
+    expect((retry.headers as Record<string, string>).Authorization).toBe('Bearer jwt-2');
+    expect(getToken).toHaveBeenLastCalledWith({ skipCache: true });
+  });
+
+  it('401 puis succès avec le jeton frais', async () => {
+    const fetchFn = jest
+      .fn()
+      .mockImplementationOnce(() => Promise.resolve(new Response('{}', { status: 401 })))
+      .mockImplementationOnce(() =>
+        Promise.resolve(new Response(JSON.stringify({ context: 'ok' }), { status: 200 })),
+      );
+    const ai = createHttpAiClient({
+      baseUrl: 'https://p.test',
+      deviceId: 'd',
+      appVersion: '1',
+      getToken: async (o) => (o?.skipCache ? 'neuf' : 'perime'),
+      fetchFn,
+    });
+    await expect(
+      ai.polishContext({ text: 'x', uiLanguage: 'fr', targetLanguage: 'en' }),
+    ).resolves.toEqual({ context: 'ok' });
     expect(fetchFn).toHaveBeenCalledTimes(2);
+  });
+
+  it('jeton introuvable alors qu’une session existe → erreur réseau, rien n’est envoyé', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    const fetchFn = jest.fn();
+    const ai = createHttpAiClient({
+      baseUrl: 'https://p.test',
+      deviceId: 'd',
+      appVersion: '1',
+      getToken: async () => {
+        throw new Error('hors ligne');
+      },
+      fetchFn,
+    });
+    await expect(
+      ai.polishContext({ text: 'x', uiLanguage: 'fr', targetLanguage: 'en' }),
+    ).rejects.toMatchObject({ code: 'network' });
+    expect(fetchFn).not.toHaveBeenCalled();
+    warn.mockRestore();
   });
 
   it('sans jeton, aucun en-tête Authorization', async () => {
@@ -196,21 +305,19 @@ describe('http client avec compte', () => {
   });
 
   it('refreshCredits lit le plan et force la relecture après un achat', async () => {
-    const fetchFn = jest
-      .fn()
-      .mockImplementation(() =>
-        Promise.resolve(
-          new Response(
-            JSON.stringify({
-              remaining: 290,
-              total: 300,
-              resetAt: '2026-09-19T00:00:00Z',
-              plan: 'pro',
-            }),
-            { status: 200 },
-          ),
+    const fetchFn = jest.fn().mockImplementation(() =>
+      Promise.resolve(
+        new Response(
+          JSON.stringify({
+            remaining: 290,
+            total: 300,
+            resetAt: '2026-09-19T00:00:00Z',
+            plan: 'pro',
+          }),
+          { status: 200 },
         ),
-      );
+      ),
+    );
     const state = await refreshCredits({
       baseUrl: 'https://p.test',
       deviceId: 'd',

@@ -68,11 +68,67 @@ describe('talkMachine', () => {
     expect(
       run([{ type: 'local.connected' }, { type: 'local.closing', withFeedback: false }]).status,
     ).toBe('ended');
+    // Seules les erreurs qui ferment la session sont fatales, avec un message à nous (pas l'anglais du serveur).
     const err = run([
       { type: 'local.connected' },
-      { type: 'error', error: { message: 'Session expired' } },
+      {
+        type: 'error',
+        error: {
+          type: 'invalid_request_error',
+          code: 'session_expired',
+          message: 'Session expired',
+        },
+      },
     ]);
-    expect(err).toMatchObject({ status: 'error', error: 'Session expired' });
+    expect(err).toMatchObject({
+      status: 'error',
+      error: 'Le temps de la conversation est écoulé.',
+    });
     expect(run([{ type: 'local.failed', message: 'Micro refusé' }]).error).toBe('Micro refusé');
+    expect(run([{ type: 'local.failed', message: '' }]).error).toBe(
+      'La conversation a été interrompue.',
+    );
+  });
+
+  it('une requête ratée (rien à annuler) ne coupe pas la conversation', () => {
+    const s = run([
+      { type: 'local.connected' },
+      {
+        type: 'error',
+        error: {
+          type: 'invalid_request_error',
+          code: 'response_cancel_not_active',
+          message: 'Cancellation failed: no active response found',
+        },
+      },
+    ]);
+    expect(s.status).toBe('live');
+    expect(s.error).toBeNull();
+  });
+
+  it('« Terminer » pendant qu’il parle : la réplique coupée ne clôt pas, le retour si', () => {
+    const s = run([
+      { type: 'local.connected' },
+      { type: 'response.created' },
+      { type: 'output_audio_buffer.started' },
+      { type: 'local.closing', withFeedback: true },
+      // Fin de la réplique annulée : on attend toujours le retour.
+      { type: 'response.done' },
+      { type: 'output_audio_buffer.cleared' },
+      { type: 'error', error: { code: 'response_cancel_not_active' } },
+    ]);
+    expect(s).toMatchObject({ status: 'closing', feedback: 'requested' });
+    const fb = run(
+      [
+        { type: 'response.created' },
+        { type: 'output_audio_buffer.started' },
+        { type: 'response.done' },
+      ],
+      s,
+    );
+    expect(fb).toMatchObject({ status: 'closing', feedback: 'done' });
+    expect(reduceTalk(fb, { type: 'output_audio_buffer.stopped' }).status).toBe('ended');
+    // Retour sans audio (ou échoué) : rien ne jouera, on termine tout de suite.
+    expect(run([{ type: 'response.created' }, { type: 'response.done' }], s).status).toBe('ended');
   });
 });

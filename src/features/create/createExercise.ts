@@ -1,9 +1,17 @@
 import { repos, type ExerciseWithModel } from '@/db';
 import type { Repos } from '@/db/repos';
-import { resyncNotifications } from '@/features/notifications';
 import { useCreateFlow } from '@/store/createFlow';
 
 type FlowSnapshot = ReturnType<typeof useCreateFlow.getState>;
+
+/**
+ * Le titre écrit par l'IA porte la durée de la première version (« Pitch investisseurs — 30 s »).
+ * Après une modification ou une retouche, la version gardée n'a plus la même durée : le titre
+ * suit la version choisie au lieu d'afficher celle de la V1.
+ */
+export function titleForVersion(title: string, seconds: number): string {
+  return title.replace(/\s*[—–-]\s*\d+\s*s\s*$/u, ` — ${seconds} s`);
+}
 
 /** Transforme l'état du flux de création en entraînement persisté (pur, testable). */
 export function buildExerciseInput(
@@ -12,7 +20,10 @@ export function buildExerciseInput(
 ) {
   if (!flow.meta || flow.versions.length === 0) throw new Error('Modèle manquant');
   return {
-    title: flow.meta.title,
+    title: titleForVersion(
+      flow.meta.title,
+      (flow.versions[flow.currentVersion] ?? flow.versions[0]!).estimatedSeconds,
+    ),
     kicker: flow.meta.kicker,
     kind: flow.meta.kind,
     // Un texte de la bibliothèque garde sa langue et son accent (sa voix est déjà synthétisée).
@@ -32,11 +43,13 @@ export function buildExerciseInput(
   };
 }
 
-/** Écrit l'entraînement, replanifie les notifications, renvoie l'entraînement créé. */
-export async function createExerciseFromFlow(r: Repos = repos): Promise<ExerciseWithModel> {
+/**
+ * Écrit l'entraînement et le renvoie. La replanification des notifications est laissée à
+ * l'appelant : l'entraînement existe déjà, un échec de replanification ne doit pas faire
+ * croire qu'il manque (l'utilisateur réappuyait et créait un doublon).
+ */
+export function createExerciseFromFlow(r: Repos = repos): ExerciseWithModel {
   const flow = useCreateFlow.getState();
   const settings = r.settings.get();
-  const created = r.exercises.create(buildExerciseInput(flow, settings));
-  await resyncNotifications();
-  return created;
+  return r.exercises.create(buildExerciseInput(flow, settings));
 }

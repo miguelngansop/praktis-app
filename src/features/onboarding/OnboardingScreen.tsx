@@ -7,6 +7,9 @@ import {
   PencilSimple,
   Sparkle,
 } from 'phosphor-react-native';
+import MaskedView from '@react-native-masked-view/masked-view';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useRouter } from 'expo-router';
 import React, { useRef, useState } from 'react';
 import {
   Image,
@@ -18,7 +21,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
-import Animated, { useAnimatedStyle, withSpring } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useReducedMotion, withSpring } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { LibraryLevel } from '@/db';
@@ -27,6 +30,8 @@ import { useSettings } from '@/features/settings/useSettings';
 import { t, tList } from '@/i18n';
 import { languageByCode } from '@/lib/languages';
 import { Aurora, motion, PillButton, Tappable, Text, alpha, useTheme } from '@/ui';
+
+import { takeOnboardingReturn } from './replay';
 
 const PAGES = 4;
 /** Illustrations vectorielles (fond détouré, WebP) : scripts/onboarding/prepare.py. */
@@ -46,18 +51,27 @@ const STEPS = [
 
 /**
  * Bienvenue, au premier lancement (PRD §4.2), avec le discours de la page d'attente : la promesse,
- * le problème, comment ça marche, puis le niveau. « Passer » à tout moment ; le niveau se rejoue
- * dans la bibliothèque.
+ * le problème, comment ça marche, puis le niveau et le consentement IA. « Passer » mène directement
+ * à cette dernière page ; le niveau se rejoue dans la bibliothèque.
+ *
+ * Consentement (App Store 5.1.2(i)) : la dernière page dit en clair ce qui part chez OpenAI, et le
+ * bouton « J'accepte et je commence » est le seul moyen de finir le parcours. `onboardingDone`
+ * vaut donc consentement enregistré : aucune requête IA n'est possible avant (l'app reste sur
+ * cet écran), et « Revoir la présentation » repasse par la même acceptation.
  */
 export function OnboardingScreen() {
   const { palette } = useTheme();
+  const router = useRouter();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const { settings, update } = useSettings();
   const scroll = useRef<ScrollView>(null);
   const [page, setPage] = useState(0);
-  const [group, setGroup] = useState<LevelGroupKey>(groupOf(settings.libraryLevel).key);
+  const [initialGroup] = useState<LevelGroupKey>(() => groupOf(settings.libraryLevel).key);
+  const [group, setGroup] = useState<LevelGroupKey>(initialGroup);
   const last = page === PAGES - 1;
+  // La langue choisie, pas « l'anglais » d'office : « en espagnol », « en allemand »…
+  const language = languageByCode(settings.targetLanguage).label.toLowerCase();
 
   const goTo = (i: number) => {
     scroll.current?.scrollTo({ x: i * width, animated: true });
@@ -68,10 +82,18 @@ export function OnboardingScreen() {
     if (i !== page) setPage(Math.max(0, Math.min(PAGES - 1, i)));
   };
   const finish = () => {
-    const level = LEVEL_GROUPS.find((g) => g.key === group)!.setting as LibraryLevel;
-    update({ onboardingDone: true, libraryLevel: level });
+    const back = takeOnboardingReturn();
+    // Niveau inchangé (parcours passé) : on garde le réglage exact (A2 reste A2).
+    if (group === initialGroup) update({ onboardingDone: true });
+    else {
+      const level = LEVEL_GROUPS.find((g) => g.key === group)!.setting as LibraryLevel;
+      update({ onboardingDone: true, libraryLevel: level });
+    }
+    // Rejouée depuis les Réglages : on y revient une fois les onglets remontés par le garde.
+    if (back) setTimeout(() => router.navigate(back as never), 0);
   };
-  const skip = () => update({ onboardingDone: true });
+  // Passer ne saute pas le consentement : il mène à la dernière page.
+  const skip = () => goTo(PAGES - 1);
 
   return (
     <View style={[styles.flex, { backgroundColor: palette.bg }]} testID="onboarding">
@@ -110,7 +132,7 @@ export function OnboardingScreen() {
               {tList('onboarding.promiseSituations').join('  ')}
             </Text>
             <Text variant="body15" color="neutral400" style={styles.body}>
-              {t('onboarding.promiseBody')}
+              {t('onboarding.promiseBody', { language })}
             </Text>
           </View>
         </Page>
@@ -164,7 +186,7 @@ export function OnboardingScreen() {
         {/* 4 — le niveau */}
         <Page width={width}>
           <View style={[styles.hero, { justifyContent: 'flex-end', gap: 10 }]}>
-            <Art source={ART.level} label={t('onboarding.art.level')} size={200} flex={false} />
+            <Art source={ART.level} label={t('onboarding.art.level')} size={112} flex={false} />
             {LEVEL_GROUPS.map((g) => {
               const selected = group === g.key;
               return (
@@ -207,9 +229,7 @@ export function OnboardingScreen() {
           </View>
           <View style={styles.copy}>
             <Text variant="title34" accessibilityRole="header" style={styles.title}>
-              {t('onboarding.levelTitle', {
-                language: languageByCode(settings.targetLanguage).label.toLowerCase(),
-              })}
+              {t('onboarding.levelTitle', { language })}
             </Text>
             <Text variant="body17" color="neutral400" style={styles.body}>
               {t('onboarding.levelBody')}
@@ -228,21 +248,81 @@ export function OnboardingScreen() {
             <Dot key={i} on={i === page} />
           ))}
         </View>
+        {/* Toujours visible au-dessus du bouton, même si la page défile : on accepte en sachant. */}
+        {last ? (
+          <View
+            style={[
+              styles.consent,
+              { backgroundColor: palette.glass, borderColor: palette.glassBorder },
+            ]}
+            testID="onboarding-consent"
+          >
+            <Text variant="caption13" weight="semibold" accessibilityRole="header">
+              {t('onboarding.consentTitle')}
+            </Text>
+            <Text variant="caption12" color="neutral400">
+              {t('onboarding.consentBody')}
+            </Text>
+            <Tappable
+              accessibilityRole="link"
+              accessibilityLabel={t('onboarding.consentPrivacy')}
+              onPress={() => router.push('/privacy')}
+              hitSlop={{ top: 14, bottom: 14 }}
+              pressScale={0.97}
+              style={styles.consentLink}
+              testID="onboarding-privacy"
+            >
+              <Text variant="caption12" color="accent300" weight="medium">
+                {t('onboarding.consentPrivacy')}
+              </Text>
+            </Tappable>
+          </View>
+        ) : null}
         <PillButton
-          label={t(last ? 'onboarding.start' : 'onboarding.next')}
+          label={t(last ? 'onboarding.accept' : 'onboarding.next')}
           onPress={last ? finish : () => goTo(page + 1)}
           icon={last ? <ArrowRight size={17} weight="bold" /> : undefined}
+          testID={last ? 'onboarding-start' : 'onboarding-next'}
         />
       </View>
     </View>
   );
 }
 
+/**
+ * Une page du carrousel. Elle défile verticalement quand son contenu dépasse (iPhone SE, grande
+ * taille de texte) ; sinon `flexGrow` la tend sur toute la hauteur, comme une page fixe.
+ */
 function Page({ width, children }: { width: number; children: React.ReactNode }) {
-  return <View style={[styles.page, { width }]}>{children}</View>;
+  // Le bas s'estompe : quand la page défile (dernière page avec le consentement, petit écran),
+  // la ligne qui dépasse se fond au lieu d'être tranchée net au-dessus des points.
+  return (
+    <MaskedView
+      style={{ width }}
+      maskElement={
+        <View style={styles.flex}>
+          <View style={[styles.flex, { backgroundColor: '#000' }]} />
+          <LinearGradient colors={['#000', 'transparent']} style={styles.pageFade} />
+        </View>
+      }
+    >
+      <ScrollView
+        style={styles.flex}
+        contentContainerStyle={styles.page}
+        alwaysBounceVertical={false}
+        showsVerticalScrollIndicator={false}
+      >
+        {children}
+      </ScrollView>
+    </MaskedView>
+  );
 }
 
-/** Illustration en haut de page ; `flex` la laisse occuper tout l'espace libre. */
+/**
+ * Illustration en haut de page. Les pages défilent (petits écrans, grand texte) : une image
+ * « flexible » y prendrait sa hauteur naturelle et repousserait le texte sous les points de
+ * pagination. Sa hauteur suit donc l'écran (30 %, entre 160 et 300 pt).
+ */
 function Art({
   source,
   label,
@@ -254,14 +334,16 @@ function Art({
   size?: number;
   flex?: boolean;
 }) {
+  const { height } = useWindowDimensions();
+  const heroHeight = Math.min(300, Math.max(160, Math.round(height * 0.3)));
   return (
-    <View style={flex ? styles.hero : styles.artFixed}>
+    <View style={flex ? styles.heroArt : styles.artFixed}>
       <Image
         source={source}
         accessibilityLabel={label}
         accessibilityRole="image"
         resizeMode="contain"
-        style={flex ? styles.artFlex : { width: size, height: size }}
+        style={flex ? { width: '100%', height: heroHeight } : { width: size, height: size }}
       />
     </View>
   );
@@ -269,9 +351,11 @@ function Art({
 
 function Dot({ on }: { on: boolean }) {
   const { palette } = useTheme();
+  const reduced = useReducedMotion();
+  // Mouvement réduit : le point actif change de taille sans ressort.
   const style = useAnimatedStyle(() => ({
-    width: withSpring(on ? 22 : 7, motion.snap),
-    opacity: withSpring(on ? 1 : 0.35, motion.snap),
+    width: reduced ? (on ? 22 : 7) : withSpring(on ? 22 : 7, motion.snap),
+    opacity: reduced ? (on ? 1 : 0.35) : withSpring(on ? 1 : 0.35, motion.snap),
   }));
   return (
     <Animated.View style={[styles.dot, { backgroundColor: palette.accentRamp[300] }, style]} />
@@ -286,9 +370,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     minHeight: 44,
   },
-  page: { flex: 1, paddingHorizontal: 24, paddingTop: 8, paddingBottom: 12, gap: 24 },
-  hero: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  artFlex: { width: '100%', height: '100%', maxHeight: 340 },
+  page: { flexGrow: 1, paddingHorizontal: 24, paddingTop: 8, paddingBottom: 20, gap: 24 },
+  pageFade: { height: 18 },
+  // `flexGrow` (base = contenu) plutôt que `flex: 1` (base 0) : dans une page qui défile, le
+  // bloc garde au moins la hauteur de son contenu au lieu de s'écraser.
+  hero: { flexGrow: 1, alignItems: 'center', justifyContent: 'center' },
+  // Le bloc de l'illustration absorbe l'espace libre (texte calé en bas sur grand écran).
+  heroArt: { flexGrow: 1, alignItems: 'center', justifyContent: 'center' },
   artFixed: { alignItems: 'center', marginBottom: 14 },
   copy: { gap: 10, paddingBottom: 8 },
   title: { letterSpacing: -0.8 },
@@ -321,6 +409,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   footer: { paddingHorizontal: 24, gap: 18 },
+  consent: { borderRadius: 16, borderWidth: 1, paddingVertical: 12, paddingHorizontal: 14, gap: 4 },
+  consentLink: { alignSelf: 'flex-start', paddingTop: 2 },
   dots: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6 },
   dot: { height: 7, borderRadius: 999 },
 });

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { useAnimatedStyle, withSpring } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useReducedMotion, withSpring } from 'react-native-reanimated';
 
 import { useTheme } from '../ThemeProvider';
 import { motion } from '../tokens';
@@ -22,10 +22,14 @@ export function SegmentedControl({ options, selected, onChange, height = 36, tes
   const { palette, name } = useTheme();
   const [width, setWidth] = useState(0);
   const segment = options.length ? (width - PAD * 2) / options.length : 0;
+  const reduced = useReducedMotion();
 
+  // Mouvement réduit : le curseur se pose directement sous l'option choisie.
   const thumb = useAnimatedStyle(() => ({
     width: segment,
-    transform: [{ translateX: withSpring(selected * segment, motion.snap) }],
+    transform: [
+      { translateX: reduced ? selected * segment : withSpring(selected * segment, motion.snap) },
+    ],
   }));
 
   return (
@@ -67,6 +71,8 @@ export function SegmentedControl({ options, selected, onChange, height = 36, tes
               color={on ? 'text' : 'neutral400'}
               numberOfLines={1}
               adjustsFontSizeToFit
+              // Piste de hauteur fixe : au-delà, le libellé rétrécit pour tenir.
+              maxFontSizeMultiplier={1.3}
             >
               {o.label}
             </Text>

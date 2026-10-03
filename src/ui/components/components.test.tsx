@@ -1,6 +1,6 @@
 import { Bell } from 'phosphor-react-native';
 import React from 'react';
-import { Text as RNText } from 'react-native';
+import { AccessibilityInfo, Text as RNText } from 'react-native';
 
 import { fireEvent, renderWithProviders, screen, act } from '@/test/render';
 
@@ -18,6 +18,7 @@ import {
   Toggle,
   Waveform,
   useToast,
+  useToastClearance,
 } from '.';
 
 describe('Text', () => {
@@ -66,6 +67,24 @@ describe('ListCard / ListRow', () => {
     expect(onPress).toHaveBeenCalled();
     expect(screen.getByText('Américain')).toBeTruthy();
   });
+
+  it('sans action, pas de bouton : le contrôle à droite reste joignable', () => {
+    const onChange = jest.fn();
+    renderWithProviders(
+      <ListCard>
+        <ListRow
+          first
+          title="Rappels activés"
+          right={<Toggle value onChange={onChange} accessibilityLabel="Rappels activés" />}
+        />
+        <ListRow title="Version 1.0.0" />
+      </ListCard>,
+    );
+    expect(screen.queryByRole('button')).toBeNull();
+    fireEvent.press(screen.getByRole('switch', { name: 'Rappels activés' }));
+    expect(onChange).toHaveBeenCalledWith(false);
+    expect(screen.getByLabelText('Version 1.0.0')).toBeTruthy();
+  });
 });
 
 describe('Toggle', () => {
@@ -101,11 +120,27 @@ describe('Toast', () => {
     renderWithProviders(<Trigger />);
     fireEvent.press(screen.getByText('Go'));
     expect(screen.getByText('Session enregistrée')).toBeTruthy();
+    // VoiceOver n'a pas de région live : le message est annoncé, sans couper la lecture en cours.
+    expect(AccessibilityInfo.announceForAccessibilityWithOptions).toHaveBeenCalledWith(
+      'Session enregistrée',
+      { queue: true },
+    );
     act(() => {
       jest.advanceTimersByTime(2300);
     });
     expect(screen.queryByText('Session enregistrée')).toBeNull();
     jest.useRealTimers();
+  });
+
+  it('se place au-dessus du pied collant déclaré par l’écran', () => {
+    function Trigger() {
+      const { flash } = useToast();
+      useToastClearance(140);
+      return <PillButton label="Go" onPress={() => flash('Réactivé')} />;
+    }
+    renderWithProviders(<Trigger />);
+    fireEvent.press(screen.getByText('Go'));
+    expect(screen.getByTestId('toast')).toHaveStyle({ bottom: 152 });
   });
 });
 

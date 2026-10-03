@@ -82,6 +82,15 @@ export function createMockTalkClient(): TalkClient {
 }
 
 const CALLS_URL = 'https://api.openai.com/v1/realtime/calls';
+/** Sans réponse au bout de ce délai, on abandonne : sinon l'écran reste sur « Connexion… ». */
+const SDP_TIMEOUT_MS = 15_000;
+
+interface SdpOptions {
+  fetchFn?: typeof fetch;
+  timeoutMs?: number;
+  /** Abandon par l'appelant (écran quitté pendant l'échange). */
+  signal?: AbortSignal;
+}
 
 /**
  * Échange SDP avec OpenAI : l'offre WebRTC de l'app, signée par la clé éphémère, contre la
@@ -90,24 +99,34 @@ const CALLS_URL = 'https://api.openai.com/v1/realtime/calls';
 export async function exchangeRealtimeSdp(
   session: TalkSession,
   offerSdp: string,
-  fetchFn: typeof fetch = fetch,
+  { fetchFn = fetch, timeoutMs = SDP_TIMEOUT_MS, signal }: SdpOptions = {},
 ): Promise<string> {
-  let res: Response;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const onAbort = () => controller.abort();
+  signal?.addEventListener('abort', onAbort);
   try {
-    res = await fetchFn(`${CALLS_URL}?model=${encodeURIComponent(session.model)}`, {
+    const res = await fetchFn(`${CALLS_URL}?model=${encodeURIComponent(session.model)}`, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${session.clientSecret}`,
         'Content-Type': 'application/sdp',
       },
       body: offerSdp,
+      signal: controller.signal,
     });
+    if (!res.ok) {
+      const detail = await res.text().catch(() => '');
+      throw new AiError(res.status === 429 ? 'quota' : 'server', detail || `HTTP ${res.status}`);
+    }
+    // Le corps est lu sous le même délai : une réponse qui s'arrête en route ne bloque pas non plus.
+    return await res.text();
   } catch (e) {
+    if (e instanceof AiError) throw e;
+    if ((e as Error).name === 'AbortError') throw new AiError('timeout');
     throw new AiError('network', (e as Error).message);
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener('abort', onAbort);
   }
-  if (!res.ok) {
-    const detail = await res.text().catch(() => '');
-    throw new AiError(res.status === 429 ? 'quota' : 'server', detail || `HTTP ${res.status}`);
-  }
-  return res.text();
 }

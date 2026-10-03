@@ -8,6 +8,8 @@ import Animated, {
   withSpring,
 } from 'react-native-reanimated';
 
+import { feelingLabel, t } from '@/i18n';
+
 import { useTheme } from '../ThemeProvider';
 import { feelingColor, motion } from '../tokens';
 
@@ -22,6 +24,16 @@ interface Props {
   /** Nombre fixe de barres (complété à gauche par des barres neutres) : largeur stable en liste. */
   slots?: number;
   testID?: string;
+}
+
+/**
+ * Ce que VoiceOver lit pour une série de ressentis : les mots (« Hésitant, Fluide »), pas des
+ * chiffres de 1 à 5 sans échelle.
+ */
+export function feelingsA11yLabel(values: number[]): string {
+  return values.length
+    ? t('history.feelingsA11y', { list: values.map((v) => feelingLabel(v)).join(', ') })
+    : t('history.feelingsNone');
 }
 
 /** Mini-histogramme de ressenti ; les barres poussent en cascade à l'apparition. */
@@ -47,7 +59,7 @@ export function Sparkline({
       testID={testID}
       style={[styles.row, { height, gap }]}
       accessible
-      accessibilityLabel={`Ressentis : ${values.join(', ') || 'aucun'}`}
+      accessibilityLabel={feelingsA11yLabel(values)}
     >
       {bars.map((v, i) => (
         <Bar

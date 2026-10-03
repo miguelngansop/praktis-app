@@ -18,6 +18,24 @@ export function isReportingEnabled(): boolean {
   return !!process.env.EXPO_PUBLIC_SENTRY_DSN?.trim();
 }
 
+/**
+ * Rapporteur de plantages de l'app, ou `null` s'il n'y en a pas : le démarrage (app/_layout)
+ * ne le branche que s'il existe. Aujourd'hui aucun SDK n'est installé, donc toujours `null`.
+ *
+ * TODO(Sentry) : installer `@sentry/react-native` (plugin Expo + upload des sourcemaps via EAS),
+ * puis, ici, quand `isReportingEnabled()` :
+ *   Sentry.init({ dsn: process.env.EXPO_PUBLIC_SENTRY_DSN, environment: … });
+ *   return {
+ *     captureException: (e, context) => Sentry.captureException(e, { extra: context }),
+ *     captureMessage: (m, context) => Sentry.captureMessage(m, { extra: context }),
+ *   };
+ * et envelopper le composant racine avec `Sentry.wrap` (app/_layout.tsx).
+ */
+export function createCrashReporter(): ErrorReporter | null {
+  if (!isReportingEnabled()) return null;
+  return null;
+}
+
 export const log = {
   warn(message: string, context?: Record<string, unknown>): void {
     console.warn(message, context ?? '');

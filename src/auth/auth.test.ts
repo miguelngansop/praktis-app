@@ -8,14 +8,20 @@ import { getSessionToken, setSessionTokenGetter } from './token';
 describe('jeton de session', () => {
   afterEach(() => setSessionTokenGetter(null));
 
-  it('vaut null sans session, sinon ce que le fournisseur renvoie, jamais une exception', async () => {
+  it('vaut null sans session, sinon ce que le fournisseur renvoie', async () => {
     expect(await getSessionToken()).toBeNull();
-    setSessionTokenGetter(async () => 'jwt');
+    setSessionTokenGetter(async (o) => (o?.skipCache ? 'frais' : 'jwt'));
     expect(await getSessionToken()).toBe('jwt');
+    expect(await getSessionToken({ skipCache: true })).toBe('frais');
+    setSessionTokenGetter(async () => null);
+    expect(await getSessionToken()).toBeNull();
+  });
+
+  it('remonte l’échec quand une session existe : pas de requête sans jeton', async () => {
     setSessionTokenGetter(async () => {
       throw new Error('hors ligne');
     });
-    expect(await getSessionToken()).toBeNull();
+    await expect(getSessionToken()).rejects.toThrow('hors ligne');
   });
 });
 

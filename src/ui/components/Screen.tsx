@@ -5,8 +5,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTheme } from '../ThemeProvider';
 import { layout } from '../tokens';
+import { useScreenActive } from '../useScreenActive';
 import { Aurora } from './Aurora';
 import { FadingBlur } from './FadingBlur';
+import { tabBarTop } from './tabBarMetrics';
+import { useToastClearance } from './Toast';
 
 interface Props {
   children: React.ReactNode;
@@ -28,6 +31,8 @@ interface Props {
   aurora?: number;
   style?: ViewStyle;
   contentStyle?: ViewStyle;
+  /** Accès au défilement (ex. amener un panneau déplié au-dessus du pied collant). */
+  scrollRef?: React.Ref<Animated.ScrollView>;
   testID?: string;
 }
 
@@ -51,16 +56,22 @@ export function Screen({
   aurora = 1,
   style,
   contentStyle,
+  scrollRef,
   testID,
 }: Props) {
   const { palette } = useTheme();
   const insets = useSafeAreaInsets();
   const progress = useSharedValue(0);
   const [footerHeight, setFooterHeight] = useState(0);
+  const active = useScreenActive();
+  // Haut de la barre d'onglets flottante, mesuré depuis le bas de l'écran (safe area comprise).
+  const tabTop = withTabBar ? tabBarTop(insets.bottom) : 0;
   // Colonne fixe (écrans d'enregistrement) : juste la safe area, chaque point compte.
   const bottomPad = scroll
-    ? contentBottomPadding({ withTabBar, overlay: !!overlay, footerHeight }) + insets.bottom
+    ? contentBottomPadding({ tabTop, overlay: !!overlay, footerHeight, safeBottom: insets.bottom })
     : Math.max(insets.bottom, 12);
+  // Les toasts de cet écran s'affichent au-dessus de son pied collant ou de la barre d'onglets.
+  useToastClearance(footer ? footerHeight : tabTop, active);
 
   const onScroll = useAnimatedScrollHandler((e) => {
     progress.value = Math.min(1, Math.max(0, e.contentOffset.y / BLUR_OVER));
@@ -77,6 +88,7 @@ export function Screen({
 
   const body = scroll ? (
     <Animated.ScrollView
+      ref={scrollRef}
       style={styles.flex}
       contentContainerStyle={[
         { paddingHorizontal: layout.screenPadding, paddingBottom: bottomPad, gap },
@@ -120,23 +132,29 @@ export function Screen({
   );
 }
 
-/** Marge sous le contenu : barre d'onglets, FAB (58 pt + 16 pt d'écart) ou pied collant. */
+/**
+ * Marge sous le contenu défilant, pour que le dernier élément s'arrête au-dessus de ce qui flotte
+ * en bas une fois tout en bas : la barre d'onglets (sa hauteur réelle, safe area comprise), le FAB
+ * (58 pt + 16 pt d'écart) ou le pied collant.
+ */
 function contentBottomPadding({
-  withTabBar,
+  tabTop,
   overlay,
   footerHeight,
+  safeBottom,
 }: {
-  withTabBar: boolean;
+  tabTop: number;
   overlay: boolean;
   footerHeight: number;
+  safeBottom: number;
 }): number {
   const FAB_CLEARANCE = 96;
-  const TAB_CLEARANCE = 40;
+  const TAB_GAP = 40;
   const FOOTER_GAP = 12;
   const PLAIN = 26;
-  if (withTabBar) return layout.tabBarHeight + (overlay ? FAB_CLEARANCE : TAB_CLEARANCE);
-  if (footerHeight) return footerHeight + FOOTER_GAP;
-  return PLAIN;
+  if (tabTop) return tabTop + (overlay ? FAB_CLEARANCE : TAB_GAP);
+  if (footerHeight) return footerHeight + FOOTER_GAP + safeBottom;
+  return PLAIN + safeBottom;
 }
 
 const styles = StyleSheet.create({

@@ -1,5 +1,5 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { Archive, Headphones, Pause, Play, Trash } from 'phosphor-react-native';
+import { Archive, ArrowLeft, Headphones, Pause, Play, Trash } from 'phosphor-react-native';
 import React, { useState } from 'react';
 import { Alert, Pressable, StyleSheet, View } from 'react-native';
 
@@ -9,6 +9,7 @@ import type { SessionWithTakes } from '@/db/repos';
 import { resyncNotifications } from '@/features/notifications';
 import { feelingLabel, t } from '@/i18n';
 import { accentLabel, languageByCode } from '@/lib/languages';
+import { log } from '@/lib/log';
 import {
   BackRow,
   IconButton,
@@ -39,9 +40,26 @@ export function ExerciseDetailScreen() {
   const [modelOpen, setModelOpen] = useState(false);
 
   if (!exercise) {
+    // Supprimé ailleurs, ou lien vers un entraînement qui n'existe plus.
     return (
-      <Screen header={<BackRow label={t('tabs.history')} onPress={() => router.back()} />}>
-        <Text color="neutral500">{t('detail.noSessions')}</Text>
+      <Screen
+        testID="exercise-detail"
+        header={<BackRow label={t('common.back')} onPress={() => router.back()} />}
+      >
+        <View style={styles.notFound}>
+          <Text variant="title22" accessibilityRole="header" align="center">
+            {t('common.exerciseNotFound')}
+          </Text>
+          <Text variant="body15" color="neutral500" align="center">
+            {t('common.exerciseNotFoundBody')}
+          </Text>
+          <PillButton
+            label={t('common.back')}
+            block={false}
+            onPress={() => router.back()}
+            icon={<ArrowLeft size={18} weight="bold" />}
+          />
+        </View>
       </Screen>
     );
   }
@@ -63,34 +81,50 @@ export function ExerciseDetailScreen() {
     .filter(Boolean)
     .join(' · ');
 
-  const archive = async () => {
+  /**
+   * Applique une mutation puis réplanifie les rappels. Ne lève jamais et rend toujours la main
+   * (`busy` retombe quoi qu'il arrive) : avant, une synchro qui échouait laissait les boutons
+   * désactivés pour de bon. Un échec de la synchro n'annule pas l'action déjà faite — le
+   * prochain retour au premier plan la rattrape ; un échec de la mutation affiche une erreur.
+   */
+  const mutate = async (where: string, action: () => unknown): Promise<boolean> => {
     setBusy(true);
-    repos.exercises.archive(exercise.id);
-    await resyncNotifications();
-    setBusy(false);
+    try {
+      await action();
+    } catch (e) {
+      log.error(e, { where });
+      flash(t('common.actionFailed'));
+      setBusy(false);
+      return false;
+    }
+    try {
+      await resyncNotifications();
+    } catch (e) {
+      log.handled(e, { where: `${where}.resync` });
+    } finally {
+      setBusy(false);
+    }
+    return true;
+  };
+
+  const archive = async () => {
+    if (!(await mutate('detail.archive', () => repos.exercises.archive(exercise.id)))) return;
     flash(t('practice.archivedToast'));
     router.back();
   };
   const restore = async () => {
-    setBusy(true);
-    repos.exercises.restore(exercise.id);
-    await resyncNotifications();
-    setBusy(false);
+    if (!(await mutate('detail.restore', () => repos.exercises.restore(exercise.id)))) return;
     flash(t('detail.restoredToast'));
+  };
+  const remove = async () => {
+    if (!(await mutate('detail.delete', () => repos.exercises.delete(exercise.id)))) return;
+    flash(t('detail.deletedToast'));
+    router.back();
   };
   const confirmDelete = () => {
     Alert.alert(t('detail.deleteTitle'), t('detail.deleteBody'), [
       { text: t('common.cancel'), style: 'cancel' },
-      {
-        text: t('common.delete'),
-        style: 'destructive',
-        onPress: async () => {
-          await repos.exercises.delete(exercise.id);
-          await resyncNotifications();
-          flash(t('detail.deletedToast'));
-          router.back();
-        },
-      },
+      { text: t('common.delete'), style: 'destructive', onPress: () => void remove() },
     ]);
   };
 
@@ -100,7 +134,7 @@ export function ExerciseDetailScreen() {
       gap={16}
       header={
         <>
-          <BackRow label={t('tabs.history')} onPress={() => router.back()} />
+          <BackRow label={t('common.back')} onPress={() => router.back()} />
           <View style={{ gap: 4 }}>
             <Text variant="caption13" weight="medium" color="accent300">
               {archived ? `${exercise.kicker} ${t('history.archivedSuffix')}` : exercise.kicker}
@@ -150,6 +184,7 @@ export function ExerciseDetailScreen() {
               accessibilityRole="button"
               accessibilityLabel={t('common.delete')}
               onPress={confirmDelete}
+              disabled={busy}
               style={styles.link}
             >
               <Trash size={14} color={palette.neutral[500]} />
@@ -309,7 +344,7 @@ function SessionRow({
     >
       <IconButton
         size={40}
-        accessibilityLabel={`${timeLabel(session.startedAt)} — ${player.playing ? 'Pause' : 'Écouter'}`}
+        accessibilityLabel={`${timeLabel(session.startedAt)} — ${t(player.playing ? 'common.pause' : 'common.listen')}`}
         onPress={player.toggle}
         disabled={!first}
         icon={
@@ -341,6 +376,7 @@ function SessionRow({
 }
 
 const styles = StyleSheet.create({
+  notFound: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, paddingTop: 48 },
   cardHead: {
     flexDirection: 'row',
     alignItems: 'center',

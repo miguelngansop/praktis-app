@@ -4,6 +4,7 @@ import { createHttpAiClient } from './httpClient';
 import { createHttpLibraryClient, createMockLibraryClient, type LibraryClient } from './library';
 import { createMockAiClient } from './mockClient';
 import { createHttpTalkClient, createMockTalkClient, type TalkClient } from './realtime';
+import { createHttpTimingsClient, createMockTimingsClient, type TimingsClient } from './timings';
 import { createHttpTtsClient, createMockTtsClient, type TtsClient } from './tts';
 import type { AiClient } from './types';
 
@@ -11,6 +12,7 @@ let cached: AiClient | null = null;
 let cachedTts: TtsClient | null = null;
 let cachedTalk: TalkClient | null = null;
 let cachedLibrary: LibraryClient | null = null;
+let cachedTimings: TimingsClient | null = null;
 
 interface Ctx {
   deviceId: string;
@@ -40,6 +42,16 @@ export function getTtsClient(ctx: Ctx): TtsClient {
   const url = process.env.EXPO_PUBLIC_AI_PROXY_URL?.trim();
   cachedTts = url ? createHttpTtsClient({ baseUrl: url, ...httpCtx(ctx) }) : createMockTtsClient();
   return cachedTts;
+}
+
+/** Client d'alignement mot à mot des audios : HTTP si le proxy est configuré, sinon aucun. */
+export function getTimingsClient(ctx: Ctx): TimingsClient {
+  if (cachedTimings) return cachedTimings;
+  const url = process.env.EXPO_PUBLIC_AI_PROXY_URL?.trim();
+  cachedTimings = url
+    ? createHttpTimingsClient({ baseUrl: url, ...httpCtx(ctx) })
+    : createMockTimingsClient();
+  return cachedTimings;
 }
 
 /** Client conversation en direct : HTTP si le proxy est configuré, sinon mock (refuse). */
@@ -75,6 +87,9 @@ export function __setTalkClient(c: TalkClient | null) {
 export function __setLibraryClient(c: LibraryClient | null) {
   cachedLibrary = c;
 }
+export function __setTimingsClient(c: TimingsClient | null) {
+  cachedTimings = c;
+}
 
 export * from './types';
 export { createMockAiClient, estimateSeconds, MOCK } from './mockClient';
@@ -102,6 +117,14 @@ export {
   type LibraryCatalog,
   type LibraryClient,
 } from './library';
+export {
+  createHttpTimingsClient,
+  createMockTimingsClient,
+  parseWordTimings,
+  timingsFitText,
+  type TimingsClient,
+  type WordTimings,
+} from './timings';
 export {
   createHttpTalkClient,
   createMockTalkClient,

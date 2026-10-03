@@ -8,7 +8,7 @@ import {
   Waveform as WaveformIcon,
 } from 'phosphor-react-native';
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Linking, StyleSheet, View } from 'react-native';
 import type { PurchasesPackage } from 'react-native-purchases';
 
 import { refreshCredits } from '@/ai';
@@ -35,6 +35,9 @@ import {
   useTheme,
   useToast,
 } from '@/ui';
+
+/** CLUF standard d'Apple : Praktis n'a pas de conditions propres (App Review 3.1.2). */
+const APPLE_EULA_URL = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
 
 const BENEFITS = [
   { key: 'credits', Icon: Lightning },
@@ -159,6 +162,7 @@ export function PaywallScreen() {
               height={36}
               disabled={!!working}
               onPress={restorePurchases}
+              testID="paywall-restore"
             />
           </View>
         ) : undefined
@@ -299,7 +303,45 @@ export function PaywallScreen() {
       <Text variant="caption11" color="neutral500" style={{ paddingHorizontal: 4 }}>
         {t('paywall.legal')}
       </Text>
+      <View style={styles.links}>
+        <LegalLink
+          label={t('paywall.terms')}
+          onPress={() => void Linking.openURL(APPLE_EULA_URL)}
+          testID="paywall-terms"
+        />
+        <LegalLink
+          label={t('paywall.privacy')}
+          onPress={() => router.push('/privacy')}
+          testID="paywall-privacy"
+        />
+      </View>
     </Screen>
+  );
+}
+
+/** Lien texte (conditions, confidentialité) avec une cible de 44 pt. */
+function LegalLink({
+  label,
+  onPress,
+  testID,
+}: {
+  label: string;
+  onPress: () => void;
+  testID?: string;
+}) {
+  return (
+    <Tappable
+      accessibilityRole="link"
+      accessibilityLabel={label}
+      onPress={onPress}
+      pressScale={0.97}
+      style={styles.link}
+      testID={testID}
+    >
+      <Text variant="caption12" color="accent300" weight="medium">
+        {label}
+      </Text>
+    </Tappable>
   );
 }
 
@@ -332,6 +374,8 @@ const styles = StyleSheet.create({
   },
   packageTitle: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   badge: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: radius.pill },
+  links: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 16, paddingHorizontal: 4 },
+  link: { minHeight: 44, justifyContent: 'center' },
   radio: {
     width: 22,
     height: 22,
