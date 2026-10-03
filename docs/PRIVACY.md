@@ -1,42 +1,63 @@
 # Politique de confidentialité — Praktis
 
-_Dernière mise à jour : 18 septembre 2026_
+_Dernière mise à jour : 3 octobre 2026_
 
 Praktis est une application de pratique orale. Elle a été conçue pour que tes données restent sur ton téléphone.
 
+<!-- Miroir de src/content/privacy.ts : modifier les deux ensemble, ainsi que la page publique (praktis-waitlist, /praktis/privacy). -->
+
 ## Ce que l'app enregistre
 
-- **Tes entraînements** (contexte, textes, planning) et **tes sessions** (durées, ressentis) sont stockés dans une base de données locale sur ton appareil.
-- **Tes enregistrements vocaux** (les prises) sont des fichiers audio stockés sur ton appareil, uniquement si l'option « M'enregistrer à chaque session » est activée. Ils ne quittent jamais le téléphone.
-- **Ton compte** ne contient que ton adresse e-mail (ou l'identifiant fourni par Apple ou Google). Il sert à retrouver ton solde de crédits IA et ton abonnement d'un téléphone à l'autre. Aucune autre donnée personnelle (nom, position) n'est collectée.
+Tes entraînements (contexte, textes, planning) et tes sessions (durées, ressentis) sont stockés dans une base de données locale sur ton appareil.
+
+Tes enregistrements vocaux sont des fichiers audio stockés sur ton appareil, uniquement si l'option « M'enregistrer à chaque session » est activée. Ils ne quittent jamais le téléphone.
+
+Ton compte Praktis ne contient que ton adresse e-mail (ou l'identifiant fourni par Apple ou Google). Il sert à retrouver ton solde de crédits IA et ton abonnement d'un téléphone à l'autre. Aucune autre donnée personnelle (nom, position) n'est collectée.
 
 ## Compte et abonnement
 
-- L'authentification est assurée par **Clerk** (clerk.com), qui stocke ton adresse e-mail et tes sessions.
-- Les abonnements **Praktis Pro** sont gérés par **RevenueCat** (revenuecat.com) et par l'App Store ou Google Play ; ni l'éditeur ni ces services n'ont accès à ta carte bancaire. RevenueCat ne reçoit que l'identifiant de ton compte et l'état de ton abonnement.
+L'authentification est assurée par Clerk (clerk.com), qui stocke ton adresse e-mail et tes sessions. Les abonnements Praktis Pro sont gérés par RevenueCat (revenuecat.com) et par l'App Store ou Google Play ; ni l'éditeur ni ces services n'ont accès à ta carte bancaire. RevenueCat ne reçoit que l'identifiant de ton compte et l'état de ton abonnement.
 
-## Ce qui est envoyé à un serveur
+## Ce qui est envoyé à OpenAI
 
-Pour écrire, reformuler ou modifier ton texte, ton **contexte** ou le texte lui-même est envoyé à un service relais opéré par l'éditeur, qui le transmet à l'API OpenAI et te renvoie la réponse. Ce relais :
+Praktis s'appuie sur OpenAI (openai.com) pour écrire tes textes, leur donner une voix et jouer ton partenaire de conversation. Rien ne part tant que tu n'utilises pas l'une de ces fonctions, et tu l'acceptes au premier lancement.
 
-- ne stocke pas le contenu de tes demandes ;
-- journalise uniquement la route appelée, la latence et le code d'erreur ;
-- reçoit ton jeton de session et un identifiant d'appareil anonyme (généré aléatoirement à l'installation), uniquement pour compter tes crédits IA du jour (par compte).
+Écrire, reformuler ou modifier un texte : le contexte que tu décris (tapé ou dicté) et le texte en cours passent par un serveur relais opéré par l'éditeur, qui les transmet à l'API d'OpenAI et te renvoie la réponse.
 
-Pour lire ton texte à voix haute, **ce texte** est envoyé, par le même relais, à l'API de synthèse vocale d'OpenAI ; l'audio reçu est conservé sur ton téléphone pour ne pas être régénéré. La transcription de ta dictée utilise la reconnaissance vocale native du téléphone ; selon le système et la langue, elle peut s'exécuter sur l'appareil ou via les serveurs d'Apple ou de Google.
+Écouter un texte : le texte passe par le même relais vers la synthèse vocale d'OpenAI.
+
+Conversation en direct : ta voix part directement de ton téléphone vers OpenAI, qui la transcrit et répond à voix haute. Pour préparer la conversation, le relais transmet à OpenAI le titre de l'entraînement, ton contexte et ton texte ; lui-même ne reçoit pas ta voix.
+
+D'après les conditions de son API, OpenAI n'utilise pas ces données pour entraîner ses modèles et peut les conserver jusqu'à 30 jours pour lutter contre les abus.
+
+## Ce que le relais garde, et combien de temps
+
+Les réponses de l'IA (textes écrits ou reformulés) restent en mémoire sur le relais pendant une heure au plus, pour ne pas refacturer une demande répétée (un « Réessayer », une double tape). Elles ne sont pas écrites sur disque et disparaissent au redémarrage du serveur.
+
+L'audio synthétisé à partir de tes textes est conservé sur le disque du relais, dans un cache limité à 200 Mo partagé par tous les utilisateurs : les fichiers les plus anciens sont effacés en premier. Il sert à ne pas synthétiser deux fois le même texte. Une copie est aussi gardée sur ton téléphone.
+
+Le relais reçoit ton jeton de session et un identifiant d'appareil anonyme, uniquement pour compter tes crédits IA du jour. Son journal ne contient que la route appelée, la durée et le code d'erreur, jamais le contenu de tes demandes.
+
+## Ce qui reste sur ton téléphone
+
+La dictée de ton contexte utilise la reconnaissance vocale du téléphone : selon l'appareil, Apple ou Google peut la traiter sur ses serveurs. Tes prises de voix (quand tu t'enregistres en répétant) ne quittent jamais le téléphone.
+
+Aucune donnée n'est revendue, utilisée pour de la publicité ou pour te suivre d'une app à l'autre.
 
 ## Permissions
 
-- **Micro** : pour dicter ton contexte et enregistrer tes prises.
-- **Reconnaissance vocale** : pour transcrire ce que tu dis.
-- **Notifications** : pour tes rappels de répétition aux heures que tu choisis.
+Micro : pour dicter ton contexte et enregistrer tes prises.
+
+Reconnaissance vocale : pour transcrire ce que tu dis.
+
+Notifications : pour tes rappels de répétition aux heures que tu choisis.
 
 ## Suppression
 
 Supprimer un entraînement efface son texte, ses sessions et ses enregistrements. Désinstaller l'app supprime toutes les données locales.
 
-**Ton compte se supprime depuis l'app** : Réglages → Supprimer mon compte. Ton compte et ton solde de crédits sont alors effacés définitivement, sans passer par nous. Tes entraînements et tes prises restent sur ce téléphone ; un abonnement en cours se gère depuis l'App Store ou Google Play. Le même écran permet simplement de te déconnecter.
+Ton compte se supprime depuis cette app : Réglages → Supprimer mon compte. Ton compte et ton solde de crédits sont alors effacés définitivement. Tes entraînements et tes prises restent sur ce téléphone ; un abonnement en cours se gère depuis l'App Store ou Google Play.
 
 ## Contact
 
-Pour toute question : contact@softlydesign.com
+contact@softlydesign.com
