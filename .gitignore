@@ -10,8 +10,8 @@ expo-env.d.ts
 *.p12
 *.key
 *.mobileprovision
-ios/
-android/
+/ios/
+/android/
 .eas/
 
 # Env
@@ -38,3 +38,7 @@ proxy/dist/
 # Python
 __pycache__/
 .playwright-mcp/
+
+# Banc E2E iOS (XcodeGen) : projet généré et produits de build
+e2e/ios/.build/
+e2e/ios/*.xcodeproj/
