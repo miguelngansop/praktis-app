@@ -1,6 +1,7 @@
 import OpenAI from 'openai';
 import { zodTextFormat } from 'openai/helpers/zod';
 
+import { openAiClient } from './openaiClient.js';
 import { estimateSeconds, generateSystem, modifySystem, polishSystem } from './prompts/index.js';
 import {
   generateModelOutput,
@@ -57,7 +58,10 @@ export class UpstreamError extends Error {
   }
 }
 
-export function createTextAi(client: OpenAI = new OpenAI(), config: TextAiConfig = DEFAULT_CONFIG) {
+export function createTextAi(
+  client: OpenAI = openAiClient('text'),
+  config: TextAiConfig = DEFAULT_CONFIG,
+) {
   async function guard<T>(fn: () => Promise<T>): Promise<T> {
     try {
       return await fn();
@@ -65,6 +69,8 @@ export function createTextAi(client: OpenAI = new OpenAI(), config: TextAiConfig
       if (e instanceof UpstreamError) throw e;
       if (e instanceof OpenAI.RateLimitError)
         throw new UpstreamError(429, 'Service IA saturé, réessaie dans un instant');
+      if (e instanceof OpenAI.APIConnectionTimeoutError)
+        throw new UpstreamError(502, 'IA trop lente, réessaie dans un instant');
       if (e instanceof OpenAI.APIError)
         throw new UpstreamError(502, `IA indisponible (${e.status})`);
       throw new UpstreamError(502, 'IA indisponible');

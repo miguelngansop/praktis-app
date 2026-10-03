@@ -18,7 +18,14 @@ export const MIGRATIONS_DIR = join(process.cwd(), 'drizzle');
 
 export interface Connection {
   db: Db;
+  /** Sonde de disponibilité (`/ready`) : un aller-retour réel avec la base. */
+  ping(): Promise<void>;
   close(): Promise<void>;
+}
+
+/** `select 1` : la base répond, quel que soit le driver. */
+export async function pingDb(db: Db): Promise<void> {
+  await db.execute(sql`select 1`);
 }
 
 /**
@@ -52,5 +59,5 @@ export async function connect(
     }
   }
   await migrate(db, { migrationsFolder: MIGRATIONS_DIR });
-  return { db, close: () => client.end({ timeout: 5 }) };
+  return { db, ping: () => pingDb(db), close: () => client.end({ timeout: 5 }) };
 }

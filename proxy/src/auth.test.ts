@@ -35,6 +35,17 @@ describe('auth', () => {
       error: 'device',
     });
   });
+
+  it('porte l’adresse quand le jeton a la revendication email', async () => {
+    const auth = createClerkAuth({
+      verify: async () => ({ sub: 'user_7', email: 'bot+clerk_test@x.io' }),
+    });
+    const id = await auth.identify({ deviceId: 'device-1234', authorization: 'Bearer t' });
+    expect(id).toMatchObject({ userId: 'user_7', email: 'bot+clerk_test@x.io' });
+    const bare = createClerkAuth({ verify: async () => ({ sub: 'user_8' }) });
+    const id2 = await bare.identify({ deviceId: 'device-1234', authorization: 'Bearer t' });
+    expect('email' in id2).toBe(false);
+  });
 });
 
 describe('entitlements RevenueCat', () => {
@@ -79,5 +90,78 @@ describe('entitlements RevenueCat', () => {
     expect(await mk(async () => subscriber(undefined)).planFor('u')).toBe('free');
     expect(await mk(async () => subscriber(null)).planFor('u')).toBe('pro');
     expect(await mk(async () => new Response('nope', { status: 500 })).planFor('u')).toBe('free');
+  });
+
+  it('abandonne RevenueCat après le délai : plan connu sinon gratuit, journalisé', async () => {
+    let t = Date.parse('2026-09-18T12:00:00Z');
+    let hang = false;
+    const log = vi.fn();
+    const fetchFn = vi.fn((_url: string, init?: RequestInit) => {
+      if (!hang) return Promise.resolve(subscriber(null));
+      return new Promise<Response>((_, reject) => {
+        init?.signal?.addEventListener('abort', () => reject(init.signal?.reason));
+      });
+    });
+    const ent = createRevenueCatEntitlements({
+      secretKey: 'sk',
+      fetchFn: fetchFn as unknown as typeof fetch,
+      now: () => t,
+      ttlMs: 1000,
+      timeoutMs: 20,
+      retryMs: 500,
+      log,
+    });
+    hang = true;
+    expect(await ent.planFor('new')).toBe('free');
+    expect(log.mock.calls[0]?.[0]).toMatch(/pas de réponse en 20 ms/);
+
+    hang = false;
+    expect(await ent.planFor('known')).toBe('pro');
+    t += 1001;
+    hang = true;
+    // Cache expiré et RevenueCat muet : on garde « pro » plutôt que de rétrograder.
+    expect(await ent.planFor('known')).toBe('pro');
+    // Pas de nouvel essai avant retryMs : la requête suivante n'attend pas 3 s de plus.
+    const calls = fetchFn.mock.calls.length;
+    expect(await ent.planFor('known')).toBe('pro');
+    expect(fetchFn.mock.calls.length).toBe(calls);
+  });
+
+  it('cache borné : le moins récemment vu sort en premier', async () => {
+    const fetchFn = vi.fn(async () => subscriber(undefined));
+    const ent = createRevenueCatEntitlements({
+      secretKey: 'sk',
+      fetchFn: fetchFn as unknown as typeof fetch,
+      max: 2,
+    });
+    await ent.planFor('a');
+    await ent.planFor('b');
+    await ent.planFor('a');
+    await ent.planFor('c');
+    expect(fetchFn).toHaveBeenCalledTimes(3);
+    await ent.planFor('a');
+    expect(fetchFn).toHaveBeenCalledTimes(3);
+    await ent.planFor('b');
+    expect(fetchFn).toHaveBeenCalledTimes(4);
+  });
+
+  it('rafraîchissement forcé : un par minute et par utilisateur au plus', async () => {
+    let t = Date.parse('2026-09-18T12:00:00Z');
+    const fetchFn = vi.fn(async () => subscriber(undefined));
+    const ent = createRevenueCatEntitlements({
+      secretKey: 'sk',
+      fetchFn: fetchFn as unknown as typeof fetch,
+      now: () => t,
+    });
+    await ent.planFor('u', { fresh: true });
+    await ent.planFor('u', { fresh: true });
+    await ent.planFor('u', { fresh: true });
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+    // Un autre utilisateur n'est pas freiné par le premier.
+    await ent.planFor('v', { fresh: true });
+    expect(fetchFn).toHaveBeenCalledTimes(2);
+    t += 60_000;
+    await ent.planFor('u', { fresh: true });
+    expect(fetchFn).toHaveBeenCalledTimes(3);
   });
 });

@@ -1,5 +1,6 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import type { Context, Hono } from 'hono';
+import { bodyLimit } from 'hono/body-limit';
 import { z } from 'zod';
 
 import type { BlobStore } from './blobStore.js';
@@ -10,6 +11,12 @@ import type { TtsService } from './tts.js';
 
 /** Un jeton plus court serait devinable : l'édition reste alors désactivée. */
 export const ADMIN_TOKEN_MIN_LENGTH = 32;
+
+/**
+ * Corps des écritures d'administration : un texte (≈ 3 Ko au plus d'après le schéma) ou la liste
+ * des identifiants d'une langue. 256 Ko laisse une large marge sans accepter n'importe quoi.
+ */
+export const ADMIN_BODY_LIMIT = 256 * 1024;
 
 export interface AdminDeps {
   library: LibraryAdmin;
@@ -43,6 +50,15 @@ export function mountLibraryAdmin(app: Hono, deps: AdminDeps) {
       return c.json({ error: 'Jeton d’administration invalide' }, 401);
     await next();
   });
+
+  // Après le jeton : un inconnu reçoit 401 sans que son corps soit lu.
+  app.use(
+    '/admin/*',
+    bodyLimit({
+      maxSize: ADMIN_BODY_LIMIT,
+      onError: (c) => c.json({ error: 'Requête trop volumineuse', code: 'too_large' }, 413),
+    }),
+  );
 
   /** Erreurs métier → 404 / 422 avec la liste des problèmes ; le reste → 500. */
   function fail(c: Context, e: unknown) {

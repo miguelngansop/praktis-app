@@ -18,6 +18,15 @@ export interface CacheOutcome<T> {
   source: 'hit' | 'join' | 'miss';
 }
 
+export interface GetOrComputeOptions {
+  /**
+   * Erreurs propres à l'appelant qui a lancé le calcul (crédits refusés, compte de test…) : elles
+   * ne sont pas transmises aux requêtes identiques qui l'avaient rejoint. Celles-ci retentent
+   * pour leur propre compte. Les autres erreurs (panne amont) sont partagées.
+   */
+  isPrivateError?: (e: unknown) => boolean;
+}
+
 export function createResponseCache<T>({ ttlMs, max, now = Date.now }: ResponseCacheOptions) {
   const entries = new Map<string, { value: T; at: number }>();
   const inflight = new Map<string, Promise<T>>();
@@ -43,11 +52,24 @@ export function createResponseCache<T>({ ttlMs, max, now = Date.now }: ResponseC
   return {
     get,
     set,
-    async getOrCompute(key: string, compute: () => Promise<T>): Promise<CacheOutcome<T>> {
-      const cached = get(key);
-      if (cached !== undefined) return { value: cached, source: 'hit' };
-      const pending = inflight.get(key);
-      if (pending) return { value: await pending, source: 'join' };
+    async getOrCompute(
+      key: string,
+      compute: () => Promise<T>,
+      opts: GetOrComputeOptions = {},
+    ): Promise<CacheOutcome<T>> {
+      for (;;) {
+        const cached = get(key);
+        if (cached !== undefined) return { value: cached, source: 'hit' };
+        const pending = inflight.get(key);
+        if (!pending) break;
+        try {
+          return { value: await pending, source: 'join' };
+        } catch (e) {
+          // Le refus concernait l'appelant d'origine (ses crédits), pas celui-ci : on recommence
+          // pour son propre compte — il rejoindra un autre calcul en cours ou lancera le sien.
+          if (!opts.isPrivateError?.(e)) throw e;
+        }
+      }
       const p = compute()
         .then((value) => {
           set(key, value);

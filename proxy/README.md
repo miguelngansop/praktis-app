@@ -4,15 +4,17 @@ Mini-proxy IA de Praktis : relaie trois appels texte et la synthèse vocale vers
 
 ## Routes
 
-| Route                    | Modèle                    | Crédits          | Rôle                                                                       |
-| ------------------------ | ------------------------- | ---------------- | -------------------------------------------------------------------------- |
-| `POST /polish-context`   | gpt-5.4-mini (effort bas) | 1                | Reformule le contexte dicté                                                |
-| `POST /generate-model`   | gpt-5.4 (effort moyen)    | 6                | Génère le modèle oral (titre, kicker, texte, durée)                        |
-| `POST /modify-model`     | gpt-5.4-mini (effort bas) | 2                | Applique une instruction de modification                                   |
-| `POST /tts`              | gpt-4o-mini-tts           | 1 + 1 / 400 car. | Synthèse vocale du modèle → MP3 (`audio/mpeg`)                             |
-| `POST /realtime/session` | gpt-realtime-2.1          | 20 (forfait)     | Signe une clé éphémère pour une conversation en direct (WebRTC), 4 min max |
-| `GET /credits`           | —                         | 0                | Solde de l'appareil, barème, heure de remise à zéro                        |
-| `GET /health`            | —                         | 0                | Sonde                                                                      |
+| Route                    | Modèle                    | Crédits          | Rôle                                                                          |
+| ------------------------ | ------------------------- | ---------------- | ----------------------------------------------------------------------------- |
+| `POST /polish-context`   | gpt-5.4-mini (effort bas) | 1                | Reformule le contexte dicté                                                   |
+| `POST /generate-model`   | gpt-5.4 (effort moyen)    | 6                | Génère le modèle oral (titre, kicker, texte, durée)                           |
+| `POST /modify-model`     | gpt-5.4-mini (effort bas) | 2                | Applique une instruction de modification                                      |
+| `POST /tts`              | gpt-4o-mini-tts           | 1 + 1 / 400 car. | Synthèse vocale du modèle → MP3 (`audio/mpeg`)                                |
+| `POST /tts/align`        | whisper-1                 | 0 (120 / h)      | Temps de chaque mot d'un audio déjà synthétisé (surlignage « karaoké »)       |
+| `POST /realtime/session` | gpt-realtime-2.1          | 20 (forfait)     | Signe une clé éphémère pour une conversation en direct (WebRTC), 4 min max    |
+| `GET /credits`           | —                         | 0                | Solde de l'appareil, barème, heure de remise à zéro                           |
+| `GET /health`            | —                         | 0                | Sonde de vie (le processus répond)                                            |
+| `GET /ready`             | —                         | 0                | Disponibilité : `select 1` sur Postgres si configuré ; 503 sinon ou à l'arrêt |
 
 En-têtes requis : `X-Device-Id` (uuid anonyme, 8–64 caractères), `X-App-Version`.
 
@@ -24,7 +26,10 @@ Chaque route coûte un nombre de crédits proportionnel à ce qu'elle facture r�
 - **Une entrée identique en vol = un seul appel amont.** Le retry du client après timeout ou « Réessayer » rejoint la requête en cours au lieu de refacturer.
 - **Réservation puis remboursement.** Les crédits sont réservés avant l'appel et rendus si OpenAI échoue.
 - **Trois plafonds.** Par appareil et par jour (`DAILY_CREDITS`, → `429` `code: credits`), global par jour et par mois (`DAILY_BUDGET_CREDITS`, `MONTHLY_BUDGET_CREDITS`, → `503` `code: budget`). Les compteurs sont persistés dans Postgres quand `DATABASE_URL` est défini (table `usage_counters`, écriture différée d'une seconde, vidée à l'arrêt), sinon dans `data/usage.json` — un redémarrage ne les remet pas à zéro. Au premier démarrage avec une base vide, l'ancien `usage.json` est importé.
+- **Alignement des mots (`/tts/align`).** Même corps que `/tts` (il désigne l'audio), plus `audioSha256`, l'empreinte du MP3 lu par l'app. Le proxy transcrit son exemplaire avec Whisper (horodatage par mot), aligne la transcription sur les mots du texte (découpés sur les blancs, comme l'app) et renvoie `{ words: [[début, fin], …], duration, matched }`, un couple par mot. Gratuit pour l'utilisateur (≈ 0,6 c$/min) mais identifié, calculé une fois par audio (cache `data/align`, `ALIGN_CACHE_MB`) et limité à `ALIGN_HOURLY_LIMIT` calculs par heure et par identité (`429` `code: rate_limit`). Audio absent du cache, ou différent de celui de l'app : `404` — l'app garde son estimation. `ALIGN_DISABLED=1` coupe la route (404).
 - Chaque réponse porte `X-Credits-Remaining`, `X-Credits-Total`, `X-Credits-Reset` et `X-Cache` (`hit` / `join` / `miss`) ; l'app affiche le solde dans Réglages.
+
+- **Garde-fous.** Corps limité à 64 Ko sur les routes IA (256 Ko en `/admin`, → `413` `code: too_large`) ; appels OpenAI coupés à 45 s (6 s pour signer une conversation), un seul nouvel essai ; RevenueCat coupé à 3 s (plan déjà connu, sinon gratuit) et `refresh=1` limité à un appel par minute et par utilisateur. En production (Railway ou `NODE_ENV=production`), le proxy refuse de démarrer sans `CLERK_SECRET_KEY` ni `CLERK_JWT_KEY`. À l'arrêt (`SIGTERM`), les requêtes en cours ont 15 s pour finir avant l'écriture des compteurs.
 
 Modèles et efforts de raisonnement sont réglables par variables d'env (`TEXT_MODEL_*`, `TEXT_EFFORT_*`) ; les sorties sont plafonnées (`max_output_tokens`).
 

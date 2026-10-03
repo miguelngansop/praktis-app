@@ -1,5 +1,6 @@
 import OpenAI from 'openai';
 
+import { openAiClient } from './openaiClient.js';
 import { languageName } from './prompts/index.js';
 import type { RealtimeSessionInput } from './schemas.js';
 import { UpstreamError } from './textAi.js';
@@ -63,7 +64,10 @@ export interface RealtimeSessionResult {
   maxSeconds: number;
 }
 
-export function createRealtime(client: OpenAI = new OpenAI(), model = REALTIME_MODEL_DEFAULT) {
+export function createRealtime(
+  client: OpenAI = openAiClient('realtime'),
+  model = REALTIME_MODEL_DEFAULT,
+) {
   return {
     model,
     /** Signe une clé éphémère portant la configuration de la conversation. */
@@ -104,6 +108,8 @@ export function createRealtime(client: OpenAI = new OpenAI(), model = REALTIME_M
       } catch (e) {
         if (e instanceof OpenAI.RateLimitError)
           throw new UpstreamError(429, 'Service conversation saturé, réessaie dans un instant');
+        if (e instanceof OpenAI.APIConnectionTimeoutError)
+          throw new UpstreamError(502, 'Conversation trop lente à ouvrir, réessaie');
         if (e instanceof OpenAI.APIError)
           throw new UpstreamError(502, `Conversation indisponible (${e.status})`);
         throw new UpstreamError(502, 'Conversation indisponible');
