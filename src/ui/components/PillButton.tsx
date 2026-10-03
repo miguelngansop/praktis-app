@@ -1,6 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import React from 'react';
-import { StyleSheet, View, type ViewStyle } from 'react-native';
+import { StyleSheet, View, type Insets, type ViewStyle } from 'react-native';
 
 import { useTheme } from '../ThemeProvider';
 import { radius } from '../tokens';
@@ -25,6 +25,8 @@ interface Props {
   style?: ViewStyle;
   testID?: string;
   accessibilityLabel?: string;
+  /** Agrandit la zone touchable d'une pilule basse (36 pt) jusqu'aux 44 pt recommandés. */
+  hitSlop?: number | Insets;
 }
 
 /**
@@ -44,6 +46,7 @@ export function PillButton({
   style,
   testID,
   accessibilityLabel,
+  hitSlop,
 }: Props) {
   const { palette } = useTheme();
   const fontVariant = height >= 46 ? 'body15' : height >= 36 ? 'caption13' : 'caption12';
@@ -79,11 +82,15 @@ export function PillButton({
       accessibilityState={{ disabled: !!disabled, selected: !!selected }}
       disabled={disabled}
       onPress={onPress}
+      hitSlop={hitSlop ?? (height < 44 ? (44 - height) / 2 : undefined)}
       pressScale={big ? 0.97 : 0.94}
       style={[
         styles.base,
         {
-          height,
+          // Hauteur minimale, pas fixe : en très grande taille de texte, la pilule grandit au lieu
+          // de rogner son libellé.
+          minHeight: height,
+          paddingVertical: 4,
           paddingHorizontal: big ? 20 : height >= 36 ? 14 : 11,
           backgroundColor: colors.bg,
           borderColor: colors.border,
@@ -110,7 +117,14 @@ export function PillButton({
             : icon}
         </View>
       ) : null}
-      <Text variant={fontVariant} color={colors.fg} weight={primary ? 'semibold' : 'medium'}>
+      <Text
+        variant={fontVariant}
+        color={colors.fg}
+        weight={primary ? 'semibold' : 'medium'}
+        align="center"
+        style={styles.label}
+        maxFontSizeMultiplier={1.6}
+      >
         {label}
       </Text>
     </Tappable>
@@ -127,4 +141,5 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   icon: { alignItems: 'center', justifyContent: 'center' },
+  label: { flexShrink: 1 },
 });

@@ -1,5 +1,5 @@
 import { applyCreditHeaders } from './credits';
-import { errorCodeFor, proxyHeaders, type ProxyContext } from './headers';
+import { errorCodeFor, sendWithRetry, type ProxyContext } from './headers';
 import { AiError, type AiClient } from './types';
 
 interface Options extends ProxyContext {
@@ -11,21 +11,22 @@ interface Options extends ProxyContext {
 const DEFAULT_TIMEOUT = 20_000;
 
 /**
- * Client HTTP vers le mini-proxy : timeout 20 s, un retry sur erreur réseau/serveur. Pas de
- * retry après timeout : l'appel amont continue (et est facturé) ; le proxy fusionne les requêtes
- * identiques, donc « Réessayer » récupère le résultat sans rien redemander à OpenAI.
+ * Client HTTP vers le mini-proxy : timeout 20 s, un nouvel essai sur erreur réseau ou 5xx (après
+ * une courte pause), ou sur 401 avec un jeton frais. Pas de nouvel essai après timeout : l'appel
+ * amont continue (et est facturé) ; le proxy fusionne les requêtes identiques, donc « Réessayer »
+ * récupère le résultat sans rien redemander à OpenAI.
  */
 export function createHttpAiClient(opts: Options): AiClient {
   const fetchFn = opts.fetchFn ?? fetch;
   const timeoutMs = opts.timeoutMs ?? DEFAULT_TIMEOUT;
 
-  async function once<T>(path: string, body: unknown): Promise<T> {
+  async function once<T>(path: string, body: unknown, headers: Record<string, string>): Promise<T> {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
       const res = await fetchFn(`${opts.baseUrl.replace(/\/$/, '')}${path}`, {
         method: 'POST',
-        headers: await proxyHeaders(opts),
+        headers,
         body: JSON.stringify(body),
         signal: controller.signal,
       });
@@ -40,7 +41,11 @@ export function createHttpAiClient(opts: Options): AiClient {
         } catch {
           // corps non JSON
         }
-        throw new AiError(errorCodeFor(res.status, code), detail || `HTTP ${res.status}`);
+        throw new AiError(
+          errorCodeFor(res.status, code),
+          detail || `HTTP ${res.status}`,
+          res.status,
+        );
       }
       return (await res.json()) as T;
     } catch (e) {
@@ -52,14 +57,8 @@ export function createHttpAiClient(opts: Options): AiClient {
     }
   }
 
-  async function call<T>(path: string, body: unknown): Promise<T> {
-    try {
-      return await once<T>(path, body);
-    } catch (e) {
-      const code = (e as AiError).code;
-      if (code === 'network' || code === 'server') return once<T>(path, body);
-      throw e;
-    }
+  function call<T>(path: string, body: unknown): Promise<T> {
+    return sendWithRetry(opts, true, (headers) => once<T>(path, body, headers));
   }
 
   return {

@@ -1,6 +1,13 @@
 import { useRouter } from 'expo-router';
-import { Check, Keyboard, PencilSimple, Sparkle, Timer } from 'phosphor-react-native';
-import React, { useEffect, useState } from 'react';
+import {
+  ArrowCounterClockwise,
+  Check,
+  Keyboard,
+  PencilSimple,
+  Sparkle,
+  Timer,
+} from 'phosphor-react-native';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -14,6 +21,7 @@ import { AiError } from '@/ai';
 import { useStt } from '@/audio';
 import { durationLabel } from '@/db';
 import { useAi } from '@/features/ai';
+import { HitArea } from '@/features/model/HitArea';
 import { useSettings } from '@/features/settings/useSettings';
 import { t } from '@/i18n';
 import { log } from '@/lib/log';
@@ -33,7 +41,11 @@ import {
 } from '@/ui';
 import { MAX_SECONDS_OPTIONS, useCreateFlow, type MaxSeconds } from '@/store/createFlow';
 
+import { changeContext, changeMaxSeconds, useNavigationLock } from './flowActions';
+
 const UI_LOCALE = 'fr-FR';
+/** Les mini-pilules (30 pt) reçoivent 7 pt de zone tactile de chaque côté : 44 pt au total. */
+const PILL_SLOP = 7;
 
 /** Étape 1 — Décrire le contexte (F-10 → F-14). */
 export function ContextScreen() {
@@ -45,11 +57,23 @@ export function ContextScreen() {
   const flow = useCreateFlow();
   const [durationOpen, setDurationOpen] = useState(false);
   const stt = useStt(UI_LOCALE);
+  const navigate = useNavigationLock();
 
   const [editing, setEditing] = useState(false);
-  const [draft, setDraft] = useState(flow.contextText);
+  const [draft, setDraft] = useState('');
   const [polishing, setPolishing] = useState(false);
+  /** Texte d'avant « Reformuler » : l'IA peut ajouter ou déplacer des idées, on peut revenir. */
+  const [beforePolish, setBeforePolish] = useState<string | null>(null);
   const [elapsed, setElapsed] = useState(0);
+
+  // L'écran Contexte ouvre toujours un flux vierge, et le vide en partant (Annuler, glissé
+  // retour, fin du flux) : sinon un ajout depuis la bibliothèque abandonné ou un contexte
+  // quitté d'un geste ressortait pré-rempli au « + » suivant, et le nouvel entraînement
+  // restait lié au texte de la bibliothèque. Avant peinture : aucun ancien texte n'apparaît.
+  useLayoutEffect(() => {
+    useCreateFlow.getState().reset();
+    return () => useCreateFlow.getState().reset();
+  }, []);
 
   // Texte affiché : transcription en direct pendant l'écoute, sinon le brouillon du flux.
   const liveText = stt.isListening ? stt.transcript : flow.contextText;
@@ -62,9 +86,9 @@ export function ContextScreen() {
     return () => clearInterval(id);
   }, [stt.isListening]);
 
-  // À l'arrêt de la dictée, la transcription devient le contexte.
+  // À l'arrêt de la dictée, la transcription (texte de départ + dictée) devient le contexte.
   useEffect(() => {
-    if (!stt.isListening && stt.transcript.trim()) flow.setContext(stt.transcript.trim());
+    if (!stt.isListening && stt.transcript.trim()) changeContext(stt.transcript.trim());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stt.isListening]);
 
@@ -79,20 +103,26 @@ export function ContextScreen() {
       stt.stop();
       return;
     }
+    if (polishing) return;
     if (!stt.available) {
       flash(t('create.sttUnavailable'));
+      setDraft(flow.contextText);
       setEditing(true);
       return;
     }
     setEditing(false);
     setElapsed(0);
-    const ok = await stt.start();
+    setBeforePolish(null);
+    // « Dicter la suite » complète le texte déjà là (tapé ou reformulé) au lieu de l'écraser.
+    const ok = await stt.start(useCreateFlow.getState().contextText);
     if (!ok) flash(t('create.micDenied'));
   };
 
   const toggleEdit = () => {
     if (editing) {
-      flow.setContext(draft.trim());
+      const next = draft.trim();
+      if (next !== flow.contextText) setBeforePolish(null);
+      changeContext(next);
       setEditing(false);
     } else {
       setDraft(flow.contextText);
@@ -101,17 +131,20 @@ export function ContextScreen() {
   };
 
   const polish = async () => {
+    const source = flow.contextText;
     setPolishing(true);
     setEditing(false);
     try {
       const out = await ai.polishContext({
-        text: flow.contextText,
+        text: source,
         uiLanguage: 'fr',
         targetLanguage: settings.targetLanguage,
       });
-      if (out.context.trim()) {
-        flow.setContext(out.context.trim());
-        flow.setPolished(out.context.trim());
+      const polished = out.context.trim();
+      // Le contexte a changé (ou le flux a été vidé) pendant l'appel : réponse périmée.
+      if (polished && useCreateFlow.getState().contextText === source) {
+        changeContext(polished, polished);
+        setBeforePolish(source);
       }
     } catch (e) {
       (e instanceof AiError ? log.handled : log.error)(e, { where: 'polishContext' });
@@ -121,15 +154,26 @@ export function ContextScreen() {
     }
   };
 
+  const isPolished = !!flow.contextPolished && flow.contextPolished === flow.contextText;
+  // L'étiquette dit d'où vient le texte affiché : « Transcription » trompait quand il avait été
+  // tapé au clavier.
   const panelLabel = stt.isListening
     ? t('create.panelLive')
     : editing
       ? t('create.panelManual')
       : polishing
         ? t('create.panelPolishing')
-        : hasText
-          ? t('create.panelEditable')
-          : t('create.panelContext');
+        : isPolished
+          ? t('create.panelPolished')
+          : hasText
+            ? t('create.panelEditable')
+            : t('create.panelContext');
+
+  const revertPolish = () => {
+    if (beforePolish === null) return;
+    changeContext(beforePolish);
+    setBeforePolish(null);
+  };
 
   const canGenerate = !stt.isListening && !polishing && hasText;
 
@@ -137,10 +181,11 @@ export function ContextScreen() {
   const generateFromDraft = () => {
     const text = draft.trim();
     if (!text) return;
-    flow.setContext(text);
+    changeContext(text);
     setEditing(false);
-    router.push('/create/model');
+    navigate(() => router.push('/create/model'));
   };
+  const actionsShown = !stt.isListening && (hasText || editing);
   const micHint = stt.isListening
     ? t('create.micStop')
     : hasText
@@ -162,7 +207,9 @@ export function ContextScreen() {
         <StepTitle title={t('create.contextTitle')} intro={t('create.contextIntro')} />
 
         <ListCard padded style={styles.panel}>
-          <View style={styles.panelHead}>
+          {/* Avec les pilules, la rangée réserve 44 pt de zone tactile, compensés par une
+              marge négative : le dessin ne bouge pas. */}
+          <View style={[styles.panelHead, actionsShown ? styles.panelHeadTall : null]}>
             <Text
               variant="caption13"
               color="neutral500"
@@ -171,32 +218,31 @@ export function ContextScreen() {
             >
               {panelLabel}
             </Text>
-            {!stt.isListening && (hasText || editing) ? (
+            {actionsShown ? (
               <View style={styles.actions}>
-                <PillButton
-                  label={editing ? t('common.done') : t('common.edit')}
-                  variant="secondary"
-                  height={30}
-                  block={false}
-                  onPress={toggleEdit}
-                  icon={
-                    editing ? (
-                      <Check size={13} />
-                    ) : (
-                      <PencilSimple size={13} />
-                    )
-                  }
-                />
-                {hasText ? (
+                <HitArea slop={PILL_SLOP} onPress={toggleEdit} disabled={polishing}>
                   <PillButton
-                    label={t('create.polish')}
-                    variant="accentOutline"
+                    label={editing ? t('common.done') : t('common.edit')}
+                    variant="secondary"
                     height={30}
                     block={false}
-                    onPress={polish}
+                    onPress={toggleEdit}
                     disabled={polishing}
-                    icon={<Sparkle size={13} />}
+                    icon={editing ? <Check size={13} /> : <PencilSimple size={13} />}
                   />
+                </HitArea>
+                {hasText ? (
+                  <HitArea slop={PILL_SLOP} onPress={polish} disabled={polishing}>
+                    <PillButton
+                      label={t('create.polish')}
+                      variant="accentOutline"
+                      height={30}
+                      block={false}
+                      onPress={polish}
+                      disabled={polishing}
+                      icon={<Sparkle size={13} />}
+                    />
+                  </HitArea>
                 ) : null}
               </View>
             ) : null}
@@ -209,17 +255,33 @@ export function ContextScreen() {
               multiline
               autoFocus
               accessibilityLabel={t('create.panelManual')}
+              testID="context-input"
               style={[styles.input, { color: palette.text }]}
             />
-          ) : hasText || stt.isListening || polishing ? (
+          ) : stt.isListening || polishing ? (
+            // Pendant la reformulation, ton texte reste en place (atténué) : il ne disparaît
+            // plus derrière un message, et la carte ne change pas de taille.
             <Text
               variant="body17"
               color="neutral200"
-              style={{ lineHeight: 26, opacity: polishing ? 0.5 : 1 }}
+              style={{ lineHeight: 26, opacity: polishing ? 0.45 : 1 }}
             >
-              {polishing ? t('create.polishing') : liveText}
+              {liveText}
               {stt.isListening ? <Text color="accent400">▍</Text> : null}
             </Text>
+          ) : hasText ? (
+            // Toucher le texte l'ouvre en saisie : plus besoin de viser « Modifier ».
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={liveText}
+              accessibilityHint={t('create.tapToEdit')}
+              onPress={toggleEdit}
+              testID="context-text"
+            >
+              <Text variant="body17" color="neutral200" style={{ lineHeight: 26 }}>
+                {liveText}
+              </Text>
+            </Pressable>
           ) : (
             <View style={styles.emptyPanel}>
               <Text variant="body15" color="neutral500">
@@ -234,7 +296,7 @@ export function ContextScreen() {
             <View style={[styles.panelFoot, { borderTopColor: palette.hairline }]}>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={`${t('create.maxDuration')} : ${flow.maxSeconds} secondes`}
+                accessibilityLabel={t('create.maxDurationA11y', { seconds: flow.maxSeconds })}
                 onPress={() => setDurationOpen(true)}
                 style={styles.footLink}
                 testID="max-duration"
@@ -244,10 +306,25 @@ export function ContextScreen() {
                   {t('create.maxDurationChip', { seconds: flow.maxSeconds })}
                 </Text>
               </Pressable>
+              {isPolished && beforePolish !== null && !polishing ? (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={t('create.revertPolish')}
+                  onPress={revertPolish}
+                  style={[styles.footLink, { marginLeft: 'auto' }]}
+                  testID="context-revert"
+                >
+                  <ArrowCounterClockwise size={14} color={palette.neutral[400]} />
+                  <Text variant="caption12" color="neutral400">
+                    {t('create.revertPolish')}
+                  </Text>
+                </Pressable>
+              ) : null}
               {hasText ? null : (
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel={t('create.typeContext')}
+                  testID="context-type"
                   onPress={() => {
                     setDraft('');
                     setEditing(true);
@@ -269,6 +346,7 @@ export function ContextScreen() {
           <PillButton
             label={t('create.generate')}
             onPress={generateFromDraft}
+            testID="context-generate"
             dimmed={!draft.trim()}
             disabled={!draft.trim()}
             icon={<Sparkle size={16} />}
@@ -284,14 +362,19 @@ export function ContextScreen() {
               <Text variant="caption13" color="neutral500" tabular>
                 {durationLabel(stt.isListening ? elapsed : 0)}
               </Text>
-              <MicButton recording={stt.isListening} onPress={toggleMic} />
+              <MicButton recording={stt.isListening} onPress={toggleMic} testID="context-mic" />
               <Text variant="caption12" color="neutral600">
                 {micHint}
               </Text>
-              {canGenerate ? (
+              {/* Visible (désactivé) pendant la reformulation : sinon la carte s'étirait le
+                  temps de l'appel, puis se rétractait. */}
+              {hasText && !stt.isListening ? (
                 <PillButton
                   label={t('create.generate')}
-                  onPress={() => router.push('/create/model')}
+                  onPress={() => navigate(() => router.push('/create/model'))}
+                  testID="context-generate"
+                  dimmed={!canGenerate}
+                  disabled={!canGenerate}
                   icon={<Sparkle size={16} />}
                   style={{ marginTop: 4 }}
                 />
@@ -311,7 +394,7 @@ export function ContextScreen() {
         }))}
         selected={String(flow.maxSeconds)}
         onPick={(key) => {
-          flow.setMaxSeconds((Number(key) as MaxSeconds) ?? 30);
+          changeMaxSeconds((Number(key) as MaxSeconds) ?? 30);
           setDurationOpen(false);
         }}
         onClose={() => setDurationOpen(false)}
@@ -323,16 +406,19 @@ export function ContextScreen() {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   panel: { flex: 1, minHeight: 120, marginTop: 26, gap: 12 },
+  // Liens du pied à 44 pt de haut (texte centré au même endroit qu'avec 10 + 4 pt de marge) ;
+  // les 10 pt de trop débordent dans la marge basse de la carte, d'où la marge négative.
   panelFoot: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
     borderTopWidth: 1,
-    paddingTop: 10,
     marginTop: 'auto',
+    marginBottom: -10,
   },
-  footLink: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 4 },
+  footLink: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44 },
   panelHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  panelHeadTall: { minHeight: 30 + 2 * PILL_SLOP, marginVertical: -PILL_SLOP },
   actions: { marginLeft: 'auto', flexDirection: 'row', gap: 6 },
   input: {
     flex: 1,

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Alert } from 'react-native';
 
+import { useCredits } from '@/ai';
 import { SessionProvider } from '@/auth';
 import { useBilling } from '@/billing';
 import { __setEnv } from '@/lib/env';
@@ -11,6 +12,7 @@ import { AccountActions, AccountSection } from './AccountSection';
 
 beforeEach(() => {
   jest.clearAllMocks();
+  useCredits.setState({ credits: null });
   __setEnv({ EXPO_PUBLIC_REVENUECAT_IOS_KEY: 'appl_test' });
   useBilling
     .getState()
@@ -40,6 +42,14 @@ describe('Réglages → Compte', () => {
     );
     expect(screen.getByText('S')).toBeTruthy();
     expect(screen.getByText('sarah@exemple.com')).toBeTruthy();
+    // Solde encore inconnu : le plan seul, aucun quota inventé.
+    expect(screen.getByText('Plan gratuit')).toBeTruthy();
+    // Le quota affiché est celui que renvoie le proxy.
+    act(() =>
+      useCredits
+        .getState()
+        .set({ remaining: 52, total: 60, resetAt: null, plan: 'free', updatedAt: 0 }),
+    );
     expect(screen.getByText('Plan gratuit · 60 crédits IA par jour')).toBeTruthy();
     fireEvent.press(screen.getByTestId('pro-discover'));
     expect(router.push).toHaveBeenCalledWith('/paywall');

@@ -18,10 +18,7 @@ export function HistoryScreen() {
 
   const header = (
     <>
-      <TitleRow
-        title={t('history.title')}
-        subtitle={t('history.totalReps', { reps: plural(total, t('common.rep')) })}
-      />
+      <TitleRow title={t('history.title')} subtitle={t('history.totalReps', { count: total })} />
       <View style={[styles.search, { backgroundColor: palette.surface }]}>
         <MagnifyingGlass size={16} color={palette.neutral[500]} />
         <TextInput
@@ -36,9 +33,9 @@ export function HistoryScreen() {
         {query ? (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Effacer"
+            accessibilityLabel={t('history.clearSearch')}
             onPress={() => setQuery('')}
-            hitSlop={8}
+            style={styles.clear}
           >
             <XCircle size={16} weight="fill" color={palette.neutral[500]} />
           </Pressable>
@@ -136,4 +133,12 @@ const styles = StyleSheet.create({
     borderRadius: 16,
   },
   input: { flex: 1, minWidth: 0, fontSize: 15, fontFamily: font.family.regular, padding: 0 },
+  // Cible de 44 pt pour une croix de 16 pt ; la marge négative garde la croix à sa place.
+  clear: {
+    width: 44,
+    height: 44,
+    marginRight: -14,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });

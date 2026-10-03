@@ -2,7 +2,7 @@
   "expo": {
     "name": "Praktis",
     "slug": "praktis",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "scheme": "praktis",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -11,11 +11,16 @@
       "bundleIdentifier": "com.softlydesign.praktis",
       "supportsTablet": false,
       "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
         "NSMicrophoneUsageDescription": "Praktis enregistre ta voix pour que tu puisses répéter le modèle et te réécouter.",
         "NSSpeechRecognitionUsageDescription": "Praktis transcrit ce que tu dis pour décrire le contexte de ton entraînement.",
-        "UIBackgroundModes": [
-          "audio"
-        ]
+        "NSCameraUsageDescription": "Praktis n’utilise pas la caméra ; aucune fonctionnalité ne la demande.",
+        "NSPhotoLibraryUsageDescription": "Praktis n’accède pas à tes photos ; aucune fonctionnalité ne les demande.",
+        "NSContactsUsageDescription": "Praktis n’accède pas à tes contacts ; aucune fonctionnalité ne les demande.",
+        "NSLocationWhenInUseUsageDescription": "Praktis n’utilise pas ta position ; aucune fonctionnalité ne la demande.",
+        "NSMotionUsageDescription": "Praktis n’utilise pas les capteurs de mouvement ; aucune fonctionnalité ne les demande.",
+        "NSAppleMusicUsageDescription": "Praktis n’accède pas à ta bibliothèque musicale ; aucune fonctionnalité ne la demande.",
+        "NSFaceIDUsageDescription": "Praktis n’utilise pas Face ID ; aucune fonctionnalité ne le demande."
       },
       "bitcode": false
     },
@@ -27,20 +32,7 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "permissions": [
-        "RECORD_AUDIO",
-        "POST_NOTIFICATIONS",
-        "android.permission.RECORD_AUDIO",
-        "android.permission.MODIFY_AUDIO_SETTINGS",
-        "android.permission.FOREGROUND_SERVICE",
-        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
-        "android.permission.ACCESS_NETWORK_STATE",
-        "android.permission.CAMERA",
-        "android.permission.INTERNET",
-        "android.permission.SYSTEM_ALERT_WINDOW",
-        "android.permission.WAKE_LOCK",
-        "android.permission.BLUETOOTH"
-      ],
+      "blockedPermissions": ["android.permission.CAMERA", "android.permission.SYSTEM_ALERT_WINDOW"],
       "predictiveBackGestureEnabled": false
     },
     "web": {
@@ -49,7 +41,12 @@
     "plugins": [
       "expo-router",
       "expo-sqlite",
-      "expo-audio",
+      [
+        "expo-audio",
+        {
+          "enableBackgroundPlayback": false
+        }
+      ],
       [
         "expo-speech-recognition",
         {
@@ -91,6 +88,12 @@
         "projectId": "00000000-0000-0000-0000-000000000000"
       }
     },
-    "owner": "your-expo-account"
+    "owner": "your-expo-account",
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/00000000-0000-0000-0000-000000000000"
+    }
   }
 }

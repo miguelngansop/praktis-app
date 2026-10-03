@@ -42,19 +42,24 @@ export function createMemoryBlobStore(maxBytes = 50 * 1024 * 1024): BlobStore {
 }
 
 /**
- * Cache disque : un fichier `<clé>.mp3` par audio, éviction LRU (date d'accès) au-delà de
- * `maxBytes`. L'index est reconstruit au démarrage à partir du dossier.
+ * Cache disque : un fichier `<clé><ext>` par entrée (`.mp3` pour les audios, `.json` pour les
+ * alignements), éviction LRU (date d'accès) au-delà de `maxBytes`. L'index est reconstruit au
+ * démarrage à partir du dossier.
  */
-export function createDiskBlobStore(dir: string, maxBytes = 200 * 1024 * 1024): BlobStore {
+export function createDiskBlobStore(
+  dir: string,
+  maxBytes = 200 * 1024 * 1024,
+  ext = '.mp3',
+): BlobStore {
   mkdirSync(dir, { recursive: true });
   const index = new Map<string, number>(); // clé → taille, ordre = LRU
   const pinned = new Set<string>();
   let total = 0;
   for (const name of readdirSync(dir)) {
-    if (!name.endsWith('.mp3')) continue;
+    if (!name.endsWith(ext)) continue;
     try {
       const st = statSync(join(dir, name));
-      index.set(name.slice(0, -4), st.size);
+      index.set(name.slice(0, -ext.length), st.size);
       total += st.size;
     } catch {
       // fichier disparu entre-temps
@@ -68,7 +73,7 @@ export function createDiskBlobStore(dir: string, maxBytes = 200 * 1024 * 1024): 
       total -= index.get(oldest) ?? 0;
       index.delete(oldest);
       try {
-        unlinkSync(join(dir, `${oldest}.mp3`));
+        unlinkSync(join(dir, `${oldest}${ext}`));
       } catch {
         // déjà supprimé
       }
@@ -80,7 +85,7 @@ export function createDiskBlobStore(dir: string, maxBytes = 200 * 1024 * 1024): 
       const size = index.get(key);
       if (size === undefined) return null;
       try {
-        const bytes = readFileSync(join(dir, `${key}.mp3`));
+        const bytes = readFileSync(join(dir, `${key}${ext}`));
         index.delete(key);
         index.set(key, size);
         return new Uint8Array(bytes);
@@ -93,7 +98,7 @@ export function createDiskBlobStore(dir: string, maxBytes = 200 * 1024 * 1024): 
     put(key, bytes) {
       if (index.has(key)) return;
       try {
-        writeFileSync(join(dir, `${key}.mp3`), bytes);
+        writeFileSync(join(dir, `${key}${ext}`), bytes);
       } catch (e) {
         console.warn('tts cache: écriture impossible', (e as Error).message);
         return;

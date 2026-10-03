@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, Text as RNText, StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
   cancelAnimation,
@@ -12,8 +12,9 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import { t } from '@/i18n';
+
 import { brand, palettes } from '../tokens';
-import { Text } from './Text';
 
 /**
  * La marque, dans la géométrie du favicon (viewBox 32) : cinq barres de voix.
@@ -34,19 +35,41 @@ const BAR_W = 2.6 * UNIT;
 /**
  * Écran d'attente (migrations, restauration de session) : même fond indigo et même marque que
  * le splash natif, puis les barres se mettent à respirer comme une voix.
- * Hors ThemeProvider : couleurs prises directement dans les tokens.
+ * Hors ThemeProvider, et parfois avant le chargement des polices : couleurs prises dans les
+ * tokens et textes en `Text` natif (le `Text` de l'app exige le thème).
  */
-export function Splash({ error }: { error?: Error | null }) {
-  const p = palettes.dark;
+export function Splash({ error, onRetry }: { error?: Error | null; onRetry?: () => void }) {
   return (
     <View style={[styles.root, { backgroundColor: brand.indigo }]} testID="splash">
-      {error ? (
-        <Text color={p.neutral[300]} align="center">
-          {`La base de données n'a pas pu s'ouvrir.\n${error.message}`}
-        </Text>
-      ) : (
-        <BrandMark animated />
-      )}
+      {error ? <SplashError error={error} onRetry={onRetry} /> : <BrandMark animated />}
+    </View>
+  );
+}
+
+/**
+ * La base n'a pas pu s'ouvrir : un message traduit et « Réessayer ». Le détail technique est
+ * journalisé par l'appelant ; il ne s'affiche qu'en développement.
+ */
+function SplashError({ error, onRetry }: { error: Error; onRetry?: () => void }) {
+  const p = palettes.dark;
+  return (
+    <View style={styles.error} accessibilityRole="alert">
+      <BrandMark width={72} />
+      <RNText style={[styles.title, { color: p.neutral[100] }]}>{t('common.dbError')}</RNText>
+      <RNText style={[styles.body, { color: p.neutral[300] }]}>{t('common.dbErrorHint')}</RNText>
+      {__DEV__ ? (
+        <RNText style={[styles.body, { color: p.neutral[500] }]}>{error.message}</RNText>
+      ) : null}
+      {onRetry ? (
+        <Pressable
+          accessibilityRole="button"
+          onPress={onRetry}
+          style={({ pressed }) => [styles.button, { opacity: pressed ? 0.8 : 1 }]}
+          testID="splash-retry"
+        >
+          <RNText style={[styles.buttonLabel, { color: brand.indigo }]}>{t('common.retry')}</RNText>
+        </Pressable>
+      ) : null}
     </View>
   );
 }
@@ -123,4 +146,17 @@ function Bar({
 const styles = StyleSheet.create({
   root: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 32 },
   bar: { position: 'absolute', borderRadius: 999 },
+  error: { alignItems: 'center', gap: 12, maxWidth: 320 },
+  title: { fontSize: 17, lineHeight: 23, fontWeight: '600', textAlign: 'center' },
+  body: { fontSize: 15, lineHeight: 21, textAlign: 'center' },
+  button: {
+    marginTop: 8,
+    minHeight: 48,
+    paddingHorizontal: 28,
+    borderRadius: 999,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#ffffff',
+  },
+  buttonLabel: { fontSize: 15, fontWeight: '600' },
 });

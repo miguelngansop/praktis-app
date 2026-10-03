@@ -1,6 +1,7 @@
 import OpenAI from 'openai';
 
 import { normalizeSpeechText, stableHash } from './hash.js';
+import { openAiClient } from './openaiClient.js';
 import type { TtsInput } from './schemas.js';
 import { UpstreamError } from './textAi.js';
 
@@ -56,7 +57,7 @@ export function ttsCacheKey(input: TtsInput): string {
   ]);
 }
 
-export function createTts(client: OpenAI = new OpenAI()) {
+export function createTts(client: OpenAI = openAiClient('tts')) {
   return {
     /** Renvoie l'audio MP3 du texte. */
     async synthesize(input: TtsInput): Promise<ArrayBuffer> {
@@ -72,6 +73,8 @@ export function createTts(client: OpenAI = new OpenAI()) {
       } catch (e) {
         if (e instanceof OpenAI.RateLimitError)
           throw new UpstreamError(429, 'Service voix saturé, réessaie dans un instant');
+        if (e instanceof OpenAI.APIConnectionTimeoutError)
+          throw new UpstreamError(502, 'Voix trop lente, réessaie dans un instant');
         if (e instanceof OpenAI.APIError)
           throw new UpstreamError(502, `Voix indisponible (${e.status})`);
         throw new UpstreamError(502, 'Voix indisponible');

@@ -16,14 +16,7 @@ interface Props {
 }
 
 /** ③ Ressenti — feuille montante : cinq niveaux, puis « Enregistrer la session ». */
-export function FeelingSheet({
-  visible,
-  feeling,
-  onPick,
-  onSave,
-  onClose,
-  durationMs = 0,
-}: Props) {
+export function FeelingSheet({ visible, feeling, onPick, onSave, onClose, durationMs = 0 }: Props) {
   const { palette } = useTheme();
   return (
     <BottomSheet
@@ -64,6 +57,7 @@ export function FeelingSheet({
               accessibilityState={{ selected: on }}
               accessibilityLabel={label}
               onPress={() => onPick(f)}
+              testID={`feeling-${f}`}
               style={[
                 styles.feeling,
                 {
@@ -116,6 +110,7 @@ export function FeelingSheet({
         dimmed={!feeling}
         disabled={!feeling}
         onPress={onSave}
+        testID="practice-save"
       />
     </BottomSheet>
   );

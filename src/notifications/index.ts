@@ -6,3 +6,4 @@ export {
   syncAll,
   type NotificationPort,
 } from './scheduler';
+export { claimRoute, useNotificationRouting } from './useNotificationRouting';

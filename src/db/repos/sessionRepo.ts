@@ -114,22 +114,35 @@ export function makeSessionRepo(db: Db, deps: RepoDeps) {
       return db.select().from(sessions).where(eq(sessions.id, sessionId)).get()!;
     },
 
-    /** Supprime les sessions jamais notées et vieilles de plus de 24 h ; renvoie les audios à purger. */
+    /**
+     * Supprime les sessions jamais notées et vieilles de plus de 24 h, puis purge leurs audios ;
+     * renvoie le nombre de sessions supprimées. Lecture et suppressions dans une transaction : un
+     * arrêt en cours de route (app tuée, erreur) ne laisse pas une partie des sessions supprimées
+     * sans que leurs audios soient connus. Les fichiers ne sont purgés qu'après validation.
+     */
     async abandonStale(): Promise<number> {
       const cutoff = deps.now() - STALE_MS;
-      const stale = db
-        .select({ id: sessions.id })
-        .from(sessions)
-        .where(and(isNull(sessions.feeling), lt(sessions.startedAt, cutoff)))
-        .all();
-      if (!stale.length) return 0;
-      const paths: string[] = [];
-      for (const s of stale) {
-        for (const tk of takesOf(s.id)) if (tk.audioPath) paths.push(tk.audioPath);
-        db.delete(sessions).where(eq(sessions.id, s.id)).run();
-      }
+      const { count, paths } = db.transaction((tx) => {
+        const stale = tx
+          .select({ id: sessions.id })
+          .from(sessions)
+          .where(and(isNull(sessions.feeling), lt(sessions.startedAt, cutoff)))
+          .all();
+        const audio: string[] = [];
+        for (const s of stale) {
+          const rows = tx
+            .select({ audioPath: takes.audioPath })
+            .from(takes)
+            .where(eq(takes.sessionId, s.id))
+            .all();
+          for (const tk of rows) if (tk.audioPath) audio.push(tk.audioPath);
+          tx.delete(sessions).where(eq(sessions.id, s.id)).run();
+        }
+        return { count: stale.length, paths: audio };
+      });
+      if (!count) return 0;
       await deps.purgeAudio(paths);
-      return stale.length;
+      return count;
     },
 
     /** Sessions terminées, de la plus récente à la plus ancienne. */

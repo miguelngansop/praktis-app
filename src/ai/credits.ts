@@ -38,14 +38,21 @@ interface FetchOptions extends Omit<ProxyContext, 'appVersion'> {
   /** Force le proxy à relire le plan (juste après un achat). */
   fresh?: boolean;
   fetchFn?: typeof fetch;
+  timeoutMs?: number;
 }
 
-/** Interroge `GET /credits` (écran Réglages, après un achat) ; silencieux en cas d'échec. */
+/**
+ * Interroge `GET /credits` (écran Réglages, après un achat) ; silencieux en cas d'échec. Borné à
+ * 10 s : sur un réseau qui pend, l'appelant (paywall qui attend le plan Pro) ne reste pas bloqué.
+ */
 export async function refreshCredits(opts: FetchOptions): Promise<CreditsState | null> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), opts.timeoutMs ?? 10_000);
   try {
     const url = `${opts.baseUrl.replace(/\/$/, '')}/credits${opts.fresh ? '?refresh=1' : ''}`;
     const res = await (opts.fetchFn ?? fetch)(url, {
       headers: await proxyHeaders({ ...opts, appVersion: opts.appVersion ?? '' }, false),
+      signal: controller.signal,
     });
     if (!res.ok) return null;
     const j = (await res.json()) as {
@@ -65,6 +72,8 @@ export async function refreshCredits(opts: FetchOptions): Promise<CreditsState |
     return state;
   } catch {
     return null;
+  } finally {
+    clearTimeout(timer);
   }
 }
 

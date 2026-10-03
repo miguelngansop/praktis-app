@@ -32,7 +32,8 @@ export function createHttpLibraryClient(opts: HttpOptions): LibraryClient {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
-        const headers = await proxyHeaders(opts, false);
+        // Route publique : un jeton indisponible (hors ligne) ne doit pas bloquer le catalogue.
+        const headers = await proxyHeaders(opts, false, { tokenOptional: true });
         if (etag) headers['If-None-Match'] = etag;
         const res = await fetchFn(
           `${opts.baseUrl.replace(/\/$/, '')}/library?lang=${encodeURIComponent(language)}`,

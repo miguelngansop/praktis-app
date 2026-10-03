@@ -17,6 +17,7 @@ import { t } from '@/i18n';
 import { useTheme } from '../ThemeProvider';
 import { layout, motion, radius } from '../tokens';
 import { IconButton } from './IconButton';
+import { TAB_BAR_MIN_BOTTOM } from './tabBarMetrics';
 import { Tappable } from './Tappable';
 import { Text } from './Text';
 
@@ -71,7 +72,7 @@ export function TabBar({ state, descriptors, navigation }: BottomTabBarProps) {
         styles.host,
         palette.shadow.lg,
         {
-          bottom: Math.max(insets.bottom, 12),
+          bottom: Math.max(insets.bottom, TAB_BAR_MIN_BOTTOM),
           height: layout.tabCapsuleHeight,
           backgroundColor: `${palette.surface}c8`,
         },
@@ -105,6 +106,7 @@ export function TabBar({ state, descriptors, navigation }: BottomTabBarProps) {
                     accessibilityLabel={t('home.newExercise')}
                     icon={<Plus size={26} weight="bold" color={palette.onPrimary} />}
                     onPress={() => router.push('/create/context')}
+                    testID="tab-create"
                   />
                 </View>
               ) : null}
@@ -122,6 +124,7 @@ export function TabBar({ state, descriptors, navigation }: BottomTabBarProps) {
                   if (!focused && !event.defaultPrevented) navigation.navigate(route.name);
                 }}
                 style={styles.tab}
+                testID={`tab-${route.name}`}
               >
                 <IconCmp
                   size={24}
@@ -134,6 +137,8 @@ export function TabBar({ state, descriptors, navigation }: BottomTabBarProps) {
                   color={focused ? 'accent300' : 'neutral500'}
                   style={{ fontSize: 10 }}
                   numberOfLines={1}
+                  // Capsule de hauteur fixe : le libellé grandit un peu, sans déborder de la barre.
+                  maxFontSizeMultiplier={1.15}
                 >
                   {label}
                 </Text>

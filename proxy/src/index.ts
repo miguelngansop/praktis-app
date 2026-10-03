@@ -1,7 +1,9 @@
 import { serve } from '@hono/node-server';
+import type { Server } from 'node:http';
 import { join } from 'node:path';
 
 import { ADMIN_TOKEN_MIN_LENGTH } from './admin.js';
+import { createAligner } from './align.js';
 import { createApp } from './app.js';
 import { createClerkAuth, createDeviceAuth } from './auth.js';
 import { createDiskBlobStore } from './blobStore.js';
@@ -17,11 +19,20 @@ import {
   type LibrarySource,
 } from './library.js';
 import { createRealtime, REALTIME_MODEL_DEFAULT } from './realtime.js';
+import { clerkConfigError, closeServer } from './startup.js';
+import {
+  clerkEmailLookup,
+  createEmailResolver,
+  createTestAccountPolicy,
+  parseEmailList,
+} from './testAccounts.js';
 import { configFromEnv, createTextAi } from './textAi.js';
 import { createTts } from './tts.js';
 import { createFileUsageStore, readUsageFile, type UsageStore } from './usageStore.js';
 
 const env = process.env;
+/** Vrai dès SIGTERM : `/ready` répond 503 pendant que les requêtes en cours se terminent. */
+let stopping = false;
 const port = Number(env.PORT ?? 8787);
 const num = (v: string | undefined, d: number) => (v && Number.isFinite(Number(v)) ? Number(v) : d);
 
@@ -30,7 +41,13 @@ if (!env.OPENAI_API_KEY) {
   process.exit(1);
 }
 
-// Sans CLERK_SECRET_KEY (ni CLERK_JWT_KEY), le proxy compte par appareil : mode développement.
+// Sans CLERK_SECRET_KEY (ni CLERK_JWT_KEY), le proxy compte par appareil : mode développement
+// seulement. En production, on refuse de démarrer (crédits illimités sinon).
+const clerkError = clerkConfigError(env);
+if (clerkError) {
+  console.error(clerkError);
+  process.exit(1);
+}
 const clerkConfigured = !!(env.CLERK_SECRET_KEY || env.CLERK_JWT_KEY);
 const auth = clerkConfigured
   ? createClerkAuth({
@@ -49,6 +66,29 @@ const entitlements = env.REVENUECAT_SECRET_KEY
 if (!clerkConfigured) console.warn('CLERK_SECRET_KEY absente : crédits comptés par appareil');
 if (clerkConfigured && !env.REVENUECAT_SECRET_KEY)
   console.warn('REVENUECAT_SECRET_KEY absente : tout le monde au plan gratuit');
+
+// Comptes de test Clerk (`+clerk_test`, voir testAccounts.ts) : refusés sur
+// les routes IA, sauf les adresses de revue. L'adresse vient du jeton (revendication `email`)
+// ou, à défaut, de l'API Clerk (clé secrète requise).
+const reviewEmails = parseEmailList(env.REVIEW_EMAILS);
+const testAccounts = clerkConfigured
+  ? createTestAccountPolicy({
+      reviewEmails,
+      resolver: env.CLERK_SECRET_KEY
+        ? createEmailResolver({
+            lookup: clerkEmailLookup(env.CLERK_SECRET_KEY),
+            log: (line) => console.warn(line),
+          })
+        : undefined,
+      log: (line) => console.warn(line),
+    })
+  : undefined;
+if (clerkConfigured && !env.CLERK_SECRET_KEY)
+  console.warn(
+    'CLERK_SECRET_KEY absente : comptes de test reconnus seulement si le jeton porte la revendication `email`',
+  );
+if (reviewEmails.size)
+  console.log(`REVIEW_EMAILS : ${reviewEmails.size} adresse(s) de revue autorisée(s)`);
 
 const dataDir = env.DATA_DIR || join(process.cwd(), 'data');
 const usageFile = join(dataDir, 'usage.json');
@@ -103,6 +143,12 @@ const ttsStore = createDiskBlobStore(
   join(dataDir, 'tts'),
   num(env.TTS_CACHE_MB, 200) * 1024 * 1024,
 );
+// Alignements mot à mot (quelques Ko chacun), à côté des audios.
+const alignStore = createDiskBlobStore(
+  join(dataDir, 'align'),
+  num(env.ALIGN_CACHE_MB, 20) * 1024 * 1024,
+  '.json',
+);
 
 const app = createApp({
   textAi: createTextAi(undefined, configFromEnv(env)),
@@ -117,6 +163,14 @@ const app = createApp({
   ttsStore,
   libraries,
   admin: adminEnabled ? { library: libraryAdmin!, token: adminToken } : undefined,
+  testAccounts,
+  aligner: env.ALIGN_DISABLED === '1' ? undefined : createAligner(),
+  alignStore,
+  alignHourlyLimit: num(env.ALIGN_HOURLY_LIMIT, 120),
+  ready: async () => {
+    if (stopping) throw new Error('arrêt en cours');
+    await connection?.ping();
+  },
   log: (line) => console.log(line),
 });
 
@@ -139,16 +193,23 @@ const server = serve({ fetch: app.fetch, port }, () => {
   );
 });
 
-// Arrêt (redéploiement Railway : SIGTERM) : on écrit les compteurs en attente avant de sortir.
-let stopping = false;
+// Arrêt (redéploiement Railway : SIGTERM) : on laisse finir les requêtes en cours (15 s au plus,
+// une génération peut être longue), puis on écrit les compteurs en attente avant de sortir.
+// Écrire avant la fin des requêtes perdrait les crédits qu'elles réservent ou remboursent.
+const SHUTDOWN_DEADLINE_MS = 15_000;
 async function shutdown(signal: string) {
   if (stopping) return;
   stopping = true;
-  console.log(`${signal} : arrêt`);
-  server.close();
+  console.log(
+    `${signal} : arrêt, requêtes en cours terminées sous ${SHUTDOWN_DEADLINE_MS / 1000} s`,
+  );
   try {
+    const outcome = await closeServer(server as Server, SHUTDOWN_DEADLINE_MS);
+    if (outcome === 'timeout') console.warn('arrêt : délai dépassé, connexions restantes coupées');
     await usageStore.flush?.();
     await connection?.close();
+  } catch (e) {
+    console.error(`arrêt : ${(e as Error).message}`);
   } finally {
     process.exit(0);
   }

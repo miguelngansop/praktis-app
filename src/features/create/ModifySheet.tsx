@@ -4,8 +4,12 @@ import { StyleSheet, TextInput, View } from 'react-native';
 
 import { MODIFY_CHIPS } from '@/ai';
 import { useStt } from '@/audio';
+import { HitArea } from '@/features/model/HitArea';
 import { t } from '@/i18n';
 import { BottomSheet, IconButton, PillButton, useTheme, font } from '@/ui';
+
+/** Les chips (36 pt) reçoivent 4 pt de zone tactile de chaque côté : 44 pt au total. */
+const CHIP_SLOP = 4;
 
 interface Props {
   visible: boolean;
@@ -40,28 +44,33 @@ function ModifyBody({ onSend }: { onSend: (instruction: string) => void }) {
   const text = dictated ? stt.transcript : typed;
   const instruction = [chip, text.trim()].filter(Boolean).join('. ');
 
-  const toggleDictation = () => {
+  const toggleDictation = async () => {
     if (stt.isListening) {
       stt.stop();
       return;
     }
-    setDictated(true);
-    void stt.start();
+    // La dictée complète la demande déjà tapée au lieu de l'effacer ; sans micro (refus,
+    // module absent), le texte tapé reste affiché.
+    const ok = await stt.start(text);
+    if (ok) setDictated(true);
   };
 
   return (
     <>
+      {/* Chaque chip a 44 pt de zone tactile ; l'écart entre lignes passe de 8 pt à 0 pour
+          garder le même pas (36 + 8), et la marge négative garde la place de la rangée. */}
       <View style={styles.chips}>
         {MODIFY_CHIPS.map((c) => (
-          <PillButton
-            key={c}
-            label={c}
-            variant="secondary"
-            height={36}
-            block={false}
-            selected={chip === c}
-            onPress={() => setChip(chip === c ? null : c)}
-          />
+          <HitArea key={c} slop={CHIP_SLOP} onPress={() => setChip(chip === c ? null : c)}>
+            <PillButton
+              label={c}
+              variant="secondary"
+              height={36}
+              block={false}
+              selected={chip === c}
+              onPress={() => setChip(chip === c ? null : c)}
+            />
+          </HitArea>
         ))}
       </View>
       <View style={[styles.box, { borderColor: palette.glassBorder, backgroundColor: palette.bg }]}>
@@ -80,8 +89,10 @@ function ModifyBody({ onSend }: { onSend: (instruction: string) => void }) {
         <IconButton
           size={34}
           variant="accent"
-          accessibilityLabel={stt.isListening ? 'Arrêter la dictée' : 'Dicter la demande'}
-          onPress={toggleDictation}
+          accessibilityLabel={
+            stt.isListening ? t('create.dictateStop') : t('create.dictateRequest')
+          }
+          onPress={() => void toggleDictation()}
           icon={
             stt.isListening ? (
               <Stop size={15} weight="fill" color={palette.accentRamp[300]} />
@@ -104,7 +115,13 @@ function ModifyBody({ onSend }: { onSend: (instruction: string) => void }) {
 }
 
 const styles = StyleSheet.create({
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  chips: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    columnGap: 8,
+    rowGap: 0,
+    marginVertical: -CHIP_SLOP,
+  },
   box: {
     borderWidth: 1,
     borderRadius: 16,

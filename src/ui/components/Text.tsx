@@ -13,6 +13,22 @@ const WEIGHT_BY_CSS: Record<string, FontWeight> = {
   '600': 'semibold',
 };
 
+/**
+ * Plafond Dynamic Type par variante. Le corps de texte (body*) suit la taille système sans limite :
+ * c'est lui qu'on lit. Les grands titres sont déjà grands, et les petites légendes vivent souvent
+ * dans des pastilles ou des rangées de hauteur fixe qu'elles feraient déborder. Chaque appel peut
+ * resserrer ou relâcher ce plafond avec `maxFontSizeMultiplier`.
+ */
+const MAX_SCALE: Partial<Record<TextVariant, number>> = {
+  title34: 1.4,
+  title28: 1.5,
+  title26: 1.5,
+  title22: 1.6,
+  caption12: 1.6,
+  caption11: 1.5,
+  label13: 1.6,
+};
+
 /** Clé de couleur : rôle direct, ou pas de rampe `neutral500` / `accent300`. */
 export type ColorKey =
   'text' | 'accent' | 'bg' | 'danger' | `neutral${keyof Ramp}` | `accent${keyof Ramp}`;
@@ -43,6 +59,7 @@ export function Text({
   align,
   weight,
   style,
+  maxFontSizeMultiplier,
   ...rest
 }: TextProps) {
   const { palette } = useTheme();
@@ -51,6 +68,7 @@ export function Text({
   return (
     <RNText
       {...rest}
+      maxFontSizeMultiplier={maxFontSizeMultiplier ?? MAX_SCALE[variant]}
       style={[
         base as TextStyle,
         {

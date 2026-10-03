@@ -34,6 +34,17 @@ export const ttsInput = z.object({
   tone: z.string().max(200).optional(),
 });
 
+/**
+ * Alignement mot à mot d'un audio déjà synthétisé : la même entrée que `/tts` (elle désigne
+ * l'audio), plus l'empreinte SHA-256 du fichier lu par l'app pour s'assurer qu'il s'agit du même.
+ */
+export const alignInput = ttsInput.extend({
+  audioSha256: z
+    .string()
+    .regex(/^[0-9a-f]{64}$/)
+    .optional(),
+});
+
 /** Conversation en direct : de quoi écrire le rôle du partenaire et choisir la voix. */
 export const realtimeSessionInput = z.object({
   title: z.string().trim().min(1).max(120),
@@ -71,4 +82,5 @@ export type PolishContextInput = z.infer<typeof polishContextInput>;
 export type GenerateModelInput = z.infer<typeof generateModelInput>;
 export type ModifyModelInput = z.infer<typeof modifyModelInput>;
 export type TtsInput = z.infer<typeof ttsInput>;
+export type AlignInput = z.infer<typeof alignInput>;
 export type RealtimeSessionInput = z.infer<typeof realtimeSessionInput>;

@@ -9,6 +9,12 @@ export interface Identity {
   kind: 'user' | 'device';
   /** Identifiant Clerk (`user_…`) — sert à interroger RevenueCat. */
   userId?: string;
+  /**
+   * Adresse principale, quand le jeton de session la porte (revendication `email` ajoutée au
+   * modèle de jeton dans Clerk : `{{user.primary_email_address}}`). Signée avec le jeton, donc
+   * fiable ; absente, on la demande à l'API Clerk (voir `testAccounts.ts`).
+   */
+  email?: string;
 }
 
 export type IdentifyResult = Identity | { error: 'unauthenticated' | 'device' };
@@ -39,7 +45,7 @@ export interface ClerkAuthOptions {
   /** `CLERK_JWT_KEY` (PEM) : vérification hors ligne, sans appel réseau. */
   jwtKey?: string;
   /** Pour les tests. */
-  verify?: (token: string) => Promise<{ sub: string }>;
+  verify?: (token: string) => Promise<{ sub: string; email?: string }>;
   log?: (line: string) => void;
 }
 
@@ -56,7 +62,10 @@ export function createClerkAuth(opts: ClerkAuthOptions): Authenticator {
         secretKey: opts.secretKey,
         jwtKey: opts.jwtKey,
       });
-      return { sub: payload.sub };
+      // Revendication personnalisée, absente du jeton par défaut : on ne la prend que si c'est
+      // bien une chaîne.
+      const email = typeof payload.email === 'string' && payload.email ? payload.email : undefined;
+      return { sub: payload.sub, email };
     });
 
   return {
@@ -68,9 +77,9 @@ export function createClerkAuth(opts: ClerkAuthOptions): Authenticator {
         return { error: 'unauthenticated' };
       }
       try {
-        const { sub } = await verify(token);
+        const { sub, email } = await verify(token);
         if (!sub) return { error: 'unauthenticated' };
-        return { subject: `u:${sub}`, kind: 'user', userId: sub };
+        return { subject: `u:${sub}`, kind: 'user', userId: sub, ...(email ? { email } : {}) };
       } catch (e) {
         // Jamais le jeton lui-même : seulement la raison du refus.
         opts.log?.(`auth: jeton refusé (${(e as Error).message})`);

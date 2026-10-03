@@ -1,5 +1,5 @@
 import { applyCreditHeaders } from './credits';
-import { errorCodeFor, proxyHeaders, type ProxyContext } from './headers';
+import { errorCodeFor, sendWithRetry, type ProxyContext } from './headers';
 import { AiError } from './types';
 
 export interface TtsInput {
@@ -29,18 +29,21 @@ interface HttpOptions extends ProxyContext {
   fetchFn?: typeof fetch;
 }
 
-/** Client TTS vers le proxy (`POST /tts`) : timeout 30 s, un retry sur erreur réseau/serveur (pas après timeout). */
+/**
+ * Client TTS vers le proxy (`POST /tts`) : timeout 30 s, un nouvel essai sur erreur réseau ou 5xx
+ * (après une courte pause) ou sur 401 avec un jeton frais ; pas après un timeout.
+ */
 export function createHttpTtsClient(opts: HttpOptions): TtsClient {
   const fetchFn = opts.fetchFn ?? fetch;
   const timeoutMs = opts.timeoutMs ?? 30_000;
 
-  async function once(input: TtsInput): Promise<ArrayBuffer> {
+  async function once(input: TtsInput, headers: Record<string, string>): Promise<ArrayBuffer> {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
       const res = await fetchFn(`${opts.baseUrl.replace(/\/$/, '')}/tts`, {
         method: 'POST',
-        headers: await proxyHeaders(opts),
+        headers,
         body: JSON.stringify({ ...input, text: normalizeSpeechText(input.text) }),
         signal: controller.signal,
       });
@@ -52,7 +55,7 @@ export function createHttpTtsClient(opts: HttpOptions): TtsClient {
         } catch {
           // corps non JSON
         }
-        throw new AiError(errorCodeFor(res.status, serverCode), `HTTP ${res.status}`);
+        throw new AiError(errorCodeFor(res.status, serverCode), `HTTP ${res.status}`, res.status);
       }
       return await res.arrayBuffer();
     } catch (e) {
@@ -65,15 +68,7 @@ export function createHttpTtsClient(opts: HttpOptions): TtsClient {
   }
 
   return {
-    async synthesize(input) {
-      try {
-        return await once(input);
-      } catch (e) {
-        const code = (e as AiError).code;
-        if (code === 'network' || code === 'server') return once(input);
-        throw e;
-      }
-    },
+    synthesize: (input) => sendWithRetry(opts, true, (headers) => once(input, headers)),
   };
 }
 

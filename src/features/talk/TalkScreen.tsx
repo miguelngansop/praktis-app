@@ -1,3 +1,5 @@
+import MaskedView from '@react-native-masked-view/masked-view';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import {
   ArrowLeft,
@@ -11,9 +13,9 @@ import {
 } from 'phosphor-react-native';
 import React, { useEffect, useRef } from 'react';
 import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+import Animated, { FadeInDown, useReducedMotion } from 'react-native-reanimated';
 
-import { repos, useLive } from '@/db';
+import { repos, useLive, type ExerciseWithModel } from '@/db';
 import { VoiceOrb, type OrbMode } from '@/features/practice/VoiceOrb';
 import { t } from '@/i18n';
 import { IconButton, PillButton, Screen, Tappable, Text, motion, useTheme } from '@/ui';
@@ -25,24 +27,68 @@ import { useTalk } from './useTalk';
 export function TalkScreen() {
   const router = useRouter();
   const { exerciseId } = useLocalSearchParams<{ exerciseId: string }>();
-  return <TalkBody key={exerciseId} exerciseId={exerciseId} onBack={() => router.back()} />;
+  return <TalkRoute key={exerciseId} exerciseId={exerciseId} onBack={() => router.back()} />;
 }
 
-function TalkBody({ exerciseId, onBack }: { exerciseId: string; onBack: () => void }) {
+function TalkRoute({ exerciseId, onBack }: { exerciseId: string; onBack: () => void }) {
+  const exercise = useLive(() => repos.exercises.get(exerciseId), [exerciseId]);
+  // Lien périmé (entraînement supprimé) : sans lui, rien ne se connecte — on le dit au lieu
+  // de laisser « Connexion… » tourner indéfiniment.
+  if (!exercise) return <TalkNotFound onBack={onBack} />;
+  return <TalkBody exercise={exercise} onBack={onBack} />;
+}
+
+function TalkNotFound({ onBack }: { onBack: () => void }) {
   const { palette } = useTheme();
+  return (
+    <Screen
+      testID="talk"
+      scroll={false}
+      header={
+        <IconButton
+          size={40}
+          accessibilityLabel={t('common.close')}
+          onPress={onBack}
+          icon={<X size={18} weight="bold" color={palette.neutral[300]} />}
+        />
+      }
+    >
+      <View style={styles.notFound}>
+        <Text variant="title22" accessibilityRole="header" align="center">
+          {t('common.exerciseNotFound')}
+        </Text>
+        <Text variant="body15" color="neutral500" align="center">
+          {t('common.exerciseNotFoundBody')}
+        </Text>
+        <PillButton
+          label={t('common.back')}
+          block={false}
+          onPress={onBack}
+          testID="talk-back"
+          icon={<ArrowLeft size={18} weight="bold" />}
+        />
+      </View>
+    </Screen>
+  );
+}
+
+function TalkBody({ exercise, onBack }: { exercise: ExerciseWithModel; onBack: () => void }) {
+  const { palette } = useTheme();
+  const reduced = useReducedMotion();
   const { height: windowHeight } = useWindowDimensions();
   const compact = windowHeight < 760;
-  const exercise = useLive(() => repos.exercises.get(exerciseId), [exerciseId]);
   const talk = useTalk(exercise);
   const { state } = talk;
   const scroll = useRef<ScrollView>(null);
   const items = visibleItems(state);
   const lastText = items[items.length - 1]?.text ?? '';
+  // Mouvement réduit : les répliques apparaissent sans glisser, la transcription saute sans défiler.
+  const enter = reduced ? undefined : FadeInDown.springify().damping(motion.enter.damping);
 
   // La transcription suit la conversation.
   useEffect(() => {
-    scroll.current?.scrollToEnd({ animated: true });
-  }, [lastText, items.length]);
+    scroll.current?.scrollToEnd({ animated: !reduced });
+  }, [lastText, items.length, reduced]);
 
   const live = state.status === 'live';
   const mode: OrbMode = state.userSpeaking
@@ -105,14 +151,10 @@ function TalkBody({ exerciseId, onBack }: { exerciseId: string; onBack: () => vo
             <Text variant="caption13" weight="medium" color="accent300">
               {t('talk.title')}
             </Text>
-            {exercise ? (
-              <>
-                <View style={[styles.dotSep, { backgroundColor: palette.neutral[600] }]} />
-                <Text variant="caption13" weight="medium" color="neutral300" numberOfLines={1}>
-                  {exercise.kicker}
-                </Text>
-              </>
-            ) : null}
+            <View style={[styles.dotSep, { backgroundColor: palette.neutral[600] }]} />
+            <Text variant="caption13" weight="medium" color="neutral300" numberOfLines={1}>
+              {exercise.kicker}
+            </Text>
           </View>
           <IconButton
             size={40}
@@ -131,51 +173,61 @@ function TalkBody({ exerciseId, onBack }: { exerciseId: string; onBack: () => vo
         </View>
       }
     >
-      {exercise ? (
-        <View style={styles.titleBlock}>
-          <Text variant="title26" accessibilityRole="header" numberOfLines={2}>
-            {exercise.title}
-          </Text>
-        </View>
-      ) : null}
+      <View style={styles.titleBlock}>
+        <Text variant="title26" accessibilityRole="header" numberOfLines={2}>
+          {exercise.title}
+        </Text>
+      </View>
 
-      <ScrollView
-        ref={scroll}
+      {/* Le haut de la transcription s'estompe : une réplique qui remonte se fond sous le titre
+          au lieu d'être coupée net en travers d'une ligne. */}
+      <MaskedView
         style={styles.transcript}
-        contentContainerStyle={styles.transcriptContent}
-        showsVerticalScrollIndicator={false}
+        maskElement={
+          <View style={styles.flex}>
+            <LinearGradient colors={['transparent', '#000']} style={styles.fade} />
+            <View style={[styles.flex, { backgroundColor: '#000' }]} />
+          </View>
+        }
       >
-        {items.length === 0 ? (
-          <Text variant="body15" color="neutral600" style={{ paddingTop: 12 }}>
-            {state.status === 'error' ? t('talk.errorTitle') : t('talk.intro')}
-          </Text>
-        ) : null}
-        {items.map((it, i) => {
-          const roleChanged = i === 0 || items[i - 1]!.role !== it.role;
-          return (
-            <Animated.View
-              key={it.id}
-              entering={FadeInDown.springify().damping(motion.enter.damping)}
-              style={[styles.line, roleChanged && i > 0 ? { marginTop: 12 } : null]}
-            >
-              {roleChanged ? (
-                <Text variant="caption11" weight="medium" color="neutral500">
-                  {it.role === 'user' ? t('talk.you') : t('talk.partner')}
-                </Text>
-              ) : null}
-              <Text
-                variant={it.role === 'partner' ? 'body18' : 'body15'}
-                weight={it.role === 'partner' ? 'medium' : 'regular'}
-                color={it.role === 'partner' ? 'text' : 'accent300'}
-                style={it.role === 'partner' ? { lineHeight: 27 } : { lineHeight: 22 }}
+        <ScrollView
+          ref={scroll}
+          style={styles.flex}
+          contentContainerStyle={styles.transcriptContent}
+          showsVerticalScrollIndicator={false}
+        >
+          {items.length === 0 ? (
+            <Text variant="body15" color="neutral600" style={{ paddingTop: 12 }}>
+              {state.status === 'error' ? t('talk.errorTitle') : t('talk.intro')}
+            </Text>
+          ) : null}
+          {items.map((it, i) => {
+            const roleChanged = i === 0 || items[i - 1]!.role !== it.role;
+            return (
+              <Animated.View
+                key={it.id}
+                entering={enter}
+                style={[styles.line, roleChanged && i > 0 ? { marginTop: 12 } : null]}
               >
-                {it.text}
-                {!it.final ? <Text color="accent400">▍</Text> : null}
-              </Text>
-            </Animated.View>
-          );
-        })}
-      </ScrollView>
+                {roleChanged ? (
+                  <Text variant="caption11" weight="medium" color="neutral500">
+                    {it.role === 'user' ? t('talk.you') : t('talk.partner')}
+                  </Text>
+                ) : null}
+                <Text
+                  variant={it.role === 'partner' ? 'body18' : 'body15'}
+                  weight={it.role === 'partner' ? 'medium' : 'regular'}
+                  color={it.role === 'partner' ? 'text' : 'accent300'}
+                  style={it.role === 'partner' ? { lineHeight: 27 } : { lineHeight: 22 }}
+                >
+                  {it.text}
+                  {!it.final ? <Text color="accent400">▍</Text> : null}
+                </Text>
+              </Animated.View>
+            );
+          })}
+        </ScrollView>
+      </MaskedView>
 
       <View style={styles.stage}>
         <StageAction
@@ -216,6 +268,7 @@ function TalkBody({ exerciseId, onBack }: { exerciseId: string; onBack: () => vo
           accessibilityLabel={t('talk.end')}
           onPress={() => talk.end(true)}
           disabled={!live}
+          testID="talk-end"
           icon={<Stop size={20} weight="fill" color={palette.neutral[300]} />}
         />
       </View>
@@ -230,10 +283,11 @@ function TalkBody({ exerciseId, onBack }: { exerciseId: string; onBack: () => vo
       </View>
 
       {state.status === 'ended' || state.status === 'error' ? (
-        <Animated.View entering={FadeInDown.springify().damping(motion.enter.damping)}>
+        <Animated.View entering={enter}>
           <PillButton
             label={t('talk.back')}
             onPress={onBack}
+            testID="talk-back"
             icon={<ArrowLeft size={18} weight="bold" />}
           />
         </Animated.View>
@@ -259,6 +313,7 @@ function StageAction({
   onPress,
   disabled,
   active,
+  testID,
 }: {
   label: string;
   accessibilityLabel: string;
@@ -266,6 +321,7 @@ function StageAction({
   onPress: () => void;
   disabled?: boolean;
   active?: boolean;
+  testID?: string;
 }) {
   const { palette } = useTheme();
   return (
@@ -277,6 +333,7 @@ function StageAction({
       disabled={disabled}
       pressScale={0.92}
       style={[styles.action, { opacity: disabled ? 0.4 : 1 }]}
+      testID={testID}
     >
       <View
         style={[
@@ -311,7 +368,9 @@ const styles = StyleSheet.create({
   dotSep: { width: 3, height: 3, borderRadius: 999 },
   titleBlock: { paddingTop: 8 },
   transcript: { flex: 1, marginTop: 12 },
-  transcriptContent: { paddingBottom: 24, gap: 6 },
+  flex: { flex: 1 },
+  fade: { height: 24 },
+  transcriptContent: { paddingTop: 16, paddingBottom: 24, gap: 6 },
   line: { gap: 3 },
   stage: {
     flexDirection: 'row',
@@ -331,4 +390,5 @@ const styles = StyleSheet.create({
   },
   status: { alignItems: 'center', gap: 4, paddingTop: 2, paddingBottom: 10 },
   endHint: { minHeight: 44, paddingVertical: 8 },
+  notFound: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 14, paddingBottom: 48 },
 });

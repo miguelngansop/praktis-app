@@ -3,6 +3,7 @@ import { StyleSheet } from 'react-native';
 import Animated, {
   interpolateColor,
   useAnimatedStyle,
+  useReducedMotion,
   useSharedValue,
   withSpring,
 } from 'react-native-reanimated';
@@ -27,10 +28,12 @@ const KNOB = 27;
 export function Toggle({ value, onChange, accessibilityLabel, disabled, testID }: Props) {
   const { palette } = useTheme();
   const on = useSharedValue(value ? 1 : 0);
+  const reduced = useReducedMotion();
 
   useEffect(() => {
-    on.value = withSpring(value ? 1 : 0, motion.snap);
-  }, [on, value]);
+    // Mouvement réduit : le bouton change de côté sans ressort.
+    on.value = reduced ? (value ? 1 : 0) : withSpring(value ? 1 : 0, motion.snap);
+  }, [on, value, reduced]);
 
   const track = useAnimatedStyle(() => ({
     backgroundColor: interpolateColor(on.value, [0, 1], [palette.track, palette.accent]),

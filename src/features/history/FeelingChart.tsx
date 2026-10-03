@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View } from 'react-native';
 import Svg, { Circle, Line, Path } from 'react-native-svg';
 
-import { feelingColor, useTheme } from '@/ui';
+import { feelingColor, feelingsA11yLabel, useTheme } from '@/ui';
 
 interface Props {
   /** Ressentis 1–5, de la première à la dernière session. */
@@ -37,7 +37,7 @@ export function FeelingChart({ values, height = 92 }: Props) {
       style={{ height }}
       onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
       accessible
-      accessibilityLabel={`Ressentis : ${values.join(', ') || 'aucun'}`}
+      accessibilityLabel={feelingsA11yLabel(values)}
     >
       {width > 0 ? (
         <Svg width={width} height={height}>

@@ -1,18 +1,38 @@
 import { Hono, type Context } from 'hono';
+import { bodyLimit } from 'hono/body-limit';
 import { logger } from 'hono/logger';
 import type { z } from 'zod';
 
 import { mountLibraryAdmin } from './admin.js';
+import {
+  ALIGN_MODEL,
+  ALIGN_VERSION,
+  audioDigest,
+  decodeAlignment,
+  encodeAlignment,
+  whisperLanguage,
+  type Alignment,
+  type AlignService,
+} from './align.js';
 import { createDeviceAuth, type Authenticator, type Identity } from './auth.js';
-import type { BlobStore } from './blobStore.js';
-import { ROUTE_COSTS, TTS_CHARS_PER_CREDIT, ttsCost, type Credits } from './credits.js';
+import { createMemoryBlobStore, type BlobStore } from './blobStore.js';
+import {
+  ROUTE_COSTS,
+  TTS_CHARS_PER_CREDIT,
+  ttsCost,
+  type Credits,
+  type DenyReason,
+  type Reservation,
+} from './credits.js';
 import { createStaticEntitlements, type Entitlements, type Plan } from './entitlements.js';
-import { stableHash } from './hash.js';
+import { normalizeSpeechText, stableHash } from './hash.js';
 import type { LibraryAdmin } from './db/library.js';
 import { createStaticLibrary, type LibrarySource } from './library.js';
+import { createRateLimiter } from './rateLimit.js';
 import { createResponseCache, type ResponseCache } from './responseCache.js';
 import type { RealtimeService } from './realtime.js';
 import {
+  alignInput,
   generateModelInput,
   modifyModelInput,
   polishContextInput,
@@ -20,7 +40,18 @@ import {
   ttsInput,
 } from './schemas.js';
 import { UpstreamError, type TextAiService } from './textAi.js';
+import type { TestAccountPolicy } from './testAccounts.js';
 import { ttsCacheKey, type TtsService } from './tts.js';
+
+/**
+ * Taille maximale du corps des routes IA. L'entrée valide la plus lourde (conversation : contexte
+ * 4 000 + texte 6 000 caractères) tient en ~32 Ko même tout en caractères accentués ; au-delà,
+ * on refuse avant de lire, sans charger la mémoire pour un corps qui serait rejeté de toute façon.
+ */
+export const AI_BODY_LIMIT = 64 * 1024;
+
+/** Délai maximal de la sonde `/ready` : une base qui ne répond pas = pas prêt. */
+const READY_TIMEOUT_MS = 3000;
 
 export interface Deps {
   textAi: TextAiService;
@@ -40,6 +71,19 @@ export interface Deps {
   admin?: { library: LibraryAdmin; token: string };
   /** Cache des réponses texte ; par défaut 1 h / 500 entrées. */
   responseCache?: ResponseCache<unknown>;
+  /** Comptes de test Clerk (`+clerk_test`) refusés là où des crédits seraient dépensés. */
+  testAccounts?: TestAccountPolicy;
+  /**
+   * Sonde de `/ready` (base de données…) : rejette si une dépendance manque. Absente = toujours
+   * prêt. `/health` reste une simple sonde de vie.
+   */
+  ready?: () => Promise<void>;
+  /** Alignement mot à mot des audios (Whisper) ; absent = `/tts/align` en 404 (l'app estime). */
+  aligner?: AlignService;
+  /** Cache des alignements (JSON) ; défaut : mémoire, 5 Mo. */
+  alignStore?: BlobStore;
+  /** Alignements calculés (appels Whisper) par identité et par heure ; défaut 120. */
+  alignHourlyLimit?: number;
   log?: (line: string) => void;
 }
 
@@ -48,11 +92,15 @@ type ErrorStatus = 429 | 500 | 502 | 503;
 /** Appelant identifié, avec son plan (lu une fois par requête). */
 interface Caller extends Identity {
   plan: Plan;
+  /** Compte de test Clerk non autorisé : servi depuis le cache, jamais sur crédits. */
+  testAccount?: boolean;
 }
 
+type RefusalReason = DenyReason | 'test_account';
+
 /**
- * Application Hono : 3 routes texte, /tts, /realtime/session, /library, /credits, /health, et
- * `/admin/library` quand l'édition est configurée.
+ * Application Hono : 3 routes texte, /tts, /tts/align, /realtime/session, /library, /credits, /health,
+ * /ready, et `/admin/library` quand l'édition est configurée.
  * Ordre économique de chaque route : identification → validation → cache (gratuit) →
  * réservation de crédits → appel amont (remboursé en échec). Journalise latence/erreurs,
  * jamais le contenu.
@@ -68,6 +116,11 @@ export function createApp({
   libraries = createStaticLibrary(new Map()),
   admin,
   responseCache,
+  testAccounts,
+  ready,
+  aligner,
+  alignStore = createMemoryBlobStore(5 * 1024 * 1024),
+  alignHourlyLimit = 120,
   log,
 }: Deps) {
   const app = new Hono();
@@ -75,6 +128,29 @@ export function createApp({
   const cache = responseCache ?? createResponseCache<unknown>({ ttlMs: 60 * 60 * 1000, max: 500 });
 
   app.get('/health', (c) => c.json({ ok: true }));
+
+  /**
+   * Disponibilité : la base répond (quand il y en a une). 503 sinon, ou pendant l'arrêt — un
+   * répartiteur cesse alors d'envoyer du trafic, alors que `/health` dit seulement « vivant ».
+   */
+  app.get('/ready', async (c) => {
+    if (!ready) return c.json({ ok: true });
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      await Promise.race([
+        ready(),
+        new Promise<never>((_, reject) => {
+          timer = setTimeout(() => reject(new Error('délai dépassé')), READY_TIMEOUT_MS);
+        }),
+      ]);
+      return c.json({ ok: true });
+    } catch (e) {
+      log?.(`/ready indisponible (${(e as Error).message})`);
+      return c.json({ ok: false }, 503);
+    } finally {
+      clearTimeout(timer);
+    }
+  });
 
   /**
    * Bibliothèque : catalogue d'une langue, public et gratuit (pas d'identification : rien à
@@ -98,8 +174,14 @@ export function createApp({
 
   if (admin) mountLibraryAdmin(app, { ...admin, tts, ttsStore, log });
 
-  /** Qui appelle, et à quel plan ; sinon la réponse d'erreur (400 appareil, 401 jeton). */
-  async function identify(c: Context, opts: { fresh?: boolean } = {}): Promise<Caller | Response> {
+  /**
+   * Qui appelle, et à quel plan ; sinon la réponse d'erreur (400 appareil, 401 jeton). `metered`
+   * (routes IA) vérifie en plus le compte de test : la lecture de l'adresse n'est faite que là.
+   */
+  async function identify(
+    c: Context,
+    opts: { fresh?: boolean; metered?: boolean } = {},
+  ): Promise<Caller | Response> {
     const id = await auth.identify({
       authorization: c.req.header('Authorization'),
       deviceId: c.req.header('X-Device-Id'),
@@ -109,7 +191,10 @@ export function createApp({
         ? c.json({ error: 'X-Device-Id manquant' }, 400)
         : c.json({ error: 'Connexion requise', code: 'auth' }, 401);
     }
-    const plan = id.userId ? await entitlements.planFor(id.userId, opts) : 'free';
+    if (opts.metered && testAccounts && (await testAccounts.isBlocked(id)))
+      // Inutile d'interroger RevenueCat : ce compte ne dépensera rien.
+      return { ...id, plan: 'free', testAccount: true };
+    const plan = id.userId ? await entitlements.planFor(id.userId, { fresh: opts.fresh }) : 'free';
     return { ...id, plan };
   }
 
@@ -134,19 +219,45 @@ export function createApp({
     for (const [k, v] of Object.entries(extra)) c.header(k, v);
   }
 
-  function denied(c: Context, reason: 'device' | 'budget', caller: Caller) {
+  /**
+   * Réserve les crédits de l'appelant. Un compte de test est refusé exactement ici : ce qui est
+   * déjà en cache (gratuit) lui reste servi, rien de ce qui coûte ne part chez OpenAI.
+   */
+  function reserve(
+    caller: Caller,
+    cost: number,
+  ): Reservation | { ok: false; reason: RefusalReason } {
+    if (caller.testAccount) return { ok: false, reason: 'test_account' };
+    return credits.reserve(caller.subject, cost, caller.plan);
+  }
+
+  function denied(c: Context, reason: RefusalReason, caller: Caller) {
+    if (reason === 'test_account')
+      return c.json(
+        {
+          error: 'Compte de test : l’IA n’est pas disponible pour ce compte',
+          code: 'test_account',
+        },
+        403,
+      );
     creditHeaders(c, caller);
     return reason === 'device'
       ? c.json({ error: 'Crédits du jour épuisés', code: 'credits' }, 429)
       : c.json({ error: 'Le service IA a atteint sa limite du jour', code: 'budget' }, 503);
   }
 
+  /** Corps trop gros : refusé avant toute lecture, identification ou crédit. */
+  const aiBodyLimit = bodyLimit({
+    maxSize: AI_BODY_LIMIT,
+    onError: (c) => c.json({ error: 'Requête trop volumineuse', code: 'too_large' }, 413),
+  });
+
   /** Identification + lecture + validation ; renvoie soit l'entrée, soit une réponse d'erreur. */
   async function parseBody<I extends z.ZodTypeAny>(
     c: Context,
     schema: I,
   ): Promise<{ input: z.infer<I>; caller: Caller } | Response> {
-    const caller = await identify(c);
+    const caller = await identify(c, { metered: true });
     if (caller instanceof Response) return caller;
     let body: unknown;
     try {
@@ -169,23 +280,29 @@ export function createApp({
     cost: number,
     handler: (input: z.infer<I>) => Promise<unknown>,
   ) {
-    app.post(path, async (c) => {
+    app.post(path, aiBodyLimit, async (c) => {
       const parsed = await parseBody(c, schema);
       if (parsed instanceof Response) return parsed;
       const { input, caller } = parsed;
       const key = stableHash([path, input]);
       const started = Date.now();
       try {
-        const { value, source } = await cache.getOrCompute(key, async () => {
-          const r = credits.reserve(caller.subject, cost, caller.plan);
-          if (!r.ok) throw new Denied(r.reason);
-          try {
-            return await handler(input);
-          } catch (e) {
-            r.refund();
-            throw e;
-          }
-        });
+        const { value, source } = await cache.getOrCompute(
+          key,
+          async () => {
+            const r = reserve(caller, cost);
+            if (!r.ok) throw new Denied(r.reason);
+            try {
+              return await handler(input);
+            } catch (e) {
+              r.refund();
+              throw e;
+            }
+          },
+          // Un refus de crédits est celui de l'appelant d'origine : une requête identique qui
+          // l'avait rejoint retente pour son propre compte au lieu d'échouer avec lui.
+          { isPrivateError: (e) => e instanceof Denied },
+        );
         creditHeaders(c, caller, { 'X-Cache': source });
         log?.(`${path} ${source} ${Date.now() - started}ms`);
         return c.json(value);
@@ -207,7 +324,7 @@ export function createApp({
   // Synthèse vocale : audio adressé par contenu — un texte déjà synthétisé (par n'importe quel
   // appareil) est resservi sans crédit ; sinon réservation, appel amont, mise en cache.
   const ttsInflight = new Map<string, Promise<Uint8Array>>();
-  app.post('/tts', async (c) => {
+  app.post('/tts', aiBodyLimit, async (c) => {
     const parsed = await parseBody(c, ttsInput);
     if (parsed instanceof Response) return parsed;
     const { input, caller } = parsed;
@@ -229,7 +346,7 @@ export function createApp({
       const pending = ttsInflight.get(key);
       if (pending) return send(await pending, 'join');
 
-      const r = credits.reserve(caller.subject, ttsCost(input.text), caller.plan);
+      const r = reserve(caller, ttsCost(input.text));
       if (!r.ok) return denied(c, r.reason, caller);
       const synth = synthesizeAndStore(input, key)
         .catch((e: unknown) => {
@@ -244,9 +361,77 @@ export function createApp({
     }
   });
 
+  // Alignement mot à mot (surlignage « karaoké ») d'un audio que le proxy a déjà : même entrée
+  // que `/tts`, plus l'empreinte du fichier lu par l'app. Gratuit pour l'utilisateur (Whisper
+  // ≈ 0,6 c$/min), mais identifié, limité par heure, et calculé une seule fois par audio. Audio
+  // absent ou différent → 404 : l'app garde son estimation.
+  const alignInflight = new Map<string, Promise<Alignment>>();
+  const alignLimiter = createRateLimiter({ limit: alignHourlyLimit, windowMs: 60 * 60 * 1000 });
+  app.post('/tts/align', aiBodyLimit, async (c) => {
+    const parsed = await parseBody(c, alignInput);
+    if (parsed instanceof Response) return parsed;
+    const { input, caller } = parsed;
+    const started = Date.now();
+    const notFound = (error: string, code: string) => {
+      log?.(`/tts/align ${code} ${Date.now() - started}ms`);
+      return c.json({ error, code }, 404);
+    };
+    if (!aligner) return notFound('Alignement désactivé sur ce serveur', 'align_disabled');
+
+    const key = ttsCacheKey(input);
+    const audio = ttsStore.get(key) ?? (await ttsInflight.get(key)?.catch(() => null)) ?? null;
+    if (!audio) return notFound('Audio introuvable sur le serveur', 'no_audio');
+    const digest = audioDigest(audio);
+    if (input.audioSha256 && input.audioSha256 !== digest)
+      return notFound('Cet audio n’est plus celui du serveur', 'audio_mismatch');
+    const alignKey = stableHash([
+      'align',
+      ALIGN_VERSION,
+      ALIGN_MODEL,
+      digest,
+      normalizeSpeechText(input.text),
+    ]);
+
+    const send = (value: Alignment, source: 'hit' | 'join' | 'miss') => {
+      log?.(`/tts/align ${source} ${Date.now() - started}ms`);
+      c.header('X-Cache', source);
+      c.header('Cache-Control', 'private, max-age=86400');
+      return c.json(value);
+    };
+
+    try {
+      const cached = decodeAlignment(alignStore.get(alignKey));
+      if (cached) return send(cached, 'hit');
+      const pending = alignInflight.get(alignKey);
+      if (pending) return send(await pending, 'join');
+      // Comme ailleurs : un compte de test n'envoie rien chez OpenAI.
+      if (caller.testAccount) return denied(c, 'test_account', caller);
+      if (!alignLimiter.take(caller.subject)) {
+        log?.(`/tts/align limited ${Date.now() - started}ms`);
+        return c.json(
+          { error: 'Trop d’alignements demandés, réessaie plus tard', code: 'rate_limit' },
+          429,
+        );
+      }
+      const job = aligner
+        .align(audio, input.text, whisperLanguage(input.accent))
+        .then((a) => {
+          alignStore.put(alignKey, encodeAlignment(a));
+          return a;
+        })
+        .finally(() => alignInflight.delete(alignKey));
+      alignInflight.set(alignKey, job);
+      return send(await job, 'miss');
+    } catch (e) {
+      const status = e instanceof UpstreamError ? e.status : 500;
+      log?.(`/tts/align error ${status} ${Date.now() - started}ms`);
+      return c.json({ error: e instanceof Error ? e.message : 'Erreur' }, status as ErrorStatus);
+    }
+  });
+
   // Conversation en direct : jamais de cache (une clé éphémère par appel), forfait réservé avant
   // la signature et rendu si OpenAI refuse. L'app coupe d'elle-même après `maxSeconds`.
-  app.post('/realtime/session', async (c) => {
+  app.post('/realtime/session', aiBodyLimit, async (c) => {
     const parsed = await parseBody(c, realtimeSessionInput);
     if (parsed instanceof Response) return parsed;
     const { input, caller } = parsed;
@@ -255,7 +440,7 @@ export function createApp({
       creditHeaders(c, caller);
       return c.json({ error: 'Conversation en direct désactivée sur ce serveur' }, 503);
     }
-    const r = credits.reserve(caller.subject, ROUTE_COSTS.talk, caller.plan);
+    const r = reserve(caller, ROUTE_COSTS.talk);
     if (!r.ok) return denied(c, r.reason, caller);
     try {
       const session = await realtime.mint(input);
@@ -292,7 +477,7 @@ function toArrayBuffer(bytes: Uint8Array): ArrayBuffer {
 }
 
 class Denied extends Error {
-  constructor(public readonly reason: 'device' | 'budget') {
+  constructor(public readonly reason: RefusalReason) {
     super(reason);
   }
 }

@@ -47,7 +47,7 @@ export function PlayerControls({ pb }: { pb: ModelPlayback }) {
       <IconButton
         variant="accent"
         size={52}
-        accessibilityLabel={pb.playing ? 'Pause' : 'Écouter'}
+        accessibilityLabel={pb.playing ? t('player.pause') : t('player.play')}
         onPress={pb.toggle}
         disabled={pb.loading}
         icon={
@@ -62,18 +62,18 @@ export function PlayerControls({ pb }: { pb: ModelPlayback }) {
       />
       <IconButton
         size={40}
-        accessibilityLabel="Recommencer"
+        accessibilityLabel={t('player.restart')}
         onPress={pb.restart}
         icon={<ArrowCounterClockwise size={16} color={palette.neutral[400]} />}
       />
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`Vitesse ${pb.speed}`}
+        accessibilityLabel={t('player.speed', { speed: speedLabel(pb.speed) })}
         onPress={pb.cycleSpeed}
         style={[styles.speed, { borderColor: palette.glassBorder, backgroundColor: palette.glass }]}
       >
         <Text variant="caption13" color="neutral300" tabular>
-          {`${pb.speed}×`}
+          {`${speedLabel(pb.speed)}×`}
         </Text>
       </Pressable>
       <Text
@@ -90,6 +90,11 @@ export function PlayerControls({ pb }: { pb: ModelPlayback }) {
       </Text>
     </View>
   );
+}
+
+/** « 0,75 » : virgule décimale française, à l'écran comme pour VoiceOver. */
+function speedLabel(speed: number): string {
+  return String(speed).replace('.', ',');
 }
 
 const styles = StyleSheet.create({

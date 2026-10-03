@@ -1,6 +1,6 @@
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { Check, Pause, Play } from 'phosphor-react-native';
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 
 import { isAiMocked } from '@/ai';
@@ -25,8 +25,10 @@ import {
   TitleRow,
   Toggle,
   font,
+  useScreenActive,
   useTheme,
 } from '@/ui';
+import { markOnboardingReplay } from '@/features/onboarding/replay';
 
 import { AccountActions, AccountSection } from './AccountSection';
 import { useSettings } from './useSettings';
@@ -40,6 +42,28 @@ export function SettingsScreen() {
   const { settings, update } = useSettings();
   const sample = useModelPlayback(t('settings.sampleText'));
   const [sheet, setSheet] = useState<Sheet>(null);
+  const [storageBytes, setStorageBytes] = useState<number | null>(null);
+  const active = useScreenActive();
+
+  // L'extrait s'arrête dès que l'écran n'est plus visible (autre onglet, écran poussé, app en
+  // arrière-plan) : les onglets restent montés, la voix continuerait sinon sous un autre écran.
+  // Ça couvre aussi une synthèse lancée juste avant de partir, qui démarrerait en retard. (Au
+  // démontage, expo-audio libère le lecteur de lui-même.)
+  const stopSample = useRef(sample.stop);
+  useEffect(() => {
+    stopSample.current = sample.stop;
+  });
+  useEffect(() => {
+    if (!active && (sample.playing || sample.loading)) stopSample.current();
+  }, [active, sample.playing, sample.loading]);
+
+  // Parcourir les dossiers audio est synchrone : une fois à chaque retour sur l'écran, pas à
+  // chaque rendu (chaque écriture en base relance le rendu des réglages).
+  useFocusEffect(
+    useCallback(() => {
+      setStorageBytes(recordingsSize());
+    }, []),
+  );
   const proxyUrl = process.env.EXPO_PUBLIC_AI_PROXY_URL?.trim();
 
   const lang = languageByCode(settings.targetLanguage);
@@ -51,12 +75,12 @@ export function SettingsScreen() {
     voice:
       settings.voice === 'custom'
         ? settings.voiceCustom?.trim() || t('settings.voiceCustomDefault')
-        : `Voix ${voiceName.toLowerCase()}`,
+        : t('settings.voiceNamed', { name: voiceName.toLowerCase() }),
     language: lang.label,
     accent: accentLabel(settings.targetLanguage, settings.accent),
   });
 
-  const sizeMb = recordingsSize() / 1_000_000;
+  const storage = storageBytes === null ? undefined : storageLabel(storageBytes);
 
   return (
     <Screen header={<TitleRow title={t('settings.title')} />} withTabBar testID="settings">
@@ -96,7 +120,9 @@ export function SettingsScreen() {
           <IconButton
             variant="filled"
             size={44}
-            accessibilityLabel={t('settings.listenSample')}
+            accessibilityLabel={
+              sample.playing ? t('settings.stopSample') : t('settings.listenSample')
+            }
             onPress={sample.toggle}
             icon={
               sample.playing ? (
@@ -158,13 +184,12 @@ export function SettingsScreen() {
           {/* Rejoue Bienvenue : le garde du RootLayout bascule sur l'écran dès que le réglage change. */}
           <ListRow
             title={t('settings.replayOnboarding')}
-            onPress={() => update({ onboardingDone: false })}
+            onPress={() => {
+              markOnboardingReplay('/settings');
+              update({ onboardingDone: false });
+            }}
           />
-          <ListRow
-            title={t('settings.storage')}
-            value={`${sizeMb < 0.1 ? '< 0,1' : sizeMb.toFixed(1)} Mo`}
-            chevron={false}
-          />
+          <ListRow title={t('settings.storage')} value={storage} chevron={false} />
           <ListRow
             title={t('settings.version', { version: appVersion() })}
             subtitle={isAiMocked() ? t('settings.aiMode') : undefined}
@@ -221,6 +246,13 @@ export function SettingsScreen() {
       />
     </Screen>
   );
+}
+
+/** « 12,4 Mo », virgule décimale française. */
+function storageLabel(bytes: number): string {
+  const mb = bytes / 1_000_000;
+  if (mb < 0.1) return t('settings.storageTiny');
+  return t('settings.storageSize', { size: mb.toFixed(1).replace('.', ',') });
 }
 
 function VoiceSheet({

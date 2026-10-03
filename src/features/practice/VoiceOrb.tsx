@@ -31,6 +31,11 @@ interface Props {
   done: number;
   total: number;
   disabled?: boolean;
+  /**
+   * Bascule en cours (micro qui s'ouvre ou se ferme) : l'appui est ignoré sans griser l'orbe,
+   * pour ne pas faire clignoter l'interface à chaque début ou fin de prise.
+   */
+  busy?: boolean;
   onPress: () => void;
   /** Diamètre total (anneau compris) ; 210 par défaut, moins sur les petits écrans. */
   size?: number;
@@ -66,6 +71,7 @@ export function VoiceOrb({
   done,
   total,
   disabled,
+  busy,
   onPress,
   size = 210,
   icon,
@@ -139,7 +145,7 @@ export function VoiceOrb({
           : `${palette.text}30`;
 
   return (
-    <View style={[styles.host, { width: size, height: size }]} testID={testID}>
+    <View style={[styles.host, { width: size, height: size }]}>
       <LinearGradient
         pointerEvents="none"
         colors={[`${palette.accent}00`, `${palette.accent}18`, `${palette.accent}00`]}
@@ -174,11 +180,13 @@ export function VoiceOrb({
           (recording
             ? t('practice.stopRecording')
             : completed
-              ? t('practice.sessionComplete')
+              ? // Prise faite mais pas encore gardée : « Bien joué ! » mentirait à VoiceOver.
+                t('practice.recorded')
               : t('practice.startRecording'))
         }
-        accessibilityState={{ disabled: !!disabled }}
-        disabled={disabled}
+        accessibilityState={{ disabled: !!disabled, busy: !!busy }}
+        testID={testID}
+        disabled={disabled || busy}
         onPress={onPress}
         pressScale={0.93}
         style={[

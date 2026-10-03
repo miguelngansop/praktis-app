@@ -1,13 +1,16 @@
 import { describe, expect, it } from 'vitest';
 
-import { createApp } from './app.js';
+import { AI_BODY_LIMIT, createApp } from './app.js';
 import { createClerkAuth } from './auth.js';
 import { createMemoryBlobStore } from './blobStore.js';
 import { createCredits, ROUTE_COSTS, ttsCost } from './credits.js';
+import { pingDb } from './db/client.js';
+import { createTestDb } from './db/testDb.js';
 import { createStaticEntitlements } from './entitlements.js';
 import { estimateSeconds } from './prompts/index.js';
 import { buildTalkInstructions } from './realtime.js';
 import { generateModelOutput } from './schemas.js';
+import { createTestAccountPolicy } from './testAccounts.js';
 import { UpstreamError, type TextAiService } from './textAi.js';
 import { buildInstructions, type TtsService } from './tts.js';
 
@@ -358,5 +361,124 @@ describe('conversation en direct', () => {
     expect(text).toContain('recruteur');
     expect(text).toContain('anglais');
     expect(text).toContain('Pitch investisseurs');
+  });
+});
+
+describe('comptes de test Clerk (+clerk_test)', () => {
+  function appWithUsers(emails: Record<string, string>, reviewEmails: string[] = []) {
+    const credits = createCredits({ dailyPerDevice: 60, dailyBudget: 1e4, monthlyBudget: 1e4 });
+    let upstream = 0;
+    const app = createApp({
+      textAi: {
+        ...fakeTextAi,
+        polishContext: async () => {
+          upstream++;
+          return { context: 'ok' };
+        },
+      },
+      tts: fakeTts,
+      credits,
+      // Jeton = identifiant utilisateur ; l'adresse vient de la revendication `email`.
+      auth: createClerkAuth({ verify: async (token) => ({ sub: token, email: emails[token] }) }),
+      testAccounts: createTestAccountPolicy({ reviewEmails }),
+      ttsStore: createMemoryBlobStore(),
+    });
+    return { app, credits, upstream: () => upstream };
+  }
+  const as = (user: string) => ({ Authorization: `Bearer ${user}` });
+  const body = { text: 'x', uiLanguage: 'fr', targetLanguage: 'en' };
+
+  it('refuse les routes IA (403 test_account) sans dépenser de crédit ni appeler OpenAI', async () => {
+    const { app, credits, upstream } = appWithUsers({ user_bot: 'bot+clerk_test@x.io' });
+    const r = await post(app, '/polish-context', body, as('user_bot'));
+    expect(r.status).toBe(403);
+    expect(await r.json()).toMatchObject({ code: 'test_account' });
+    expect(upstream()).toBe(0);
+    expect(credits.status('u:user_bot').remaining).toBe(60);
+    expect(credits.usage().day).toBe(0);
+
+    const tts = await post(
+      app,
+      '/tts',
+      { text: 'Bonjour.', language: 'français', accent: 'fr-FR', voice: 'male' },
+      as('user_bot'),
+    );
+    expect(tts.status).toBe(403);
+    expect(credits.usage().day).toBe(0);
+  });
+
+  it('les adresses de REVIEW_EMAILS et les vrais comptes passent', async () => {
+    const { app } = appWithUsers(
+      { user_review: 'Allowed+clerk_test@example.com', user_real: 'real@x.io' },
+      ['allowed+clerk_test@example.com'],
+    );
+    expect((await post(app, '/polish-context', body, as('user_review'))).status).toBe(200);
+    expect(
+      (await post(app, '/polish-context', { ...body, text: 'y' }, as('user_real'))).status,
+    ).toBe(200);
+  });
+
+  it('ce qui est déjà en cache (gratuit) reste servi au compte de test', async () => {
+    const { app, upstream } = appWithUsers({
+      user_real: 'real@x.io',
+      user_bot: 'bot+clerk_test@x.io',
+    });
+    expect((await post(app, '/polish-context', body, as('user_real'))).status).toBe(200);
+    const r = await post(app, '/polish-context', body, as('user_bot'));
+    expect(r.status).toBe(200);
+    expect(r.headers.get('x-cache')).toBe('hit');
+    expect(upstream()).toBe(1);
+  });
+});
+
+describe('taille des requêtes', () => {
+  it('refuse un corps trop gros (413) avant toute dépense', async () => {
+    const { app, credits } = testApp(10);
+    const big = { text: 'a'.repeat(AI_BODY_LIMIT), uiLanguage: 'fr', targetLanguage: 'en' };
+    const r = await post(app, '/polish-context', big);
+    expect(r.status).toBe(413);
+    expect((await r.json()).code).toBe('too_large');
+    // Même refus quand la taille est annoncée d'avance.
+    const announced = await app.request('/tts', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Device-Id': 'device-1234',
+        'Content-Length': String(AI_BODY_LIMIT + 1),
+      },
+      body: 'x'.repeat(AI_BODY_LIMIT + 1),
+    });
+    expect(announced.status).toBe(413);
+    expect(credits.status('device-1234').remaining).toBe(10);
+    // Une entrée normale passe toujours.
+    expect(
+      (await post(app, '/polish-context', { text: 'ok', uiLanguage: 'fr', targetLanguage: 'en' }))
+        .status,
+    ).toBe(200);
+  });
+});
+
+describe('/ready', () => {
+  const base = () => ({
+    textAi: fakeTextAi,
+    tts: fakeTts,
+    credits: createCredits({ dailyPerDevice: 1, dailyBudget: 1, monthlyBudget: 1 }),
+    ttsStore: createMemoryBlobStore(),
+  });
+
+  it('200 sans base ; 200 / 503 selon que Postgres répond', async () => {
+    expect((await createApp(base()).request('/ready')).status).toBe(200);
+
+    const { db, close } = await createTestDb();
+    const app = createApp({ ...base(), ready: () => pingDb(db) });
+    const ok = await app.request('/ready');
+    expect(ok.status).toBe(200);
+    expect(await ok.json()).toEqual({ ok: true });
+    await close();
+    const down = await app.request('/ready');
+    expect(down.status).toBe(503);
+    expect(await down.json()).toEqual({ ok: false });
+    // La sonde de vie ne dépend pas de la base.
+    expect((await app.request('/health')).status).toBe(200);
   });
 });
