@@ -57,6 +57,32 @@ describe('comptes de test Clerk', () => {
     expect(lookup).toHaveBeenCalledTimes(3);
   });
 
+  it('REVIEW_EMPTY_EMAILS : adresses admises malgré +clerk_test, et reconnues comme à sec', async () => {
+    const emails: Record<string, string> = {
+      user_empty: 'Drained+clerk_test@example.com',
+      user_review: 'allowed+clerk_test@example.com',
+      user_real: 'real@x.io',
+    };
+    const lookup = vi.fn(async (id: string) => emails[id]);
+    const policy = createTestAccountPolicy({
+      reviewEmails: parseEmailList('allowed+clerk_test@example.com'),
+      emptyEmails: parseEmailList('drained+clerk_test@example.com'),
+      resolver: createEmailResolver({ lookup }),
+    });
+    expect(await policy.isBlocked(user('user_empty'))).toBe(false);
+    expect(await policy.isEmpty(user('user_empty'))).toBe(true);
+    expect(await policy.isEmpty(user('user_review'))).toBe(false);
+    expect(await policy.isEmpty(user('user_real'))).toBe(false);
+    expect(await policy.isEmpty({ subject: 'device-1234', kind: 'device' })).toBe(false);
+  });
+
+  it('sans REVIEW_EMPTY_EMAILS, isEmpty ne lit aucune adresse', async () => {
+    const lookup = vi.fn(async () => 'x@example.com');
+    const policy = createTestAccountPolicy({ resolver: createEmailResolver({ lookup }) });
+    expect(await policy.isEmpty(user('user_1'))).toBe(false);
+    expect(lookup).not.toHaveBeenCalled();
+  });
+
   it('laisse passer quand Clerk est en panne ou lent, et le journalise', async () => {
     const log = vi.fn();
     const failing = createTestAccountPolicy({

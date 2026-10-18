@@ -71,9 +71,12 @@ if (clerkConfigured && !env.REVENUECAT_SECRET_KEY)
 // les routes IA, sauf les adresses de revue. L'adresse vient du jeton (revendication `email`)
 // ou, à défaut, de l'API Clerk (clé secrète requise).
 const reviewEmails = parseEmailList(env.REVIEW_EMAILS);
+// Comptes de revue aux crédits toujours épuisés, pour montrer l'app à court de crédits.
+const reviewEmptyEmails = parseEmailList(env.REVIEW_EMPTY_EMAILS);
 const testAccounts = clerkConfigured
   ? createTestAccountPolicy({
       reviewEmails,
+      emptyEmails: reviewEmptyEmails,
       resolver: env.CLERK_SECRET_KEY
         ? createEmailResolver({
             lookup: clerkEmailLookup(env.CLERK_SECRET_KEY),
@@ -89,6 +92,8 @@ if (clerkConfigured && !env.CLERK_SECRET_KEY)
   );
 if (reviewEmails.size)
   console.log(`REVIEW_EMAILS : ${reviewEmails.size} adresse(s) de revue autorisée(s)`);
+if (reviewEmptyEmails.size)
+  console.log(`REVIEW_EMPTY_EMAILS : ${reviewEmptyEmails.size} adresse(s) de revue sans crédits`);
 
 const dataDir = env.DATA_DIR || join(process.cwd(), 'data');
 const usageFile = join(dataDir, 'usage.json');
