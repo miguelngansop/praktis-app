@@ -23,6 +23,16 @@ beforeEach(() => {
 
 describe('Bibliothèque', () => {
   it('charge le catalogue, filtre par niveau, ouvre une situation', async () => {
+    // Le voisin paraît aujourd'hui : la pastille « Nouveau » (14 jours) ne dépend pas de la date du test.
+    const today = new Date().toISOString().slice(0, 10);
+    __setLibraryClient(
+      createMockLibraryClient({
+        ...MOCK_LIBRARY,
+        items: MOCK_LIBRARY.items.map((it) =>
+          it.id === 'en-meet-neighbor' ? { ...it, publishedAt: today } : it,
+        ),
+      }),
+    );
     renderWithProviders(<LibraryScreen />);
     expect(screen.getByTestId('library-loading')).toBeTruthy();
     // Niveau par défaut : Débutant (A1 – A2).
