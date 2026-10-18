@@ -94,6 +94,8 @@ interface Caller extends Identity {
   plan: Plan;
   /** Compte de test Clerk non autorisé : servi depuis le cache, jamais sur crédits. */
   testAccount?: boolean;
+  /** Compte de revue `REVIEW_EMPTY_EMAILS` : crédits du jour toujours épuisés (cache servi). */
+  emptyCredits?: boolean;
 }
 
 type RefusalReason = DenyReason | 'test_account';
@@ -194,8 +196,16 @@ export function createApp({
     if (opts.metered && testAccounts && (await testAccounts.isBlocked(id)))
       // Inutile d'interroger RevenueCat : ce compte ne dépensera rien.
       return { ...id, plan: 'free', testAccount: true };
+    if (testAccounts && (await testAccounts.isEmpty(id)))
+      return { ...id, plan: 'free', emptyCredits: true };
     const plan = id.userId ? await entitlements.planFor(id.userId, { fresh: opts.fresh }) : 'free';
     return { ...id, plan };
+  }
+
+  /** Solde affiché : celui du compteur, sauf compte de revue à sec (0 sur le quota normal). */
+  function balance(caller: Caller) {
+    const s = credits.status(caller.subject, caller.plan);
+    return caller.emptyCredits ? { ...s, remaining: 0 } : s;
   }
 
   /** Solde de l'appelant + barème, pour l'affichage dans l'app. `?refresh=1` relit le plan. */
@@ -203,7 +213,7 @@ export function createApp({
     const caller = await identify(c, { fresh: c.req.query('refresh') === '1' });
     if (caller instanceof Response) return caller;
     return c.json({
-      ...credits.status(caller.subject, caller.plan),
+      ...balance(caller),
       plan: caller.plan,
       costs: { ...ROUTE_COSTS, ttsBase: 1, ttsCharsPerCredit: TTS_CHARS_PER_CREDIT },
       talkEnabled: !!realtime,
@@ -211,7 +221,7 @@ export function createApp({
   });
 
   function creditHeaders(c: Context, caller: Caller, extra: Record<string, string> = {}) {
-    const s = credits.status(caller.subject, caller.plan);
+    const s = balance(caller);
     c.header('X-Credits-Remaining', String(s.remaining));
     c.header('X-Credits-Total', String(s.total));
     c.header('X-Credits-Reset', s.resetAt);
@@ -228,6 +238,8 @@ export function createApp({
     cost: number,
   ): Reservation | { ok: false; reason: RefusalReason } {
     if (caller.testAccount) return { ok: false, reason: 'test_account' };
+    // Même refus qu'un vrai compte à court de crédits : l'app affiche l'écran normal.
+    if (caller.emptyCredits) return { ok: false, reason: 'device' };
     return credits.reserve(caller.subject, cost, caller.plan);
   }
 

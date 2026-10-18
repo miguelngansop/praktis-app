@@ -122,36 +122,55 @@ export function createEmailResolver(opts: EmailResolverOptions): EmailResolver {
 export interface TestAccountPolicy {
   /** Vrai si l'appelant est un compte de test Clerk non autorisé : pas de crédits pour lui. */
   isBlocked(identity: Identity): Promise<boolean>;
+  /**
+   * Vrai pour une adresse de `REVIEW_EMPTY_EMAILS` : compte de revue dont les crédits du jour
+   * sont toujours épuisés, pour montrer l'app à court de crédits. Sans adresse déclarée,
+   * aucune lecture : la réponse est immédiate.
+   */
+  isEmpty(identity: Identity): Promise<boolean>;
 }
 
 export interface TestAccountPolicyOptions {
   /** Adresses de revue autorisées malgré `+clerk_test`, déjà normalisées ou non. */
   reviewEmails?: Iterable<string>;
+  /** Adresses de revue aux crédits toujours épuisés, autorisées elles aussi malgré `+clerk_test`. */
+  emptyEmails?: Iterable<string>;
   /** Repli quand le jeton ne porte pas l'adresse ; absent = jeton seul (`CLERK_JWT_KEY` sans clé secrète). */
   resolver?: EmailResolver;
   log?: (line: string) => void;
 }
 
 export function createTestAccountPolicy(opts: TestAccountPolicyOptions = {}): TestAccountPolicy {
+  const empty = new Set([...(opts.emptyEmails ?? [])].map(normalizeEmail));
   const allowed = new Set([...(opts.reviewEmails ?? [])].map(normalizeEmail));
+  for (const e of empty) allowed.add(e);
+
+  /** Adresse de l'appelant (jeton, sinon Clerk) ; `undefined` en mode appareil ou si Clerk échoue. */
+  async function emailOf(identity: Identity): Promise<string | undefined> {
+    // Mode appareil (développement) : pas de compte, rien à vérifier.
+    if (identity.kind !== 'user' || !identity.userId) return undefined;
+    if (identity.email || !opts.resolver) return identity.email;
+    try {
+      return await opts.resolver.emailFor(identity.userId);
+    } catch {
+      // Le résolveur ne lève pas, mais une panne ici ne doit jamais bloquer : on laisse passer.
+      return undefined;
+    }
+  }
+
   return {
     async isBlocked(identity) {
-      // Mode appareil (développement) : pas de compte, rien à vérifier.
-      if (identity.kind !== 'user' || !identity.userId) return false;
-      let email = identity.email;
-      if (!email && opts.resolver) {
-        try {
-          email = await opts.resolver.emailFor(identity.userId);
-        } catch {
-          // Le résolveur ne lève pas, mais une panne ici ne doit jamais bloquer : on laisse passer.
-          return false;
-        }
-      }
+      const email = await emailOf(identity);
       if (!email || !isClerkTestEmail(email)) return false;
       if (allowed.has(normalizeEmail(email))) return false;
       // L'identifiant seulement, jamais l'adresse.
       opts.log?.(`comptes de test : ${identity.userId} refusé (+clerk_test hors REVIEW_EMAILS)`);
       return true;
+    },
+    async isEmpty(identity) {
+      if (!empty.size) return false;
+      const email = await emailOf(identity);
+      return !!email && empty.has(normalizeEmail(email));
     },
   };
 }

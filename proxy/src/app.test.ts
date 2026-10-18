@@ -365,7 +365,11 @@ describe('conversation en direct', () => {
 });
 
 describe('comptes de test Clerk (+clerk_test)', () => {
-  function appWithUsers(emails: Record<string, string>, reviewEmails: string[] = []) {
+  function appWithUsers(
+    emails: Record<string, string>,
+    reviewEmails: string[] = [],
+    emptyEmails: string[] = [],
+  ) {
     const credits = createCredits({ dailyPerDevice: 60, dailyBudget: 1e4, monthlyBudget: 1e4 });
     let upstream = 0;
     const app = createApp({
@@ -380,7 +384,7 @@ describe('comptes de test Clerk (+clerk_test)', () => {
       credits,
       // Jeton = identifiant utilisateur ; l'adresse vient de la revendication `email`.
       auth: createClerkAuth({ verify: async (token) => ({ sub: token, email: emails[token] }) }),
-      testAccounts: createTestAccountPolicy({ reviewEmails }),
+      testAccounts: createTestAccountPolicy({ reviewEmails, emptyEmails }),
       ttsStore: createMemoryBlobStore(),
     });
     return { app, credits, upstream: () => upstream };
@@ -416,6 +420,32 @@ describe('comptes de test Clerk (+clerk_test)', () => {
     expect(
       (await post(app, '/polish-context', { ...body, text: 'y' }, as('user_real'))).status,
     ).toBe(200);
+  });
+
+  it('REVIEW_EMPTY_EMAILS : solde à 0 et refus « crédits épuisés », comme un vrai compte à sec', async () => {
+    const { app, credits, upstream } = appWithUsers(
+      { user_empty: 'drained+clerk_test@example.com', user_real: 'real@x.io' },
+      [],
+      ['drained+clerk_test@example.com'],
+    );
+    const status = await app.request('/credits', {
+      headers: { 'X-Device-Id': 'device-1234', ...as('user_empty') },
+    });
+    expect(await status.json()).toMatchObject({ remaining: 0, total: 60, plan: 'free' });
+
+    const r = await post(app, '/polish-context', body, as('user_empty'));
+    expect(r.status).toBe(429);
+    expect(await r.json()).toMatchObject({ code: 'credits' });
+    expect(r.headers.get('x-credits-remaining')).toBe('0');
+    expect(r.headers.get('x-credits-total')).toBe('60');
+    expect(upstream()).toBe(0);
+    expect(credits.usage().day).toBe(0);
+
+    // Le cache (gratuit) lui reste servi, comme à tout compte à court de crédits.
+    expect((await post(app, '/polish-context', body, as('user_real'))).status).toBe(200);
+    const hit = await post(app, '/polish-context', body, as('user_empty'));
+    expect(hit.status).toBe(200);
+    expect(hit.headers.get('x-cache')).toBe('hit');
   });
 
   it('ce qui est déjà en cache (gratuit) reste servi au compte de test', async () => {
