@@ -1,4 +1,4 @@
-/** Contrat IA partagé entre l'app et le proxy (PRD §6). */
+/** Contrat IA partagé entre l'app et le proxy. */
 
 export interface PolishContextInput {
   /** Transcription brute ou saisie de l'utilisateur. */
@@ -75,7 +75,7 @@ export interface AiClient {
   modifyModel(input: ModifyModelInput): Promise<ModifyModelOutput>;
 }
 
-/** Chips de modification proposées dans la maquette. */
+/** Chips de modification proposées par l'écran « Texte ». */
 export const MODIFY_CHIPS = [
   'Plus court',
   'Plus lent',

@@ -27,7 +27,12 @@ describe('clients OpenAI', () => {
       new Promise((_, reject) => {
         init?.signal?.addEventListener('abort', () => reject(init.signal?.reason));
       });
-    const client = new OpenAI({ apiKey: 'sk-test-local', fetch: hanging, timeout: 30, maxRetries: 0 });
+    const client = new OpenAI({
+      apiKey: 'sk-test-local',
+      fetch: hanging,
+      timeout: 30,
+      maxRetries: 0,
+    });
     const ai = createTextAi(client);
     const err = await ai
       .polishContext({ text: 'x', uiLanguage: 'fr', targetLanguage: 'en' })

@@ -32,7 +32,7 @@ const KIND_ROLES: Record<RealtimeSessionInput['kind'], string> = {
   presentation:
     "Tu es dans le public d'une présentation. Tu écoutes, puis tu poses des questions pertinentes, parfois un peu difficiles, comme un membre du public attentif.",
   pronunciation:
-    "Tu es un partenaire de conversation bienveillant. Tu fais parler ton interlocuteur le plus possible autour du sujet, avec des questions simples et ouvertes.",
+    'Tu es un partenaire de conversation bienveillant. Tu fais parler ton interlocuteur le plus possible autour du sujet, avec des questions simples et ouvertes.',
   other:
     "Tu es l'interlocuteur naturel de cette situation. Tu joues ton rôle de façon crédible et tu fais parler ton interlocuteur.",
   daily:

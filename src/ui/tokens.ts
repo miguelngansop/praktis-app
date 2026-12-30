@@ -1,7 +1,7 @@
 import { alpha } from './color';
 
 /**
- * Tokens du design system Nocturne (design/nocturne.css) + thème clair de la maquette
+ * Tokens du design system Nocturne, thèmes sombre et clair
  * (design/Echo.dc.html, bloc `[data-theme="light"]`), recolorés avec l'identité Praktis
  * (logo : indigo profond, dégradé lavande → violet). Toute couleur, espace, rayon ou ombre
  * de l'app vient d'ici.
@@ -211,7 +211,7 @@ function build(name: ThemeName): Palette {
 
 export const palettes: Record<ThemeName, Palette> = { dark: build('dark'), light: build('light') };
 
-/** Échelle compacte (densité 0,7×) de Nocturne, arrondie au demi-point, plus les pas de la maquette. */
+/** Échelle compacte (densité 0,7×) de Nocturne, arrondie au demi-point, plus quelques pas intermédiaires. */
 export const space = {
   1: 3,
   2: 6,
@@ -252,7 +252,7 @@ export const font = {
 
 export type FontWeight = keyof typeof font.family;
 
-/** Variantes de texte de la maquette (taille / interligne / lettrage). */
+/** Variantes de texte (taille / interligne / lettrage). */
 export const type = {
   title34: { fontSize: 34, lineHeight: 38, letterSpacing: -1.0, fontWeight: '600' },
   title28: { fontSize: 28, lineHeight: 32, letterSpacing: -0.5, fontWeight: '600' },
@@ -285,7 +285,7 @@ export const layout = {
   touchTarget: 44,
 } as const;
 
-/** Couleur d'une barre de ressenti (1–5), comme `barColor` dans la maquette. */
+/** Couleur d'une barre de ressenti (1–5). */
 export function feelingColor(p: Palette, v: number): string {
   if (v >= 4) return p.accent;
   if (v >= 3) return p.accentRamp[600];

@@ -219,5 +219,3 @@ export function makeExerciseRepo(db: Db, deps: RepoDeps) {
     },
   };
 }
-
-export type ExerciseRepo = ReturnType<typeof makeExerciseRepo>;

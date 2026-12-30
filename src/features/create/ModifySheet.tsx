@@ -17,7 +17,7 @@ interface Props {
   onSend: (instruction: string) => void;
 }
 
-/** Sheet « Demander une modification » : chips + texte libre + dictée (F-23). */
+/** Sheet « Demander une modification » : chips + texte libre + dictée. */
 export function ModifySheet({ visible, onClose, onSend }: Props) {
   // Remonter le corps à chaque ouverture remet chips, texte et dictée à zéro.
   const [openCount, setOpenCount] = useState(0);

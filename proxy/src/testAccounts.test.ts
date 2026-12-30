@@ -23,7 +23,7 @@ describe('comptes de test Clerk', () => {
   });
 
   it('lit REVIEW_EMAILS : virgules, espaces et casse ignorés', () => {
-    expect([...parseEmailList(' Allowed+clerk_test@example.com , ,b@x.io ')]).toEqual([
+    expect([...parseEmailList(' Allowed+Clerk_Test@Example.com , ,b@x.io ')]).toEqual([
       'allowed+clerk_test@example.com',
       'b@x.io',
     ]);
@@ -41,7 +41,7 @@ describe('comptes de test Clerk', () => {
   it("sans revendication, demande l'adresse à Clerk ; les adresses de revue passent", async () => {
     const emails: Record<string, string> = {
       user_bot: 'bot+clerk_test@x.io',
-      user_review: 'Allowed+clerk_test@example.com',
+      user_review: 'Allowed+clerk_test@Example.com',
       user_real: 'real@x.io',
     };
     const lookup = vi.fn(async (id: string) => emails[id]);
@@ -59,7 +59,7 @@ describe('comptes de test Clerk', () => {
 
   it('REVIEW_EMPTY_EMAILS : adresses admises malgré +clerk_test, et reconnues comme à sec', async () => {
     const emails: Record<string, string> = {
-      user_empty: 'Drained+clerk_test@example.com',
+      user_empty: 'Drained+clerk_test@Example.com',
       user_review: 'allowed+clerk_test@example.com',
       user_real: 'real@x.io',
     };

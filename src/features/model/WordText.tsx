@@ -35,7 +35,7 @@ export function emphasizedWords(text: string, phrase: string | null | undefined)
   return out;
 }
 
-/** Texte du modèle mot à mot, comme la maquette (fond accent-800 sur le mot courant). */
+/** Texte du modèle mot à mot (fond accent-800 sur le mot courant). */
 export function WordText({
   text,
   current,

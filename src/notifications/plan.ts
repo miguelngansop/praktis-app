@@ -20,7 +20,7 @@ export interface PlannedNotification {
   data: { exerciseId?: string; route: string };
 }
 
-/** Regroupe les rappels par heure : une notification par créneau (F-82). */
+/** Regroupe les rappels par heure : une notification par créneau. */
 export function planNotifications(sources: ReminderSource[]): PlannedNotification[] {
   const byTime = new Map<string, ReminderSource[]>();
   for (const s of sources) {

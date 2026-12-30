@@ -84,13 +84,18 @@ export function createEmailResolver(opts: EmailResolverOptions): EmailResolver {
       const email = await Promise.race([
         opts.lookup(userId),
         new Promise<never>((_, reject) => {
-          timer = setTimeout(() => reject(new Error(`pas de réponse en ${timeoutMs} ms`)), timeoutMs);
+          timer = setTimeout(
+            () => reject(new Error(`pas de réponse en ${timeoutMs} ms`)),
+            timeoutMs,
+          );
         }),
       ]);
       remember(userId, email, ttl);
       return email;
     } catch (e) {
-      opts.log?.(`comptes de test : adresse de ${userId} illisible (${(e as Error).message}), requête acceptée`);
+      opts.log?.(
+        `comptes de test : adresse de ${userId} illisible (${(e as Error).message}), requête acceptée`,
+      );
       remember(userId, undefined, failureTtl);
       return undefined;
     } finally {

@@ -8,7 +8,7 @@ import { estimateSeconds, languageName } from './prompts/index.js';
 import { ttsCacheKey, type TtsService } from './tts.js';
 
 /**
- * Bibliothèque de situations du quotidien (PRD-BIBLIOTHEQUE), servie sans authentification ni
+ * Bibliothèque de situations du quotidien, servie sans authentification ni
  * crédit. Un texte = la personne qui apprend parle, à la première personne, prêt à écouter et à
  * répéter tel quel.
  *
@@ -233,7 +233,7 @@ export async function warmItemAudio(opts: {
 
 /**
  * Pré-synthétise et épingle l'audio de chaque texte pour les deux voix, en séquence, sans
- * bloquer le démarrage : l'écoute depuis l'app est alors servie du cache, sans crédit (L-04).
+ * bloquer le démarrage : l'écoute depuis l'app est alors servie du cache, sans crédit.
  */
 export async function warmLibraryAudio(opts: {
   catalogs: LibraryCatalog[];

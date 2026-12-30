@@ -16,9 +16,8 @@ beforeEach(async () => {
 });
 
 describe('Bienvenue', () => {
-  it('quatre pages au discours de la page d’attente, puis l’acceptation enregistre le niveau', async () => {
+  it('quatre pages, puis l’acceptation enregistre le niveau', async () => {
     const r = renderWithProviders(<OnboardingScreen />);
-    // Le même discours que la page d'attente, page par page.
     expect(screen.getByText('Prépare les conversations que tu vas réellement avoir.')).toBeTruthy();
     expect(screen.getByText('Tu sais souvent ce que tu veux dire.')).toBeTruthy();
     expect(screen.getByText('Dis simplement à Praktis ce que tu dois préparer.')).toBeTruthy();

@@ -30,11 +30,11 @@ final class Journey: XCTestCase {
     func test02_SignIn() {
         d.wait(d.el("sign-in"), 20, "écran de connexion")
         d.shot("connexion")
-        d.type("sign-in-email", "e2e+clerk_test@example.com")
+        d.type("sign-in-email", Driver.testEmail)
         d.tap("sign-in-send")
         d.wait(d.el("sign-in-code"), 20, "champ du code")
         d.shot("connexion-code")
-        d.type("sign-in-code", "000000")
+        d.type("sign-in-code", Driver.testCode)
         d.wait(d.el("home"), 30, "accueil connecté")
         d.pause(1.5)
         d.shot("home")

@@ -60,5 +60,3 @@ export function makeModelVersionRepo(db: Db, deps: RepoDeps) {
     },
   };
 }
-
-export type ModelVersionRepo = ReturnType<typeof makeModelVersionRepo>;

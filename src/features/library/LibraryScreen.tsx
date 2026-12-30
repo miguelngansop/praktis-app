@@ -25,7 +25,7 @@ import { LibraryFilters, type LibraryStatus } from './LibraryFilters';
 import { groupOf, LEVEL_GROUPS, useLibraryItems, useLibrarySync } from './useLibrary';
 
 /**
- * Bibliothèque (L-03, L-04) : recherche + filtres en feuille, puis une liste plate et compacte
+ * Bibliothèque : recherche + filtres en feuille, puis une liste plate et compacte
  * qui tient à l'écran sans défiler tant que le niveau compte peu de textes.
  */
 export function LibraryScreen() {

@@ -14,7 +14,7 @@ import Animated, {
 
 import { useTheme } from '../ThemeProvider';
 
-/** Au repos, les barres gardent leur hauteur de base (rendu de la maquette). */
+/** Au repos, les barres gardent leur hauteur de base. */
 const REST = 1;
 const HEIGHTS = [40, 70, 100, 55, 85, 35, 65, 95, 45, 75, 100, 50, 80, 38, 68];
 

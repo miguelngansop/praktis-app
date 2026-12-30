@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Praktis technical architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; background: #fff; }
+  svg { display: block; width: 100%; height: auto; max-width: 1200px; margin: 0 auto; background: #fff; }
+  text { font-family: Poppins, system-ui, sans-serif; fill: #111; }
+  /* Moving dots: a round-capped "0 PERIOD" dashed stroke whose offset scrolls. */
+  .dots { fill: none; stroke: #e3131b; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 0 52; animation: march .4s linear infinite; }
+  .dots.small { stroke-width: 7; }
+  @keyframes march { to { stroke-dashoffset: -52; } }
+  /* Icon animations: every period divides the 2.4 s loop, so the GIF has no seam. */
+  .spin-sparkle { transform-box: fill-box; transform-origin: center; animation: twinkle 1.2s ease-in-out infinite; }
+  @keyframes twinkle { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.2) rotate(14deg); } }
+  .bell { transform-box: fill-box; transform-origin: 50% 8%; animation: swing 2.4s ease-in-out infinite; }
+  @keyframes swing { 0%, 40%, 100% { transform: rotate(0deg); } 8% { transform: rotate(16deg); } 16% { transform: rotate(-13deg); } 24% { transform: rotate(9deg); } 32% { transform: rotate(-4deg); } }
+  .bar { transform-box: fill-box; transform-origin: center; animation: bar .8s ease-in-out infinite; }
+  @keyframes bar { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+  /* Proxy close-up: a packet goes through the checks, each one lights up as it passes. */
+  .packet { animation: packet 2.4s ease-in-out infinite; }
+  @keyframes packet {
+    0% { transform: translateX(0); opacity: 1; }
+    6%, 16% { transform: translateX(20px); }
+    24%, 32% { transform: translateX(208px); }
+    40%, 48% { transform: translateX(396px); }
+    56%, 70% { transform: translateX(582px); }
+    78%, 86% { transform: translateX(822px); }
+    94%, 100% { transform: translateX(996px); }
+    16%, 32%, 48%, 70%, 86% { opacity: 1; }
+    17.5%, 22.5%, 33.5%, 38.5%, 49.5%, 54.5%, 71.5%, 76.5%, 87.5%, 92.5% { opacity: 0; }
+    24%, 40%, 56%, 78%, 94%, 97% { opacity: 1; }
+    99%, 100% { opacity: 0; }
+  }
+  .hl1 { animation: hl1 2.4s linear infinite; } .hl2 { animation: hl2 2.4s linear infinite; }
+  .hl3 { animation: hl3 2.4s linear infinite; } .hl4 { animation: hl4 2.4s linear infinite; }
+  .hl5 { animation: hl5 2.4s linear infinite; }
+  @keyframes hl1 { 0%, 6% { fill: #fce3a3; stroke: #e9c45f; stroke-width: 2; } 9%, 16% { fill: #ffd36b; stroke: #e3131b; stroke-width: 3.5; } 20%, 100% { fill: #fce3a3; stroke: #e9c45f; stroke-width: 2; } }
+  @keyframes hl2 { 0%, 22% { fill: #fce3a3; stroke: #e9c45f; stroke-width: 2; } 25%, 32% { fill: #ffd36b; stroke: #e3131b; stroke-width: 3.5; } 36%, 100% { fill: #fce3a3; stroke: #e9c45f; stroke-width: 2; } }
+  @keyframes hl3 { 0%, 38% { fill: #fce3a3; stroke: #e9c45f; stroke-width: 2; } 41%, 48% { fill: #ffd36b; stroke: #e3131b; stroke-width: 3.5; } 52%, 100% { fill: #fce3a3; stroke: #e9c45f; stroke-width: 2; } }
+  @keyframes hl4 { 0%, 56% { fill: #fff; stroke: #58a052; stroke-width: 2.2; } 59%, 70% { fill: #eef8ec; stroke: #e3131b; stroke-width: 3.5; } 74%, 100% { fill: #fff; stroke: #58a052; stroke-width: 2.2; } }
+  @keyframes hl5 { 0%, 78% { fill: #fce3a3; stroke: #e9c45f; stroke-width: 2; } 81%, 86% { fill: #ffd36b; stroke: #e3131b; stroke-width: 3.5; } 90%, 100% { fill: #fce3a3; stroke: #e9c45f; stroke-width: 2; } }
+  @media (prefers-reduced-motion: reduce) { .dots, .spin-sparkle, .bell, .bar, .packet, .hl1, .hl2, .hl3, .hl4, .hl5 { animation: none; } }
+</style>
+</head>
+<body>
+<svg id="d" viewBox="0 0 1200 1845" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Praktis technical architecture"></svg>
+<script>
+const ICONS = {"DeviceMobile": ["M176 16H80a24 24 0 0 0-24 24v176a24 24 0 0 0 24 24h96a24 24 0 0 0 24-24V40a24 24 0 0 0-24-24M72 64h112v128H72Zm8-32h96a8 8 0 0 1 8 8v8H72v-8a8 8 0 0 1 8-8m96 192H80a8 8 0 0 1-8-8v-8h112v8a8 8 0 0 1-8 8"], "ShieldCheck": ["M208 40H48a16 16 0 0 0-16 16v56c0 52.72 25.52 84.67 46.93 102.19 23.06 18.86 46 25.26 47 25.53a8 8 0 0 0 4.2 0c1-.27 23.91-6.67 47-25.53C198.48 196.67 224 164.72 224 112V56a16 16 0 0 0-16-16m0 72c0 37.07-13.66 67.16-40.6 89.42a129.3 129.3 0 0 1-39.4 22.2 128.3 128.3 0 0 1-38.92-21.81C61.82 179.51 48 149.3 48 112V56h160ZM82.34 141.66a8 8 0 0 1 11.32-11.32L112 148.69l50.34-50.35a8 8 0 0 1 11.32 11.32l-56 56a8 8 0 0 1-11.32 0Z"], "Cloud": ["M160 40a88.09 88.09 0 0 0-78.71 48.67A64 64 0 1 0 72 216h88a88 88 0 0 0 0-176m0 160H72a48 48 0 0 1 0-96c1.1 0 2.2 0 3.29.11A88 88 0 0 0 72 128a8 8 0 0 0 16 0 72 72 0 1 1 72 72"], "Sparkle": ["M197.58 129.06 146 110l-19-51.62a15.92 15.92 0 0 0-29.88 0L78 110l-51.62 19a15.92 15.92 0 0 0 0 29.88L78 178l19 51.62a15.92 15.92 0 0 0 29.88 0L146 178l51.62-19a15.92 15.92 0 0 0 0-29.88ZM137 164.22a8 8 0 0 0-4.74 4.74L112 223.85 91.78 169a8 8 0 0 0-4.78-4.78L32.15 144 87 123.78a8 8 0 0 0 4.78-4.78L112 64.15 132.22 119a8 8 0 0 0 4.74 4.74L191.85 144ZM144 40a8 8 0 0 1 8-8h16V16a8 8 0 0 1 16 0v16h16a8 8 0 0 1 0 16h-16v16a8 8 0 0 1-16 0V48h-16a8 8 0 0 1-8-8m104 48a8 8 0 0 1-8 8h-8v8a8 8 0 0 1-16 0v-8h-8a8 8 0 0 1 0-16h8v-8a8 8 0 0 1 16 0v8h8a8 8 0 0 1 8 8"], "Microphone": ["M128 176a48.05 48.05 0 0 0 48-48V64a48 48 0 0 0-96 0v64a48.05 48.05 0 0 0 48 48M96 64a32 32 0 0 1 64 0v64a32 32 0 0 1-64 0Zm40 143.6V240a8 8 0 0 1-16 0v-32.4A80.11 80.11 0 0 1 48 128a8 8 0 0 1 16 0 64 64 0 0 0 128 0 8 8 0 0 1 16 0 80.11 80.11 0 0 1-72 79.6"], "SpeakerHigh": ["M155.51 24.81a8 8 0 0 0-8.42.88L77.25 80H32a16 16 0 0 0-16 16v64a16 16 0 0 0 16 16h45.25l69.84 54.31A8 8 0 0 0 160 224V32a8 8 0 0 0-4.49-7.19M32 96h40v64H32Zm112 111.64-56-43.55V91.91l56-43.55Zm54-106.08a40 40 0 0 1 0 52.88 8 8 0 0 1-12-10.58 24 24 0 0 0 0-31.72 8 8 0 0 1 12-10.58M248 128a79.9 79.9 0 0 1-20.37 53.34 8 8 0 0 1-11.92-10.67 64 64 0 0 0 0-85.33 8 8 0 1 1 11.92-10.67A79.83 79.83 0 0 1 248 128"], "Waveform": ["M56 96v64a8 8 0 0 1-16 0V96a8 8 0 0 1 16 0m32-72a8 8 0 0 0-8 8v192a8 8 0 0 0 16 0V32a8 8 0 0 0-8-8m40 32a8 8 0 0 0-8 8v128a8 8 0 0 0 16 0V64a8 8 0 0 0-8-8m40 32a8 8 0 0 0-8 8v64a8 8 0 0 0 16 0V96a8 8 0 0 0-8-8m40-16a8 8 0 0 0-8 8v96a8 8 0 0 0 16 0V80a8 8 0 0 0-8-8"], "Key": ["M216.57 39.43a80 80 0 0 0-132.66 81.35L28.69 176A15.86 15.86 0 0 0 24 187.31V216a16 16 0 0 0 16 16h32a8 8 0 0 0 8-8v-16h16a8 8 0 0 0 8-8v-16h16a8 8 0 0 0 5.66-2.34l9.56-9.57A79.7 79.7 0 0 0 160 176h.1a80 80 0 0 0 56.47-136.57M224 98.1c-1.09 34.09-29.75 61.86-63.89 61.9H160a63.7 63.7 0 0 1-23.65-4.51 8 8 0 0 0-8.84 1.68L116.69 168H96a8 8 0 0 0-8 8v16H72a8 8 0 0 0-8 8v16H40v-28.69l58.83-58.82a8 8 0 0 0 1.68-8.84A63.7 63.7 0 0 1 96 95.92c0-34.14 27.81-62.8 61.9-63.89A64 64 0 0 1 224 98.1M192 76a12 12 0 1 1-12-12 12 12 0 0 1 12 12"], "Database": ["M128 24c-53.83 0-96 24.6-96 56v96c0 31.4 42.17 56 96 56s96-24.6 96-56V80c0-31.4-42.17-56-96-56m80 104c0 9.62-7.88 19.43-21.61 26.92C170.93 163.35 150.19 168 128 168s-42.93-4.65-58.39-13.08C55.88 147.43 48 137.62 48 128v-16.64c17.06 15 46.23 24.64 80 24.64s62.94-9.68 80-24.64ZM69.61 53.08C85.07 44.65 105.81 40 128 40s42.93 4.65 58.39 13.08C200.12 60.57 208 70.38 208 80s-7.88 19.43-21.61 26.92C170.93 115.35 150.19 120 128 120s-42.93-4.65-58.39-13.08C55.88 99.43 48 89.62 48 80s7.88-19.43 21.61-26.92m116.78 149.84C170.93 211.35 150.19 216 128 216s-42.93-4.65-58.39-13.08C55.88 195.43 48 185.62 48 176v-16.64c17.06 15 46.23 24.64 80 24.64s62.94-9.68 80-24.64V176c0 9.62-7.88 19.43-21.61 26.92"], "Bell": ["M221.8 175.94c-5.55-9.56-13.8-36.61-13.8-71.94a80 80 0 1 0-160 0c0 35.34-8.26 62.38-13.81 71.94A16 16 0 0 0 48 200h40.81a40 40 0 0 0 78.38 0H208a16 16 0 0 0 13.8-24.06M128 216a24 24 0 0 1-22.62-16h45.24A24 24 0 0 1 128 216m-80-32c7.7-13.24 16-43.92 16-80a64 64 0 1 1 128 0c0 36.05 8.28 66.73 16 80Z"], "PlugsConnected": ["M237.66 18.34a8 8 0 0 0-11.32 0l-52.4 52.41-5.37-5.38a32.05 32.05 0 0 0-45.26 0L100 88.69l-6.34-6.35a8 8 0 0 0-11.32 11.32l6.35 6.34-23.32 23.31a32 32 0 0 0 0 45.26l5.38 5.37-52.41 52.4a8 8 0 0 0 11.32 11.32l52.4-52.41 5.37 5.38a32 32 0 0 0 45.26 0L156 167.31l6.34 6.35a8 8 0 0 0 11.32-11.32l-6.35-6.34 23.32-23.31a32 32 0 0 0 0-45.26l-5.38-5.37 52.41-52.4a8 8 0 0 0 0-11.32m-116.29 161a16 16 0 0 1-22.62 0l-22.06-22.09a16 16 0 0 1 0-22.62L100 111.31 144.69 156Zm57.94-57.94L156 144.69 111.31 100l23.32-23.31a16 16 0 0 1 22.62 0l22.06 22a16 16 0 0 1 0 22.68ZM88.57 35a8 8 0 0 1 14.86-6l8 20a8 8 0 0 1-14.86 6Zm-64 58A8 8 0 0 1 35 88.57l20 8a8 8 0 0 1-6 14.86l-20-8A8 8 0 0 1 24.57 93m206.86 70a8 8 0 0 1-10.4 4.46l-20-8a8 8 0 1 1 5.97-14.89l20 8a8 8 0 0 1 4.43 10.43m-64 58.06a8 8 0 0 1-14.86 5.94l-8-20a8 8 0 0 1 14.86-6Z"], "Books": ["m231.65 194.55-33.19-157.8a16 16 0 0 0-19-12.39l-46.81 10.06a16.08 16.08 0 0 0-12.3 19l33.19 157.8A16 16 0 0 0 169.16 224a16.3 16.3 0 0 0 3.38-.36l46.81-10.06a16.09 16.09 0 0 0 12.3-19.03M136 50.15v-.09l46.8-10 3.33 15.87L139.33 66Zm6.62 31.47 46.82-10.05 3.34 15.9L146 97.53Zm6.64 31.57 46.82-10.06 13.3 63.24-46.82 10.06ZM216 197.94l-46.8 10-3.33-15.87 46.8-10.07 3.33 15.85zM104 32H56a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h48a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16M56 48h48v16H56Zm0 32h48v96H56Zm48 128H56v-16h48z"], "ChatText": ["M216 48H40a16 16 0 0 0-16 16v160a15.85 15.85 0 0 0 9.24 14.5A16.1 16.1 0 0 0 40 240a15.9 15.9 0 0 0 10.25-3.78l.09-.07L83 208h133a16 16 0 0 0 16-16V64a16 16 0 0 0-16-16m0 144H80a8 8 0 0 0-5.23 1.95L40 224V64h176ZM88 112a8 8 0 0 1 8-8h64a8 8 0 0 1 0 16H96a8 8 0 0 1-8-8m0 32a8 8 0 0 1 8-8h64a8 8 0 1 1 0 16H96a8 8 0 0 1-8-8"], "HardDrives": ["M208 136H48a16 16 0 0 0-16 16v48a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16v-48a16 16 0 0 0-16-16m0 64H48v-48h160zm0-160H48a16 16 0 0 0-16 16v48a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16m0 64H48V56h160zm-16-24a12 12 0 1 1-12-12 12 12 0 0 1 12 12m0 96a12 12 0 1 1-12-12 12 12 0 0 1 12 12"], "UserCircle": ["M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24M74.08 197.5a64 64 0 0 1 107.84 0 87.83 87.83 0 0 1-107.84 0M96 120a32 32 0 1 1 32 32 32 32 0 0 1-32-32m97.76 66.41a79.66 79.66 0 0 0-36.06-28.75 48 48 0 1 0-59.4 0 79.66 79.66 0 0 0-36.06 28.75 88 88 0 1 1 131.52 0"], "Article": ["M216 40H40a16 16 0 0 0-16 16v144a16 16 0 0 0 16 16h176a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16m0 160H40V56h176zM184 96a8 8 0 0 1-8 8H80a8 8 0 0 1 0-16h96a8 8 0 0 1 8 8m0 32a8 8 0 0 1-8 8H80a8 8 0 0 1 0-16h96a8 8 0 0 1 8 8m0 32a8 8 0 0 1-8 8H80a8 8 0 0 1 0-16h96a8 8 0 0 1 8 8"]};
+
+const C = {
+  navy: '#2b4b8c', gray: '#444c55', green: '#3a7a45', slate: '#3d4b5c', teal: '#3a6e68',
+  purple: '#5c3d99', brown: '#6b4318', ink: '#1a1a1a',
+};
+const BG = [], CONN = [], DOTS = [], TOP = [];
+
+const icon = (name, cx, cy, size, color = '#111') =>
+  `<g transform="translate(${cx - size / 2},${cy - size / 2}) scale(${size / 256})" style="fill:${color}">` +
+  ICONS[name].map((d) => `<path d="${d}"/>`).join('') + '</g>';
+
+function text(x, y, s, o = {}) {
+  const css = [o.fill && `fill:${o.fill}`, o.mono && "font-family:'JetBrains Mono',monospace"].filter(Boolean).join(';');
+  return `<text x="${x}" y="${y}" font-size="${o.size || 20}" font-weight="${o.weight || 400}" ` +
+    `text-anchor="${o.anchor || 'start'}"${o.italic ? ' font-style="italic"' : ''}${o.ls ? ` letter-spacing="${o.ls}"` : ''}` +
+    `${css ? ` style="${css}"` : ''}>${s}</text>`;
+}
+const lines = (x, y, arr, lh, o) => arr.map((s, i) => (s ? text(x, y + i * lh, s, o) : '')).join('');
+
+/** Card with a coloured vertical tab; lines starting with "§" use a monospace font. */
+function card(o) {
+  const { x, y, w, h, color, tab = 34, label, r = 12 } = o;
+  let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="#fff"/>`;
+  s += `<path d="M${x + tab},${y} H${x + r} Q${x},${y} ${x},${y + r} V${y + h - r} Q${x},${y + h} ${x + r},${y + h} H${x + tab} Z" fill="${color}"/>`;
+  s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="none" stroke="${color}" stroke-width="2.2"/>`;
+  if (label) s += `<text transform="translate(${x + tab / 2 + 6},${y + h / 2}) rotate(-90)" text-anchor="middle" font-size="15" font-weight="700" style="fill:#fff">${label}</text>`;
+  const cx = x + tab + 16;
+  s += o.icon === 'Wave' ? wave(cx + 11, y + 25) : `<g class="${o.iconClass || ''}">${icon(o.icon, cx + 11, y + 25, 22, '#222')}</g>`;
+  s += text(cx + 30, y + 32, o.title, { size: 18, weight: 700 });
+  const size = o.size || 15;
+  (o.body || []).forEach((l, i) => {
+    const mono = l.startsWith('§');
+    s += text(cx, y + 60 + i * 22, mono ? l.slice(1) : l, { size: mono ? size - 1.5 : size, mono, fill: '#2a2a2a' });
+  });
+  return s;
+}
+
+/** Five bars moving like a voice (0.8 s periods, shifted). */
+const wave = (cx, cy) => [-8, -4, 0, 4, 8].map((dx, i) =>
+  `<rect class="bar" x="${cx + dx - 1.5}" y="${cy - 9}" width="3" height="18" rx="1.5" fill="#222" style="animation-delay:-${[0.1, 0.5, 0.3, 0.7, 0.2][i]}s"/>`).join('');
+
+function diamond(cx, cy, l1, l2, cls = '') {
+  const s = 104;
+  return `<rect class="${cls}" x="${cx - s / 2}" y="${cy - s / 2}" width="${s}" height="${s}" rx="12" transform="rotate(45 ${cx} ${cy})" fill="#fce3a3" stroke="#e9c45f" stroke-width="2"/>` +
+    text(cx, cy - 5, l1, { size: 16, weight: 500, anchor: 'middle' }) +
+    text(cx, cy + 15, l2, { size: 16, weight: 500, anchor: 'middle' });
+}
+
+function flow(d, color, o = {}) {
+  const dash = o.dotted ? ` stroke-dasharray="${o.dotted}" stroke-linecap="round"` : '';
+  const arrow = o.noArrow ? '' : ` marker-end="url(#ah-${color})"`;
+  CONN.push(`<path d="${d}" fill="none" stroke="${C[color]}" stroke-width="${o.w || 2.5}"${dash}${arrow}/>`);
+  DOTS.push(`<path class="dots${o.small ? ' small' : ''}" d="${d}"/>`);
+}
+
+/* ---------- Header ---------- */
+BG.push(`<rect width="1200" height="1845" fill="#fff"/>`);
+TOP.push(`<text id="title" x="60" y="90" font-size="46" font-weight="800" letter-spacing="-0.6">Praktis technical architecture</text>`);
+TOP.push(`<path id="swash" fill="none" stroke="#e3131b" stroke-width="3" stroke-linecap="round"/>`);
+TOP.push(`<text x="60" y="168" font-size="22">` +
+  `<tspan x="60">Who talks to whom between <tspan font-weight="700">the phone</tspan>,</tspan>` +
+  `<tspan x="60" dy="29"><tspan font-weight="700">the proxy</tspan> and <tspan font-weight="700">third-party services</tspan>,</tspan>` +
+  `<tspan x="60" dy="29">then what the proxy checks on every</tspan>` +
+  `<tspan x="60" dy="29">paid call.</tspan></text>`);
+
+/* Legend */
+BG.push(`<rect x="760" y="138" width="380" height="128" rx="10" fill="#f6f7f8" stroke="#dcdfe3" stroke-width="1.5"/>`);
+TOP.push(text(780, 166, 'How to read this', { size: 16, weight: 700 }));
+TOP.push(`<circle cx="789" cy="187" r="5" fill="#e3131b"/>`);
+TOP.push(text(806, 192, 'a request on its way', { size: 15 }));
+TOP.push(`<rect x="780" y="208" width="18" height="10" rx="3" fill="#4a7fd8"/>`);
+TOP.push(text(806, 218, 'one colour = one feature', { size: 15 }));
+TOP.push(text(780, 245, '<tspan font-weight="700">cr</tspan> = AI credit (≈ €0.003)', { size: 15 }));
+
+/* ---------- Column headers ---------- */
+const PH = { x: 96, w: 360 }, PX = { x: 512, w: 340 }, SV = { x: 900, w: 260 };
+const colHead = (x, name, title, sub) =>
+  icon(name, x + 11, 314, 22, '#111') + text(x + 30, 321, title, { size: 17, weight: 700, ls: 1.5 }) +
+  text(x, 345, sub, { size: 13.5, fill: '#555' });
+TOP.push(colHead(PH.x, 'DeviceMobile', 'PHONE', 'Expo SDK 57 · React Native · TypeScript'));
+TOP.push(colHead(PX.x, 'ShieldCheck', 'PRAKTIS PROXY', 'Hono · Node · holds the OpenAI key'));
+TOP.push(colHead(SV.x, 'Cloud', 'THIRD PARTIES', 'External APIs'));
+
+/* ---------- One row per feature ---------- */
+const rows = [
+  { y: 360, h: 130, color: '#4a7fd8', arrow: 'navy',
+    phone: { label: 'App', icon: 'DeviceMobile', title: 'Screens · Expo Router',
+      body: ['Context → text → schedule', 'Practice · History · Settings', 'Creation flow state: Zustand'] },
+    proxy: { label: 'Text', icon: 'Article', title: 'AI text',
+      body: ['§POST /polish-context · 1 cr', '§POST /generate-model · 6 cr', '§POST /modify-model · 2 cr'] },
+    svc: { label: 'OpenAI', icon: 'Sparkle', iconClass: 'spin-sparkle', title: 'Responses API', size: 14,
+      body: ['gpt-5.4: generate', 'gpt-5.4-mini: polish', 'and modify'] } },
+  { y: 512, h: 130, color: '#6d7278', arrow: 'gray',
+    phone: { label: 'Audio', icon: 'Microphone', title: 'Audio',
+      body: ['Dictation: system recognition', 'Takes: expo-audio, on disk', 'Playback: cached TTS MP3'] },
+    proxy: { label: 'Voice', icon: 'SpeakerHigh', title: 'Speech synthesis',
+      body: ['§POST /tts · 1 cr + 1 / 400 chars', '§POST /tts/align · 0 cr', 'Content-addressed disk cache'] },
+    svc: { label: 'OpenAI', icon: 'SpeakerHigh', title: 'TTS + Whisper', size: 14,
+      body: ['gpt-4o-mini-tts: speech', 'voices marin / cedar', 'whisper-1: word timing'] } },
+  { y: 664, h: 130, color: '#58a052', arrow: 'green',
+    phone: { label: 'Live', icon: 'Wave', title: 'Conversation',
+      body: ['react-native-webrtc', 'Microphone ↔ speaker', '4 min max per call'] },
+    proxy: { label: 'Live', icon: 'Key', title: 'Ephemeral key',
+      body: ['§POST /realtime/session', '20 cr flat · key lives 2 min', 'then the app connects directly ↓'] },
+    svc: { label: 'OpenAI', icon: 'Wave', title: 'Realtime', size: 14,
+      body: ['§gpt-realtime-2.1', 'audio both ways', 'transcript of your turns'] } },
+  { y: 834, h: 130, color: '#56657a', arrow: 'slate',
+    phone: { label: 'Account', icon: 'UserCircle', title: 'Account & purchases',
+      body: ['@clerk/expo: e-mail + code,', 'Apple, Google', 'react-native-purchases (Pro)'] },
+    proxy: { label: 'Identity', icon: 'ShieldCheck', title: 'Identity & plan',
+      body: ['Clerk token verified', 'Plan read from RevenueCat (5 min)', 'Free 60 cr/day · Pro 300 cr/day'] } },
+  { y: 986, h: 130, color: '#3e948d', arrow: 'teal',
+    phone: { label: 'Local', icon: 'Database', title: 'SQLite + Drizzle',
+      body: ['§exercises · model_versions', '§reminders · sessions · takes', '§library_items · settings'] },
+    proxy: { label: 'Library', icon: 'Books', title: 'Library',
+      body: ['§GET /library · ETag · 0 cr', 'validated texts, voices', 'generated ahead and pinned'] },
+    svc: { label: 'Postgres', icon: 'Database', title: 'Postgres', size: 14,
+      body: ['§library_items', '§library_revisions', '§usage_counters'] } },
+  { y: 1138, h: 110, color: '#8c62c8', arrow: 'purple',
+    phone: { label: 'Reminders', icon: 'Bell', iconClass: 'bell', title: 'Reminders',
+      body: ['expo-notifications, all local', 'one per time slot, every day'] },
+    svc: { label: 'Claude', icon: 'PlugsConnected', title: 'MCP server', size: 14,
+      body: ['edits the library', 'without a redeploy'] } },
+];
+rows.forEach((r) => {
+  const cy = r.y + r.h / 2;
+  BG.push(card({ x: PH.x, y: r.y, w: PH.w, h: r.h, color: r.color, ...r.phone }));
+  if (r.proxy) BG.push(card({ x: PX.x, y: r.y, w: PX.w, h: r.h, color: r.color, ...r.proxy }));
+  if (r.svc) BG.push(card({ x: SV.x, y: r.y, w: SV.w, h: r.h, color: r.color, ...r.svc }));
+});
+
+/* Clerk and RevenueCat: two half cards on the "Account" row. */
+const half = (y, title, sub) =>
+  `<rect x="900" y="${y}" width="260" height="60" rx="10" fill="#fff" stroke="#56657a" stroke-width="2.2"/>` +
+  `<path d="M934,${y} H910 Q900,${y} 900,${y + 10} V${y + 50} Q900,${y + 60} 910,${y + 60} H934 Z" fill="#56657a"/>` +
+  text(950, y + 26, title, { size: 17, weight: 700 }) + text(950, y + 48, sub, { size: 14, fill: '#2a2a2a' });
+BG.push(half(834, 'Clerk', 'sessions and tokens'));
+BG.push(half(904, 'RevenueCat', 'praktis_pro entitlement'));
+
+/* Row connectors */
+flow('M456,425 H510', 'navy'); flow('M852,425 H898', 'navy');
+flow('M456,577 H510', 'gray'); flow('M852,577 H898', 'gray');
+flow('M456,729 H510', 'green'); flow('M852,729 H898', 'green');
+flow('M456,899 H510', 'slate');
+flow('M852,880 C875,880 876,864 898,864', 'slate');
+flow('M852,918 C875,918 876,934 898,934', 'slate');
+flow('M900,1051 H854', 'teal'); flow('M512,1051 H458', 'teal');
+flow('M900,1193 H700 C690,1193 682,1183 682,1170 V1118', 'purple');
+TOP.push(text(792, 1184, 'admin token', { size: 13, italic: true, anchor: 'middle', fill: '#444' }));
+TOP.push(lines(530, 1220, ['GET /credits: balance, prices', 'GET /health, /ready: probes'], 20, { size: 13, mono: true, fill: '#444' }));
+
+/* Conversation: once the key is signed, audio flows over WebRTC between the app and OpenAI. */
+flow('M440,794 C446,814 470,822 500,822 H862 C884,822 894,812 898,797', 'ink', { dotted: '0.5 6', w: 2.5, small: true });
+TOP.push(text(682, 813, 'direct WebRTC, the proxy is not involved', { size: 13, italic: true, anchor: 'middle', fill: '#333' }));
+
+/* ---------- Trust boundary ---------- */
+BG.push(`<rect x="40" y="360" width="36" height="888" rx="13" fill="#f24d3a" stroke="#c9321f" stroke-width="2"/>`);
+BG.push(`<text transform="translate(65,804) rotate(-90)" text-anchor="middle" font-size="21" font-weight="700" style="fill:#fff">No secret key on the phone</text>`);
+
+/* ---------- Railway ---------- */
+BG.push(`<rect x="96" y="1280" width="1064" height="86" rx="12" fill="#fdf0e1" stroke="#e8872f" stroke-width="2"/>`);
+BG.push(`<path d="M96,1316 V1292 Q96,1280 108,1280 H1148 Q1160,1280 1160,1292 V1316 Z" fill="#e8872f"/>`);
+BG.push(icon('HardDrives', 470, 1298, 24, '#fff'));
+BG.push(text(492, 1306, 'Railway: proxy + Postgres', { size: 20, weight: 700, fill: '#fff' }));
+BG.push(text(628, 1350, 'Logs carry no content: route, latency, error code', { size: 20, weight: 700, anchor: 'middle' }));
+flow('M58,1250 V1323 H94', 'ink', { dotted: '0.5 6', w: 3, small: true });
+
+/* ---------- Close-up: every paid call ---------- */
+TOP.push(text(60, 1430, 'Close-up on the proxy: every paid call', { size: 24, weight: 700 }));
+TOP.push(text(60, 1458, 'Text and voice go through these checks in this order. A live conversation is never cached.', { size: 16, fill: '#444' }));
+TOP.push(text(60, 1566, 'request', { size: 16, italic: true }));
+flow('M128,1560 H152', 'ink');
+BG.push(diamond(222, 1560, 'Valid', 'token?', 'hl1'));
+flow('M290,1560 H340', 'teal');
+TOP.push(text(315, 1546, 'YES', { size: 17, weight: 500, anchor: 'middle', fill: C.teal }));
+BG.push(diamond(410, 1560, 'Already', 'cached?', 'hl2'));
+flow('M478,1560 H528', 'brown');
+TOP.push(text(503, 1546, 'NO', { size: 17, weight: 500, anchor: 'middle', fill: C.brown }));
+BG.push(diamond(598, 1560, 'Credits', 'left?', 'hl3'));
+flow('M666,1560 H714', 'teal');
+TOP.push(text(690, 1546, 'YES', { size: 17, weight: 500, anchor: 'middle', fill: C.teal }));
+BG.push(`<rect class="hl4" x="716" y="1520" width="196" height="80" rx="12" fill="#fff" stroke="#58a052" stroke-width="2.2"/>` +
+  `<path d="M746,1520 H728 Q716,1520 716,1532 V1588 Q716,1600 728,1600 H746 Z" fill="#58a052"/>`);
+BG.push(`<g class="spin-sparkle">${icon('Sparkle', 766, 1560, 24, '#222')}</g>`);
+BG.push(lines(784, 1553, ['Reserve,', 'call OpenAI'], 21, { size: 15, weight: 600 }));
+flow('M912,1560 H954', 'green');
+BG.push(diamond(1024, 1560, 'Call', 'succeeded?', 'hl5'));
+flow('M1092,1560 H1124', 'teal');
+TOP.push(text(1108, 1546, 'YES', { size: 17, weight: 500, anchor: 'middle', fill: C.teal }));
+TOP.push(icon('ChatText', 1152, 1560, 40));
+TOP.push(text(1152, 1604, 'response', { size: 15, weight: 700, anchor: 'middle' }));
+TOP.push(text(1152, 1622, 'X-Credits-*', { size: 11.5, mono: true, anchor: 'middle', fill: '#444' }));
+
+const exit = (cx, color, word, l) => {
+  flow(`M${cx},1628 V1660`, color, { small: true });
+  TOP.push(text(cx + 10, 1652, word, { size: 15, weight: 500, fill: C[color] }));
+  TOP.push(lines(cx, 1684, l, 19, { size: 15, anchor: 'middle', fill: '#222' }));
+};
+exit(222, 'brown', 'NO', ['401', 'sign in again']);
+exit(410, 'teal', 'YES', ['returned,', 'no credit spent']);
+exit(598, 'brown', 'NO', ['429 daily quota', '503 global budget']);
+exit(1024, 'brown', 'NO', ['credits', 'refunded']);
+
+/* ---------- Signature ---------- */
+TOP.push(`<line x1="60" y1="1752" x2="1140" y2="1752" stroke="#e4e5e7" stroke-width="1.5"/>`);
+TOP.push(text(1140, 1790, 'Regis Ngansop', { size: 22, weight: 700, anchor: 'end' }));
+TOP.push(text(1140, 1817, 'Full Stack Developer &amp; AI Engineer', { size: 17, anchor: 'end', fill: '#444' }));
+
+/* ---------- Assembly ---------- */
+const markers = Object.entries(C).map(([k, c]) =>
+  `<marker id="ah-${k}" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`
+).join('');
+
+const svg = document.getElementById('d');
+svg.innerHTML = `<defs>${markers}</defs>` + BG.join('') + CONN.join('') + TOP.join('') + `<g>${DOTS.join('')}</g>` +
+  /* The packet waits at each check while it lights up, then moves on. */
+  `<g class="packet"><circle cx="128" cy="1560" r="19" fill="#e3131b" opacity=".22"/>` +
+  `<circle cx="128" cy="1560" r="11" fill="#e3131b" stroke="#fff" stroke-width="3"/></g>`;
+
+/* Marker-style underline below "architecture", fitted to the real width of the word. */
+document.fonts.ready.then(() => {
+  const t = document.getElementById('title');
+  const start = 'Praktis technical '.length, end = start + 'architecture'.length - 1;
+  const x1 = t.getStartPositionOfChar(start).x;
+  const x2 = t.getEndPositionOfChar(end).x;
+  document.getElementById('swash').setAttribute('d',
+    `M${x1 - 4},114 C${x1 + (x2 - x1) * 0.3},108 ${x1 + (x2 - x1) * 0.7},113 ${x2 + 8},108`);
+  window.READY = true;
+});
+
+/* Frame-by-frame capture: freezes the animations at time t (seconds). */
+window.LOOP = 2.4;
+window.seek = (t) => document.getAnimations().forEach((a) => { a.pause(); a.currentTime = t * 1000; });
+</script>
+</body>
+</html>

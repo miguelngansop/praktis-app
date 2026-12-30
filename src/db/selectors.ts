@@ -1,4 +1,4 @@
-/** Fonctions pures de lecture (dérivées de la logique de la maquette). */
+/** Fonctions pures de lecture (calculées sur les lignes de la base). */
 import type { Reminder, Session } from './schema';
 
 const DAY_MS = 86_400_000;
@@ -73,7 +73,7 @@ export function feelingSeries(sessionsDesc: Pick<Session, 'feeling' | 'startedAt
     .map((s) => s.feeling as number);
 }
 
-/** Tendance = dernier − premier, ou null s'il y a moins de 3 points (maquette : « — »). */
+/** Tendance = dernier − premier, ou null s'il y a moins de 3 points (affiché « — »). */
 export function trend(series: number[]): number | null {
   if (series.length < 3) return null;
   return Math.max(0, (series.at(-1) ?? 0) - (series[0] ?? 0));

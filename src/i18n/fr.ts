@@ -13,16 +13,12 @@ export const fr = {
     back: 'Retour',
     close: 'Fermer',
     retry: 'Réessayer',
-    later: 'Plus tard',
     delete: 'Supprimer',
     edit: 'Modifier',
     done: 'Terminer',
-    save: 'Enregistrer',
-    home: 'Accueil',
     rep: 'répétition',
     reps: 'répétitions',
     session: 'session',
-    sessions: 'sessions',
     times_one: '1 fois',
     times_other: '{{count}} fois',
     perDay: 'par jour',
@@ -73,15 +69,12 @@ export const fr = {
     activeCount_other: '{{count}} entraînements actifs',
     activeCount_zero: 'Aucun entraînement actif',
     nextReminder: 'Prochain rappel · {{time}}',
-    nextReminderMeta: '{{reps}} prévues · {{perDay}} par jour',
     inProgress: 'En cours',
     newExercise: 'Créer un entraînement',
     emptyTitle: 'Petites actions, tous les jours',
     emptyBody:
       'Dis ce que tu veux travailler, écoute ton texte, répète-le. Quelques minutes par jour suffisent.',
     emptyCta: 'Créer mon premier entraînement',
-    metaNew: 'Nouveau · aucune répétition',
-    metaReps: '{{reps}} · ressenti {{feeling}}',
     toggleTheme: 'Changer de thème',
     reminders: 'Rappels',
     remindersNext: 'Prochain · {{reps}}',
@@ -114,7 +107,6 @@ export const fr = {
     tapToEdit: 'Touche le texte pour le modifier.',
     panelManual: 'Saisie manuelle',
     panelPolishing: "L'IA reformule",
-    polishing: 'Reformulation en cours…',
     emptyHint: 'Parle, ou écris ton contexte à la main.',
     typeContext: 'Écrire le contexte',
     polish: 'Reformuler',
@@ -302,8 +294,6 @@ export const fr = {
   },
   detail: {
     reps: 'répétitions',
-    feeling: 'ressenti actuel',
-    trend: 'progression',
     curve: 'Ton ressenti',
     sinceStart: 'depuis le début',
     stable: 'stable',
@@ -378,8 +368,6 @@ export const fr = {
     errorTitle: 'La bibliothèque n’a pas pu être chargée',
     errorBody:
       'Vérifie ta connexion, puis réessaie. Une fois chargée, elle reste disponible hors ligne.',
-    situation: 'La situation',
-    text: 'Ton texte',
     keyPhrase: 'Expression clé',
     translation: 'Traduction',
     showTranslation: 'Voir la traduction',
@@ -388,7 +376,6 @@ export const fr = {
     open: 'Ouvrir mon entraînement',
     free: 'Écoute et pratique sans crédit',
     notFound: 'Ce texte n’est plus dans la bibliothèque.',
-    inLibrary: 'Voir dans la bibliothèque',
   },
   archives: {
     title: 'Archives',
@@ -423,19 +410,15 @@ export const fr = {
     notificationsHint: 'Une notification à chaque heure choisie, pour chaque entraînement actif.',
     theme: 'Thème',
     themes: { dark: 'Sombre', light: 'Clair', system: 'Système' },
-    data: 'Données',
     storage: 'Enregistrements sur ce téléphone',
     storageSize: '{{size}} Mo',
     storageTiny: '< 0,1 Mo',
     credits: 'Crédits IA',
     creditsLine: "{{remaining}} / {{total}} crédits aujourd'hui",
-    creditsPlanPro: 'Plan Pro',
-    creditsPlanFree: 'Plan gratuit',
     creditsUnknown: 'Le solde s’affiche après ton premier appel à l’IA.',
     creditsHint: 'Reformuler 1 · Générer 6 · Modifier 2 · Voix 2 à 5 · Conversation 20.',
     creditsReset: 'Renouvelés chaque jour à {{time}}.',
     account: 'Compte',
-    accountEmail: 'Adresse e-mail',
     accountNoEmail: 'Compte connecté',
     // Le quota du jour vient du proxy (en-têtes de crédits) : rien de codé en dur qui puisse dériver.
     accountFree: 'Plan gratuit',
@@ -480,9 +463,7 @@ export const fr = {
     next: 'Continuer',
     // Le dernier bouton vaut consentement (App Store 5.1.2(i)) : il le dit en toutes lettres.
     accept: 'J’accepte et je commence',
-    // Même discours que la page d'attente (praktis-waitlist, src/i18n/fr.ts).
-    // Le titre de la page d'attente (« Ne pratique plus un anglais… ») est écarté : trop négatif
-    // pour un premier écran. On ouvre sur la promesse, et l'accroche de la landing devient le corps.
+    // On ouvre sur la promesse ; l'accroche devient le corps du texte.
     promiseTitle: 'Prépare les conversations que tu vas réellement avoir.',
     promiseSituations: [
       'Un entretien demain ?',

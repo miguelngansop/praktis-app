@@ -27,7 +27,7 @@ interface Props {
   onReset: () => void;
 }
 
-/** Feuille « Filtres » (L-04) : niveau, thème et statut, avec le compte en direct sur le bouton. */
+/** Feuille « Filtres » : niveau, thème et statut, avec le compte en direct sur le bouton. */
 export function LibraryFilters({
   visible,
   onClose,

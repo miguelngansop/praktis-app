@@ -66,7 +66,7 @@ function useKeyboardHeight(): number {
   return height;
 }
 
-/** Étape 2 — Modèle proposé (F-20 → F-26). */
+/** Étape 2 — Modèle proposé. */
 export function ModelScreen() {
   const router = useRouter();
   const { palette } = useTheme();

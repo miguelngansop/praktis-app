@@ -36,5 +36,3 @@ export function createRateLimiter({ limit, windowMs, now = Date.now }: RateLimit
     },
   };
 }
-
-export type RateLimiter = ReturnType<typeof createRateLimiter>;

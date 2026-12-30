@@ -1,5 +1,5 @@
 /**
- * Schéma SQLite de Praktis (PRD §7). Source de vérité pour drizzle-kit ; les migrations
+ * Schéma SQLite de Praktis. Source de vérité pour drizzle-kit ; les migrations
  * générées vivent dans ./migrations et sont appliquées au démarrage.
  */
 import { sql } from 'drizzle-orm';
@@ -169,7 +169,7 @@ export const takes = sqliteTable(
 );
 
 /**
- * Copie locale du catalogue de la bibliothèque (PRD-BIBLIOTHEQUE L-03) : remplacée à chaque
+ * Copie locale du catalogue de la bibliothèque : remplacée à chaque
  * synchronisation, lisible hors ligne. Un texte ajouté aux entraînements est copié dans
  * `model_versions` : retirer une ligne ici ne touche jamais un entraînement.
  */

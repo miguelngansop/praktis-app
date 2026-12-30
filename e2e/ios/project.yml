@@ -2,13 +2,13 @@ name: PraktisE2E
 options:
   bundleIdPrefix: com.softlydesign.e2e
   deploymentTarget:
-    iOS: "17.0"
+    iOS: '17.0'
 settings:
   base:
-    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_IDENTITY: '-'
     CODE_SIGN_STYLE: Manual
-    DEVELOPMENT_TEAM: ""
-    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: ''
+    SWIFT_VERSION: '5.0'
 targets:
   Runner:
     type: application

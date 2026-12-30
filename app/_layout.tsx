@@ -20,16 +20,11 @@ import { resyncNotifications } from '@/features/notifications';
 import { useSettings } from '@/features/settings/useSettings';
 // Importer `t` initialise aussi i18n, avant le premier rendu.
 import { t } from '@/i18n';
-import { createCrashReporter, log, setErrorReporter } from '@/lib/log';
+import { log } from '@/lib/log';
 import { configureNotifications, useNotificationRouting } from '@/notifications';
 import { BrandMark, Splash, ThemeProvider, ToastProvider, brand, palettes, useTheme } from '@/ui';
 
 void SplashScreen.preventAutoHideAsync();
-
-// Rapporteur de plantages : branché seulement s'il existe (aucun SDK installé pour l'instant,
-// voir le TODO Sentry dans src/lib/log.ts).
-const crashReporter = createCrashReporter();
-if (crashReporter) setErrorReporter(crashReporter);
 
 /**
  * Réconcilie les rappels en tâche de fond. Un échec (permission retirée, OS…) est journalisé,

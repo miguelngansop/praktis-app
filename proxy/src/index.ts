@@ -179,7 +179,7 @@ const app = createApp({
   log: (line) => console.log(line),
 });
 
-// Voix de la bibliothèque : synthétisées une fois, épinglées, servies sans crédit (L-04).
+// Voix de la bibliothèque : synthétisées une fois, épinglées, servies sans crédit.
 if (env.LIBRARY_WARM !== '0')
   void libraries
     .all()

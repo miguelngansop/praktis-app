@@ -10,7 +10,7 @@ import { layout, Tappable, Text, useTheme } from '@/ui';
 import { groupOf, useLibraryBackgroundSync, useLibraryPicks } from './useLibrary';
 import { ThemeIcon } from './LibraryCards';
 
-/** Accueil (L-05) : trois situations du quotidien, du niveau de l'utilisateur, et « Tout voir ». */
+/** Accueil : trois situations du quotidien, du niveau de l'utilisateur, et « Tout voir ». */
 export function DailyRow() {
   const router = useRouter();
   const { palette } = useTheme();

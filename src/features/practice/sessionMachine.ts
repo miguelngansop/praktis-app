@@ -1,4 +1,4 @@
-/** Machine d'état pure d'une session de pratique (F-40 → F-48). */
+/** Machine d'état pure d'une session de pratique. */
 import type { Feeling } from '@/db/schema';
 
 export type Phase = 'idle' | 'listening' | 'recording' | 'rating' | 'done';

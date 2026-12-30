@@ -23,7 +23,7 @@ export function languageName(code: string): string {
   return LANGUAGE_NAMES[code.slice(0, 2).toLowerCase()] ?? code;
 }
 
-/** Règles communes (PRD §6) : texte parlable, pas de faits inventés. */
+/** Règles communes : texte parlable, pas de faits inventés. */
 export const SPEAKABLE_RULES = `Le texte produit sera lu à voix haute par une synthèse vocale puis répété par une personne qui apprend la langue. Règles strictes :
 - Phrases courtes, rythme naturel à l'oral, ponctuation classique. Aucune liste, aucun markdown, aucun titre, aucune didascalie.
 - Longueur ≈ ${WORDS_PER_SECOND} mots par seconde × la durée cible.

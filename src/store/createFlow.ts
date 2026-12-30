@@ -172,10 +172,3 @@ export const useCreateFlow = create<CreateFlowState>((set) => ({
 export function kickerFor(language: string): string {
   return `Quotidien · ${language.slice(0, 2).toUpperCase()}`;
 }
-
-/** Résumé « 5 répétitions · 2 rappels par jour · 08:00, 18:30 ». */
-export function currentDraftText(
-  s: Pick<CreateFlowState, 'versions' | 'currentVersion'>,
-): DraftVersion | null {
-  return s.versions[s.currentVersion] ?? null;
-}

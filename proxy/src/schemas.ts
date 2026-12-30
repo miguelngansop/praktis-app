@@ -82,5 +82,4 @@ export type PolishContextInput = z.infer<typeof polishContextInput>;
 export type GenerateModelInput = z.infer<typeof generateModelInput>;
 export type ModifyModelInput = z.infer<typeof modifyModelInput>;
 export type TtsInput = z.infer<typeof ttsInput>;
-export type AlignInput = z.infer<typeof alignInput>;
 export type RealtimeSessionInput = z.infer<typeof realtimeSessionInput>;

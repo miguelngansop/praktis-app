@@ -1,6 +1,8 @@
 /** @type {import('jest').Config} */
 module.exports = {
   preset: 'jest-expo',
+  // Certains tests d'écran rendent 30 s simulées : 5 s (défaut) ne suffisent pas sur une machine chargée.
+  testTimeout: 20_000,
   setupFiles: ['<rootDir>/jest.setup.js'],
   resolver: 'react-native-worklets/jest/resolver',
   moduleNameMapper: {
@@ -23,15 +25,7 @@ module.exports = {
     '^expo-auth-session$': '<rootDir>/src/test/mocks/expo-auth-session.ts',
     '^@react-native-masked-view/masked-view$': '<rootDir>/src/test/mocks/masked-view.tsx',
   },
-  testPathIgnorePatterns: [
-    '/node_modules/',
-    '/proxy/',
-    '/mcp/',
-    '/dist/',
-    '/design/',
-    '/.agents/',
-    '/.claude/',
-  ],
+  testPathIgnorePatterns: ['/node_modules/', '/proxy/', '/mcp/', '/dist/'],
   transformIgnorePatterns: [
     'node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|expo-router|@sentry/react-native|native-base|react-native-svg|phosphor-react-native|expo-speech-recognition|react-native-worklets|react-native-reanimated)',
   ],

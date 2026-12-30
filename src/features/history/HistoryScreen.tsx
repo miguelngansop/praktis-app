@@ -9,7 +9,7 @@ import { ListCard, ListRow, Screen, Sparkline, Text, TitleRow, useTheme, font } 
 
 import { useHistory, type HistoryItem } from './useHistory';
 
-/** Historique (F-50, F-51). */
+/** Historique. */
 export function HistoryScreen() {
   const router = useRouter();
   const { palette } = useTheme();

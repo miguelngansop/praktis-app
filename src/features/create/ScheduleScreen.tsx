@@ -33,7 +33,7 @@ import { createExerciseFromFlow } from './createExercise';
 const REPS: Reps[] = [3, 5, 8];
 const PER_DAY: PerDay[] = [1, 2, 3];
 
-/** Étape 3 — Écoute & répétition (F-30 → F-35). */
+/** Étape 3 — Écoute & répétition. */
 export function ScheduleScreen() {
   const router = useRouter();
   const { palette } = useTheme();

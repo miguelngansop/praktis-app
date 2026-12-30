@@ -4,7 +4,7 @@ _Dernière mise à jour : 3 octobre 2026_
 
 Praktis est une application de pratique orale. Elle a été conçue pour que tes données restent sur ton téléphone.
 
-<!-- Miroir de src/content/privacy.ts : modifier les deux ensemble, ainsi que la page publique (praktis-waitlist, /praktis/privacy). -->
+<!-- Miroir de src/content/privacy.ts : modifier les deux ensemble. -->
 
 ## Ce que l'app enregistre
 

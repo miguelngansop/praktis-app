@@ -50,7 +50,7 @@ const STEPS = [
 ] as const;
 
 /**
- * Bienvenue, au premier lancement (PRD §4.2), avec le discours de la page d'attente : la promesse,
+ * Bienvenue, au premier lancement : la promesse,
  * le problème, comment ça marche, puis le niveau et le consentement IA. « Passer » mène directement
  * à cette dernière page ; le niveau se rejoue dans la bibliothèque.
  *

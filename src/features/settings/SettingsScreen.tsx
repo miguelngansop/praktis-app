@@ -35,7 +35,7 @@ import { useSettings } from './useSettings';
 
 type Sheet = 'lang' | 'accent' | 'voice' | 'theme' | null;
 
-/** Réglages (F-70 → F-74). */
+/** Réglages. */
 export function SettingsScreen() {
   const router = useRouter();
   const { palette, setPreference, preference } = useTheme();

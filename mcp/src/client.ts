@@ -79,7 +79,7 @@ export function createAdminClient({ baseUrl, token, fetchFn = fetch }: AdminClie
       // Un 404 sans message JSON : les routes /admin n'existent pas sur ce proxy.
       const hint =
         res.status === 401
-          ? ' — vérifie PRAKTIS_ADMIN_TOKEN (même valeur que ADMIN_TOKEN sur Railway)'
+          ? ' — vérifie PRAKTIS_ADMIN_TOKEN (même valeur que ADMIN_TOKEN du proxy)'
           : res.status === 404 && !data.error
             ? ' — l’édition n’est pas active sur ce proxy (DATABASE_URL et ADMIN_TOKEN requis)'
             : '';

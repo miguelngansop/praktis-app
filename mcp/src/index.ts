@@ -6,7 +6,7 @@ import { AdminError, createAdminClient } from './client.js';
 import { registerLibraryTools } from './tools.js';
 
 /**
- * Serveur MCP de Praktis (stdio) : éditer la bibliothèque de production depuis Claude, via les
+ * Serveur MCP de Praktis (stdio) : éditer la bibliothèque servie par le proxy depuis Claude, via les
  * routes `/admin/library` du proxy. Rien n'est écrit ici : le proxy valide, historise et
  * synthétise les voix. Configuration dans mcp/.env (voir .env.example).
  *
@@ -26,7 +26,7 @@ function getClient() {
   if (!token)
     throw new AdminError(
       0,
-      'PRAKTIS_ADMIN_TOKEN manquant : ajoute-le dans mcp/.env (même valeur que ADMIN_TOKEN sur Railway).',
+      'PRAKTIS_ADMIN_TOKEN manquant : ajoute-le dans mcp/.env (même valeur que ADMIN_TOKEN du proxy).',
     );
   return createAdminClient({
     baseUrl: process.env.PRAKTIS_PROXY_URL?.trim() || DEFAULT_PROXY_URL,
@@ -38,7 +38,7 @@ const server = new McpServer(
   { name: 'praktis', version: '0.1.0' },
   {
     instructions:
-      'Édition de la bibliothèque Praktis en production. Avant d’écrire un texte, lire library_rules et vérifier avec library_check ; un nouveau texte part en brouillon sauf demande explicite de publication.',
+      'Édition de la bibliothèque Praktis servie par le proxy. Avant d’écrire un texte, lire library_rules et vérifier avec library_check ; un nouveau texte part en brouillon sauf demande explicite de publication.',
   },
 );
 

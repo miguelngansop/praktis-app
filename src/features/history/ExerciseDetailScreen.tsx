@@ -26,7 +26,7 @@ import { FeelingChart } from './FeelingChart';
 import { useExerciseDetail } from './useHistory';
 
 /**
- * Détail d'un entraînement (F-52, F-53) : la courbe de ressenti en tête, les chiffres en une
+ * Détail d'un entraînement : la courbe de ressenti en tête, les chiffres en une
  * ligne dessous, le modèle relisible, le journal des sessions, et l'action principale dans un
  * pied collant.
  */

@@ -32,11 +32,6 @@ export function claimRoute(
   return route && route !== '/' ? route : null;
 }
 
-/** Pour les tests. */
-export function __resetClaimedRoutes(): void {
-  lastHandled = null;
-}
-
 /**
  * Ouvre l'écran visé par un tap sur un rappel, app fermée ou en arrière-plan.
  *

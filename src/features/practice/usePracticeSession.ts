@@ -135,7 +135,7 @@ export function usePracticeSession(exerciseId: string) {
     void exclusive(() => (recordingRef.current ? endTake() : beginTake()));
   }, [beginTake, endTake, exclusive]);
 
-  // App en arrière-plan pendant une prise : on jette la prise, la session reste reprenable (F-48).
+  // App en arrière-plan pendant une prise : on jette la prise, la session reste reprenable.
   // Au démontage (fermeture en pleine prise), on rend aussi le micro et la session audio.
   useEffect(() => {
     const sub = AppState.addEventListener('change', (s) => {

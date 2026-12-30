@@ -1,4 +1,4 @@
-/** Langues cibles et accents (libellés de la maquette → locales BCP-47). */
+/** Langues cibles et accents (libellés → locales BCP-47). */
 export interface Accent {
   label: string;
   locale: string;

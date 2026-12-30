@@ -32,7 +32,6 @@ coverage/
 proxy/node_modules/
 proxy/data/
 proxy/dist/
-proxy/dist/
 .claude/
 
 # Python

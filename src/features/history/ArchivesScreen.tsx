@@ -7,7 +7,7 @@ import { resyncNotifications } from '@/features/notifications';
 import { feelingLabel, t } from '@/i18n';
 import { BackRow, ListCard, ListRow, PillButton, Screen, Text, TitleRow, useToast } from '@/ui';
 
-/** Archives (F-60). */
+/** Archives. */
 export function ArchivesScreen() {
   const router = useRouter();
   const { flash } = useToast();

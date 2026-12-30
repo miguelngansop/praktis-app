@@ -2,15 +2,8 @@ import { Directory, File, Paths } from 'expo-file-system';
 
 const ROOT = 'recordings';
 
-/** Dossier racine des prises, créé au besoin. */
-export function recordingsDir(): Directory {
-  const dir = new Directory(Paths.document, ROOT);
-  if (!dir.exists) dir.create({ intermediates: true });
-  return dir;
-}
-
 /** Chemin relatif d'une prise (stocké en BD). */
-export function takeRelativePath(sessionId: string, index: number): string {
+function takeRelativePath(sessionId: string, index: number): string {
   return `${ROOT}/${sessionId}/${index}.m4a`;
 }
 

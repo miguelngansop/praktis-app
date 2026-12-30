@@ -1,4 +1,4 @@
-/** Utilitaires couleur — remplacent `color-mix()` de la maquette, absent de React Native. */
+/** Utilitaires couleur — remplacent `color-mix()` du CSS, absent de React Native. */
 
 function hexToRgb(hex: string): [number, number, number] {
   const h = hex.replace('#', '');

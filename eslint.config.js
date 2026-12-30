@@ -9,15 +9,12 @@ module.exports = defineConfig([
   {
     ignores: [
       'dist/*',
-      'design/*',
       'proxy/*',
       'mcp/*',
+      'docs/*',
       'src/db/migrations/*',
       '.expo/*',
       'coverage/*',
-      // Skills d'agents (templates d'autres frameworks), pas du code de l'app.
-      '.agents/*',
-      '.claude/*',
     ],
   },
   {

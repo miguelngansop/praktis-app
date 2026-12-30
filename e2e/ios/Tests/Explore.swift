@@ -18,9 +18,9 @@ final class Explore: XCTestCase {
         if d.exists("onboarding-next", 2) { d.tap("Passer") }
         d.pause(0.8)
         d.tap("onboarding-start")
-        d.type("sign-in-email", "e2e+clerk_test@example.com")
+        d.type("sign-in-email", Driver.testEmail)
         d.tap("sign-in-send")
-        d.type("sign-in-code", "000000")
+        d.type("sign-in-code", Driver.testCode)
         d.wait(d.el("home"), 30, "accueil connecté")
     }
 

@@ -182,5 +182,3 @@ export function makeSessionRepo(db: Db, deps: RepoDeps) {
     },
   };
 }
-
-export type SessionRepo = ReturnType<typeof makeSessionRepo>;

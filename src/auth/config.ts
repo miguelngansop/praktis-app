@@ -5,10 +5,6 @@ export function clerkPublishableKey(): string | null {
   return env('EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY') ?? null;
 }
 
-export function isAuthConfigured(): boolean {
-  return !!clerkPublishableKey();
-}
-
 /** Fournisseurs sociaux affichés sur l'écran de connexion (`EXPO_PUBLIC_CLERK_SSO=apple,google`). */
 export type SsoProvider = 'apple' | 'google';
 

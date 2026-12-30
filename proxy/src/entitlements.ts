@@ -97,7 +97,8 @@ export function createRevenueCatEntitlements(opts: RevenueCatOptions): Entitleme
     async planFor(userId, o) {
       const t = now();
       const hit = cache.get(userId);
-      const force = !!o?.fresh && (hit?.forcedAt === undefined || t - hit.forcedAt >= forcedRefreshMs);
+      const force =
+        !!o?.fresh && (hit?.forcedAt === undefined || t - hit.forcedAt >= forcedRefreshMs);
       const forcedAt = force ? t : hit?.forcedAt;
       if (hit && !force && t < hit.expires) {
         remember(userId, hit);

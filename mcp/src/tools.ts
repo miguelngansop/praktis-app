@@ -274,7 +274,7 @@ export function registerLibraryTools(server: McpServer, getClient: () => AdminCl
     {
       title: 'Langues de la bibliothèque',
       description:
-        'Les langues présentes en production, avec leur version et leur nombre de textes.',
+        'Les langues présentes sur le proxy, avec leur version et leur nombre de textes.',
       annotations: readOnly,
     },
     () => h.languages(),
@@ -284,8 +284,7 @@ export function registerLibraryTools(server: McpServer, getClient: () => AdminCl
     'library_list',
     {
       title: 'Lister la bibliothèque',
-      description:
-        'Les textes d’une langue en production, dans l’ordre éditorial, brouillons compris.',
+      description: 'Les textes d’une langue, dans l’ordre éditorial, brouillons compris.',
       inputSchema: { language, status: status.optional().describe('Filtrer par statut') },
       annotations: readOnly,
     },
@@ -322,7 +321,7 @@ export function registerLibraryTools(server: McpServer, getClient: () => AdminCl
     'library_save',
     {
       title: 'Enregistrer un texte',
-      description: `Crée ou met à jour un texte en production (même id = mise à jour). Un NOUVEAU texte est enregistré en brouillon, invisible des apps, sauf status "published". Un texte publié reçoit ses deux voix, prêtes et gratuites pour les utilisateurs. ${RULES_SHORT}`,
+      description: `Crée ou met à jour un texte (même id = mise à jour). Un NOUVEAU texte est enregistré en brouillon, invisible des apps, sauf status "published". Un texte publié reçoit ses deux voix, prêtes et gratuites pour les utilisateurs. ${RULES_SHORT}`,
       inputSchema: {
         item: itemInput,
         status: status
@@ -350,7 +349,7 @@ export function registerLibraryTools(server: McpServer, getClient: () => AdminCl
     {
       title: 'Retirer un texte',
       description:
-        'Retire un texte du catalogue de production. Les entraînements déjà créés depuis ce texte ne sont pas touchés. Annulable avec library_revert.',
+        'Retire un texte du catalogue. Les entraînements déjà créés depuis ce texte ne sont pas touchés. Annulable avec library_revert.',
       inputSchema: { id: z.string() },
       annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
     },

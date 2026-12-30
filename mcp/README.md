@@ -1,40 +1,35 @@
 # praktis-mcp
 
-Serveur MCP (stdio) pour éditer la **bibliothèque de production** depuis Claude, sans commit ni
-déploiement. Il ne fait que transporter : le proxy valide chaque texte, garde l'historique et
-synthétise les voix (routes `/admin/library`, voir `proxy/README.md`).
+An MCP server (stdio) that lets Claude edit the Praktis library without a commit or a redeploy. It only forwards requests: the proxy validates each text, keeps the history and generates the audio through its `/admin/library` routes.
 
-## Installer
+## Set up
+
+You need a proxy running with Postgres and an `ADMIN_TOKEN` (see [proxy/README.md](../proxy/README.md)).
 
 ```bash
-cd mcp && npm install
-cp .env.example .env   # puis y mettre PRAKTIS_ADMIN_TOKEN (= ADMIN_TOKEN sur Railway)
+npm ci
+cp .env.example .env   # set PRAKTIS_ADMIN_TOKEN to the proxy's ADMIN_TOKEN
 ```
 
-Le serveur est déclaré dans `.mcp.json` à la racine : Claude Code le propose au lancement de
-`claude` dans le dépôt (à approuver une fois). Pour Claude Desktop, même commande :
-`<dépôt>/mcp/node_modules/.bin/tsx <dépôt>/mcp/src/index.ts`.
+The server is declared in [`.mcp.json`](../.mcp.json) at the root, so Claude Code offers it when started in this repository. By default it talks to `http://127.0.0.1:8787`; `PRAKTIS_PROXY_URL` changes that.
 
-## Outils
+## Tools
 
-| Outil               | Effet                                                                                  |
-| ------------------- | -------------------------------------------------------------------------------------- |
-| `library_rules`     | règles éditoriales (niveaux, durées, champs) — à lire avant d'écrire                   |
-| `library_languages` | langues en production, versions, nombre de textes                                      |
-| `library_list`      | textes d'une langue, ordre éditorial, brouillons compris                               |
-| `library_get`       | un texte complet                                                                       |
-| `library_check`     | validation par le proxy, **sans rien enregistrer**                                     |
-| `library_save`      | crée ou met à jour ; un **nouveau** texte part en brouillon sauf `status: "published"` |
-| `library_remove`    | retire un texte (annulable)                                                            |
-| `library_reorder`   | place des textes en tête                                                               |
-| `library_history`   | dernières révisions                                                                    |
-| `library_revert`    | annule une révision                                                                    |
-| `library_export`    | catalogue publié au format de `proxy/content/library/<langue>.json`                    |
+| Tool                | Effect                                                                   |
+| ------------------- | ------------------------------------------------------------------------ |
+| `library_rules`     | Editorial rules: levels, lengths, fields                                 |
+| `library_languages` | Languages, versions, number of texts                                     |
+| `library_list`      | Texts of a language, drafts included                                     |
+| `library_get`       | One full text                                                            |
+| `library_check`     | Validates a text without saving it                                       |
+| `library_save`      | Creates or updates a text; a new one is a draft unless told otherwise    |
+| `library_remove`    | Removes a text; can be undone                                            |
+| `library_reorder`   | Puts texts first                                                         |
+| `library_history`   | Latest revisions                                                         |
+| `library_revert`    | Undoes a revision                                                        |
+| `library_export`    | Published catalogue in the format of `proxy/content/library/<lang>.json` |
 
-Et le prompt `library_brief` (les mêmes règles, en commande `/`).
-
-Exemple : « Écris trois situations A2 sur le thème téléphone, vérifie-les, et enregistre-les en
-brouillon. » Puis, après relecture : « Publie les brouillons. »
+The `library_brief` prompt gives the same rules as a slash command. Tool descriptions are in French.
 
 ## Tests
 

@@ -8,7 +8,7 @@ describe('tokens', () => {
     expect(palettes.light.bg).toBe('#f3f0ff');
     expect(palettes.light.text).toBe('#1e1547');
   });
-  it('feelingColor suit la maquette', () => {
+  it('feelingColor suit la rampe d’accent', () => {
     const p = palettes.dark;
     expect(feelingColor(p, 5)).toBe(p.accent);
     expect(feelingColor(p, 3)).toBe(p.accentRamp[600]);

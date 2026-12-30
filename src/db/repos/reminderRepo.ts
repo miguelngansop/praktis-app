@@ -51,5 +51,3 @@ export function makeReminderRepo(db: Db, deps: RepoDeps) {
     },
   };
 }
-
-export type ReminderRepo = ReturnType<typeof makeReminderRepo>;

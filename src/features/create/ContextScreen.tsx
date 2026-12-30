@@ -47,7 +47,7 @@ const UI_LOCALE = 'fr-FR';
 /** Les mini-pilules (30 pt) reçoivent 7 pt de zone tactile de chaque côté : 44 pt au total. */
 const PILL_SLOP = 7;
 
-/** Étape 1 — Décrire le contexte (F-10 → F-14). */
+/** Étape 1 — Décrire le contexte. */
 export function ContextScreen() {
   const router = useRouter();
   const { palette } = useTheme();

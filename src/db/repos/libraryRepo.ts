@@ -52,5 +52,3 @@ export function makeLibraryRepo(db: Db, deps: RepoDeps) {
     },
   };
 }
-
-export type LibraryRepo = ReturnType<typeof makeLibraryRepo>;

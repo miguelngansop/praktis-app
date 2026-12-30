@@ -1,6 +1,6 @@
 import type { AiClient, GenerateModelOutput } from './types';
 
-/** Textes de la maquette, réutilisés pour le mode démo et les tests. */
+/** Textes fictifs, utilisés pour le mode démo et les tests. */
 export const MOCK = {
   contextPolished:
     'Pitch de 30 secondes présentant Praktis à un investisseur : ton confiant, français courant, sans jargon technique, en terminant sur une preuve de traction.',

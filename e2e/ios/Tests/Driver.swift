@@ -5,6 +5,9 @@ import XCTest
 final class Driver {
     let app = XCUIApplication(bundleIdentifier: "com.softlydesign.praktis")
     let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+    /// Compte de l'instance Clerk de développement, donné par `E2E_EMAIL` / `E2E_CODE` (voir run.sh).
+    static let testEmail = ProcessInfo.processInfo.environment["E2E_EMAIL"] ?? "e2e@example.com"
+    static let testCode = ProcessInfo.processInfo.environment["E2E_CODE"] ?? "000000"
     private let shots: String
     private var step = 0
 

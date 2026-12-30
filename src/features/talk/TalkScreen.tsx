@@ -23,7 +23,7 @@ import { IconButton, PillButton, Screen, Tappable, Text, motion, useTheme } from
 import { visibleItems } from './talkMachine';
 import { useTalk } from './useTalk';
 
-/** Conversation en direct avec le partenaire de la situation (F-90). */
+/** Conversation en direct avec le partenaire de la situation. */
 export function TalkScreen() {
   const router = useRouter();
   const { exerciseId } = useLocalSearchParams<{ exerciseId: string }>();

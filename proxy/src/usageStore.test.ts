@@ -17,7 +17,10 @@ describe('file usage store', () => {
     a.add('d:x:2026-09-13', 4);
     a.add('g:2026-09-13', 4);
     await new Promise((r) => setTimeout(r, 30));
-    expect(JSON.parse(readFileSync(path, 'utf8'))).toEqual({ 'd:x:2026-09-13': 4, 'g:2026-09-13': 4 });
+    expect(JSON.parse(readFileSync(path, 'utf8'))).toEqual({
+      'd:x:2026-09-13': 4,
+      'g:2026-09-13': 4,
+    });
     const b = createFileUsageStore(path, 5);
     expect(b.get('d:x:2026-09-13')).toBe(4);
     b.prune((k) => k.startsWith('g:'));
@@ -50,7 +53,10 @@ describe('response cache', () => {
       await new Promise((r) => setTimeout(r, 5));
       return calls;
     };
-    const [a, b] = await Promise.all([cache.getOrCompute('k', compute), cache.getOrCompute('k', compute)]);
+    const [a, b] = await Promise.all([
+      cache.getOrCompute('k', compute),
+      cache.getOrCompute('k', compute),
+    ]);
     expect(calls).toBe(1);
     expect([a.source, b.source].sort()).toEqual(['join', 'miss']);
     expect((await cache.getOrCompute('k', compute)).source).toBe('hit');

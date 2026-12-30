@@ -8,7 +8,7 @@ import { t } from '@/i18n';
 import { ListCard, PillButton, Text } from '@/ui';
 
 /**
- * Carte d'erreur IA (F-26) : message actionnable + Réessayer, le contexte reste intact.
+ * Carte d'erreur IA : message actionnable + Réessayer, le contexte reste intact.
  * Crédits épuisés et pas encore Pro : propose Praktis Pro.
  */
 export function AiErrorCard({ error, onRetry }: { error: AiError | Error; onRetry: () => void }) {

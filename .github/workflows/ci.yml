@@ -2,55 +2,58 @@ name: CI
 
 on:
   push:
-    branches: [main, dev]
+    branches: [main]
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   app:
-    name: App (typecheck · lint · tests · export iOS)
+    name: App (typecheck, lint, tests, iOS bundle)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - run: npm ci
       - run: npm run check
       - run: npx drizzle-kit generate | tee /tmp/drizzle.log && grep -q "No schema changes" /tmp/drizzle.log
-        name: Migrations synchronisées avec le schéma
+        name: SQLite migrations match the schema
       - run: npm run export:ios
 
   proxy:
-    name: Proxy IA (typecheck · tests)
+    name: AI proxy (typecheck, tests)
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: proxy
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
           cache-dependency-path: proxy/package-lock.json
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
       - run: npx drizzle-kit generate | tee /tmp/drizzle-proxy.log && grep -q "No schema changes" /tmp/drizzle-proxy.log
-        name: Migrations Postgres synchronisées avec le schéma
+        name: Postgres migrations match the schema
 
   mcp:
-    name: Serveur MCP (typecheck · tests)
+    name: MCP server (typecheck, tests)
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: mcp
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
           cache-dependency-path: mcp/package-lock.json
       - run: npm ci

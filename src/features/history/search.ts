@@ -1,4 +1,4 @@
-/** Recherche de l'Historique (F-51) : titre, kicker, jour (« hier »), heure (« 18:32 »). */
+/** Recherche de l'Historique : titre, kicker, jour (« hier »), heure (« 18:32 »). */
 import { dayLabel, timeLabel, type Session } from '@/db';
 
 export interface Searchable {

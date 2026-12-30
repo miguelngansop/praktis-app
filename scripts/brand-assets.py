@@ -2,7 +2,7 @@
 
     python3 scripts/brand-assets.py
 
-Même géométrie que le favicon du site (praktis-waitlist/public/favicon.svg, viewBox 32) :
+Géométrie de la marque (viewBox 32) :
 barres x = 6.5, 10.8, 15.1, 19.4, 23.7 ; largeur 2.6 ; hauteurs 6, 13, 20, 11, 6 ; centre y = 16.
 Dessin en 4× puis réduction (anticrénelage). Nécessite Pillow.
 """

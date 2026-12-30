@@ -1,5 +1,5 @@
 /**
- * Règles éditoriales de la bibliothèque (docs/PRD-BIBLIOTHEQUE.md §5), pour que Claude écrive
+ * Règles éditoriales de la bibliothèque, pour que Claude écrive
  * des textes conformes du premier coup. Le proxy reste seul juge : il revalide tout.
  */
 

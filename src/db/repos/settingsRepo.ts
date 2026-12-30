@@ -30,5 +30,3 @@ export function makeSettingsRepo(db: Db, deps: RepoDeps) {
     },
   };
 }
-
-export type SettingsRepo = ReturnType<typeof makeSettingsRepo>;
